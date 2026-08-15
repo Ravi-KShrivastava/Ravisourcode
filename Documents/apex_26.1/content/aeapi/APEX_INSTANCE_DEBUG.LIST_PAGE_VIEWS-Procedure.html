@@ -1,0 +1,169 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="LIST_PAGE_VIEWS Procedure">
+      <meta name="DC.subject" content="LIST_PAGE_VIEWS procedure, APEX_INSTANCE_DEBUG">
+      <meta name="keywords" content="LIST_PAGE_VIEWS procedure, APEX_INSTANCE_DEBUG">
+      <meta name="DC.Relation" scheme="URI" content="APEX_INSTANCE_DEBUG.html#GUID-40FB5D60-7A76-4E48-B097-84D5A0BF2FC9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Reference API">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-1302CE84-860E-4C3C-9ABA-3DEDD09BE539">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>LIST_PAGE_VIEWS Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_INSTANCE_DEBUG.LIST_MESSAGES-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_IG.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LIST_PAGE_VIEWS Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_INSTANCE_DEBUG.LIST_MESSAGES-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_IG.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-1302CE84-860E-4C3C-9ABA-3DEDD09BE539" name="GUID-1302CE84-860E-4C3C-9ABA-3DEDD09BE539"></a>
+         
+         <h2 id="AEAPI-GUID-1302CE84-860E-4C3C-9ABA-3DEDD09BE539" class="sect2"><span class="enumeration_section">34.6 </span>LIST_PAGE_VIEWS Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  
+                  <p>This procedure emits a report of the most recent <span>Oracle APEX</span> requests which had debug enabled.
+                  </p>
+                  
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-1302CE84-860E-4C3C-9ABA-3DEDD09BE539__GUID-74775856-81D8-418A-A69B-696CC6C6A594">Syntax</p>
+                  
+                  <pre class="pre codeblock"><code>APEX_INSTANCE_DEBUG.LIST_PAGE_VIEWS (
+    p_session_id             IN              NUMBER DEFAULT NULL,
+    p_max_rows               IN              NUMBER DEFAULT 30,
+    p_show_d2                IN              BOOLEAN DEFAULT FALSE);</code></pre>
+                  </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-1302CE84-860E-4C3C-9ABA-3DEDD09BE539__GUID-9B5C78B5-A553-4FD7-943B-6D230DCC63F4">Parameters</p>
+                  
+                  
+                  <div class="tblformal" id="GUID-1302CE84-860E-4C3C-9ABA-3DEDD09BE539__TABLE_PG2_PRY_J3C">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for this procedure." frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" id="d171793e80">Parameter</th>
+                              <th align="left" valign="bottom" id="d171793e82">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d171793e86" headers="d171793e80 d171793e82 "><code class="codeph">p_session_id</code></td>
+                              <td align="left" valign="top" id="d171793e89" headers="d171793e80 d171793e82 ">
+                                 
+                                 <p>Optionally restrict output to the given <span>APEX</span> session.
+                                 </p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d171793e98" headers="d171793e80 d171793e82 "><code class="codeph">p_max_rows</code></td>
+                              <td align="left" valign="top" id="d171793e101" headers="d171793e80 d171793e82 ">
+                                 
+                                 <p>Restrict output to the given number of rows (default 30). The value
+                  must be between 1 and 10,000.</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d171793e107" headers="d171793e80 d171793e82 "><code class="codeph">p_show_d2</code></td>
+                              <td align="left" valign="top" id="d171793e110" headers="d171793e80 d171793e82 ">
+                                 
+                                 <p>If <code class="codeph">TRUE</code>, emit <code class="codeph">@d2</code> prefix before
+                  page view IDs, to easily copy/paste in SQL. The <code class="codeph">d1.sql</code> and
+                    <code class="codeph">ds.sql</code> scripts set this parameter.
+                                 </p>
+                                 
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+                  
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-1302CE84-860E-4C3C-9ABA-3DEDD09BE539__GUID-E2901853-21C9-403B-86D9-AC1DF4C5641B">Example</p>
+                  
+                  
+                  <p> List 30 most recent page views.</p>
+                  <pre class="pre codeblock"><code>SQL&gt; set lines 190 serveroutput on size unlimited
+SQL&gt; exec apex_instance_debug.list_page_views;</code></pre>
+                  </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_INSTANCE_DEBUG.html#GUID-40FB5D60-7A76-4E48-B097-84D5A0BF2FC9">APEX_INSTANCE_DEBUG</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

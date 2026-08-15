@@ -1,0 +1,80 @@
+app BOTTLE-MANAGEMENT (
+    name: ORAVIO App
+    logo {
+        type: text
+        text: Bottle Management
+    }
+    navigation {
+        homeUrl: {
+            page: 1
+        }
+        loginUrl: {
+            page: 9999
+        }
+    }
+    navigationMenu {
+        listTemplate: @/top-navigation-menu
+        templateOptions: [
+            #DEFAULT#
+            js-tabLike
+        ]
+        listPosition: top
+    }
+    navigationBar {
+        list: @navigation-bar
+        listTemplate: @/navigation-bar
+        templateOptions: #DEFAULT#
+    }
+    userInterface {
+        currentTheme: @universal-theme
+        globalPage: 0
+        addBuiltWithApexToFooter: false
+    }
+    appFormatMasks {
+        date: DS
+        timestamp: DS
+        timestampTimeZone: DS
+    }
+    javaScript {
+        fileUrls: [
+            #APP_FILES#ajax.js
+            #APP_FILES#dropdown.js
+            #APP_FILES#router.js
+            #APP_FILES#adminlist.js
+        ]
+    }
+    css {
+        fileUrls: #APP_FILES#app.css
+    }
+    authentication {
+        scheme: @oracle-apex-accounts
+        publicUser: APEX_PUBLIC_USER
+    }
+    security {
+        deepLinking: true
+        runtimeApiUsage: modifyThisApp
+    }
+    sessionStateProtection {
+        checksumSalt: 809EF0FCABCB7291579E6AA884D2ADB63EB53FEB64E7128797512535AD1393C6
+    }
+    sessionManagement {
+        rejoinSessions: allSessions
+    }
+    progressiveWebApp {
+        installable: true
+        enablePushNotifications: true
+        pushNotificationsCredentials: @App_128_Push_Notifications_Credentials
+    }
+    runtime {
+        allowFeedback: true
+        compatibilityMode: 24.2
+    }
+
+    substitution APP_NAME (
+        value {
+            staticValue: Bottle Management
+        }
+    )
+
+)
+

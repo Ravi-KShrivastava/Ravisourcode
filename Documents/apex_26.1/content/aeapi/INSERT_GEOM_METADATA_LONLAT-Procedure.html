@@ -1,0 +1,155 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="INSERT_GEOM_METADATA_LONLAT Procedure">
+      <meta name="DC.subject" content="INSERT_GEOM_METADATA_LONLAT procedure, APEX_SPATIAL">
+      <meta name="keywords" content="INSERT_GEOM_METADATA_LONLAT procedure, APEX_SPATIAL">
+      <meta name="DC.Relation" scheme="URI" content="APEX_SPATIAL.html#GUID-B92B11BD-4A18-405F-AE84-0C85E6176BEA">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-13597DEE-7B13-4AEF-8F15-3F8AA11F0F31">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>INSERT_GEOM_METADATA_LONLAT Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="INSERT_GEOM_METADATA-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="POINT-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"INSERT_GEOM_METADATA_LONLAT Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="INSERT_GEOM_METADATA-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="POINT-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-13597DEE-7B13-4AEF-8F15-3F8AA11F0F31" name="GUID-13597DEE-7B13-4AEF-8F15-3F8AA11F0F31"></a><a id="AEAPI29902"></a><a id="AEAPI29903"></a><a id="AEAPI29904"></a><a id="AEAPI29905"></a><a id="AEAPI29901"></a>
+         
+         <h2 id="AEAPI-GUID-13597DEE-7B13-4AEF-8F15-3F8AA11F0F31" class="sect2"><span class="enumeration_section">56.6 </span>INSERT_GEOM_METADATA_LONLAT Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure inserts a spatial metadata record that is suitable for longitude/latitude and optionally creates a spatial index.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-13597DEE-7B13-4AEF-8F15-3F8AA11F0F31__GUID-ACA217C3-8FC7-46F1-A157-3513B234AFD4">Syntax</p><pre class="pre codeblock"><code>APEX_SPATIAL.INSERT_GEOM_METADATA_LONLAT (
+    p_table_name        IN VARCHAR2,
+    p_column_name       IN VARCHAR2,
+    p_tolerance         IN NUMBER DEFAULT 1,
+    p_create_index_name IN VARCHAR2 DEFAULT NULL );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-13597DEE-7B13-4AEF-8F15-3F8AA11F0F31__GUID-EEC51137-F31A-4479-9313-0DD29BEDA0D9">Parameters</p>
+                  <div class="tblformal" id="GUID-13597DEE-7B13-4AEF-8F15-3F8AA11F0F31__GUID-CAD2639B-A5F5-49B9-AC7D-D9AE5D45D3A2">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d259319e77">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d259319e79">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d259319e83" headers="d259319e77 "><code class="codeph">p_table_name</code></td>
+                              <td align="left" valign="top" width="69%" headers="d259319e83 d259319e79 ">Name of the feature table.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d259319e89" headers="d259319e77 "><code class="codeph">p_column_name</code></td>
+                              <td align="left" valign="top" width="69%" headers="d259319e89 d259319e79 ">Name of the column of type <code class="codeph">mdsys.sdo_geometry</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d259319e98" headers="d259319e77 "><code class="codeph">p_tolerance</code></td>
+                              <td align="left" valign="top" width="69%" headers="d259319e98 d259319e79 ">Tolerance value in each dimension, in meters (default 1).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d259319e104" headers="d259319e77 "><code class="codeph">p_create_index_name</code></td>
+                              <td align="left" valign="top" width="69%" headers="d259319e104 d259319e79 ">If not null, a spatial index on the column is created with this name. Only simple column names are supported, function based indexes or indexes on object attributes cause an error. For more complex requirements, leave this parameter null (the default) and manually create the index.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-13597DEE-7B13-4AEF-8F15-3F8AA11F0F31__GUID-58F1150E-EEE4-45C9-888B-6FD1D3F44ED5">Example</p>
+                  <p>The code below creates table <code class="codeph">CITIES </code>and spatial metadata for the column <code class="codeph">CITIES.SHAPE</code>. By passing <code class="codeph">CITIES_IDX_SHAPE</code> to <code class="codeph">p_create_index_name</code>, the API call automatically creates an index on the spatial column.
+                  </p><pre class="pre codeblock"><code>create table cities (
+    city_id   number primary key,
+    city_name varchar2(30),
+    shape     mdsys.sdo_geometry )
+/
+begin
+    apex_spatial.insert_geom_metadata_lonlat (
+        p_table_name        =&gt; 'CITIES',
+        p_column_name       =&gt; 'SHAPE',
+        p_create_index_name =&gt; 'CITIES_IDX_SHAPE' );
+end;
+/</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_SPATIAL.html#GUID-B92B11BD-4A18-405F-AE84-0C85E6176BEA">APEX_SPATIAL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

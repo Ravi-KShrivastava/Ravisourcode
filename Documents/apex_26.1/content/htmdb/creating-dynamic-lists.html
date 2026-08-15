@@ -1,0 +1,925 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Creating Dynamic Lists">
+      <meta name="abstract" content="A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.">
+      <meta name="description" content="A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.">
+      <meta name="DC.subject" content="list, about dynamic, dynamic list, about creating, Lists Wizard, syntax, creating from scratch">
+      <meta name="keywords" content="list, about dynamic, dynamic list, about creating, Lists Wizard, syntax, creating from scratch">
+      <meta name="DC.Relation" scheme="URI" content="creating-lists.html#GUID-0ABE095F-AE4D-438C-840E-3B47915E6109">
+      <meta name="DC.Relation" scheme="URI" content="creating-dynamic-lists.html#GUID-64E01ACF-B7EF-419D-8E29-8B8E13B0CA0A">
+      <meta name="DC.Relation" scheme="URI" content="creating-dynamic-lists.html#GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E">
+      <meta name="DC.Relation" scheme="URI" content="creating-dynamic-lists.html#GUID-F96C6257-04A1-46F7-931A-F4CA1B3CD073">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-1B67A3C8-39FA-4868-9532-F68AFCD74651">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.">
+      <meta name="description" content="A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.">
+      <title>Creating Dynamic Lists</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="creating-static-lists.html" title="Previous" type="text/html">
+      <link rel="next" href="editing-list-attributes.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Creating Dynamic Lists","description":"A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="creating-static-lists.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="editing-list-attributes.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-1B67A3C8-39FA-4868-9532-F68AFCD74651" name="GUID-1B67A3C8-39FA-4868-9532-F68AFCD74651"></a><a id="HTMDB28677"></a><a id="4000:542"></a><a id="4000:701"></a><a id="4000:719"></a>
+         
+         <h2 id="HTMDB-GUID-1B67A3C8-39FA-4868-9532-F68AFCD74651" class="sect2"><span class="enumeration_section">16.8.3 </span>Creating Dynamic Lists
+         </h2>
+         <div class="ind">
+            <p>A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.</p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="creating-dynamic-lists.html#GUID-64E01ACF-B7EF-419D-8E29-8B8E13B0CA0A">About Creating a Dynamic List</a><br>Learn about the steps involved in creating a dynamic list.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-dynamic-lists.html#GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E">Understanding Dynamic List Syntax</a><br>Learn about dynamic list syntax.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-dynamic-lists.html#GUID-F96C6257-04A1-46F7-931A-F4CA1B3CD073">Creating a Dynamic List from Scratch</a><br>Create a dynamic list from scratch by running the Create List         Wizard.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="creating-lists.html#GUID-0ABE095F-AE4D-438C-840E-3B47915E6109" title="Add a shared collection of links (or a list) to an application. To add a list to a page, create a region and specify the region type as List. You control the appearance of a list through list templates.">Creating Lists</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB29342"></a><div class="props_rev_3"><a id="GUID-64E01ACF-B7EF-419D-8E29-8B8E13B0CA0A" name="GUID-64E01ACF-B7EF-419D-8E29-8B8E13B0CA0A"></a><h3 id="HTMDB-GUID-64E01ACF-B7EF-419D-8E29-8B8E13B0CA0A" class="sect3"><span class="enumeration_section">16.8.3.1 </span>About Creating a Dynamic List
+               </h3>
+               <div>
+                  <p>Learn about the steps involved in creating a dynamic list.</p>
+                  <p>A <strong class="term">dynamic list</strong> enables you to create a List component based
+            on items from a SQL query or a PL/SQL function returning a SQL query.  In a dynamic
+            list, the number of list entries depends on the list query output. When you delete a
+            list, then corresponding list regions are deleted as well. These dynamic lists can then
+            be rendered on a page using any List Template from your theme.
+                  </p>
+                  <p>The process of creating a dynamic list involves the following steps:</p>
+                  <ul style="list-style-type: disc;">
+                     <li>
+                        
+                        <p><span class="uicontrol bold">Step 1</span>: Create the dynamic list by
+                    either:
+                        </p>
+                        
+                        <ul style="list-style-type: disc;" id="GUID-64E01ACF-B7EF-419D-8E29-8B8E13B0CA0A__UL_GFC_3QM_5SB">
+                           <li>
+                              
+                              <p>Creating a list from scratch by running the Create List
+                            Wizard. When prompted enter the list name and select the list type,
+                                <span class="uicontrol bold">Dynamic</span>.
+                              </p>
+                              
+                           </li>
+                           <li>
+                              
+                              <p>Copying an existing dynamic list by running the Copy List
+                            Wizard.</p>
+                              
+                           </li>
+                        </ul>
+                        
+                     </li>
+                     <li>
+                        
+                        <p><span class="bold">Step 2:</span> Define the List Query: 
+                        </p>
+                        
+                        <ul style="list-style-type: disc;" id="GUID-64E01ACF-B7EF-419D-8E29-8B8E13B0CA0A__UL_KZT_YHR_DTB">
+                           <li>
+                              
+                              <p>Select a Query Source Type. Options include:</p>
+                              
+                              <ul style="list-style-type: disc;" id="GUID-64E01ACF-B7EF-419D-8E29-8B8E13B0CA0A__UL_V1T_B3R_DTB">
+                                 <li>
+                                    
+                                    <p><span class="uicontrol bold">SQL Query</span></p>
+                                    
+                                 </li>
+                                 <li>
+                                    
+                                    <p><span class="uicontrol bold">Function Returning a SQL Query</span></p>
+                                    
+                                 </li>
+                              </ul>
+                              
+                           </li>
+                           <li>
+                              
+                              <p>Enter a SQL query.</p>
+                              
+                           </li>
+                        </ul>
+                        
+                     </li>
+                     <li>
+                        <p><span class="bold">Step 3:</span> Add the list to a page by creating a List region.
+                        </p>
+                     </li>
+                  </ul>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-64E01ACF-B7EF-419D-8E29-8B8E13B0CA0A__GUID-8761C8F3-D71B-460F-A058-87DE50B03F3C">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p><a href="adding-list-to-page.html#GUID-4F80A2AE-F91B-40E4-86B0-4094C7D70A2A" title="Once you create a list and list entries, the next step is to add it to a page by creating a list region.">Adding a List to a Page</a></p>
+                        </li>
+                        <li>
+                           <p><a href="editing-list-attributes.html#GUID-7644D8AD-0B99-4153-8C7D-E13BC65E8B1C" title="Edit a dynamic list by selecting it on the Lists page in Shared Components.">Editing a Dynamic List</a></p>
+                        </li>
+                        <li>
+                           <p><a href="accessing-list-reports.html#GUID-041B67D2-B700-4641-A0B9-C981B921CC3D" title="View reports on the Lists by clicking the following tabs: Unused, Conditional Entries, Utilization, and History. View List Details to access a Grid Edit of all list entries.">Accessing List Reports</a></p>
+                        </li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-dynamic-lists.html#GUID-1B67A3C8-39FA-4868-9532-F68AFCD74651" title="A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.">Creating Dynamic Lists</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB28679"></a><div class="props_rev_3"><a id="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E" name="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E"></a><h3 id="HTMDB-GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E" class="sect3"><span class="enumeration_section">16.8.3.2 </span>Understanding Dynamic List Syntax
+               </h3>
+               <div>
+                  <p>Learn about dynamic list syntax.</p>
+                  <div class="section">
+                     
+                     <p>You create a dynamic list using a SQL query or a function
+    returning a SQL query. <span>Oracle APEX</span> interprets your query's results by using the <code class="codeph">SELECT</code> list column position as
+    indicated in the table below. Since column aliases are ignored, choose any names that best
+    document the information your query returns. Your SQL statement must include a minimum of two
+    columns in its <code class="codeph">SELECT</code> list, but can return up to 17 columns depending on your
+    needs. All optional columns accept a <code class="codeph">NULL</code> value as a placeholder to allow you
+    to specify a non-null value for a later column position. For example, if you select
+     <span class="uicontrol bold">Badge list</span> for your list region's Appearance, List Template attribute,
+    then the value of column 8 corresponding to User Attribute 1 determines the text that will
+    appear inside the badge.
+                     </p>
+                     
+                     <div class="infobox-tip" id="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E__GUID-A1FF713F-9CD2-47DA-92B7-361616BA2AD3">
+                        <p class="notep1">Tip:</p>The documentation for the List region explains which user attribute values are
+    used by different Appearance template options.
+                     </div>
+                     
+                     <div class="tblformalwide" id="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E__TABLE_QTX_YZV_HSB">
+                        <table cellpadding="4" cellspacing="0" class="FormalWide" title summary="Supported colum types when creating a dynamic list&#xA;     using a SQL query or a function returning a SQL query. " width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="13%" id="d229195e446">
+        Column
+       </th>
+                                 <th align="left" valign="bottom" width="11%" id="d229195e451">
+        Purpose
+       </th>
+                                 <th align="left" valign="bottom" width="14%" id="d229195e456">
+        Datatype
+       </th>
+                                 <th align="left" valign="bottom" width="17%" id="d229195e461">
+        Required?
+       </th>
+                                 <th align="left" valign="bottom" width="44%" id="d229195e466">
+        Notes
+       </th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e473" headers="d229195e446 ">
+                                    
+                                    <p>1</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e473 d229195e451 ">
+                                    
+                                    <p>Level</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e473 d229195e456 ">
+                                    
+                                    <p><code class="codeph">NUMBER</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e473 d229195e461 ">
+                                    
+                                    <p>Yes</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e473 d229195e466 ">
+                                    
+                                    <p>Depth level for hierarchical lists, otherwise use NULL. Note that the root
+         parent level must have a value of 1 or higher. When using 0, that level is skipped for
+         creating the hierarchy.</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e500" headers="d229195e446 ">
+                                    
+                                    <p>2</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e500 d229195e451 ">
+                                    
+                                    <p>Label</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e500 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e500 d229195e461 ">
+                                    
+                                    <p>Yes</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e500 d229195e466 ">
+                                    
+                                    <p>Text to appear at list entry</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e527" headers="d229195e446 ">
+                                    
+                                    <p>3</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e527 d229195e451 ">
+                                    
+                                    <p>Target URL</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e527 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e527 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e527 d229195e466 ">
+                                    
+                                    <p>Target URL to branch to when list entry is selected</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e554" headers="d229195e446 ">
+                                    
+                                    <p>4</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e554 d229195e451 ">
+                                    
+                                    <p>Is Current?</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e554 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e554 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e554 d229195e466 ">
+                                    
+                                    <p>Controls the behavior of the list entry. Valid values include 'YES', 'NO',
+         and NULL</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e581" headers="d229195e446 ">
+                                    
+                                    <p>5</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e581 d229195e451 ">
+                                    
+                                    <p>Icon Name</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e581 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e581 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e581 d229195e466 ">
+                                    
+                                    <p>The name of icon to be displayed on the list entry</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e608" headers="d229195e446 ">
+                                    
+                                    <p>6</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e608 d229195e451 ">
+                                    
+                                    <p>Image attributes</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e608 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e608 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e608 d229195e466 ">
+                                    
+                                    <p>Attributes of the image, such as the width or height</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e635" headers="d229195e446 ">
+                                    
+                                    <p>7</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e635 d229195e451 ">
+                                    
+                                    <p>Image <code class="codeph">ALT</code> Text
+                                    </p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e635 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e635 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e635 d229195e466 ">
+                                    
+                                    <p>Value for Image <code class="codeph">ALT</code> tag, required for accessibility
+         purposes in templates where the user must click the image.
+                                    </p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e668" headers="d229195e446 ">
+                                    
+                                    <p>8</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e668 d229195e451 ">
+                                    
+                                    <p>User attribute 1</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e668 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e668 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e668 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e695" headers="d229195e446 ">
+                                    
+                                    <p>9</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e695 d229195e451 ">
+                                    
+                                    <p>User attribute 2</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e695 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e695 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e695 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e722" headers="d229195e446 ">
+                                    
+                                    <p>10</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e722 d229195e451 ">
+                                    
+                                    <p>User attribute 3</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e722 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e722 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e722 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e749" headers="d229195e446 ">
+                                    
+                                    <p>11</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e749 d229195e451 ">
+                                    
+                                    <p>User attribute 4</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e749 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e749 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e749 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e777" headers="d229195e446 ">
+                                    
+                                    <p>12</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e777 d229195e451 ">
+                                    
+                                    <p>User attribute 5</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e777 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e777 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e777 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e804" headers="d229195e446 ">
+                                    
+                                    <p>13</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e804 d229195e451 ">
+                                    
+                                    <p>User attribute 6</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e804 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e804 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e804 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e831" headers="d229195e446 ">
+                                    
+                                    <p>14</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e831 d229195e451 ">
+                                    
+                                    <p>User attribute 7</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e831 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e831 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e831 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e858" headers="d229195e446 ">
+                                    
+                                    <p>15</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e858 d229195e451 ">
+                                    
+                                    <p>User attribute 8</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e858 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e858 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e858 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e885" headers="d229195e446 ">
+                                    
+                                    <p>16</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e885 d229195e451 ">
+                                    
+                                    <p>User attribute 9</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e885 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e885 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e885 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="13%" id="d229195e912" headers="d229195e446 ">
+                                    
+                                    <p>17</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="11%" headers="d229195e912 d229195e451 ">
+                                    
+                                    <p>User attribute 10</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="14%" headers="d229195e912 d229195e456 ">
+                                    
+                                    <p><code class="codeph">VARCHAR2</code></p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="17%" headers="d229195e912 d229195e461 ">
+                                    
+                                    <p>No</p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="44%" headers="d229195e912 d229195e466 ">
+                                    
+                                    <p>N/A</p>
+                                    
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     
+                  </div>
+                  <div class="example" id="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E__GUID-1AFFA623-511F-4711-B95E-366CC2B3ACCF">
+                     
+                     <p>For example, a simple query for a dynamic list of employee names might look
+                            like this:</p>
+                     <pre class="pre codeblock"><code>select null  c1_level,
+       ename c2_name_for_label
+from emp
+order by ename</code></pre>
+                     </div>
+                  <div class="example" id="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E__GUID-FC1E29B8-CC4D-4A33-B23E-F2790DD47FA9">
+                     
+                     <p>To include a person icon next to each employee's name in the list, select
+                                   <code class="codeph">NULL</code> for the intervening columns and return the
+                            name of an icon like <code class="codeph">fa-user</code> in the fifth column
+                            position like this:
+                     </p>
+                     <pre class="pre codeblock"><code>select null      c1_level,
+       ename     c2_name_for_label,
+       null      c3_target_url,
+       null      c4_is_current,
+       'fa-user' c5_icon_name
+from emp
+order by ename</code></pre>
+                     </div>
+                  <div class="example" id="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E__GUID-F98E6AD1-28AE-416B-9884-5A88BB455DA0">
+                     
+                     <p>To have the list entries link to page 10, passing the value of
+                                   <code class="codeph">EMPNO</code> for the <code class="codeph">P10_EMPNO</code> page
+                            item, adjust the query to provide a value for the target URL in the
+                            third column like this:
+                     </p>
+                     <pre class="pre codeblock"><code>select null      c1_level,
+       ename     c2_name_for_label,
+       apex_page.get_url(p_page   =&gt; 10,
+                         p_items  =&gt; 'P10_EMPNO',
+                         p_values =&gt; EMPNO) c3_target_url,
+       null      c4_is_current,
+       'fa-user' c5_icon_name
+from emp
+order by ename</code></pre>
+                     </div>
+                  <div class="example" id="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E__GUID-D33CF881-2E8D-4ED3-9AE7-E9A2CAA79F85">
+                     
+                     <p>The following query returns a value for a user attribute. It
+    expands on the previous query to return each employee's salary (<code class="codeph">sal</code>) in the
+    column 8 slot as User Attribute 1. The List region's <span class="uicontrol bold">Appearance</span>,
+     <span class="uicontrol bold">List Template</span> option, <span class="uicontrol bold">Badge List</span>, uses this User
+    Attribute 1 value as the text to display on the badge.
+                     </p>
+                     <pre class="pre codeblock"><code>select null      c1_level,
+       ename     c2_name_for_label,
+       apex_page.get_url(p_page   =&gt; 10,
+                         p_items  =&gt; 'P10_EMPNO',
+                         p_values =&gt; EMPNO) c3_target_url,
+       null      c4_is_current,
+       'fa-user' c5_icon_name,
+       null      c6_icon_attrs,
+       null      c7_icon_alt_text,
+       sal       c8_user_attr1_badge_text
+from emp
+order by ename</code></pre>
+                     </div>
+                  <div class="example" id="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E__GUID-98D0FD5F-D730-43D1-855F-F029EF6201B3">
+                     
+                     <div class="p">To create a hierarchical list, return a non-null value for the first column
+                            that indicates the depth level of the hierarchy. This example returns a
+                            hierarchical list of employees starting with the employee(s) having no
+                            manager at the top of the
+                            tree.<pre class="pre codeblock"><code>select level                                     c1_level,
+       ename                                     c2_name_for_label
+       apex_page.get_url(p_page   =&gt; 10,
+                         p_items  =&gt; 'P10_EMPNO',
+                         p_values =&gt; EMPNO)      c3_target_url,
+       null                                      c4_is_current,
+       'fa-user'                                 c5_icon_name
+from emp
+connect by prior empno = mgr
+start with mgr is null</code></pre></div>
+                     
+                  </div>
+                  <div class="example" id="GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E__GUID-895A472C-B896-4B6E-A7AC-CC94DD064CF5">
+                     
+                     <p>If you need to return a SQL query defined by a function, the
+    same rules apply. You may find it useful to use PL/SQL's multi-line string literal syntax
+     <code class="codeph">q'[ ... ]'</code> as shown in the following example to more easily return query text
+    that spans multiple lines. Note that any syntax that returns a correctly-formatted SQL statement
+    is allowed.
+                     </p>
+                     <pre class="pre codeblock"><code>return q'[
+   select null      c1_level,
+          ename     c2_name_for_label,
+          apex_page.get_url(p_page   =&gt; 10,
+                            p_items  =&gt; 'P10_EMPNO',
+                            p_values =&gt; EMPNO) c3_target_url,
+          null      c4_is_current,
+          'fa-user' c5_icon_name
+   from emp
+   order by ename
+]';</code></pre>
+                     </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-dynamic-lists.html#GUID-1B67A3C8-39FA-4868-9532-F68AFCD74651" title="A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.">Creating Dynamic Lists</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB28680"></a><div class="props_rev_3"><a id="GUID-F96C6257-04A1-46F7-931A-F4CA1B3CD073" name="GUID-F96C6257-04A1-46F7-931A-F4CA1B3CD073"></a><h3 id="HTMDB-GUID-F96C6257-04A1-46F7-931A-F4CA1B3CD073" class="sect3"><span class="enumeration_section">16.8.3.3 </span>Creating a Dynamic List from Scratch
+               </h3>
+               <div>
+                  <p>Create a dynamic list from scratch by running the Create List
+        Wizard.</p>
+                  <div class="section">
+                     <p>To create a dynamic list:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>Access the Create/Edit Lists Wizard:</span><ol type="a">
+                           <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span>  icon.</span></li>
+                           <li><span>Select an application.</span></li>
+                           <li><span>On the Application home page, click <span class="uicontrol bold">Shared Components</span>.</span></li>
+                           <li><span>Under Navigation and Search, click <span class="uicontrol bold">Lists</span>.</span></li>
+                           <li><span>Click <span class="uicontrol bold">Create</span>.</span></li>
+                        </ol>
+                        <div>The Create List Wizard appears.</div>
+                     </li>
+                     <li class="stepexpand"><span>For Name and Type:</span><ol type="a">
+                           <li><span>Name - Enter a numeric or alphanumeric name for the list.</span></li>
+                           <li><span>Type - Select <span class="uicontrol bold">Dynamic</span>.</span></li>
+                           <li><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>For Query or Static Values:</span><ol type="a">
+                           <li class="substepexpand"><span>Query Source Type - Select <span class="uicontrol bold">SQL Query</span> or <span class="uicontrol bold">Function Returning SQL Query</span>.</span></li>
+                           <li class="substepexpand"><span>Query - Enter a SQL query or function returning a SQL query. To view SQL Query examples, expand the Examples region. </span><div>
+                                 <p>Build Query - Click <span class="uicontrol bold">Build Query</span> to use a wizard to build a query on the table or view you select. Follow the on-screen instructions.
+                                 </p>
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>For Confirm:</span><ol type="a">
+                           <li class="substepexpand"><span>Create List Regions - Select whether to create a list region. Options
+                            include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Do not create list
+                                            region(s)</span></p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Create list region on current
+                                            page</span></p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Region Position - If creating a new region, select the region
+                            position.</span></li>
+                           <li class="substepexpand"><span>Region Template - If creating a new region, select a region
+                            template.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Create</span>.</span></li>
+                        </ol>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="creating-dynamic-lists.html#GUID-CC5C355C-E54E-474D-8F10-B1E7A1787C6E" title="Learn about dynamic list syntax.">Understanding Dynamic List Syntax</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-dynamic-lists.html#GUID-1B67A3C8-39FA-4868-9532-F68AFCD74651" title="A Dynamic List is based on a SQL query or a PL/SQL function executed at runtime.">Creating Dynamic Lists</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

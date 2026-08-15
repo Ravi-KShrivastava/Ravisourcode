@@ -1,0 +1,206 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="SET_REQUEST_HEADERS Procedure">
+      <meta name="DC.subject" content="SET_REQUEST_HEADERS procedure, APEX_WEB_SERVICE">
+      <meta name="keywords" content="SET_REQUEST_HEADERS procedure, APEX_WEB_SERVICE">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WEB_SERVICE.html#GUID-B95EA4B6-950D-419D-A2B0-CDB254E1E9F0">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-506EE2D1-B1EF-490F-ABA4-B40832EACC35">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>SET_REQUEST_HEADERS Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="SET_REQUEST_ECID_CONTEXT-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_WORKFLOW.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SET_REQUEST_HEADERS Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="SET_REQUEST_ECID_CONTEXT-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_WORKFLOW.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-506EE2D1-B1EF-490F-ABA4-B40832EACC35" name="GUID-506EE2D1-B1EF-490F-ABA4-B40832EACC35"></a>
+         
+         <h2 id="AEAPI-GUID-506EE2D1-B1EF-490F-ABA4-B40832EACC35" class="sect2"><span class="enumeration_section">62.30 </span>SET_REQUEST_HEADERS Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure sets HTTP request headers (<code class="codeph">g_request_headers</code>) for subsequent <code class="codeph">MAKE_REQUEST</code> or <code class="codeph">MAKE_REST_REQUEST</code> calls.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-506EE2D1-B1EF-490F-ABA4-B40832EACC35__GUID-4BACA0A5-CA13-4765-914C-C9A5F5275A82">Syntax</p>
+                  <pre class="pre codeblock"><code>APEX_WEB_SERVICE.SET_REQUEST_HEADERS (
+    p_name_01            IN VARCHAR2,
+    p_value_01           IN VARCHAR2,
+    p_name_02            IN VARCHAR2 DEFAULT NULL,
+    p_value_02           IN VARCHAR2 DEFAULT NULL,
+    p_name_03            IN VARCHAR2 DEFAULT NULL,
+    p_value_03           IN VARCHAR2 DEFAULT NULL,
+    p_name_04            IN VARCHAR2 DEFAULT NULL,
+    p_value_04           IN VARCHAR2 DEFAULT NULL,
+    p_name_05            IN VARCHAR2 DEFAULT NULL,
+    p_value_05           IN VARCHAR2 DEFAULT NULL,
+    p_reset              IN BOOLEAN  DEFAULT TRUE,
+    p_skip_if_exists     IN BOOLEAN  DEFAULT FALSE );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-506EE2D1-B1EF-490F-ABA4-B40832EACC35__GUID-2118C338-643E-4828-B981-F63B51FF8CA0">Parameters</p>
+                  <div class="tblformal" id="GUID-506EE2D1-B1EF-490F-ABA4-B40832EACC35__GUID-AFEF5317-38DA-4552-89F3-FCB6A18A7292">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="28%" id="d324791e81">Parameter</th>
+                              <th align="left" valign="bottom" width="72%" id="d324791e83">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e87" headers="d324791e81 "><code class="codeph">p_name_01</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e87 d324791e83 ">Name of the 1st parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e93" headers="d324791e81 "><code class="codeph">p_value_01</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e93 d324791e83 ">Value of the 1st parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e99" headers="d324791e81 "><code class="codeph">p_name_02</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e99 d324791e83 ">Name of the 2nd parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e105" headers="d324791e81 "><code class="codeph">p_value_02</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e105 d324791e83 ">Value of the 2nd parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e111" headers="d324791e81 "><code class="codeph">p_name_03</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e111 d324791e83 ">Name of the 3rd parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e117" headers="d324791e81 "><code class="codeph">p_value_03</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e117 d324791e83 ">Value of the 3rd parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e123" headers="d324791e81 "><code class="codeph">p_name_04</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e123 d324791e83 ">Name of the 4th parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e129" headers="d324791e81 "><code class="codeph">p_value_04</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e129 d324791e83 ">Value of the 4th parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e135" headers="d324791e81 "><code class="codeph">p_name_05</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e135 d324791e83 ">Name of the 5th parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e141" headers="d324791e81 "><code class="codeph">p_value_05</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e141 d324791e83 ">Value of the 5th parameter to set.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e147" headers="d324791e81 "><code class="codeph">p_reset</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e147 d324791e83 ">Whether to clear the request header array before.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="28%" id="d324791e154" headers="d324791e81 "><code class="codeph">p_skip_if_exists</code></td>
+                              <td align="left" valign="top" width="72%" headers="d324791e154 d324791e83 ">
+                                 <p>If TRUE, any existing headers with the same name remain unchanged.</p>
+                                 <p>For example, if you pass in <span class="q">"Content-Type"</span> as <code class="codeph">p_name_NN</code> and that header is already present in the <code class="codeph">apex_web_services.g_request_headers</code> array, then the value that you pass in does <span class="bold">not</span> override the existing header value for that name.
+                                 </p>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-506EE2D1-B1EF-490F-ABA4-B40832EACC35__GUID-6E850995-2A9C-4D39-BAD8-4B8AD625B105">Example 1</p>
+                  <p>The following example appends <span class="q">"Content-Type"</span> and <span class="q">"User-Agent"</span> HTTP request headers to the already existing headers, but only if they do not exist yet.
+                  </p><pre class="pre codeblock"><code>begin
+    apex_web_service.set_request_headers(
+        p_name_01        =&gt; 'Content-Type',
+        p_value_01       =&gt; 'application/json',
+        p_name_02        =&gt; 'User-Agent',
+        p_value_02       =&gt; 'APEX',
+        p_reset          =&gt; false,
+        p_skip_if_exists =&gt; true );
+end;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-506EE2D1-B1EF-490F-ABA4-B40832EACC35__GUID-38635D76-D3B8-4901-A850-7B4E3064C169">Example 2</p>
+                  <p>The following example clears existing request headers and sets <span class="q">"Content-Type"</span> and <span class="q">"User-Agent."</span></p><pre class="pre codeblock"><code>begin
+    apex_web_service.set_request_headers(
+        p_name_01        =&gt; 'Content-Type',
+        p_value_01       =&gt; 'application/json',
+        p_name_02        =&gt; 'User-Agent',
+        p_value_02       =&gt; 'APEX' );
+end;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_WEB_SERVICE.html#GUID-B95EA4B6-950D-419D-A2B0-CDB254E1E9F0">APEX_WEB_SERVICE</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

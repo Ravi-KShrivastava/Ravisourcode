@@ -1,0 +1,268 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Controlling the Number of Concurrent Jobs">
+      <meta name="abstract" content="Learn about specifying the number of concurrently running jobs.">
+      <meta name="description" content="Learn about specifying the number of concurrently running jobs.">
+      <meta name="DC.subject" content="installation, managing JOB_QUEUE_PROCESSES, JOB_QUEUE_PROCESSES, viewing number of, viewing in installation log, viewing on About page, viewing from, SQLcl, changing number of">
+      <meta name="keywords" content="installation, managing JOB_QUEUE_PROCESSES, JOB_QUEUE_PROCESSES, viewing number of, viewing in installation log, viewing on About page, viewing from, SQLcl, changing number of">
+      <meta name="DC.Relation" scheme="URI" content="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA">
+      <meta name="DC.Relation" scheme="URI" content="controlling-number-of-concurrent-jobs.html#GUID-A4705F4A-444D-4267-862E-190287B3F748">
+      <meta name="DC.Relation" scheme="URI" content="controlling-number-of-concurrent-jobs.html#GUID-4C1EBD00-2EA6-47AB-A148-71D6976D6D3B">
+      <meta name="DC.Relation" scheme="URI" content="controlling-number-of-concurrent-jobs.html#GUID-0D38E3D3-8A0F-4F51-BE4A-607AE1FECB3B">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="David Bliss">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Salim Hlayel">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vlad Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-F32497A7-D2C7-4147-8CE2-1E227A144865">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Learn about specifying the number of concurrently running jobs.">
+      <meta name="description" content="Learn about specifying the number of concurrently running jobs.">
+      <title>Controlling the Number of Concurrent Jobs</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Installation Guide">
+      <meta property="og:description" content="Learn about specifying the number of concurrently running jobs.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Installation Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-installation-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:09:00-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26652-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="performing-security-tasks.html" title="Previous" type="text/html">
+      <link rel="next" href="running-apex-in-other-languages.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Installation Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMIG">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Controlling the Number of Concurrent Jobs","description":"Learn about specifying the number of concurrently running jobs.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="performing-security-tasks.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="running-apex-in-other-languages.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-F32497A7-D2C7-4147-8CE2-1E227A144865" name="GUID-F32497A7-D2C7-4147-8CE2-1E227A144865"></a><a id="HTMIG29165"></a>
+         
+         <h2 id="HTMIG-GUID-F32497A7-D2C7-4147-8CE2-1E227A144865" class="sect2"><span class="enumeration_section">6.8 </span>Controlling the Number of Concurrent Jobs
+         </h2>
+         <div class="ind">
+            <p>Learn about specifying the number of concurrently running jobs.</p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="controlling-number-of-concurrent-jobs.html#GUID-A4705F4A-444D-4267-862E-190287B3F748">About Managing the Number of Concurrent Jobs</a><br>Learn about managing maximum number of concurrently running jobs.
+                  </li>
+                  <li class="ulchildlink"><a href="controlling-number-of-concurrent-jobs.html#GUID-4C1EBD00-2EA6-47AB-A148-71D6976D6D3B">Viewing the Number of JOB_QUEUE_PROCESSES</a><br>You can view number of <code class="codeph">JOB_QUEUE_PROCESSES</code> in three ways.
+                  </li>
+                  <li class="ulchildlink"><a href="controlling-number-of-concurrent-jobs.html#GUID-0D38E3D3-8A0F-4F51-BE4A-607AE1FECB3B">Changing the Number of JOB_QUEUE_PROCESSES</a><br>You can change the number of <code class="codeph">JOB_QUEUE_PROCESSES</code> by running a SQL statement in <span>SQLcl</span>.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA" title="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">Installing and Configuring Oracle REST Data Services and Oracle APEX</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMIG29166"></a><div class="props_rev_3"><a id="GUID-A4705F4A-444D-4267-862E-190287B3F748" name="GUID-A4705F4A-444D-4267-862E-190287B3F748"></a><h3 id="HTMIG-GUID-A4705F4A-444D-4267-862E-190287B3F748" class="sect3"><span class="enumeration_section">6.8.1 </span>About Managing the Number of Concurrent Jobs
+               </h3>
+               <div>
+                  <p>Learn about managing maximum number of concurrently running jobs.</p>
+                  <p><code class="codeph">JOB_QUEUE_PROCESSES</code> determine the maximum number of concurrently
+            running jobs. In <span>Oracle APEX</span> transactional support and SQL scripts require jobs. If
+                <code class="codeph">JOB_QUEUE_PROCESSES</code> is not enabled and working properly, you cannot
+            successfully execute a script.
+                  </p>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="controlling-number-of-concurrent-jobs.html#GUID-F32497A7-D2C7-4147-8CE2-1E227A144865" title="Learn about specifying the number of concurrently running jobs.">Controlling the Number of Concurrent Jobs</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMIG29167"></a><div class="props_rev_3"><a id="GUID-4C1EBD00-2EA6-47AB-A148-71D6976D6D3B" name="GUID-4C1EBD00-2EA6-47AB-A148-71D6976D6D3B"></a><h3 id="HTMIG-GUID-4C1EBD00-2EA6-47AB-A148-71D6976D6D3B" class="sect3"><span class="enumeration_section">6.8.2 </span>Viewing the Number of JOB_QUEUE_PROCESSES
+               </h3>
+               <p>You can view number of <code class="codeph">JOB_QUEUE_PROCESSES</code> in three ways.
+               </p>
+               <div>
+                  <ul class="ullinks">
+                     <li class="ulchildlink"><a href="controlling-number-of-concurrent-jobs.html#GUID-3EEF5020-8BFE-4C85-88F7-BF2BF3F8259C">Viewing JOB_QUEUE_PROCESSES in the Installation Log File</a><br>View <code class="codeph">JOB_QUEUE_PROCESSES</code> in the installation log         files.
+                     </li>
+                     <li class="ulchildlink"><a href="controlling-number-of-concurrent-jobs.html#GUID-0528F256-6487-439F-BAFA-E36D494599A3">Viewing JOB_QUEUE_PROCESSES in APEX</a><br>View the number of <code class="codeph">JOB_QUEUE_PROCESSES</code> on the About <span>Oracle APEX</span> page.
+                     </li>
+                     <li class="ulchildlink"><a href="controlling-number-of-concurrent-jobs.html#GUID-CEC88825-0BC6-49F5-A999-3AE4DA0BD49D">Viewing JOB_QUEUE_PROCESSES from SQLcl</a><br>View the number of <code class="codeph">JOB_QUEUE_PROCESSES</code> from <span>SQLcl</span>.
+                     </li>
+                  </ul>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="controlling-number-of-concurrent-jobs.html#GUID-F32497A7-D2C7-4147-8CE2-1E227A144865" title="Learn about specifying the number of concurrently running jobs.">Controlling the Number of Concurrent Jobs</a></p>
+                     </div>
+                  </div>
+               </div>
+               <a id="HTMIG29168"></a><div class="props_rev_3"><a id="GUID-3EEF5020-8BFE-4C85-88F7-BF2BF3F8259C" name="GUID-3EEF5020-8BFE-4C85-88F7-BF2BF3F8259C"></a><h4 id="HTMIG-GUID-3EEF5020-8BFE-4C85-88F7-BF2BF3F8259C" class="sect4"><span class="enumeration_section">6.8.2.1 </span>Viewing JOB_QUEUE_PROCESSES in the Installation Log File
+                  </h4>
+                  <div>
+                     <p>View <code class="codeph">JOB_QUEUE_PROCESSES</code> in the installation log
+        files.
+                     </p>
+                     <div class="section"></div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-3EEF5020-8BFE-4C85-88F7-BF2BF3F8259C__GUID-AE7C1EFD-0755-4C7B-A3FC-38B39784DE48">
+                        <p class="notep1">See Also:</p>
+                        <p><a href="reviewing-log-of-installation-session.html#GUID-E6FF6A64-5F6D-42AE-81CC-8BEB3F989551" title="The apexins.sql script creates a log file in the apex directory using the naming convention installYYYY-MM-DD_HH24-MI-SS.log.">Reviewing a Log of an Installation Session</a></p>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="controlling-number-of-concurrent-jobs.html#GUID-4C1EBD00-2EA6-47AB-A148-71D6976D6D3B" title="You can view number of JOB_QUEUE_PROCESSES in three ways.">Viewing the Number of JOB_QUEUE_PROCESSES</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMIG29169"></a><div class="props_rev_3"><a id="GUID-0528F256-6487-439F-BAFA-E36D494599A3" name="GUID-0528F256-6487-439F-BAFA-E36D494599A3"></a><h4 id="HTMIG-GUID-0528F256-6487-439F-BAFA-E36D494599A3" class="sect4"><span class="enumeration_section">6.8.2.2 </span>Viewing JOB_QUEUE_PROCESSES in <span>APEX</span></h4>
+                  <div>
+                     <p>View the number of <code class="codeph">JOB_QUEUE_PROCESSES</code> on the About <span>Oracle APEX</span> page.
+                     </p>
+                     <div class="section">
+                        <p>To view the About <span>Oracle APEX</span> page:
+                        </p>
+                     </div>
+                     <ol>
+                        <li class="stepexpand"><span>Sign in to <span>APEX</span>.</span></li>
+                        <li class="stepexpand"><span>Locate the Help menu at the top of the page.</span></li>
+                        <li class="stepexpand"><span>From the Help menu, select <span class="uicontrol bold">About</span>. </span><div>
+                              
+                              <p>The About <span>APEX</span> page appears. 
+                              </p>
+                              
+                           </div>
+                        </li>
+                        <li class="stepexpand"><span>Scroll down and find <code class="codeph">JOB_QUEUE_PROCESSES</code> at
+                                        the bottom of the page.</span></li>
+                     </ol>
+                     <div class="section"></div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-0528F256-6487-439F-BAFA-E36D494599A3__GUID-5DBB5C64-40D5-480B-9CBE-93AFBE7C4073">
+                        <p class="notep1">See Also:</p>
+                        <p><a href="creating-workspace-and-adding-apex-users.html#GUID-7A8123F6-21D2-4981-A75A-2E94C9CD8BD1" title="Sign in to a workspace by navigating to the Oracle APEX Sign In page.">Signing In to Your Workspace</a></p>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="controlling-number-of-concurrent-jobs.html#GUID-4C1EBD00-2EA6-47AB-A148-71D6976D6D3B" title="You can view number of JOB_QUEUE_PROCESSES in three ways.">Viewing the Number of JOB_QUEUE_PROCESSES</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMIG29170"></a><div class="props_rev_3"><a id="GUID-CEC88825-0BC6-49F5-A999-3AE4DA0BD49D" name="GUID-CEC88825-0BC6-49F5-A999-3AE4DA0BD49D"></a><h4 id="HTMIG-GUID-CEC88825-0BC6-49F5-A999-3AE4DA0BD49D" class="sect4"><span class="enumeration_section">6.8.2.3 </span>Viewing JOB_QUEUE_PROCESSES from <span>SQLcl</span></h4>
+                  <div>
+                     <p>View the number of <code class="codeph">JOB_QUEUE_PROCESSES</code> from <span>SQLcl</span>.
+                     </p>
+                     <p>To view the number of <code class="codeph">JOB_QUEUE_PROCESSES</code> from <span id="GUID-CEC88825-0BC6-49F5-A999-3AE4DA0BD49D__SQLCLSHORT">SQLcl</span>:
+                     </p>
+                     <ol id="GUID-CEC88825-0BC6-49F5-A999-3AE4DA0BD49D__STEPS_SLR_T4B_LKB">
+                        <li class="stepexpand"><span>Start <span>SQLcl</span> and connect to the database where <span>Oracle APEX</span> is installed as <code class="codeph">SYS</code> specifying the <code class="codeph">SYSDBA</code> role:</span><ul id="GUID-CEC88825-0BC6-49F5-A999-3AE4DA0BD49D__CHOICES_MZZ_M4G_XWB">
+                              <li>
+                                 <p>On Windows:</p><pre class="pre codeblock"><code><span class="italic">SYSTEM_DRIVE:\</span> sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                              <li>
+                                 <p>On UNIX and Linux:</p><pre class="pre codeblock"><code>$ sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                           </ul>
+                        </li>
+                        <li class="stepexpand"><span>Run the appropriate SQL statement. For example:</span><div>
+                              <pre class="pre codeblock"><code>SELECT VALUE FROM v$parameter WHERE NAME = 'job_queue_processes'</code></pre>
+                              </div>
+                        </li>
+                     </ol>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="controlling-number-of-concurrent-jobs.html#GUID-4C1EBD00-2EA6-47AB-A148-71D6976D6D3B" title="You can view number of JOB_QUEUE_PROCESSES in three ways.">Viewing the Number of JOB_QUEUE_PROCESSES</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div>
+            </div><a id="HTMIG29171"></a><div class="props_rev_3"><a id="GUID-0D38E3D3-8A0F-4F51-BE4A-607AE1FECB3B" name="GUID-0D38E3D3-8A0F-4F51-BE4A-607AE1FECB3B"></a><h3 id="HTMIG-GUID-0D38E3D3-8A0F-4F51-BE4A-607AE1FECB3B" class="sect3"><span class="enumeration_section">6.8.3 </span>Changing the Number of JOB_QUEUE_PROCESSES
+               </h3>
+               <div>
+                  <p>You can change the number of <code class="codeph">JOB_QUEUE_PROCESSES</code> by running a SQL statement in <span>SQLcl</span>.
+                  </p>
+                  <div class="section">
+                     <p>To update the number of <code class="codeph">JOB_QUEUE_PROCESSES</code>:
+                     </p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>Start <span>SQLcl</span> and connect to the database where <span>Oracle APEX</span> is installed as <code class="codeph">SYS</code> specifying the <code class="codeph">SYSDBA</code> role:</span><ul id="GUID-0D38E3D3-8A0F-4F51-BE4A-607AE1FECB3B__CHOICES_IHW_XPG_XWB">
+                           <li>
+                              <p>On Windows:</p><pre class="pre codeblock"><code><span class="italic">SYSTEM_DRIVE:\</span> sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                           <li>
+                              <p>On UNIX and Linux:</p><pre class="pre codeblock"><code>$ sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>In <span>SQLcl</span> run the following SQL statement:</span><div><pre class="pre codeblock"><code>ALTER SYSTEM SET JOB_QUEUE_PROCESSES = &lt;number&gt;</code></pre><p>For example, running the statement <code class="codeph">ALTER SYSTEM SET JOB_QUEUE_PROCESSES = 20</code> sets <code class="codeph">JOB_QUEUE_PROCESSES</code> to 20.
+                           </p>
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="controlling-number-of-concurrent-jobs.html#GUID-F32497A7-D2C7-4147-8CE2-1E227A144865" title="Learn about specifying the number of concurrently running jobs.">Controlling the Number of Concurrent Jobs</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

@@ -1,0 +1,52 @@
+page 344 (
+    name: Task Calendar
+    alias: TASK-CALENDAR
+    title: Task Calendar
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region task-calendar-region (
+        name: Task Deadline Calendar
+        type: calendar
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT TASK_ID,
+                       TASK_CODE || ' - ' || TASK_TITLE || ' (' || STATUS || ')' AS DISPLAY_TITLE,
+                       DEADLINE AS START_DATE,
+                       DEADLINE AS END_DATE,
+                       PRIORITY,
+                       STATUS
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            displayColumn: DISPLAY_TITLE
+            startDateColumn: START_DATE
+            endDateColumn: END_DATE
+            pkColumn: TASK_ID
+        }
+    )
+
+)
+

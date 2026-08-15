@@ -1,0 +1,269 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="DISCOVER Function">
+      <meta name="DC.subject" content="DISCOVER function, APEX_DATA_PARSER">
+      <meta name="keywords" content="DISCOVER function, APEX_DATA_PARSER">
+      <meta name="DC.Relation" scheme="URI" content="APEX_DATA_PARSER.html#GUID-07E9397C-DF26-40F7-AC73-F46961E1088A">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>DISCOVER Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_DATA_PARSER.ASSERT_FILE_TYPE-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_DATA_PARSER.GET_COLUMNS-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DISCOVER Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_DATA_PARSER.ASSERT_FILE_TYPE-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_DATA_PARSER.GET_COLUMNS-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894" name="GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894"></a>
+         
+         <h2 id="AEAPI-GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894" class="sect2"><span class="enumeration_section">22.4 </span>DISCOVER Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This is a function to discover the column profile of a file. This function calls <code class="codeph">parse()</code> and then returns the generated file profile. This function is a shortcut which can be used instead of first calling <code class="codeph">parse()</code> and then <code class="codeph">get_file_profile()</code>.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894__GUID-8FE94E45-3979-4867-B82A-ABB8EE1DDFEF">Syntax</p><pre class="pre codeblock"><code>APEX_DATA_PARSER.DISCOVER (
+    p_content                   IN BLOB,
+    p_file_name                 IN VARCHAR2,
+    --
+    p_decimal_char              IN VARCHAR2     DEFAULT NULL,
+    --
+    p_xlsx_sheet_name           IN VARCHAR2     DEFAULT NULL,
+    --
+    p_row_selector              IN VARCHAR2     DEFAULT NULL,
+    --
+    p_csv_row_delimiter         IN VARCHAR2     DEFAULT LF,
+    p_csv_col_delimiter         IN VARCHAR2     DEFAULT NULL,
+    p_csv_enclosed              IN VARCHAR2     DEFAULT '"',
+    --
+    p_skip_rows                 IN PLS_INTEGER  DEFAULT NULL,
+    --
+    p_nullif                    IN VARCHAR2     DEFAULT NULL,
+    p_force_trim_whitespace     IN VARCHAR2     DEFAULT 'Y',
+    --
+    p_file_charset              IN VARCHAR2     DEFAULT 'AL32UTF8',
+    p_max_rows                  IN NUMBER       DEFAULT 200,
+    --
+    p_xml_namespaces            IN VARCHAR2     DEFAULT NULL )
+    RETURN CLOB;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894__GUID-97DEA74F-5C9B-449B-B11D-6DBC85B7DCC5">Parameter</p>
+                  <div class="tblformal" id="GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894__BABJFIBC">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="36%" id="d85588e80">Parameter</th>
+                              <th align="left" valign="bottom" width="64%" id="d85588e82">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e86" headers="d85588e80 "><code class="codeph">p_content</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e86 d85588e82 ">The file content to be parsed as a BLOB.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e92" headers="d85588e80 "><code class="codeph">p_file_name</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e92 d85588e82 ">The name of the file used to derive the file type.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e98" headers="d85588e80 "><code class="codeph">p_decimal_char</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e98 d85588e82 ">Use this decimal character when trying to detect <code class="codeph">NUMBER</code> data types. If not specified, the procedure will auto-detect the decimal character.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e107" headers="d85588e80 "><code class="codeph">p_xlsx_sheet_name</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e107 d85588e82 ">For XLSX workbooks. The name of the worksheet to parse. If omitted, the function uses the first worksheet found.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e113" headers="d85588e80 "><code class="codeph">p_row_selector</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e113 d85588e82 ">
+                                 <p>Row selector to use for XML or JSON files. Pointer to the array/list of rows within the JSON or XML file.</p>
+                                 <p>If omitted, the function will:</p>
+                                 <ul style="list-style-type: disc;" id="GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894__UL_WGH_5L2_QDC">
+                                    <li>For XML files: Use <code class="codeph">/*/*</code> (first tag under the root tag) as the row selector.
+                                    </li>
+                                    <li>For JSON files: Look for a JSON array and use the first array found.</li>
+                                 </ul>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e130" headers="d85588e80 "><code class="codeph">p_csv_row_delimiter </code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e130 d85588e82 ">Override the default row delimiter for CSV parsing.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e136" headers="d85588e80 "><code class="codeph">p_csv_col_delimiter</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e136 d85588e82 ">Use a specific CSV column delimiter. If omitted, the function detects the column delimiter based on the first row contents.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e142" headers="d85588e80 "><code class="codeph">p_csv_enclosed </code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e142 d85588e82 ">Override the default enclosure character for CSV parsing.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e148" headers="d85588e80 "><code class="codeph">p_skip_rows</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e148 d85588e82 ">The amount of rows to skip before parsing. For XML and JSON parsing to get the same behavior as for CSV and XLSX parsing.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e154" headers="d85588e80 "><code class="codeph">p_nullif</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e154 d85588e82 ">Similar to SQL <code class="codeph">NULLIF</code> function: If the column has this value, return NULL.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e163" headers="d85588e80 "><code class="codeph">p_force_trim_whitespace</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e163 d85588e82 ">Whether to force trim enquoted whitespace from parsed values.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e170" headers="d85588e80 "><code class="codeph">p_file_charset </code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e170 d85588e82 ">File encoding, if not <code class="codeph">UTF-8 (AL32UTF8)</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e179" headers="d85588e80 "><code class="codeph">p_max_rows</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e179 d85588e82 ">Stop discovery after <code class="codeph">P_MAX_ROWS</code> rows have been processed.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d85588e188" headers="d85588e80 "><code class="codeph">p_xml_namespaces</code></td>
+                              <td align="left" valign="top" width="64%" headers="d85588e188 d85588e82 ">XML namespaces to use when parsing XML files.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894__GUID-E491CB2E-7EFD-4955-9224-2C8437AC5F62">Returns</p>
+                  <p>CLOB containing the file profile in JSON format.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-D0DC85D9-A731-4EC0-A1F1-E662B30C6894__GUID-51C0EC26-463F-4244-AF94-03333D4E41CC">Example</p><pre class="pre codeblock"><code>select apex_data_parser.discover(
+           p_content =&gt; {BLOB containing XLSX file},
+           p_file_name=&gt;'large.xlsx' ) as profile_json
+from dual;
+
+
+PROFILE_JSON
+-----------------------------------------------------------
+{
+    "file-encoding" : "AL32UTF8",
+    "single-row" : false,
+    "file-type" : 1,
+    "parsed-rows" : 2189,
+    "columns" : [
+       {
+          "name" : "C0",
+          "format-mask" : "",
+          "selector" : "",
+          "data-type" : 2
+       },
+       {
+          "selector" : "",
+          "format-mask" : "",
+          "data-type" : 1,
+          "name" : "FIRST_NAME"
+       },
+       {
+          "name" : "LAST_NAME",
+          "format-mask" : "",
+          "selector" : "",
+          "data-type" : 1
+       },
+
+       :
+
+       {
+          "name" : "DATE_",
+          "format-mask" : "DD\"/\"MM\"/\"YYYY",
+          "data-type" : 3,
+          "selector" : ""
+       },
+       {
+          "format-mask" : "",
+          "selector" : "",
+          "data-type" : 2,
+          "name" : "ID"
+       }
+    ],
+    "row-selector" : "",
+    "headings-in-first-row" : true,
+    "xslx-worksheet" : "sheet1.xml",
+    "csv-delimiter" : ""
+ }</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_DATA_PARSER.html#GUID-07E9397C-DF26-40F7-AC73-F46961E1088A">APEX_DATA_PARSER</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

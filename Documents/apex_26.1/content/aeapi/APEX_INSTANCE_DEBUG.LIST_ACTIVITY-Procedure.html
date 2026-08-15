@@ -1,0 +1,244 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="LIST_ACTIVITY Procedure">
+      <meta name="DC.subject" content="LIST_ACTIVITY procedure, APEX_INSTANCE_DEBUG">
+      <meta name="keywords" content="LIST_ACTIVITY procedure, APEX_INSTANCE_DEBUG">
+      <meta name="DC.Relation" scheme="URI" content="APEX_INSTANCE_DEBUG.html#GUID-40FB5D60-7A76-4E48-B097-84D5A0BF2FC9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Reference API">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-F755488F-C0D7-4950-AB56-832798C0968E">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>LIST_ACTIVITY Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_INSTANCE_DEBUG.IS_ENABLED-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_INSTANCE_DEBUG.LIST_MESSAGES-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LIST_ACTIVITY Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_INSTANCE_DEBUG.IS_ENABLED-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_INSTANCE_DEBUG.LIST_MESSAGES-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-F755488F-C0D7-4950-AB56-832798C0968E" name="GUID-F755488F-C0D7-4950-AB56-832798C0968E"></a>
+         
+         <h2 id="AEAPI-GUID-F755488F-C0D7-4950-AB56-832798C0968E" class="sect2"><span class="enumeration_section">34.4 </span>LIST_ACTIVITY Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  
+                  <p>This script prints recent activity log entries.</p>
+                  
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-F755488F-C0D7-4950-AB56-832798C0968E__GUID-C730E477-576C-439F-98E7-75503692868F">Syntax</p>
+                  
+                  <pre class="pre codeblock"><code>APEX_INSTANCE_DEBUG.LIST_ACTIVITY (
+    p_from_date      IN DATE     DEFAULT sysdate-5,
+    p_to_date        IN DATE     DEFAULT sysdate,
+    p_app_id         IN NUMBER   DEFAULT NULL,
+    p_page_id        IN NUMBER   DEFAULT NULL,
+    p_workspace_name IN VARCHAR2 DEFAULT NULL,
+    p_session_id     IN NUMBER   DEFAULT NULL,
+    p_user           IN VARCHAR2 DEFAULT NULL,
+    p_ip_address     IN VARCHAR2 DEFAULT NULL,
+    p_not_ip_address IN VARCHAR2 DEFAULT NULL,
+    p_error          IN VARCHAR2 DEFAULT NULL,
+    p_debug          IN NUMBER   DEFAULT NULL );</code></pre>
+                  </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-F755488F-C0D7-4950-AB56-832798C0968E__GUID-18CC3E95-C70C-4C03-A9C0-23234EDA964F">Paramaters</p>
+                  
+                  
+                  <div class="tblformal" id="GUID-F755488F-C0D7-4950-AB56-832798C0968E__CHDCCFFH">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d171093e79">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d171093e81">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e85" headers="d171093e79 "><code class="codeph">p_from_date</code></td>
+                              <td align="left" valign="top" width="69%" headers="d171093e85 d171093e81 ">
+                                 
+                                 <p>Start date/time of log entries (default sysdate - 5 min).</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e94" headers="d171093e79 "><code class="codeph">p_to_date</code></td>
+                              <td align="left" valign="top" width="69%" headers="d171093e94 d171093e81 ">
+                                 
+                                 <p>Start date/time of log entries (default <code class="codeph">sysdate</code>).
+                                 </p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e106" headers="d171093e79 "><code class="codeph">p_app_id</code>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="69%" headers="d171093e106 d171093e81 ">
+                                 
+                                 <p>Restrict to the given application ID (default null).</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e116" headers="d171093e79 "><code class="codeph">p_page_id</code>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="69%" headers="d171093e116 d171093e81 ">
+                                 
+                                 <p>Restrict to the given application ID (default null).</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e126" headers="d171093e79 "><code class="codeph">p_workspace_name</code></td>
+                              <td align="left" valign="top" width="69%" headers="d171093e126 d171093e81 ">
+                                 
+                                 <p>Restrict to the given workspace name (default null).</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e135" headers="d171093e79 "><code class="codeph">p_session_id</code></td>
+                              <td align="left" valign="top" width="69%" headers="d171093e135 d171093e81 ">
+                                 
+                                 <p>Restrict to the given session ID (default null).</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e144" headers="d171093e79 "><code class="codeph">p_user</code></td>
+                              <td align="left" valign="top" width="69%" headers="d171093e144 d171093e81 ">
+                                 
+                                 <p>Restrict to the given user (default null).</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e153" headers="d171093e79 "><code class="codeph">p_ip_address</code></td>
+                              <td align="left" valign="top" width="69%" headers="d171093e153 d171093e81 ">
+                                 
+                                 <p>Restrict to log entries which match the given IP address using LIKE (default
+                  null).</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e162" headers="d171093e79 "><code class="codeph">p_not_ip_address</code></td>
+                              <td align="left" valign="top" width="69%" headers="d171093e162 d171093e81 ">
+                                 
+                                 <p>Restrict to log entries which do not match the given IP address using LIKE
+                  (default null).</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e171" headers="d171093e79 "><code class="codeph">p_error</code></td>
+                              <td align="left" valign="top" width="69%" headers="d171093e171 d171093e81 ">
+                                 
+                                 <p>Restrict to log entries which match the given p_error using LIKE (default
+                  null).</p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d171093e180" headers="d171093e79 "><code class="codeph">p_debug</code></td>
+                              <td align="left" valign="top" width="69%" headers="d171093e180 d171093e81 ">
+                                 
+                                 <p>Restrict to log entries with debug level <code class="codeph">&lt;= p_debug</code> (default
+                  null).
+                                 </p>
+                                 
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+                  
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-F755488F-C0D7-4950-AB56-832798C0968E__GUID-93AAF57E-E578-4A67-BC72-05A3C3B76569">Example</p>
+                  
+                  
+                  <p> List activity log entries of the last two days which had errors.</p>
+                  <pre class="pre codeblock"><code>exec apex_instance_debug.list_activity(p_from_date=&gt;sysdate-2,p_error=&gt;'%')   </code></pre>
+                  </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_INSTANCE_DEBUG.html#GUID-40FB5D60-7A76-4E48-B097-84D5A0BF2FC9">APEX_INSTANCE_DEBUG</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

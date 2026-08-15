@@ -1,0 +1,145 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Using Explain Plan">
+      <meta name="abstract" content="Explain plan parses a query and records the plan that Oracle devises to execute it.">
+      <meta name="description" content="Explain plan parses a query and records the plan that Oracle devises to execute it.">
+      <meta name="DC.subject" content="Explain Plan, using, about, Oracle Optimizer, Explain Plan, SQL Commands, running Explain Plan">
+      <meta name="keywords" content="Explain Plan, using, about, Oracle Optimizer, Explain Plan, SQL Commands, running Explain Plan">
+      <meta name="DC.Relation" scheme="URI" content="using-sql-commands.html#GUID-41CC2FC0-F6B6-4737-B7D2-6C9C1B85310C">
+      <meta name="DC.Relation" scheme="URI" content="explain-plan.html#GUID-347D9FF3-1872-4E11-964E-84269A3B827B">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Neil Fernandez">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Synders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-5C193D7C-F145-4859-8695-51FAB737402E">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Explain plan parses a query and records the plan that Oracle devises to execute it.">
+      <meta name="description" content="Explain plan parses a query and records the plan that Oracle devises to execute it.">
+      <title>Using Explain Plan</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="SQL Workshop Guide">
+      <meta property="og:description" content="Explain plan parses a query and records the plan that Oracle devises to execute it.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="SQL Workshop Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-sql-workshop-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:10:49-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2008, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26653-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="viewing-results.html" title="Previous" type="text/html">
+      <link rel="next" href="saved-commands.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX SQL Workshop Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEUTL">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Using Explain Plan","description":"Explain plan parses a query and records the plan that Oracle devises to execute it.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="viewing-results.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="saved-commands.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-5C193D7C-F145-4859-8695-51FAB737402E" name="GUID-5C193D7C-F145-4859-8695-51FAB737402E"></a>
+         
+         <h2 id="AEUTL-GUID-5C193D7C-F145-4859-8695-51FAB737402E" class="sect2"><span class="enumeration_section">4.8 </span>Using Explain Plan
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Explain plan parses a query and records the plan that Oracle devises to execute it.</p>
+               <p> By examining this plan, you can find out if Oracle is picking the right indexes and joining your tables in the most efficient manner. It is not necessary to execute the command to view the explain plan.</p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="explain-plan.html#GUID-347D9FF3-1872-4E11-964E-84269A3B827B">Viewing an Explain Plan</a><br>From the SQL Commands page, enter or load the command whose plan you want to view and click the Explain tab.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="using-sql-commands.html#GUID-41CC2FC0-F6B6-4737-B7D2-6C9C1B85310C" title="Using SQL commands you can create, edit, view, run, and delete database objects.">Using SQL Commands</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="props_rev_3"><a id="GUID-347D9FF3-1872-4E11-964E-84269A3B827B" name="GUID-347D9FF3-1872-4E11-964E-84269A3B827B"></a><h3 id="AEUTL-GUID-347D9FF3-1872-4E11-964E-84269A3B827B" class="sect3"><span class="enumeration_section">4.8.1 </span>Viewing an Explain Plan
+               </h3>
+               <div>
+                  <p>From the SQL Commands page, enter or load the command whose plan you want to view and click the Explain tab.</p>
+                  <div class="section">
+                     <p>To view the Explain Plan: </p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click <span class="uicontrol bold">SQL Workshop</span> and then <span class="uicontrol bold">SQL Commands</span>.</span><div>
+                           <p>The SQL Commands page appears.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Enter or load the command whose plan you want to view.</span></li>
+                     <li class="stepexpand"><span>Click the <span class="uicontrol bold">Explain</span> tab. </span><div>
+                           <p>The explain plan used by the optimizer appears in the display pane.</p>
+                           <p>The Explain Plan pane shows the plan used by the Oracle Optimizer to run your SQL command. It typically displays the Query Plan, Index Columns and Table Columns used.</p>
+                           <p>On the Explain Plan pane you can:</p>
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><span class="uicontrol bold">View object definitions</span>. Click the object name in Query Plan to display the object definition in the Object Browser. 
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><span class="uicontrol bold">View index definitions</span>. Click the index name in Table Columns to display the index definition in the Object Browser. 
+                                 </p>
+                              </li>
+                           </ul>
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="explain-plan.html#GUID-5C193D7C-F145-4859-8695-51FAB737402E" title="Explain plan parses a query and records the plan that Oracle devises to execute it.">Using Explain Plan</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

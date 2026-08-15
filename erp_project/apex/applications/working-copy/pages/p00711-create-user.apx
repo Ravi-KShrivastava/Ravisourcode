@@ -1,0 +1,870 @@
+page 711 (
+    name: Create User
+    alias: CREATE-USER
+    title: Create User
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region create-user (
+        name: Create User
+        type: form
+        source {
+            location: localDatabase
+            tableName: RIM_USER
+            includeRowidColumn: true
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+    )
+
+    pageItem P711_ADDRESS (
+        type: textField
+        label {
+            label: Address
+            alignment: left
+        }
+        layout {
+            sequence: 90
+            region: @create-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 200
+        }
+        source {
+            formRegion: @create-user
+            column: ADDRESS
+            dataType: varchar2
+        }
+    )
+
+    pageItem P711_CLIENT_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @create-user
+            slot: regionBody
+        }
+        source {
+            formRegion: @create-user
+            column: CLIENT_ID
+            dataType: varchar2
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P711_CREATED_BY (
+        type: selectList
+        label {
+            label: Created By
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-username
+        }
+        layout {
+            sequence: 120
+            region: @create-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @create-user
+            column: CREATED_BY
+            dataType: varchar2
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P711_CREATION_DATE (
+        type: datePicker
+        label {
+            label: Creation Date
+            alignment: left
+        }
+        layout {
+            sequence: 130
+            region: @create-user
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        source {
+            formRegion: @create-user
+            column: CREATION_DATE
+            dataType: date
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P711_EMAIL (
+        type: textField
+        label {
+            label: Email
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @create-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        source {
+            formRegion: @create-user
+            column: EMAIL
+            dataType: varchar2
+        }
+    )
+
+    pageItem P711_IS_ACTIVE (
+        type: selectList
+        label {
+            label: Is Active
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @yes-no
+        }
+        layout {
+            sequence: 50
+            region: @create-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @create-user
+            column: IS_ACTIVE
+            dataType: varchar2
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+    )
+
+    pageItem P711_IS_ADMIN (
+        type: selectList
+        label {
+            label: Is Admin
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @yes-no
+        }
+        layout {
+            sequence: 60
+            region: @create-user
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @create-user
+            column: IS_ADMIN
+            dataType: varchar2
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+    )
+
+    pageItem P711_LOCATION_ID (
+        type: selectList
+        label {
+            label: Location
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-location
+        }
+        layout {
+            sequence: 30
+            region: @create-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @create-user
+            column: LOCATION_ID
+            dataType: varchar2
+        }
+        default {
+            type: expression
+            plsqlExpression: :SESSION_LOCATION_CODE
+        }
+    )
+
+    pageItem P711_MOBILE_NO (
+        type: textField
+        label {
+            label: Mobile No
+            alignment: left
+        }
+        layout {
+            sequence: 80
+            region: @create-user
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 20
+        }
+        source {
+            formRegion: @create-user
+            column: MOBILE_NO
+            dataType: varchar2
+        }
+    )
+
+    pageItem P711_MODIFICATION_DATE (
+        type: datePicker
+        label {
+            label: Modification Date
+            alignment: left
+        }
+        layout {
+            sequence: 140
+            region: @create-user
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        source {
+            formRegion: @create-user
+            column: MODIFICATION_DATE
+            dataType: date
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P711_MODIFIED_BY (
+        type: selectList
+        label {
+            label: Modified By
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-username
+        }
+        layout {
+            sequence: 150
+            region: @create-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @create-user
+            column: MODIFIED_BY
+            dataType: varchar2
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P711_PASSWORD (
+        type: password
+        label {
+            label: Password
+            alignment: left
+        }
+        settings {
+            submitWhenEnterPressed: false
+        }
+        layout {
+            sequence: 45
+            region: @create-user
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 20
+        }
+        source {
+            formRegion: @create-user
+            column: PASSWORD
+            dataType: varchar2
+        }
+    )
+
+    pageItem P711_PASSWORD_HIDDEN (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 46
+            region: @create-user
+            slot: regionBody
+        }
+        source {
+            used: always
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue:
+                ```sql
+                SELECT PASSWORD
+                FROM   RIM_USER
+                WHERE  ROWID = CHARTOROWID(:P711_ROWID)
+                ```
+        }
+        sessionState {
+            storage: request
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P711_ROWID
+        }
+    )
+
+    pageItem P711_ROWID (
+        type: hidden
+        layout {
+            sequence: 100
+            region: @create-user
+            slot: regionBody
+        }
+        source {
+            formRegion: @create-user
+            column: ROWID
+            dataType: rowid
+            primaryKey: true
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P711_TIMESTAMP (
+        type: textField
+        label {
+            label: Timestamp
+            alignment: left
+        }
+        layout {
+            sequence: 160
+            region: @create-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 19
+        }
+        source {
+            formRegion: @create-user
+            column: TIMESTAMP
+            dataType: varchar2
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P711_USERNAME (
+        type: textField
+        label {
+            label: Username
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @create-user
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            valueRequired: true
+            maxLength: 50
+        }
+        source {
+            formRegion: @create-user
+            column: USERNAME
+            dataType: varchar2
+        }
+    )
+
+    pageItem P711_USER_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @create-user
+            slot: regionBody
+        }
+        source {
+            formRegion: @create-user
+            column: USER_ID
+            dataType: varchar2
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Create
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: expression
+            language: sql
+            sqlExpression: :P711_CLIENT_ID is null
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
+            style: danger
+        }
+        serverSideCondition {
+            type: expression
+            language: sql
+            sqlExpression: :P711_CLIENT_ID is not null
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: expression
+            language: sql
+            sqlExpression: :P711_CLIENT_ID is not null
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction password (
+        name: Password
+        execution {
+            sequence: 20
+        }
+        when {
+            event: apexbeforepagesubmit
+        }
+        clientSideCondition {
+            type: itemIsNull
+            item: P711_PASSWORD
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlExpression
+                plsqlExpression: :P711_PASSWORD_HIDDEN
+                itemsToSubmit: P711_PASSWORD_HIDDEN
+            }
+            affectedElements {
+                selectionType: items
+                items: P711_PASSWORD
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation header-validation (
+        name: Header-Validation
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                DECLARE
+                  l_cnt NUMBER := 0;
+                BEGIN
+                  IF :P711_USERNAME IS NOT NULL THEN
+                    SELECT COUNT(*) INTO l_cnt
+                      FROM RIM_USER
+                     WHERE CLIENT_ID = :SESSION_COMPANY_CODE
+                       AND UPPER(TRIM(USERNAME)) = UPPER(TRIM(:P711_USERNAME))
+                       AND (:P711_ROWID IS NULL OR ROWID <> CHARTOROWID(:P711_ROWID));
+                
+                    IF l_cnt > 0 THEN
+                      RETURN 'This username already exists.';
+                    END IF;
+                  END IF;
+                
+                  IF :P711_PASSWORD_HIDDEN IS NULL AND :P711_PASSWORD IS NULL THEN
+                    RETURN 'Password is required for a new user.';
+                  END IF;
+                
+                  RETURN NULL;
+                END;
+                ```
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE
+        }
+    )
+
+    computation p711-client-id (
+        itemName: P711_CLIENT_ID
+        execution {
+            sequence: 10
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: :SESSION_COMPANY_CODE
+        }
+        serverSideCondition {
+            type: request=Value
+            value: CREATE
+        }
+    )
+
+    computation p711-created-by (
+        itemName: P711_CREATED_BY
+        execution {
+            sequence: 50
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: :SESSION_USER_CODE
+        }
+        serverSideCondition {
+            type: request=Value
+            value: CREATE
+        }
+    )
+
+    computation p711-creation-date (
+        itemName: P711_CREATION_DATE
+        execution {
+            sequence: 20
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: ESYSDATE
+        }
+        serverSideCondition {
+            type: request=Value
+            value: CREATE
+        }
+    )
+
+    computation p711-modification-date (
+        itemName: P711_MODIFICATION_DATE
+        execution {
+            sequence: 40
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: ESYSDATE
+        }
+        serverSideCondition {
+            type: request!=Value
+            value: CREATE
+        }
+    )
+
+    computation p711-modified-by (
+        itemName: P711_MODIFIED_BY
+        execution {
+            sequence: 60
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: :SESSION_USER_CODE
+        }
+        serverSideCondition {
+            type: request!=Value
+            value: CREATE
+        }
+    )
+
+    computation p711-timestamp (
+        itemName: P711_TIMESTAMP
+        execution {
+            sequence: 30
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: TO_CHAR(ESYSDATE,'DD-MM-RRRR HH24:MI:SS')
+        }
+    )
+
+    computation p711-user-id (
+        itemName: P711_USER_ID
+        execution {
+            sequence: 15
+            point: afterSubmit
+        }
+        computation {
+            sqlQuery:
+                ```sql
+                SELECT LPAD(NVL(MAX(TO_NUMBER(USER_ID)),0)+1, 2, '0')
+                FROM   RIM_USER
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                ```
+        }
+        serverSideCondition {
+            type: request=Value
+            value: CREATE
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 27571103670186500
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+
+    process initialize-form-create-user (
+        name: Initialize form Create User
+        type: formInitialization
+        formRegion: @create-user
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 27571112843186500
+        }
+    )
+
+    process process-form-create-user (
+        name: Process form Create User
+        type: formAutoRowProcessing
+        formRegion: @create-user
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 27571182213186500
+        }
+    )
+
+)
+

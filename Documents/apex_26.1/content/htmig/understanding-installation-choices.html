@@ -1,0 +1,109 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="concept">
+      <meta name="DC.Title" content="Understanding the Installation Choices">
+      <meta name="abstract" content="Learn about the installation choices in Oracle APEX.">
+      <meta name="description" content="Learn about the installation choices in Oracle APEX.">
+      <meta name="DC.Relation" scheme="URI" content="multitenant-architecture.html#GUID-972D1EC3-84AD-4C36-A4B1-167C3610BE7F">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="David Bliss">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Salim Hlayel">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vlad Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-A805FD4D-6049-429D-9DD2-717C75D96E62">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Learn about the installation choices in Oracle APEX.">
+      <meta name="description" content="Learn about the installation choices in Oracle APEX.">
+      <title>Understanding the Installation Choices</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Installation Guide">
+      <meta property="og:description" content="Learn about the installation choices in Oracle APEX.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Installation Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-installation-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:09:00-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26652-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="multitenant-architecture.html" title="Previous" type="text/html">
+      <link rel="next" href="installing-apex-into-application-container.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Installation Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMIG">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Understanding the Installation Choices","description":"Learn about the installation choices in Oracle APEX.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="multitenant-architecture.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="installing-apex-into-application-container.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-A805FD4D-6049-429D-9DD2-717C75D96E62" name="GUID-A805FD4D-6049-429D-9DD2-717C75D96E62"></a>
+         
+         <h2 id="HTMIG-GUID-A805FD4D-6049-429D-9DD2-717C75D96E62" class="sect2"><span class="enumeration_section">5.1 </span>Understanding the Installation Choices
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Learn about the installation choices in <span>Oracle APEX</span>.
+               </p>
+               <p>The multitenant database architecture has a multitenant container database (CDB) that includes a root container, <code class="codeph">CDB$ROOT</code>, a seed database, <code class="codeph">PDB$SEED</code>, and multiple pluggable databases (PDBs). Each pluggable database is equivalent to a separate database instance in <span>Oracle AI Database</span> release 11<span class="italic">g</span>. The root container, <code class="codeph">CDB$ROOT</code>, holds common objects that are accessible to every PDB utilizing metadata links or object links. The seed database, <code class="codeph">PDB$SEED</code>, is used when creating a new PDB to seed the new database. The key benefit of the multitenant architecture is that the database resources, such as CPU and memory, can be shared across all of the PDBs. This architecture also enables many databases to be treated as one for tasks such as upgrades or patches, and backups. 
+               </p>
+               <div class="infobox-tip" id="GUID-A805FD4D-6049-429D-9DD2-717C75D96E62__GUID-65F7DEF7-4FED-4FF4-9361-EA1D050ACCC2">
+                  <p class="notep1">Tip:</p>
+                  <p><span>Oracle</span> recommends installing <span>APEX</span> in individual PDBs for the majority of use cases, except for hosting companies or installations where all PDBs utilize <span>APEX</span> and they all need to run the exact same release and patch set of <span>APEX</span>.
+                  </p>
+                  <p>When <span>APEX</span> is installed in the CDB, you still install and run <span>APEX</span> applications from individual PDBs. Running <span>APEX</span> applications or accessing an <span>APEX</span> development environment in the <code class="codeph">CDB$ROOT</code> container is <span class="bold">not</span> supported.
+                  </p>
+               </div>
+            </div>
+            <div>
+               <div class="infoboxnotealso" id="GUID-A805FD4D-6049-429D-9DD2-717C75D96E62__GUID-E67C366F-5373-48B7-9476-A92C86ED9A5A">
+                  <p class="notep1">See Also:</p><a href="installing-apex-into-different-pdbs.html#GUID-91809585-A1BA-44B5-8AD5-8FB44FB61A3F" title="You can install different versions of Oracle APEX into different PDBs.">Installing APEX into Different PDBs</a></div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="multitenant-architecture.html#GUID-972D1EC3-84AD-4C36-A4B1-167C3610BE7F" title="Learn about installation choices and different scenarios associated with copying and moving pluggable databases introduced by the multitenant architecture with respect to Oracle APEX.">Utilizing Multitenant Architecture</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

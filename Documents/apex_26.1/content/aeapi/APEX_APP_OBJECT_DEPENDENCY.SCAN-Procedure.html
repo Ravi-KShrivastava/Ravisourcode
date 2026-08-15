@@ -1,0 +1,193 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="SCAN Procedure">
+      <meta name="DC.subject" content="SCAN procedure, APEX_APP_OBJECT_DEPENDENCY">
+      <meta name="keywords" content="SCAN procedure, APEX_APP_OBJECT_DEPENDENCY">
+      <meta name="DC.Relation" scheme="URI" content="APEX_APP_OBJECT_DEPENDENCY.html#GUID-9E5E8896-492E-4CB0-B153-C0F7A81BA54F">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>SCAN Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_APP_OBJECT_DEPENDENCY.CLEAR_CACHE-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_APP_SETTING.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SCAN Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_APP_OBJECT_DEPENDENCY.CLEAR_CACHE-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_APP_SETTING.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C" name="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C"></a>
+         
+         <h2 id="AEAPI-GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C" class="sect2"><span class="enumeration_section">4.3 </span>SCAN Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure generates the object dependency report.</p>
+                  <p>It scans the application or a page in the application for all database objects that it depends on (including tables, views, procedures, functions, packages, and synonyms) whether these dependencies are in forms, reports, PL/SQL regions, conditions, plugins, or elsewhere.</p>
+                  <p>The results are visible by querying the following views:</p>
+                  <ul style="list-style-type: disc;">
+                     <li><code class="codeph">APEX_USED_DB_OBJECT_COMP_PROPS</code> - all application SQL and PL/SQL found
+                     </li>
+                     <li><code class="codeph">APEX_USED_DB_OBJECTS</code> - all database objects referred to
+                     </li>
+                     <li><code class="codeph">APEX_USED_DB_OBJ_DEPENDENCIES</code> - all dependencies found
+                     </li>
+                  </ul>
+                  <p>In the event that a fragment of SQL or PL/SQL is invalid (for example, a required object is missing), the dependencies are not detected. The compilation error message may be queried in the <code class="codeph">APEX_USED_DB_OBJECT_COMP_PROPS</code> view.
+                  </p>
+                  <p>The results of the scan are saved until:</p>
+                  <ul style="list-style-type: disc;" id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C__UL_YZ4_SLQ_VBC">
+                     <li>a new scan initiates</li>
+                     <li><code class="codeph">apex_app_object_dependency.clear_cache</code> is called
+                     </li>
+                     <li>the <span>Oracle APEX</span> instance is upgraded
+                     </li>
+                  </ul>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C__GUID-D763AFD4-83D5-49F7-8F63-DDDE4EDC9545">PL/Scope</p>
+                  <p>The scanner only detects dependencies specific to functions and procedures within packages compiled with PL/Scope. Before starting the scan, you may choose to compile the schema(s) of interest with PL/Scope:</p><pre class="pre codeblock"><code>alter session set plscope_settings='identifiers:all';
+exec sys.dbms_utility.compile_schema(user, true);
+alter session set plscope_settings='identifiers:none';</code></pre><p>This may take some time to run depending on the size of the codebase.</p>
+                  <p>For packages not compiled with PL/Scope, the scanner only detects a dependency on the package; but the report does not list each method referenced within it.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C__GUID-AB1EB81F-13AF-47CE-9F71-93F8AE27DB52">Requirements</p>
+                  <p>The application owner schema requires <code class="codeph">CREATE PROCEDURE</code> privilege.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C__GUID-88A09444-BDC6-47F6-B8FA-573E1B1AF930">Known Limitations</p>
+                  <ul style="list-style-type: disc;">
+                     <li>Does not detect dependencies within SQL generated dynamically (such as using execute immediate or dbms_sql).</li>
+                     <li>Does not detect dependencies arising from Function Returning SQL or Function Body Returning SQL (the functions are not executed so the code that they generate is not scanned for dependencies).</li>
+                     <li>Does not detect recursive dependencies (other database objects referred to by the objects detected in the scan). Tip: Recursive dependencies may be found by querying the <code class="codeph">USER_DEPENDENCIES</code> database view.
+                     </li>
+                     <li>Does not detect dependencies in Supporting Object scripts, including those that may arise in Required Object Names, Install Scripts, Upgrade Scripts, or Deinstall Scripts.</li>
+                  </ul>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C__GUID-57B7B085-7589-4463-9A4B-CA608AEB16A7">Syntax</p>
+                  <pre class="pre codeblock"><code>APEX_APP_OBJECT_DEPENDENCY.SCAN (
+    p_application_id IN NUMBER,
+    p_page_id        IN NUMBER   DEFAULT NULL,
+    p_options        IN VARCHAR2 DEFAULT c_option_all )</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C__GUID-2118C338-643E-4828-B981-F63B51FF8CA0">Parameters</p>
+                  <div class="tblformal" id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C__GUID-AFEF5317-38DA-4552-89F3-FCB6A18A7292">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="42%" id="d23287e142">Parameter</th>
+                              <th align="left" valign="bottom" width="58%" id="d23287e144">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d23287e148" headers="d23287e142 "><code class="codeph">p_application_id</code></td>
+                              <td align="left" valign="top" width="58%" headers="d23287e148 d23287e144 ">ID of the application to be analyzed.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d23287e154" headers="d23287e142 "><code class="codeph">p_page_id</code></td>
+                              <td align="left" valign="top" width="58%" headers="d23287e154 d23287e144 ">Set this parameter to analyze a single page of an application.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d23287e160" headers="d23287e142 "><code class="codeph">p_options</code></td>
+                              <td align="left" valign="top" width="58%" headers="d23287e160 d23287e144 ">
+                                 <p>Options include:</p>
+                                 <ul style="list-style-type: disc;" id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C__UL_QWN_KMX_VBC">
+                                    <li><code class="codeph">c_option_all</code> - (Default) Scan all sources.
+                                    </li>
+                                    <li><code class="codeph">c_option_dependencies</code> - Only scan for top-level dependencies with <code class="codeph">dba_dependencies</code>.
+                                    </li>
+                                    <li><code class="codeph">c_option_identifiers</code> - Scan for detailed dependencies with PL/Scope where available. This enables detection of dependencies on columns in tables and views, and also member functions and procedures within packages compiled with <code class="codeph">identifiers:all</code>.
+                                    </li>
+                                    <li><code class="codeph">c_option_errors</code> - Scan neither (report compilation errors only).
+                                    </li>
+                                 </ul>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-1E2AE34E-EB71-4581-9B7E-3C26DCD2430C__GUID-42CDFCBA-356F-4C9C-BF59-509958CEB2B3">Example</p><pre class="pre codeblock"><code>BEGIN
+    apex_app_object_dependency.scan ( p_application_id =&gt; :app_id );
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_APP_OBJECT_DEPENDENCY.html#GUID-9E5E8896-492E-4CB0-B153-C0F7A81BA54F">APEX_APP_OBJECT_DEPENDENCY</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

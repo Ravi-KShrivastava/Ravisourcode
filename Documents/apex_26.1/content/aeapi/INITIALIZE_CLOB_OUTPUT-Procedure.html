@@ -1,0 +1,163 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="INITIALIZE_CLOB_OUTPUT Procedure">
+      <meta name="DC.subject" content="INITIALIZE_OUTPUT procedure, APEX_JSON">
+      <meta name="keywords" content="INITIALIZE_OUTPUT procedure, APEX_JSON">
+      <meta name="DC.Relation" scheme="URI" content="APEX_JSON.html#GUID-11919ED6-CE3D-4497-8733-F56CD27B6BFF">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-F0269C54-A421-4185-AF06-AF71780EE7A4">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>INITIALIZE_CLOB_OUTPUT Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_JSON.GET_VARCHAR2-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="INITIALIZE_OUTPUT-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"INITIALIZE_CLOB_OUTPUT Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_JSON.GET_VARCHAR2-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="INITIALIZE_OUTPUT-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-F0269C54-A421-4185-AF06-AF71780EE7A4" name="GUID-F0269C54-A421-4185-AF06-AF71780EE7A4"></a>
+         
+         <h2 id="AEAPI-GUID-F0269C54-A421-4185-AF06-AF71780EE7A4" class="sect2"><span class="enumeration_section">39.23 </span>INITIALIZE_CLOB_OUTPUT Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure initializes the output interface to write to a temporary CLOB. The default is to write to <code class="codeph">SYS.HTP</code>. If using CLOB output, call <code class="codeph">FREE_OUTPUT()</code> at the end to free the <code class="codeph">CLOB</code>.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-F0269C54-A421-4185-AF06-AF71780EE7A4__GUID-D95BE79A-3209-4018-8BCF-A893D20941B1">Syntax</p><pre class="pre codeblock"><code>APEX_JSON.INITIALIZE_CLOB_OUTPUT (
+    p_dur         IN PLS_INTEGER DEFAULT sys.dbms_lob.call,
+    p_cache       IN BOOLEAN     DEFAULT TRUE,
+    p_indent      IN PLS_INTEGER DEFAULT NULL,
+    p_preserve    IN BOOLEAN     DEFAULT FALSE )</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-F0269C54-A421-4185-AF06-AF71780EE7A4__GUID-312B51ED-F5C1-447D-9056-071162D173A2">Parameters</p>
+                  <div class="tblformal" id="GUID-F0269C54-A421-4185-AF06-AF71780EE7A4__GUID-05E1A415-6400-4EA3-A26D-4D9BCB0ABC6E">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="23%" id="d201735e80">Parameter</th>
+                              <th align="left" valign="bottom" width="77%" id="d201735e82">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d201735e86" headers="d201735e80 "><code class="codeph">p_dur</code></td>
+                              <td align="left" valign="top" width="77%" headers="d201735e86 d201735e82 ">Duration of the temporary <code class="codeph">CLOB</code>. this can be <code class="codeph">DBMS_LOB.SESSION</code> or <code class="codeph">DBMS_LOB.CALL</code> (the default).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d201735e101" headers="d201735e80 "><code class="codeph">p_cache</code></td>
+                              <td align="left" valign="top" width="77%" headers="d201735e101 d201735e82 ">Specifies if the lob should be read into buffer cache or not.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d201735e107" headers="d201735e80 "><code class="codeph">p_indent</code></td>
+                              <td align="left" valign="top" width="77%" headers="d201735e107 d201735e82 ">Indent level. Defaults to 2 if debug is turned on, 0 otherwise.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d201735e113" headers="d201735e80 "><code class="codeph">p_preserve</code></td>
+                              <td align="left" valign="top" width="77%" headers="d201735e113 d201735e82 ">
+                                 <p>Whether to preserve the currently active output object.</p>
+                                 <p>After calling <code class="codeph">FREE_OUTPUT</code>, subsequent write calls will be executed on the preserved output. Defaults to <code class="codeph">FALSE</code>.
+                                 </p>
+                                 <p>If HTP output has already been initialized and a CLOB needs to be created, use <code class="codeph">p_preserve =&gt; true</code>. After <code class="codeph">FREE_OUTPUT</code>, subsequent output will be directed to the original HTP output again.
+                                 </p>
+                                 <p>If <code class="codeph">p_preserve</code> is <code class="codeph">true</code>, you <span class="bold">must</span> call <code class="codeph">FREE_OUTPUT</code> after JSON processing.
+                                 </p>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-F0269C54-A421-4185-AF06-AF71780EE7A4__GUID-B6F66125-C78F-4C87-9788-7210CC34C49B">Example</p>
+                  <p>This example configures <code class="codeph">APEX_JSON</code> for <code class="codeph">CLOB</code> output, generates <code class="codeph">JSON</code>, prints the <code class="codeph">CLOB</code> with <code class="codeph">DBMS_OUTPUT</code>, and finally frees the <code class="codeph">CLOB</code>.
+                  </p><pre class="pre codeblock"><code>BEGIN
+  apex_json.initialize_clob_output( p_preserve =&gt; true );
+
+  apex_json.open_object;
+  apex_json.write('hello', 'world');
+  apex_json.close_object;
+
+  dbms_output.put_line(apex_json.get_clob_output);
+
+  apex_json.free_output;
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_JSON.html#GUID-11919ED6-CE3D-4497-8733-F56CD27B6BFF">APEX_JSON</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

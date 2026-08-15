@@ -1,0 +1,142 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Installing and Configuring Oracle REST Data Services and Oracle APEX">
+      <meta name="abstract" content="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">
+      <meta name="description" content="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">
+      <meta name="DC.subject" content=", Oracle APEX, configuring, installing, Oracle REST Data Services">
+      <meta name="keywords" content=", Oracle APEX, configuring, installing, Oracle REST Data Services">
+      <meta name="DC.Relation" scheme="URI" content="performing-pre-installation-tasks-for-apex.html#GUID-0ADB0A81-B1DC-4C6B-9F2E-4A3043B1EA91">
+      <meta name="DC.Relation" scheme="URI" content="about-sqlcl-support.html#GUID-7B6179A2-1439-4234-97C5-933EF1957B9B">
+      <meta name="DC.Relation" scheme="URI" content="downloading-installing-ords.html#GUID-1F0064FB-7F00-4ACE-85BD-E9B2AF73A233">
+      <meta name="DC.Relation" scheme="URI" content="configuring-ords.html#GUID-AD38DE06-A560-4D6D-BD50-6E5A8E513BBF">
+      <meta name="DC.Relation" scheme="URI" content="downloading-installing-apex.html#GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE">
+      <meta name="DC.Relation" scheme="URI" content="enabling-network-services.html#GUID-8D125731-989A-4A51-AFFE-00181729F87F">
+      <meta name="DC.Relation" scheme="URI" content="performing-security-tasks.html#GUID-24A00920-2793-4B8D-8978-E9882658568B">
+      <meta name="DC.Relation" scheme="URI" content="controlling-number-of-concurrent-jobs.html#GUID-F32497A7-D2C7-4147-8CE2-1E227A144865">
+      <meta name="DC.Relation" scheme="URI" content="running-apex-in-other-languages.html#GUID-D1354D2E-326E-4795-9463-E5E4D05AC6DF">
+      <meta name="DC.Relation" scheme="URI" content="installing-translated-versions-of-apex.html#GUID-D5DA11ED-2230-4B3E-91B1-410C6BCD3AA0">
+      <meta name="DC.Relation" scheme="URI" content="creating-workspace-and-adding-apex-users.html#GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C">
+      <meta name="DC.Relation" scheme="URI" content="performing-post-installation-tasks-for-upgrade-installations.html#GUID-84253FAB-52E9-4F09-B962-013EE4D9C795">
+      <meta name="DC.Relation" scheme="URI" content="performance-optimization-tasks.html#GUID-668ED330-AFDC-4A43-AA11-D67FCCA58DA1">
+      <meta name="DC.Relation" scheme="URI" content="converting-between-runtime-and-full-development-environments.html#GUID-BA4FEB10-AF06-4F4C-B841-649F8F3B616C">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="David Bliss">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Salim Hlayel">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vlad Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">
+      <meta name="description" content="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">
+      <title>Installing and Configuring Oracle REST Data Services and Oracle APEX</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Installation Guide">
+      <meta property="og:description" content="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Installation Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-installation-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:09:00-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26652-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html" title="Previous" type="text/html">
+      <link rel="next" href="performing-pre-installation-tasks-for-apex.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Installation Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMIG">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Installing and Configuring Oracle REST Data Services and Oracle APEX","description":"Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="performing-pre-installation-tasks-for-apex.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA" name="GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA"></a>
+         
+         <h2 id="HTMIG-GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA" class="sect2"><span class="enumeration_chapter">6 </span>Installing and Configuring Oracle REST Data
+        Services and <span>Oracle APEX</span></h2>
+         <div class="ind">
+            <div>
+               <p>Install or upgrade <span>Oracle APEX</span> by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP
+        file from the <span>APEX</span> download page. These instructions apply to both new and upgrade installations and must be
+        performed in order.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="performing-pre-installation-tasks-for-apex.html#GUID-0ADB0A81-B1DC-4C6B-9F2E-4A3043B1EA91">Performing Pre-installation Tasks for APEX</a><br>Review and perform pre-installation tasks before installing <span>Oracle APEX</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="about-sqlcl-support.html#GUID-7B6179A2-1439-4234-97C5-933EF1957B9B">About SQLcl Support</a><br><span>Oracle SQL Developer Command Line</span> (<span>SQLcl</span>) is a Java-based command-line interface for <span>Oracle AI Database</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="downloading-installing-ords.html#GUID-1F0064FB-7F00-4ACE-85BD-E9B2AF73A233">Downloading and Installing Oracle REST Data Services (ORDS)</a><br>Learn about downloading and installing <span>Oracle REST Data Services</span> (ORDS).
+                  </li>
+                  <li class="ulchildlink"><a href="configuring-ords.html#GUID-AD38DE06-A560-4D6D-BD50-6E5A8E513BBF">Configuring Oracle REST Data Services</a><br>Configuring <span>Oracle REST Data Services</span> requires that you copy the images directory, if you are using an older release validate         the <span>Oracle REST Data Services</span> installation, configure static files support, and secure <span>Oracle REST Data Services</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE">Downloading and Installing Oracle APEX</a><br>Learn about downloading and installing <span>APEX</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="enabling-network-services.html#GUID-8D125731-989A-4A51-AFFE-00181729F87F">Enabling Network Services in Oracle Database</a><br>Database administrators must enable network services in <span>Oracle Database</span> to send outbound mail, invoke web services, or use template-based PDF report printing         with external print servers in <span>Oracle APEX</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="performing-security-tasks.html#GUID-24A00920-2793-4B8D-8978-E9882658568B">Performing Security Tasks</a><br>Oracle recommends configuring and using Secure Sockets Layer (SSL) to ensure         that passwords and other sensitive data are not transmitted in clear text in HTTP         requests.
+                  </li>
+                  <li class="ulchildlink"><a href="controlling-number-of-concurrent-jobs.html#GUID-F32497A7-D2C7-4147-8CE2-1E227A144865">Controlling the Number of Concurrent Jobs</a><br>Learn about specifying the number of concurrently running jobs.
+                  </li>
+                  <li class="ulchildlink"><a href="running-apex-in-other-languages.html#GUID-D1354D2E-326E-4795-9463-E5E4D05AC6DF">About Running APEX in Other Languages</a><br>You can install a single instance of <span>Oracle APEX</span> with one or more translated versions.
+                  </li>
+                  <li class="ulchildlink"><a href="installing-translated-versions-of-apex.html#GUID-D5DA11ED-2230-4B3E-91B1-410C6BCD3AA0">Installing Translated Versions of APEX</a><br>Learn about installing translated versions of <span>Oracle APEX</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-workspace-and-adding-apex-users.html#GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C">Creating a Workspace and Adding APEX Users</a><br>Before you can develop or install applications, you must create a workspace, add <span>Oracle APEX</span> users, and sign in to your workspace.
+                  </li>
+                  <li class="ulchildlink"><a href="performing-post-installation-tasks-for-upgrade-installations.html#GUID-84253FAB-52E9-4F09-B962-013EE4D9C795">Performing Post Installation Tasks for Upgrade Installations</a><br>Once you have verified that your upgrade installation was successful and all         upgraded applications function properly, you should remove schemas from prior <span>Oracle APEX</span> installations.
+                  </li>
+                  <li class="ulchildlink"><a href="performance-optimization-tasks.html#GUID-668ED330-AFDC-4A43-AA11-D67FCCA58DA1">About Performance Optimization Tasks</a><br>Learn about performance optimization.
+                  </li>
+                  <li class="ulchildlink"><a href="converting-between-runtime-and-full-development-environments.html#GUID-BA4FEB10-AF06-4F4C-B841-649F8F3B616C">Converting Between Runtime and Full Development Environments</a><br>Learn about converting between runtime and full development environments.
+                  </li>
+               </ul>
+               <div class="infoboxnotealso" id="GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA__GUID-3843CE5F-33DF-4096-978D-776D3B6ACE37">
+                  <p class="notep1">See Also:</p><a href="apex-installation-requirements.html#GUID-848EF7A3-07D0-427E-A080-694144570136" title="Oracle APEX requires Oracle REST Data Services (ORDS) 26.1.1 or later.">Web Server Requirements</a></div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

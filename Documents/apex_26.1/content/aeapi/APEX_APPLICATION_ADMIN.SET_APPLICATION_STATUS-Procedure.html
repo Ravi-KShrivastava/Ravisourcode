@@ -1,0 +1,186 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="SET_APPLICATION_STATUS Procedure">
+      <meta name="DC.subject" content="SET_APPLICATION_STATUS procedure, APEX_APPLICATION_ADMIN">
+      <meta name="keywords" content="SET_APPLICATION_STATUS procedure, APEX_APPLICATION_ADMIN">
+      <meta name="DC.Relation" scheme="URI" content="APEX_APPLICATION_ADMIN.html#GUID-695A78E4-4F00-49B5-B94A-9E526AE9718A">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>SET_APPLICATION_STATUS Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_APPLICATION_ADMIN.SET_APPLICATION_NAME-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_APPLICATION_ADMIN.SET_APPLICATION_VERSION-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SET_APPLICATION_STATUS Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_APPLICATION_ADMIN.SET_APPLICATION_NAME-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_APPLICATION_ADMIN.SET_APPLICATION_VERSION-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0" name="GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0"></a>
+         
+         <h2 id="AEAPI-GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0" class="sect2"><span class="enumeration_section">7.20 </span>SET_APPLICATION_STATUS Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure sets the status of the application.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0__GUID-4BACA0A5-CA13-4765-914C-C9A5F5275A82">Syntax</p>
+                  <pre class="pre codeblock"><code>APEX_APPLICATION_ADMIN.SET_APPLICATION_STATUS (
+    p_application_id            IN NUMBER,
+    p_application_status        IN t_app_status,
+    --
+    p_allowed_users_list        IN apex_t_varchar2 DEFAULT NULL,
+    --
+    p_message                   IN VARCHAR2 DEFAULT NULL,
+    p_plsql_code                IN VARCHAR2 DEFAULT NULL,
+    p_redirect_url              IN VARCHAR2 DEFAULT NULL )</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0__GUID-2118C338-643E-4828-B981-F63B51FF8CA0">Parameters</p>
+                  <div class="tblformal" id="GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0__GUID-AFEF5317-38DA-4552-89F3-FCB6A18A7292">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="42%" id="d29200e72">Parameter</th>
+                              <th align="left" valign="bottom" width="58%" id="d29200e74">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d29200e78" headers="d29200e72 "><code class="codeph">p_application_id</code></td>
+                              <td align="left" valign="top" width="58%" headers="d29200e78 d29200e74 ">The application ID.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d29200e84" headers="d29200e72 "><code class="codeph">p_application_status</code></td>
+                              <td align="left" valign="top" width="58%" headers="d29200e84 d29200e74 ">New status to set application to. Values include: 
+                                 <ul style="list-style-type: disc;" id="GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0__UL_TKH_Q3Q_HYB">
+                                    <li>apex_application_admin.c_app_available - Application is available with no restrictions.</li>
+                                    <li>apex_application_admin.c_app_available_with_edit_link - Application is available with no restrictions. Developer Toolbar displays for developers.</li>
+                                    <li>apex_application_admin.c_app_available_devs_only - Application only available to developers.</li>
+                                    <li>apex_application_admin.c_app_restricted_access - Application only available to users in <code class="codeph">p_allowed_users_list</code>.
+                                    </li>
+                                    <li>apex_application_admin.c_app_unavailable - Application unavailable. Message shown in <code class="codeph">p_message</code>.
+                                    </li>
+                                    <li>apex_application_admin.c_app_unavailable_redirect - Application unavailable. Redirected to URL provied in <code class="codeph">p_redirect_url</code>.
+                                    </li>
+                                    <li>apex_application_admin.c_app_unavailable_show_plsql - Application unavailable. Message shown from PL/SQL block in <code class="codeph">p_plsql_code</code>.
+                                    </li>
+                                 </ul> 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d29200e118" headers="d29200e72 "><code class="codeph">p_allowed_users_list</code></td>
+                              <td align="left" valign="top" width="58%" headers="d29200e118 d29200e74 ">An <code class="codeph">apex_t_varchar2</code> list of users which are allowed to access the application when <code class="codeph">p_application_status = c_app_restricted_access</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d29200e130" headers="d29200e72 "><code class="codeph">p_message</code></td>
+                              <td align="left" valign="top" width="58%" headers="d29200e130 d29200e74 ">Message shown to users when <code class="codeph">p_application_status = c_app_unavailable</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d29200e139" headers="d29200e72 "><code class="codeph">p_plsql_code</code></td>
+                              <td align="left" valign="top" width="58%" headers="d29200e139 d29200e74 ">Message shown to users when <code class="codeph">p_application_status = c_app_unavailable_show_plsql</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d29200e148" headers="d29200e72 "><code class="codeph">p_redirect_url</code></td>
+                              <td align="left" valign="top" width="58%" headers="d29200e148 d29200e74 ">URL to redirect to when <code class="codeph">p_application_status = c_app_unavailable_redirect</code>.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0__GUID-BD217647-FAFB-4D84-A2E1-4DCBBD38D3C9">Example</p>
+                  
+                  <p>The following example sets the status for application 100 to <span class="q">"restricted access"</span> and permits only USER1 and USER2 to use it.
+                  </p><pre class="pre codeblock"><code>BEGIN
+  apex_util.set_workspace('YOUR_WORKSPACE_NAME');
+  apex_application_admin.set_application_status (
+      p_application_id     =&gt; 100,
+      p_application_status =&gt; apex_application_admin.c_app_restricted_access,
+      p_allowed_users_list =&gt; apex_t_varchar2('USER1','USER2') );
+  COMMIT;
+END;</code></pre></div>
+               <div class="section">
+                  <div class="infoboxnotealso" id="GUID-F6BA64DC-63D6-4BCD-8307-E10CA94E9CC0__GUID-C08A4CBB-C539-41D0-9E37-FE28EC83E86D">
+                     <p class="notep1">See Also:</p><a href="APEX_APPLICATION_ADMIN.GET_APPLICATION_STATUS-Function.html#GUID-900216A7-96DE-4BA5-8DDB-C010CFD77159">GET_APPLICATION_STATUS Function</a></div>
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_APPLICATION_ADMIN.html#GUID-695A78E4-4F00-49B5-B94A-9E526AE9718A">APEX_APPLICATION_ADMIN</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

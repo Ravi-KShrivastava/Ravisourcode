@@ -1,0 +1,231 @@
+page 900 (
+    name: SCRATCH - De-risk Test
+    alias: SCRATCH-DERISK-TEST
+    title: Scratch De-risk Test
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    css {
+        inline:
+            ```css
+            .red {
+                color: red !important;
+                border: 1px solid red;
+                border-radius: 12px;
+            }
+            .amber {
+                color: #b06a00 !important;
+                border: 1px solid #b06a00;
+                border-radius: 12px;
+            }
+            .green {
+                color: green !important;
+                border: 1px solid green;
+                border-radius: 12px;
+            }
+            ```
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region calendar-test (
+        name: Calendar Color Test
+        type: calendar
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT TASK_ID,
+                       TASK_CODE || ' - ' || TASK_TITLE AS DISPLAY_TITLE,
+                       DEADLINE AS START_DATE,
+                       DEADLINE AS END_DATE,
+                       CASE
+                           WHEN STATUS IN ('Completed','Closed') THEN 'apex-cal-green'
+                           WHEN IS_OVERDUE = 'Y'                 THEN 'apex-cal-red'
+                           WHEN PRIORITY = 'Critical'            THEN 'apex-cal-orange'
+                           ELSE 'apex-cal-blue'
+                       END AS CSS_CLASS
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            displayColumn: DISPLAY_TITLE
+            startDateColumn: START_DATE
+            endDateColumn: END_DATE
+            pkColumn: TASK_ID
+            cssClass: CSS_CLASS
+        }
+    )
+
+    region donut-chart-test (
+        name: Donut Chart Test
+        type: chart
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        chart {
+            type: donut
+        }
+        title {
+            title: Tasks by Priority
+        }
+
+        series priority-donut (
+            name: Tasks by Priority
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT PRIORITY AS LABEL,
+                           COUNT(*) AS VALUE,
+                           CASE PRIORITY
+                               WHEN 'Critical' THEN '#e53935'
+                               WHEN 'High'     THEN '#fb8c00'
+                               WHEN 'Medium'   THEN '#fdd835'
+                               WHEN 'Low'      THEN '#43a047'
+                           END AS SERIES_COLOR
+                    FROM   VW_TASK_DASHBOARD
+                    WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                    GROUP BY PRIORITY
+                    ```
+            }
+            columnMapping {
+                label: LABEL
+                value: VALUE
+            }
+            appearance {
+                color: &SERIES_COLOR.
+            }
+            label {
+                show: true
+                position: outsideSlice
+            }
+        )
+
+    )
+
+    region kpi-cards-test (
+        name: KPI Cards Test (color + click combined)
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT 1 SEQ,
+                       'Total Tasks' KPI_LABEL,
+                       COUNT(*) KPI_VALUE,
+                       'green' COLOR_CLASS,
+                       APEX_PAGE.GET_URL(p_page => 1) AS TARGET
+                FROM   RIH_TASK
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                union all
+                SELECT 2 SEQ,
+                       'Overdue' KPI_LABEL,
+                       COUNT(*) KPI_VALUE,
+                       'red' COLOR_CLASS,
+                       APEX_PAGE.GET_URL(p_page => 1) AS TARGET
+                FROM   RIH_TASK
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  STATUS NOT IN ('Completed','Closed')
+                  AND  DEADLINE < TRUNC(SYSDATE)
+                union all
+                SELECT 3 SEQ,
+                       'Due Today' KPI_LABEL,
+                       COUNT(*) KPI_VALUE,
+                       'amber' COLOR_CLASS,
+                       APEX_PAGE.GET_URL(p_page => 1) AS TARGET
+                FROM   RIH_TASK
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  STATUS NOT IN ('Completed','Closed')
+                  AND  TRUNC(DEADLINE) = TRUNC(SYSDATE)
+                ORDER BY 1
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/cards-container
+            templateOptions: [
+                #DEFAULT#
+                t-CardsRegion--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        componentAppearance {
+            layout: float
+        }
+        card {
+            cssClasses: &COLOR_CLASS.
+        }
+        title {
+            column: KPI_LABEL
+        }
+        subtitle {
+            advancedFormatting: true
+            htmlExpression: <h3 style="text-align:center;">&KPI_VALUE.</h3>
+        }
+
+        action action (
+            type: fullCard
+            layout {
+                sequence: 10
+            }
+            behavior {
+                type: redirectUrl
+                targetUrl: &TARGET.
+            }
+        )
+
+    )
+
+)
+

@@ -1,0 +1,924 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Creating Master Detail Forms">
+      <meta name="abstract" content="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">
+      <meta name="description" content="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">
+      <meta name="DC.subject" content="forms, creating master detail, master detail, creating, master detail, master detail form, about, master detail form, creating with Create Application Wizard, Create Application Wizard, creating master detail forms, creating Stacked master detail, Stacked master detail, creating with Create Page Wizard, creating Side by Side master detail, Side by Side master detail, creating with Create Page Wizard, creating Drill Down, Drill Down master detail, creating with Create Page Wizard">
+      <meta name="keywords" content="forms, creating master detail, master detail, creating, master detail, master detail form, about, master detail form, creating with Create Application Wizard, Create Application Wizard, creating master detail forms, creating Stacked master detail, Stacked master detail, creating with Create Page Wizard, creating Side by Side master detail, Side by Side master detail, creating with Create Page Wizard, creating Drill Down, Drill Down master detail, creating with Create Page Wizard">
+      <meta name="DC.Relation" scheme="URI" content="developing-forms.html#GUID-FDB1159B-21B7-47BE-8640-2C92CCE2389E">
+      <meta name="DC.Relation" scheme="URI" content="managing-master-detail-forms.html#GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381">
+      <meta name="DC.Relation" scheme="URI" content="managing-master-detail-forms.html#GUID-D9909EAD-9EDE-4EE0-B678-A23B36168716">
+      <meta name="DC.Relation" scheme="URI" content="managing-master-detail-forms.html#GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA">
+      <meta name="DC.Relation" scheme="URI" content="managing-master-detail-forms.html#GUID-6F872C34-391D-4383-AB19-10BD87BD0F06">
+      <meta name="DC.Relation" scheme="URI" content="managing-master-detail-forms.html#GUID-13B701BC-5F10-414E-898A-0399103CCB8D">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">
+      <meta name="description" content="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">
+      <title>Creating Master Detail Forms</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="about-making-grids-editable.html" title="Previous" type="text/html">
+      <link rel="next" href="validating-user-input-in-forms.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Creating Master Detail Forms","description":"Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="about-making-grids-editable.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="validating-user-input-in-forms.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB" name="GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB"></a><a id="HTMDB30059"></a>
+         
+         <h2 id="HTMDB-GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB" class="sect2"><span class="enumeration_section">9.5 </span>Creating Master Detail Forms
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.</p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="managing-master-detail-forms.html#GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381">About Master Detail Forms</a><br>A master detail form enables users to query, insert, update,                                 and delete values from two related tables or views. You choose the                                 tables on which to build the master and detail regions.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-master-detail-forms.html#GUID-D9909EAD-9EDE-4EE0-B678-A23B36168716">Creating a Master Detail Form Using the Create Application Wizard</a><br>Run the Create Application Wizard to create a new application that         contains a Stacked or Side by Side master detail forms.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-master-detail-forms.html#GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA">Creating a Stacked Master Detail Using the Create Page Wizard</a><br>Use the Create Page Wizard to add a stacked master detail to an existing         application.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-master-detail-forms.html#GUID-6F872C34-391D-4383-AB19-10BD87BD0F06">Creating a Side by Side Master Detail Using the Create Page Wizard</a><br>Run the Create Page Wizard to add a new page with a Side by Side master         detail.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-master-detail-forms.html#GUID-13B701BC-5F10-414E-898A-0399103CCB8D">Creating a Drill Down Master Detail Using the Create Page Wizard</a><br>Run the Create Page Wizard to add a new page with a Drill Down master         detail.
+                  </li>
+               </ul>
+               <div class="infoboxnotealso" id="GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB__GUID-1FC3385A-1B77-486E-9865-2B96A0BCC7A6">
+                  <p class="notep1">See Also:</p>
+                  <p><a href="creating-master-metail-from-existing-interactive-grid.html#GUID-20319811-CA35-4A8A-9698-4963E91E1DAA" title="Create a single page master detail which includes two editable interactive grids based on two related tables or views.">Creating Master Detail from an Existing Interactive Grid</a></p>
+               </div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="developing-forms.html#GUID-FDB1159B-21B7-47BE-8640-2C92CCE2389E" title="Developers can create a variety of different application forms either manually or by using wizards. Some forms enable users to update a single row in a table, while other forms enable users to update multiple rows in a table.">Developing Forms</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB30060"></a><div class="props_rev_3"><a id="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381" name="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381"></a><h3 id="HTMDB-GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381" class="sect3"><span class="enumeration_section">9.5.1 </span>About Master Detail Forms
+               </h3>
+               <div>
+                  <p>A master detail form enables users to query, insert, update,
+                                and delete values from two related tables or views. You choose the
+                                tables on which to build the master and detail regions.</p>
+                  <p>A master detail form reflects a one-to-many relationship between tables in a
+      database. Typically, a master detail form displays a master row and multiple detail rows. When
+      you create a master detail form using the Create Page or Create Application Wizards, you
+      choose the tables on which to build the master form and the detail form. <span><span class="uicontrol bold">App Builder</span></span> supports three types of master detail form options: <strong class="term">Stacked</strong>; <strong class="term">Drill Down</strong>; and <strong class="term">Side by Side</strong>. While the Create
+      Page Wizard supports all master detail form options, the Create Application Wizard supports
+      only Stacked and Side by Side.
+                  </p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381__GUID-C7BCA55D-458F-4661-90F3-79A4744DAFEC">Stacked Master
+                                                  Detail</p>
+                     <p>A <strong class="term">Stacked</strong> master detail form contains a
+                                                  single page with editable interactive grids based
+                                                  on two related tables or views. Users select a row
+                                                  in the master grid to update the detail grids.
+                                                  Developers can create a stacked master detail with
+                                                  either the Create Application Wizard or the Create
+                                                  Page Wizard.
+                     </p>
+                     <p>The following
+                                                  example displays master detail interactive grids
+                                                  on the same page. The user has option of
+                                                  interacting with either the master or the detail
+                                                  without leaving the page.</p><img height="403" width="1019" src="img/master_detail_single_1.png" alt="Description of master_detail_single_1.png follows" title="Description of master_detail_single_1.png follows" longdesc="img_text/master_detail_single_1.html"><br><a href="img_text/master_detail_single_1.html">Description of the illustration master_detail_single_1.png</a><p>The previous example shows
+                                                  the master interactive grid with the project,
+                                                  <span class="italic">Develop Production Partner Portal</span> selected.
+                                                  The next example shows detail interactive grids
+                                                  for <span class="italic">Milestones</span> and <span class="italic">Tasks</span>.
+                     </p><img height="701" width="1018" src="img/master_detail_single_2.png" alt="Description of master_detail_single_2.png follows" title="Description of master_detail_single_2.png follows" longdesc="img_text/master_detail_single_2.html"><br><a href="img_text/master_detail_single_2.html">Description of the illustration master_detail_single_2.png</a></div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381__GUID-E6350016-72A7-4538-B59F-CA13DD244543">Drill Down Master Detail</p>
+                     <p>A <strong class="term">Drill Down</strong> master detail contains two pages based on two related tables or views. The first page contains an interactive report for the master table. The second page features a standard form for the master and interactive grids for the detail. Developers can create a Drill Down master detail with the Create Page Wizard.
+                     </p>
+                     <div class="figure" id="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381__GUID-4FD785F9-8C8A-4F13-BD4C-3FCAAF57C9FF"><img height="451" width="1009" src="img/rprt_master_detail1.png" alt="Description of rprt_master_detail1.png follows" title="Description of rprt_master_detail1.png follows" longdesc="img_text/rprt_master_detail1.html"><br><a href="img_text/rprt_master_detail1.html">Description of the illustration rprt_master_detail1.png</a></div>
+                     <p>In this example, users click the Edit icon to view project details. The second page includes both a standard form (for the master) and editable interactive grids.</p>
+                     <div class="figure" id="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381__GUID-1EDCDD86-3419-4E22-9C6B-B8AC734C8BCD"><img height="775" width="1018" src="img/rprt_master_detail2.png" alt="Description of rprt_master_detail2.png follows" title="Description of rprt_master_detail2.png follows" longdesc="img_text/rprt_master_detail2.html"><br><a href="img_text/rprt_master_detail2.html">Description of the illustration rprt_master_detail2.png</a></div>
+                     <p>For numeric and date fields, you can also pre-define date and number format masks,
+        or apply those format masks after generating the initial form. Wizard generated master
+        detail forms also automatically create validations for some columns. Validations are created
+        for columns that are set to <code class="codeph">NOT NULL</code> in the underlying table and columns of
+        type <code class="codeph">NUMBER</code>, <code class="codeph">DATE</code> or <code class="codeph">TIMESTAMP</code>. Note that
+        validations are not created for columns if the column is set to read-only, either based on
+        the user's selection, or defined UI Defaults.
+                     </p>
+                     <div class="infobox-tip" id="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381__GUID-BCA1F50C-15A5-42BD-8172-0F50DC6A65FF">
+                        <p class="notep1">Tip:</p>
+                        <p>You can control the appearance of a specific column by editing column attributes.</p>
+                     </div>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381__SIDEBYSIDEMASTERDETAIL-C7832724">Side by Side Master Detail</p>
+                     <p>A <strong class="term">Side by Side </strong>master detail form contains a single page
+                master detail utilizing a side by side layout and report regions with modal edit
+                windows. The left side contains a master list to navigate to the master record. The
+                right side contains the selected master record and the associated detail report(s).
+                Developers can create Side by Side master detail with either Create Application
+                Wizard or Create Page Wizard.
+                     </p>
+                     <div class="figure" id="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381__FIG-1343-C79C7BAC"><img height="669" width="1025" src="img/side_by_side_master_detail.png" alt="Description of side_by_side_master_detail.png follows" title="Description of side_by_side_master_detail.png follows" longdesc="img_text/side_by_side_master_detail.html"><br><a href="img_text/side_by_side_master_detail.html">Description of the illustration side_by_side_master_detail.png</a></div>
+                     <p>The example that follows shows the Milestones detail interactive report. Users can
+                                                  Milestones by clicking an Edit icon.</p>
+                     <div class="figure" id="GUID-8A0BE4D9-DF3F-4771-A322-EC7B9AA90381__FIG-1345-C79C8202"><img height="637" width="1021" src="img/side_by_side_update.png" alt="Description of side_by_side_update.png follows" title="Description of side_by_side_update.png follows" longdesc="img_text/side_by_side_update.html"><br><a href="img_text/side_by_side_update.html">Description of the illustration side_by_side_update.png</a></div>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-master-detail-forms.html#GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB" title="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">Creating Master Detail Forms</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB30061"></a><div class="props_rev_3"><a id="GUID-D9909EAD-9EDE-4EE0-B678-A23B36168716" name="GUID-D9909EAD-9EDE-4EE0-B678-A23B36168716"></a><h3 id="HTMDB-GUID-D9909EAD-9EDE-4EE0-B678-A23B36168716" class="sect3"><span class="enumeration_section">9.5.2 </span>Creating a Master Detail Form Using the Create Application Wizard
+               </h3>
+               <div>
+                  <p>Run the Create Application Wizard to create a new application that
+        contains a Stacked or Side by Side master detail forms.</p>
+                  <div class="section"> </div>
+                  <div class="section">
+                     <div class="infobox-tip" id="GUID-D9909EAD-9EDE-4EE0-B678-A23B36168716__GUID-893CDE9A-E1C3-4FD4-BF1A-06D8BD87CE7E">
+                        <p class="notep1">Tip:</p>
+                        <p>The Create Application Wizard uses general best practices to generate the application and does not include several advanced options included in the Create Page Wizard.</p>
+                     </div>
+                  </div>
+                  <p>To create a master detail form using the Create Application Wizard: </p>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create</span>.</span><div>
+                           
+                           <p>The wizard prompts you to select a method of creating an
+                        application.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Use Create App Wizard</span>.</span><div>
+                           
+                           <p>The Create an Application page appears.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Set Icon - Click <span class="uicontrol bold">Set Icon</span> to select an application icon.
+                    The icon you select is used as the Favicon, the PWA icon, the Apple touch icon,
+                    and the <span>App Builder</span> icon. </span></li>
+                     <li class="stepexpand"><span>Name - Enter the name used to identify the application to developers.</span></li>
+                     <li class="stepexpand"><span>Appearance - Accept the default or click <span class="uicontrol bold">Set Appearance</span>
+                    to change it.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Add Page</span> and select <span class="uicontrol bold">Master
+                        Detail</span>. </span></li>
+                     <li class="stepexpand"><span>On Add Master Detail Page:</span><ol type="a">
+                           <li class="substepexpand"><span>Page Name - Enter a name for this page.</span></li>
+                           <li class="substepexpand"><span>Set Icon - Select an icon to display in the navigation menu for this page.</span></li>
+                           <li class="substepexpand"><span>Page Type - Select one of the following:</span><div>
+                                 <ul style="list-style-type: disc;">
+                                    <li><span class="uicontrol bold">Side by Side</span> - Creates a single page (or Side by Side) master detail with a master table and detail table. The left side contains a master list to navigate to the master record. The right side contains the selected master record and the associated detail report.
+                                    </li>
+                                    <li><span class="uicontrol bold">Stacked</span> - Creates single page master detail with editable interactive grids. 
+                                    </li>
+                                 </ul>
+                                 <p>If Page Type is <span class="uicontrol bold">Side by Side</span>:
+                                 </p>
+                                 <ul style="list-style-type: disc;">
+                                    <li>Table - Select the master table for the page.</li>
+                                    <li>Primary Display Column - Select the column to display in the list of master records.</li>
+                                    <li>Secondary Display Column - Select the descriptive column to display in the list of master records, under the Primary Display Column.</li>
+                                    <li>Detail Table - Select the detail table.</li>
+                                 </ul>
+                                 <p>If Page Type is <span class="uicontrol bold">Stacked</span>:
+                                 </p>
+                                 <ul style="list-style-type: disc;">
+                                    <li>Table - Select the master table for the editable interactive grid.</li>
+                                    <li>Detail Table - Select the detail table for the page.</li>
+                                 </ul>
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Advanced - Expand <span class="uicontrol bold">Advanced</span>:</span><div>
+                                 <ul style="list-style-type: disc;">
+                                    <li>Page Help&nbsp;- Enter text to be displayed when the user selects Page Help.
+                                       <div class="infobox-tip" id="GUID-D9909EAD-9EDE-4EE0-B678-A23B36168716__GUID-E018E5C6-85DF-472E-9E4C-D40322EC4BA1">
+                                          <p class="notep1">Tip:</p>
+                                          <p>This setting requires you select the <span class="uicontrol bold">Help Pages</span> feature. If the <span class="uicontrol bold">Help Pages</span> feature is not selected, the Help icon is not be generated and end users cannot access page help.
+                                          </p>
+                                       </div>
+                                    </li>
+                                 </ul>
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Add Page</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Under Features, select features to include with the application. Features provide application-level functionality and are typically added once per application. To learn more, click the Help icon adjacent to <span class="uicontrol bold">Features</span>.</span><div>
+                           <div class="infobox-tip" id="GUID-D9909EAD-9EDE-4EE0-B678-A23B36168716__GUID-6B2703AC-08A4-4306-B956-FE73D1CF6CAE">
+                              <p class="notep1">Tip:</p>
+                              <p>Click the <span class="uicontrol bold">Check All</span> button to select all features.
+                              </p>
+                           </div>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Under Settings, specify settings used to generate this application. To learn more about an attribute, click the Help icon adjacent to <span class="uicontrol bold">Settings</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Application</span>.</span></li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-D9909EAD-9EDE-4EE0-B678-A23B36168716__GUID-54150F87-9651-4FA0-83E3-96BA544F5DEC">
+                     <p class="notep1">See Also:</p>
+                     <p><a href="creating-applications.html#GUID-F09AF2EB-F452-4CC1-A3B7-8B0DA9FF94B0" title="An application is a collection of pages linked together using navigation menus, tabs, buttons, or hypertext links. Application pages share a common session state and authentication.">Creating Applications</a></p>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-master-detail-forms.html#GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB" title="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">Creating Master Detail Forms</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA" name="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA"></a><h3 id="HTMDB-GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA" class="sect3"><span class="enumeration_section">9.5.3 </span>Creating a Stacked Master Detail Using the
+        Create Page Wizard
+               </h3>
+               <div>
+                  <p>Use the Create Page Wizard to add a stacked master detail to an existing
+        application.</p>
+                  <div class="section">
+                     
+                     <p>A <strong class="term">Stacked</strong> master detail form contains a single
+                page with editable interactive grids based on two related tables or views. Users
+                select a row in the master grid to update the detail grids.
+                     </p>
+                     
+                  </div>
+                  <p>To create a Stacked master detail on a new page:</p>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                     <li class="stepexpand"><span>Select an application.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Page</span>.</span><div>
+                           
+                           <p><span class="uicontrol bold">Create a Page</span> appears and features three tabs:
+                            <span class="uicontrol bold">Component</span>, <span class="uicontrol bold">Feature</span>, and
+                            <span class="uicontrol bold">Legacy Pages</span>.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Under Component, select <span class="uicontrol bold">Master Detail</span>.</span></li>
+                     <li class="stepexpand"><span>Master Detail Style - Select <span class="uicontrol bold">Stacked</span> and click
+                        <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>Page Definition:</span><ol type="a" id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__SUBSTEPS_TPW_5NW_VSB">
+                           <li class="substepexpand"><span>Page Number - The page number is an integer value that identifies a
+                            page within an application. </span></li>
+                           <li class="substepexpand"><span>Name - Specify a text name for this page.</span><div>
+                                 
+                                 <div class="infobox-tip" id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__GUID-BB522FF4-286F-48CE-BCE7-DE5DB04D13AD">
+                                    <p class="notep1">Tip:</p>
+                                    
+                                    <p>This text is also used for page
+                                        <span class="uicontrol bold">Title</span>. After page creation, you can
+                                    modify the <span class="uicontrol bold">Title</span> in Page Designer.
+                                    </p>
+                                    
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Page Mode - Identify the page mode. To learn more, see field-level Help.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Master Data Source:</span><div>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__UL_LJQ_TRW_VSB">
+                              <li>
+                                 
+                                 <p>Data Source - Select a Data Source:</p>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__UL_ASJ_5RW_VSB">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Local Database</span> - Data is sourced from a local
+        database.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">REST Enabled SQL</span> - Data is sourced
+        from a remote database, where the connection is defined using REST Enabled SQL. To create or
+        maintain REST Enabled SQL references, navigate to <span class="uicontrol bold">Shared Components</span>,
+          <span class="uicontrol bold">REST Enabled SQL Databases</span>.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">REST Source</span> - Data is sourced from a RESTful web
+        service defined using REST Data Sources. To create or maintain REST Data Sources, navigate
+        to <span class="uicontrol bold">Shared Components</span>, <span class="uicontrol bold">REST Data Sources</span>.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Duality View</span> - Data is sourced from a Duality
+        View Source defined using <span class="uicontrol bold">Duality Views</span> within Shared Components.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">JSON Source</span> - Data is sourced from a JSON Source
+        defined using <span class="uicontrol bold">JSON Sources</span> within Shared Components. JSON Sources
+        include tables with JSON columns or JSON Collection Tables.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Table /View Owner - Select the owner of the table on
+                                which you are building the page.</p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Table/View Name - Select the table or view on which the
+                                page will be based.</p>
+                                 
+                              </li>
+                           </ul>
+                           
+                           <p>The steps that follow differ depending upon the selected Data
+                        Source. This task assumes the Data Source is <span class="uicontrol bold">Local
+                            Database</span>.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__d4704e159">Navigation - If needed, expand the region. Enable or
+                    disable the following flags:</span><ol type="a" id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__d4704e161">
+                           <li id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__d4704e162"><span><span class="uicontrol bold">Use Breadcrumb</span> - Enable to create a breadcrumb
+                            entry for this page. By default, the page name is used as breadcrumb
+                            entry name.</span></li>
+                           <li id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__d4704e167"><span><span class="uicontrol bold">Use Navigation</span> - Enable to create a navigation
+                            menu entry for this page. By default, the page name is used as
+                            navigation menu name.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>If either flag is enabled, additional attributes appear. To
+                        learn more about an attribute, see field-level Help.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>Primary Key Column:</span><ul id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__CHOICES_EJZ_DRW_VSB">
+                           <li>Primary Key Column 1 - Select a primary key
+                        column.</li>
+                           <li>Primary Key Column 2 - Select a primary key column.</li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>For Detail Data Source:</span><ol type="a" id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__SUBSTEPS_QL4_R4W_VSB">
+                           <li class="substepexpand"><span>Detail Region Title - Enter a region title for the detail region.</span></li>
+                           <li class="substepexpand"><span>Data Source - Select a Data Source for the page:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__UL_WTF_KPW_VSB">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Local Database</span> - Data is sourced from
+                                        the local database.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">REST Enabled SQL Service</span> - Data is
+                                        sourced from a remote database, where the connection is
+                                        defined using REST Enabled SQL. To create or maintain REST
+                                        Enabled SQL references, navigate to <span class="uicontrol bold">Shared
+                                            Components</span>, <span class="uicontrol bold">REST Enabled
+                                            SQL</span>.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">REST Data Source</span> - Data is sourced
+                                        from a RESTful web service defined using REST Data Sources.
+                                        To create or maintain REST Data Sources, navigate to
+                                            <span class="uicontrol bold">Shared Components</span>,
+                                            <span class="uicontrol bold">REST Data Sources</span>.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                                 <p>The steps that follow differ depending upon the selected
+                                Data Source. This task assumes the Data Source is <span class="uicontrol bold">Local
+                                    Database</span>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Show Only Related Tables - Specify whether to restrict the list of
+                            detail tables to only those tables related to the master table.</span></li>
+                           <li class="substepexpand"><span>Table /View Owner - Select the owner of the table on which you are
+                            building the page.</span></li>
+                           <li class="substepexpand"><span>Table/View Name - Select the table or view on which the page will be
+                            based.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Detail Primary Key:</span><ul id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__CHOICES_S5X_YQW_VSB">
+                           <li>Primary Key Column 1 - Select primary key column.</li>
+                           <li>Primary Key Column 2 - Select primary key column.</li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>Master Detail Foreign Key - Select the foreign key that relates between the
+                    master and detail tables.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Page</span>.</span></li>
+                     <li class="stepexpand"><span>To view the new master detail, click <span class="uicontrol bold">Save and Run Page</span>.</span><div>The rendered page appears.</div>
+                     </li>
+                  </ol>
+                  <div class="section">
+                     
+                     <div class="infobox-tip" id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__GUID-EC4C025F-8ACC-487E-9631-1C782793F2A8">
+                        <p class="notep1">Tip:</p>To learn more about external data sources, see <a href="managing-rest-enabled-sql-references.html#GUID-94515117-40F3-42FC-BBB2-EE77315DF434" title="Execute SQL queries or PL/SQL defined at the component-level on a remote database using REST Enabled SQL references.">Managing REST Enabled SQL References</a> and <a href="managing-REST-data-sources.html#GUID-93D7A596-03A9-48AF-9FC9-6538BCC25DED" title="Oracle APEX REST Data Sources enable developers to access to REST services or generic JSON data feeds in applications.">Managing REST Data Sources</a>.
+                     </div>
+                     
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-566A9E95-FD67-4017-B2F9-A81EB94F93DA__GUID-E6A2CD2D-02C2-4541-AA7A-4DE7E05CD2A4">
+                     <p class="notep1">See Also:</p><a href="page-types-create-page-wizard.html#GUID-6FB67B73-02F2-4FA4-8557-D468278BAF67" title="Learn about available options when you run the Create Page Wizard.">Understanding Page Types in the Create Page Wizard</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-master-detail-forms.html#GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB" title="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">Creating Master Detail Forms</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06" name="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06"></a><h3 id="HTMDB-GUID-6F872C34-391D-4383-AB19-10BD87BD0F06" class="sect3"><span class="enumeration_section">9.5.4 </span>Creating a Side by Side Master Detail Using
+        the Create Page Wizard
+               </h3>
+               <div>
+                  <p>Run the Create Page Wizard to add a new page with a Side by Side master
+        detail.</p>
+                  <div class="section">
+                     
+                     <p>A <strong class="term">Side by Side </strong> master detail form contains a
+                single page master detail utilizing a side by side layout and report regions with
+                modal edit windows. The left side contains a master list to navigate to the master
+                record. The right side contains the selected master record and the associated detail
+                report(s).
+                     </p>
+                     
+                  </div>
+                  <p>To create a Side by Side master detail on a new page: </p>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                     <li class="stepexpand"><span>Select an application.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Page</span>.</span><div>
+                           
+                           <p><span class="uicontrol bold">Create a Page</span> appears and features three tabs:
+                            <span class="uicontrol bold">Component</span>, <span class="uicontrol bold">Feature</span>, and
+                            <span class="uicontrol bold">Legacy Pages</span>.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Under Component, select <span class="uicontrol bold">Master Detail</span>.</span></li>
+                     <li class="stepexpand"><span>Master Detail Style - Select <span class="uicontrol bold">Side by Side</span>.</span></li>
+                     <li class="stepexpand"><span>Page Definition:</span><ol type="a">
+                           <li><span>Starting Page Number - Enter an unused starting page number. The wizard
+                            will create multiple pages starting with the number specified.The
+                            default is the first available page number within this
+                            application.</span></li>
+                           <li><span>Master Detail Page Name - Enter the name of the master detail page
+                            which contains side by side master detail regions. The left side
+                            contains master list to navigate to different master record. The right
+                            side contains selected master record and associated detail report.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span id="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06__d4704e159">Navigation - If needed, expand the region. Enable or
+                    disable the following flags:</span><ol type="a" id="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06__d4704e161">
+                           <li id="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06__d4704e162"><span><span class="uicontrol bold">Use Breadcrumb</span> - Enable to create a breadcrumb
+                            entry for this page. By default, the page name is used as breadcrumb
+                            entry name.</span></li>
+                           <li id="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06__d4704e167"><span><span class="uicontrol bold">Use Navigation</span> - Enable to create a navigation
+                            menu entry for this page. By default, the page name is used as
+                            navigation menu name.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>If either flag is enabled, additional attributes appear. To
+                        learn more about an attribute, see field-level Help.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>Define the Master and Details tables:</span><ol type="a" id="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06__SUBSTEPS_PPB_DPQ_WSB">
+                           <li class="substepexpand"><span>Table /View Owner - Select the owner of the table on which you are
+                            building the page.</span></li>
+                           <li class="substepexpand"><span>Master Table - Select the master table or view. When entering manually,
+                            note that the table name is case sensitive.</span></li>
+                           <li class="substepexpand"><span>Primary Display Column - Select the column to display as primary column
+                            in the report to navigate to a different master record.</span></li>
+                           <li class="substepexpand"><span>Secondary Display Column - Select the column to display as secondary
+                            column in the report to navigate to a different master record
+                            (optional).</span></li>
+                           <li class="substepexpand"><span>Detail Table - Select the detail table or view.</span><div>Add additional detail tables as
+                            needed.</div>
+                           </li>
+                           <li class="substepexpand"><span>Detail Table - Select the detail table or view.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <div class="infobox-tip" id="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06__GUID-33A50765-A1F7-4AF1-860B-2E26DF9B0834">
+                              <p class="notep1">Tip:</p>
+                              
+                              <p>The previous steps assume the Data Source for this master
+                            detail is a Local Database. To create a master detail on an external
+                            database, such a REST Enabled SQL Service or REST Data Source, click
+                            Advanced and select the appropriate Data Source type. </p>
+                              
+                           </div>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Page</span>.</span></li>
+                     <li class="stepexpand"><span>To view the new master detail, click <span class="uicontrol bold">Save and Run
+                    Page</span>.</span><div>The rendered page appears.</div>
+                     </li>
+                  </ol>
+                  <div class="section">
+                     
+                     <div class="infobox-tip" id="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06__GUID-A83A9D00-AE67-4822-B1A5-263DC0F2255B">
+                        <p class="notep1">Tip:</p>To learn more about external data sources, see <a href="managing-rest-enabled-sql-references.html#GUID-94515117-40F3-42FC-BBB2-EE77315DF434" title="Execute SQL queries or PL/SQL defined at the component-level on a remote database using REST Enabled SQL references.">Managing REST Enabled SQL References</a> and <a href="managing-REST-data-sources.html#GUID-93D7A596-03A9-48AF-9FC9-6538BCC25DED" title="Oracle APEX REST Data Sources enable developers to access to REST services or generic JSON data feeds in applications.">Managing REST Data Sources</a>.
+                     </div>
+                     
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-6F872C34-391D-4383-AB19-10BD87BD0F06__GUID-7E328121-8D03-40D2-BCF7-7626D7A47E64">
+                     <p class="notep1">See Also:</p><a href="page-types-create-page-wizard.html#GUID-6FB67B73-02F2-4FA4-8557-D468278BAF67" title="Learn about available options when you run the Create Page Wizard.">Understanding Page Types in the Create Page Wizard</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-master-detail-forms.html#GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB" title="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">Creating Master Detail Forms</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB30062"></a><div class="props_rev_3"><a id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D" name="GUID-13B701BC-5F10-414E-898A-0399103CCB8D"></a><h3 id="HTMDB-GUID-13B701BC-5F10-414E-898A-0399103CCB8D" class="sect3"><span class="enumeration_section">9.5.5 </span>Creating a Drill Down Master Detail Using  the
+        Create Page Wizard
+               </h3>
+               <div>
+                  <p>Run the Create Page Wizard to add a new page with a Drill Down master
+        detail.</p>
+                  <div class="section">
+                     
+                     <p>A <strong class="term">Drill Down</strong> master detail contains two pages
+                based on two related tables or views. The first page contains an interactive report
+                for the master table. The second page features a standard form for the master and
+                interactive grids for the detail.
+                     </p>
+                     
+                  </div>
+                  <p>To create a two page Drill Down master detail on a new page: </p>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                     <li class="stepexpand"><span>Select an application.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Page</span>.</span><div>
+                           
+                           <p><span class="uicontrol bold">Create a Page</span> appears and features three tabs:
+                            <span class="uicontrol bold">Component</span>, <span class="uicontrol bold">Feature</span>, and
+                            <span class="uicontrol bold">Legacy Pages</span>.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Under Component, select <span class="uicontrol bold">Drill Down</span>.</span></li>
+                     <li class="stepexpand"><span>Master Page Definition:</span><ol type="a" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__SUBSTEPS_PKG_4TP_WSB">
+                           <li class="substepexpand"><span>Page Number - Enter an unused starting page number. The wizard will
+                            create multiple pages starting with the number specified. The default is
+                            the first available page number within this application.</span></li>
+                           <li class="substepexpand"><span>Name - Specify a text name for this page.</span><div>
+                                 
+                                 <div class="infobox-tip" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__GUID-F44E2F1C-6A6E-4905-A09D-C15BE9B1D888">
+                                    <p class="notep1">Tip:</p>
+                                    
+                                    <p>This text is also used for page
+                                        <span class="uicontrol bold">Title</span>. After page creation, you can
+                                    modify the <span class="uicontrol bold">Title</span> in Page Designer.
+                                    </p>
+                                    
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Master Data Source:</span><div>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__UL_BV2_N5P_WSB">
+                              <li>
+                                 
+                                 <p>Data Source - Select a Data Source for the page:</p>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__UL_CVP_HWP_WSB">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Local Database</span> - Data is sourced from a local
+        database.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">REST Enabled SQL</span> - Data is sourced
+        from a remote database, where the connection is defined using REST Enabled SQL. To create or
+        maintain REST Enabled SQL references, navigate to <span class="uicontrol bold">Shared Components</span>,
+          <span class="uicontrol bold">REST Enabled SQL Databases</span>.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">REST Source</span> - Data is sourced from a RESTful web
+        service defined using REST Data Sources. To create or maintain REST Data Sources, navigate
+        to <span class="uicontrol bold">Shared Components</span>, <span class="uicontrol bold">REST Data Sources</span>.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Duality View</span> - Data is sourced from a Duality
+        View Source defined using <span class="uicontrol bold">Duality Views</span> within Shared Components.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">JSON Source</span> - Data is sourced from a JSON Source
+        defined using <span class="uicontrol bold">JSON Sources</span> within Shared Components. JSON Sources
+        include tables with JSON columns or JSON Collection Tables.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Table /View Owner - Select the owner of the table on
+                                which you are building the page.</p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Table/View Name - Select the table or view on which the
+                                page will be based.</p>
+                                 
+                              </li>
+                           </ul>
+                           
+                           <p>The steps that follow differ depending upon the selected Data
+                        Source. This task assumes the Data Source is <span class="uicontrol bold">Local
+                            Database</span>.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__d4704e159">Navigation - If needed, expand the region. Enable or
+                    disable the following flags:</span><ol type="a" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__d4704e161">
+                           <li id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__d4704e162"><span><span class="uicontrol bold">Use Breadcrumb</span> - Enable to create a breadcrumb
+                            entry for this page. By default, the page name is used as breadcrumb
+                            entry name.</span></li>
+                           <li id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__d4704e167"><span><span class="uicontrol bold">Use Navigation</span> - Enable to create a navigation
+                            menu entry for this page. By default, the page name is used as
+                            navigation menu name.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>If either flag is enabled, additional attributes appear. To
+                        learn more about an attribute, see field-level Help.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>Primary Key:</span><ul id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__CHOICES_B3Y_QWP_WSB">
+                           <li>Primary Key Column 1 - Select a primary key
+                        column.</li>
+                           <li>Primary Key Column 2 - Select primary key column
+                        (optional).</li>
+                           <li>Form Navigation Order - Select the navigation order column used by the
+                        previous and next buttons on the Detail Page, which navigates to a different
+                        master record.</li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>Detail Page Definition:</span><ol type="a" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__SUBSTEPS_UPD_DXP_WSB">
+                           <li class="substepexpand"><span>Page Number - The page number is an integer value that identifies a
+                            page within an application. </span></li>
+                           <li class="substepexpand"><span>Name - Specify a text name for this page.</span><div>
+                                 
+                                 <div class="infobox-tip" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__GUID-60E694B2-72A1-445A-B609-B56FF0676728">
+                                    <p class="notep1">Tip:</p>
+                                    
+                                    <p>This text is also used for page
+                                        <span class="uicontrol bold">Title</span>. After page creation, you can
+                                    modify the <span class="uicontrol bold">Title</span> in Page Designer.
+                                    </p>
+                                    
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Detail Data Source:</span><div>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__UL_YBV_KXP_WSB">
+                              <li>
+                                 
+                                 <p>Data Source - Select a Data Source:</p>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__UL_AKB_LBQ_WSB">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Local Database</span> - Data is
+                                        sourced from the local database.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">REST Enabled SQL Service</span>
+                                        - Data is sourced from a remote database, where the
+                                        connection is defined using REST Enabled SQL. To create or
+                                        maintain REST Enabled SQL references, navigate to
+                                            <span class="uicontrol bold">Shared Components</span>,
+                                            <span class="uicontrol bold">REST Enabled SQL</span>.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">REST Data Source</span> - Data
+                                        is sourced from a RESTful web service defined using REST
+                                        Data Sources. To create or maintain REST Data Sources,
+                                        navigate to <span class="uicontrol bold">Shared Components</span>,
+                                            <span class="uicontrol bold">REST Data Sources</span>.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Show Only Related Tables - Specify whether to restrict the list of
+                                detail tables to only those tables related to the master table.</p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Table /View Owner - Select the owner of the table on
+                                which you are building the page.</p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Table/View Name - Select the table or view on which the
+                                page will be based.</p>
+                                 
+                              </li>
+                           </ul>
+                           
+                           <p>The steps that follow differ depending upon the selected Data
+                        Source. This task assumes the Data Source is <span class="uicontrol bold">Local
+                            Database</span>.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>Detail Primary Key:</span><ul id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__CHOICES_O3K_GCQ_WSB">
+                           <li>Primary Key Column 1 - Select a primary key column.</li>
+                           <li>Primary Key Column 2 - Select a primary key column (optional).</li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>Master Detail Foreign Key - Select the foreign key that relates between the
+                    master and detail tables.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Page</span>.</span></li>
+                     <li class="stepexpand"><span>To view the new master detail, click <span class="uicontrol bold">Save and Run
+                    Page</span>.</span><div>The rendered page appears.</div>
+                     </li>
+                  </ol>
+                  <div class="section">
+                     
+                     <div class="infobox-tip" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__GUID-960EA837-E57D-4785-847F-8EA68C9DDDEC">
+                        <p class="notep1">Tip:</p>To learn more about external data sources, see <a href="managing-rest-enabled-sql-references.html#GUID-94515117-40F3-42FC-BBB2-EE77315DF434" title="Execute SQL queries or PL/SQL defined at the component-level on a remote database using REST Enabled SQL references.">Managing REST Enabled SQL References</a> and <a href="managing-REST-data-sources.html#GUID-93D7A596-03A9-48AF-9FC9-6538BCC25DED" title="Oracle APEX REST Data Sources enable developers to access to REST services or generic JSON data feeds in applications.">Managing REST Data Sources</a>.
+                     </div>
+                     
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-13B701BC-5F10-414E-898A-0399103CCB8D__GUID-B794685C-84B6-408A-9829-9244C2C0EE29">
+                     <p class="notep1">See Also:</p><a href="page-types-create-page-wizard.html#GUID-6FB67B73-02F2-4FA4-8557-D468278BAF67" title="Learn about available options when you run the Create Page Wizard.">Understanding Page Types in the Create Page Wizard</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-master-detail-forms.html#GUID-6143A5AE-FCAB-4D7F-8B8C-7EFBE39359FB" title="Developers can create a master detail form with either the Create Application Wizard or the Create Page Wizard.">Creating Master Detail Forms</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

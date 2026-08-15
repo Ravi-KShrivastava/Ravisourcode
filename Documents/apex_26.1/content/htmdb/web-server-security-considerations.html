@@ -1,0 +1,151 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Web Server Security Considerations">
+      <meta name="abstract" content="Review Oracle REST Data Services security considerations.">
+      <meta name="description" content="Review Oracle REST Data Services security considerations.">
+      <meta name="DC.Relation" scheme="URI" content="understanding-administrator-security-best-practices.html#GUID-F7EF538E-D12A-4623-A68C-6F8E6523B6B8">
+      <meta name="DC.Relation" scheme="URI" content="web-server-security-considerations.html#GUID-5899599D-960E-488A-8BFC-6BC6377F7E11">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-ADC526DE-7AC5-4100-9095-948D8FD712B1">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Review Oracle REST Data Services security considerations.">
+      <meta name="description" content="Review Oracle REST Data Services security considerations.">
+      <title>Web Server Security Considerations</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Review Oracle REST Data Services security considerations.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="administrator-roles.html" title="Previous" type="text/html">
+      <link rel="next" href="manging-instance-security.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web Server Security Considerations","description":"Review Oracle REST Data Services security considerations.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="administrator-roles.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="manging-instance-security.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-ADC526DE-7AC5-4100-9095-948D8FD712B1" name="GUID-ADC526DE-7AC5-4100-9095-948D8FD712B1"></a>
+         
+         <h2 id="HTMDB-GUID-ADC526DE-7AC5-4100-9095-948D8FD712B1" class="sect2"><span class="enumeration_section">21.1.2 </span>Web Server Security Considerations
+         </h2>
+         <div class="ind">
+            <p>Review Oracle REST Data Services security considerations.</p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="web-server-security-considerations.html#GUID-5899599D-960E-488A-8BFC-6BC6377F7E11">About Configuring Oracle REST Data Services with Oracle APEX</a><br><span>Oracle APEX</span> requires access to the web server, Oracle REST Data Services
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="understanding-administrator-security-best-practices.html#GUID-F7EF538E-D12A-4623-A68C-6F8E6523B6B8" title="Learn about security best practices for Oracle APEX administrators.">Understanding Administrator Security Best Practices</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB30033"></a><div class="props_rev_3"><a id="GUID-5899599D-960E-488A-8BFC-6BC6377F7E11" name="GUID-5899599D-960E-488A-8BFC-6BC6377F7E11"></a><h3 id="HTMDB-GUID-5899599D-960E-488A-8BFC-6BC6377F7E11" class="sect3"><span class="enumeration_section">21.1.2.1 </span>About Configuring Oracle REST Data Services with <span>Oracle APEX</span></h3>
+               <div>
+                  <p><span>Oracle APEX</span> requires access to the web server, Oracle REST Data Services
+                  </p>
+                  <p>Oracle REST Data Services (formerly known as <span>Oracle APEX</span> Listener) is a J2EE application which communicates with the <span>Oracle Database</span> by mapping browser requests to the <span>APEX</span> engine over a SQL*Net connection. In a production environment, you deploy Oracle REST
+            Data Services web archive files to a supported Java EE application server, like Oracle
+            Web Logic Server. Each deployment can be configured individually and serves the same
+            purpose as a <code class="codeph">mod_plsql</code> Database Access Descriptor, which is to
+            communicate with an <span>Oracle Database</span>. 
+                  </p>
+                  <p>An Oracle REST Data Services deployment configuration contains several security
+                                    related parameters. In a configuration for <span>APEX</span>, Oracle recommends to set the parameter
+                                                <code class="codeph">security.requestValidationFunction</code>
+                                    to <code class="codeph">ords_util.authorize_plsql_gateway</code>. This
+                                    activates the allowed list of callable procedures which ships
+                                    with <span>APEX</span> and prohibits calls to other procedures. This can be extended
+                                    using the validation functions shipped with <span>APEX</span>. 
+                  </p>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-5899599D-960E-488A-8BFC-6BC6377F7E11__GUID-0984CE4A-DF57-4FA4-8773-33D3ABD20290">
+                     <p class="notep1">See Also:</p><a href="../htmig/configuring-ords.html#HTMIG-GUID-50DF0885-0A61-4516-BEC5-01DF5A1E6C0E" target="_blank">Securing Oracle REST
+                                                Data Service</a> in <span><cite>Oracle APEX Installation
+                                        Guide</cite></span></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="web-server-security-considerations.html#GUID-ADC526DE-7AC5-4100-9095-948D8FD712B1" title="Review Oracle REST Data Services security considerations.">Web Server Security Considerations</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

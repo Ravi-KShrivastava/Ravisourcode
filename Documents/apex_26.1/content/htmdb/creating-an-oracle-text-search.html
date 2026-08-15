@@ -1,0 +1,460 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Creating an Oracle Text Search">
+      <meta name="abstract" content="Create an Oracle TEXT search on table that has an Oracle TEXT index.">
+      <meta name="description" content="Create an Oracle TEXT search on table that has an Oracle TEXT index.">
+      <meta name="DC.subject" content="Oracle TEXT search, creating, search type, Oracle TEXT, application search, creating Oracle TEXT index, Oracle TEXT, Oracle TEXT index, search configuration, Oracle Text, Oracle Text, search configuration, Oracle TEXT, creating search page, search page, creating, search, creating Oracle TEXT search page">
+      <meta name="keywords" content="Oracle TEXT search, creating, search type, Oracle TEXT, application search, creating Oracle TEXT index, Oracle TEXT, Oracle TEXT index, search configuration, Oracle Text, Oracle Text, search configuration, Oracle TEXT, creating search page, search page, creating, search, creating Oracle TEXT search page">
+      <meta name="DC.Relation" scheme="URI" content="adding-search-to-an-application.html#GUID-505C95D2-4F04-48FA-8BBD-95D87AAD51EF">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-oracle-text-search.html#GUID-B995F51E-6310-4DD1-B1FA-1208C05D5DC3">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-oracle-text-search.html#GUID-B5285753-0278-4BEE-B31A-005A07598F73">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-oracle-text-search.html#GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Topic">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-2688ECDF-3758-4558-B3BE-31947B408C36">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Create an Oracle TEXT search on table that has an Oracle TEXT index.">
+      <meta name="description" content="Create an Oracle TEXT search on table that has an Oracle TEXT index.">
+      <title>Creating an Oracle Text Search</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Create an Oracle TEXT search on table that has an Oracle TEXT index.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="creating-a-standard-search.html" title="Previous" type="text/html">
+      <link rel="next" href="creating-a-list-search.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Creating an Oracle Text Search","description":"Create an Oracle TEXT search on table that has an Oracle TEXT index.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="creating-a-standard-search.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="creating-a-list-search.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-2688ECDF-3758-4558-B3BE-31947B408C36" name="GUID-2688ECDF-3758-4558-B3BE-31947B408C36"></a>
+         
+         <h2 id="HTMDB-GUID-2688ECDF-3758-4558-B3BE-31947B408C36" class="sect2"><span class="enumeration_section">16.9.4 </span>Creating an Oracle Text Search
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Create an Oracle TEXT search on table that has an Oracle TEXT
+        index.</p>
+               <p>This topic demonstrates how create a search page on a table that has an
+            Oracle TEXT index. In this task, you create a simple  Oracle TEXT index, then a search
+            configuration using that Oracle TEXT index, and then a search page using the Create Page
+            Wizard. </p>
+               <div class="infoboxnote" id="GUID-2688ECDF-3758-4558-B3BE-31947B408C36__GUID-0014084C-3955-40A7-92DF-5ABBF52E49B2">
+                  <p class="notep1">Note:</p>This topic assumes you have already
+            created an application and two interactive reports built on
+                <code class="codeph">EBA_PROJECTS</code> and <code class="codeph">EBA_PROJECT_TASKS</code> tables
+            available in the sample dataset, Project Data.
+               </div>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="creating-an-oracle-text-search.html#GUID-B995F51E-6310-4DD1-B1FA-1208C05D5DC3">Creating an Oracle Text Index</a><br>Learn how to create a simple Oracle Text index on a table.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-an-oracle-text-search.html#GUID-B5285753-0278-4BEE-B31A-005A07598F73">Creating an Oracle TEXT Search Configuration</a><br>Create a search configuration on an existing Oracle TEXT index,
+                  </li>
+                  <li class="ulchildlink"><a href="creating-an-oracle-text-search.html#GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8">Creating an Oracle TEXT Search Page</a><br>Create a Search page by running the Create Page Wizard.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="adding-search-to-an-application.html#GUID-505C95D2-4F04-48FA-8BBD-95D87AAD51EF" title="Add declarative searches to an application by creating a search configuration and then a search page that displays the search results.">Adding Search to an Application</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="sect2"><a id="GUID-B995F51E-6310-4DD1-B1FA-1208C05D5DC3" name="GUID-B995F51E-6310-4DD1-B1FA-1208C05D5DC3"></a><h3 id="HTMDB-GUID-B995F51E-6310-4DD1-B1FA-1208C05D5DC3" class="sect3"><span class="enumeration_section">16.9.4.1 </span>Creating an Oracle Text Index
+               </h3>
+               <div>
+                  <p>Learn how to create a simple Oracle Text index on a table.</p>
+                  <div class="section">This topic describes how to create a very simple Oracle Text index on the
+                <code class="codeph">EBA_PROJECT_TASKS</code> table available in the sample dataset, Project
+            Data.
+                  </div>
+                  <div class="p">
+                     
+                     <div class="infobox-tip" id="GUID-B995F51E-6310-4DD1-B1FA-1208C05D5DC3__GUID-00FE7C5F-E885-4CFB-9CF7-15D8E6AE18EB">
+                        <p class="notep1">Tip:</p>Oracle Text provides
+                indexing, word and theme searching, and viewing capabilities for text in query
+                applications and document classification applications. To learn more, see <span><cite>Oracle Text Application
+                                        Developer's Guide</cite></span></div>
+                     
+                  </div>
+                  <p>To create a simple Oracle Text index on a table:</p>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click <span class="uicontrol bold">SQL Workshop</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">SQL Commands</span>.</span><div>
+                           
+                           <p>The SQL Commands home page appears.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Enter the following SQL command  in the command editor:</span><div>
+                           <pre class="pre codeblock"><code>CREATE INDEX eba_project_tasks_ctx ON eba_project_tasks(DESCRIPTION) INDEXTYPE IS CTXSYS.CONTEXT;</code></pre>
+                           </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Run</span> (<span class="uicontrol bold">Ctrl+Enter</span>) to execute
+                    the command.</span><div>
+                           
+                           <p>The results appear in the Results pane.</p>
+                           
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-an-oracle-text-search.html#GUID-2688ECDF-3758-4558-B3BE-31947B408C36" title="Create an Oracle TEXT search on table that has an Oracle TEXT index.">Creating an Oracle Text Search</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-B5285753-0278-4BEE-B31A-005A07598F73" name="GUID-B5285753-0278-4BEE-B31A-005A07598F73"></a><h3 id="HTMDB-GUID-B5285753-0278-4BEE-B31A-005A07598F73" class="sect3"><span class="enumeration_section">16.9.4.2 </span>Creating an Oracle TEXT Search
+        Configuration
+               </h3>
+               <div>
+                  <p>Create a search configuration on an existing Oracle TEXT index,</p>
+                  <div class="section">
+                     
+                     <p>A <strong class="term">search configuration</strong> contains information
+                about searchable data source. This task creates a search configuration using an
+                existing Oracle TEXT index created on the <code class="codeph">EBA_PROJECT_TASKS</code>
+                table.
+                     </p>
+                     
+                  </div>
+                  <p>To create an Oracle TEXT search configuration:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Access the Search Configurations page:</span><ol type="a" id="GUID-B5285753-0278-4BEE-B31A-005A07598F73__SUBSTEPS_LFC_DJZ_N5B">
+                           <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li class="substepexpand"><span>Select an application.</span></li>
+                           <li class="substepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared
+                                Components</span>.</span></li>
+                           <li class="substepexpand"><span>Under Navigation and Search, click <span class="uicontrol bold">Search
+                                Configurations</span>.</span><div>The Search Configurations page appears.</div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>On the Search Configurations page, click <span class="uicontrol bold">Create</span>.</span><div>The Create Search Configuration Wizard appears.</div>
+                     </li>
+                     <li class="stepexpand"><span>Detail:</span><ol type="a" id="GUID-B5285753-0278-4BEE-B31A-005A07598F73__SUBSTEPS_TNJ_YQP_45B">
+                           <li class="substepexpand"><span>Name - Enter a name for the search configuration (for example,
+                                <code class="codeph">Projects Tasks - TEXT</code>).</span></li>
+                           <li class="substepexpand"><span>Search Type - Select a type of search. Options include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-B5285753-0278-4BEE-B31A-005A07598F73__UL_ADN_PGR_P5B">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Standard</span> - Defines a searchable data
+                                        source such as a table, SQL Query, or REST Data Source.
+                                        Searches is executed by a SQL Query using
+                                            <code class="codeph">LIKE</code> expressions.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Oracle TEXT</span> - Define a searchable
+                                        table or SQL Query which already has an Oracle TEXT index
+                                        created. Search is executed by using Oracle TEXT
+                                        functionality, which provides linguistic and fuzzy search
+                                        capabilities.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Oracle Ubiquitous Search</span>
+                                        - Search using an Oracle ubiquitous search index (requires
+                                            <span>Oracle AI Database</span>
+                                          <span>26ai</span> or later). The index must be located in the parsing
+                                        schema of the application.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">List</span> - Search within a selected List
+                                        from Shared Components.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                                 <p>For this example, select <span class="uicontrol bold">Oracle
+                                    TEXT</span>. 
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Source:</span><ol type="a" id="GUID-B5285753-0278-4BEE-B31A-005A07598F73__SUBSTEPS_M2V_B4D_P5B">
+                           <li class="substepexpand"><span>Source Type - Specify the source of the search configuration. The
+                            Oracle Text search data source can be based on a Table or SQL
+                            Query.</span><div>
+                                 
+                                 <p>For this example, select
+                                <span class="uicontrol bold">Table</span>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Table / View Owner - Select the owner of the table on which you are
+                            building a search configuration.</span></li>
+                           <li class="substepexpand"><span>Table / View Name - Select the table or view on which the search
+                            configuration is based. For this example, select
+                                <code class="codeph">EBA_PROJECT_TASKS</code>.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Column Mapping:</span><ol type="a" id="GUID-B5285753-0278-4BEE-B31A-005A07598F73__SUBSTEPS_AMX_F4D_P5B">
+                           <li class="substepexpand"><span>Primary Key Column - Select the primary key column for the search
+                            configuration Data Source (for example,
+                            <span class="uicontrol bold">ID</span>).</span></li>
+                           <li class="substepexpand"><span>Oracle Text Index Column - Select the Oracle Index enabled column  (for
+                            example, <span class="uicontrol bold">DESCRIPTION</span>).</span></li>
+                           <li class="substepexpand"><span>Title Column - Select the column to be used as title (for example,
+                                <span class="uicontrol bold">NAME</span>).</span></li>
+                           <li class="substepexpand"><span>Description Column - Select the column to be used as the description
+                            (for example, <span class="uicontrol bold">DESCRIPTION</span>).</span></li>
+                           <li class="substepexpand"><span>Icon Source - Configure the icon that displays in the header of the
+                            search result. Options include: </span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-B5285753-0278-4BEE-B31A-005A07598F73__UL_G15_G4D_P5B">
+                                    <li><span class="uicontrol bold">Initials</span> - Use the Title
+                                    column to display the icon as initials.
+                                    </li>
+                                    <li><span class="uicontrol bold">CSS Classes</span> - Use the entered
+                                    CSS classes to display the icon.
+                                    </li>
+                                    <li><span class="uicontrol bold">Class Column</span> - Use the
+                                    selected column containing the icon CSS class to display the
+                                    icon.
+                                    </li>
+                                 </ul>
+                                 
+                                 <p>For this example, accept the default,
+                                    <span class="uicontrol bold">Initials</span>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Search Configuration</span>.</span><div>
+                           
+                           <p>The search configuration is created. The Search Configuration,
+                        Edit page appears and displays the message <code class="codeph">Search configuration
+                            created</code>.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Edit the search configuration to link to a report:</span><ol type="a" id="GUID-B5285753-0278-4BEE-B31A-005A07598F73__SUBSTEPS_H5J_422_P5B">
+                           <li class="substepexpand"><span>Link, Link Type - Select the type of link (for example,
+                                <span class="uicontrol bold">Redirect to Page in this Application</span>).</span></li>
+                           <li class="substepexpand"><span>Page - Select or enter the page to redirect to (for example,
+                                <span class="uicontrol bold">4</span>).</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Apply Changes</span>.</span><div>The Search Configurations page appears with the
+                            message <code class="codeph">Search Configuration updated</code>.
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click the <span class="uicontrol bold">Application ID</span> breadcrumb to return to the
+                    Application home page.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-an-oracle-text-search.html#GUID-2688ECDF-3758-4558-B3BE-31947B408C36" title="Create an Oracle TEXT search on table that has an Oracle TEXT index.">Creating an Oracle Text Search</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8" name="GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8"></a><h3 id="HTMDB-GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8" class="sect3"><span class="enumeration_section">16.9.4.3 </span>Creating an Oracle TEXT Search
+        Page
+               </h3>
+               <div>
+                  <p>Create a Search page by running the Create Page Wizard.</p>
+                  <div class="section">
+                     
+                     <p>Whether you are creating a Standard search or Oracle TEXT search, creating a search
+                page by running the Create Page Wizard involves the same steps. The Create Page
+                Wizard creates a Search field for you and prompts you to select search
+                configurations. Note that you can also add additional search configurations later in
+                Page Designer.</p>
+                     
+                     <p>A Search page features a Search field and a Search Results region. In
+                Page Designer, the Search Results region contains <strong class="term">Search
+                    Sources</strong> which map to the search configurations defined in Shared
+                Components.
+                     </p>
+                     
+                  </div>
+                  <p>To create a search page by running the Create Page Wizard: </p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Application home page:</span><ol type="a" id="GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8__SUBSTEPS_OFZ_D2X_45B">
+                           <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li><span>Select the application. </span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Page</span>.</span><div>
+                           
+                           <p><span class="uicontrol bold">Create a Page</span> appears.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Component</span> and select <span class="uicontrol bold">Search
+                        Page</span>.</span></li>
+                     <li class="stepexpand"><span>Page Definition:</span><ol type="a" id="GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8__SUBSTEPS_FGJ_DD2_P5B">
+                           <li class="substepexpand"><span>Page Number - The page number is an integer value that identifies a
+                            page within an application. </span></li>
+                           <li class="substepexpand"><span>Name - Specify a text name for this page (for example, <code class="codeph">Search
+                                Projects - TEXT</code>).</span><div>
+                                 
+                                 <p>This text is also used for page
+                                    <span class="uicontrol bold">Title</span>. After page creation, you can
+                                modify the <span class="uicontrol bold">Title</span> in Page Designer.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Page Mode - Identify the page mode. Accept the default,
+                                <span class="uicontrol bold">Normal</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Search Configurations - Select the search configuration to be used by this page
+                    (for example, select <span class="uicontrol bold">Projects Tasks - TEXT</span>). </span><div>
+                           
+                           <div class="figure" id="GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8__FIG_Y1N_GBL_W5B"><img id="GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8__IMAGE_Z1N_GBL_W5B" height="616" width="856" src="img/text_create_search_page.png" alt="Description of text_create_search_page.png follows" title="Description of text_create_search_page.png follows" longdesc="img_text/text_create_search_page.html"><br><a href="img_text/text_create_search_page.html">Description of the illustration text_create_search_page.png</a></div>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Navigation - Accept the default and enable <span class="uicontrol bold">Use
+                        Breadcrumb</span> and <span class="uicontrol bold">Use Navigation</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Page</span>.</span><div>
+                           
+                           <p>Page Designer appears.</p>
+                           
+                           <p>In the Rendering tab, notice the page item,
+                            <code class="codeph">P<span class="codeinlineitalic">X</span>_SEARCH</code> (where <span class="italic">X</span> is the page number)
+                        and the Search Results region. <code class="codeph">P<span class="codeinlineitalic">X</span>_SEARCH</code> is the
+                        search field which enables users to submit search terms. The Search Results
+                        region contains both the search results and the Search Source which maps to
+                        search configurations maintained in Shared Components. You can further
+                        refine and control the search display and behavior by editing attributes in
+                        the Property Editor.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Run and test the page:</span><ol type="a" id="GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8__SUBSTEPS_TRL_YLW_45B">
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Save and Run Page</span>.</span><div>The search page appears.</div>
+                           </li>
+                           <li class="substepexpand"><span>In the search field, enter a search (for example, <code class="codeph">bug</code>)
+                            and press <span class="uicontrol bold">Enter</span>.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>The search results appear.</p>
+                           
+                           <div class="figure" id="GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8__FIG_TJR_GGL_W5B"><img id="GUID-7F95EFB5-56CA-4850-A6B6-732F7197E7B8__IMAGE_UJR_GGL_W5B" height="628" width="1019" src="img/text_search_runtime.png" alt="Description of text_search_runtime.png follows" title="Description of text_search_runtime.png follows" longdesc="img_text/text_search_runtime.html"><br><a href="img_text/text_search_runtime.html">Description of the illustration text_search_runtime.png</a></div>
+                           
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-an-oracle-text-search.html#GUID-2688ECDF-3758-4558-B3BE-31947B408C36" title="Create an Oracle TEXT search on table that has an Oracle TEXT index.">Creating an Oracle Text Search</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

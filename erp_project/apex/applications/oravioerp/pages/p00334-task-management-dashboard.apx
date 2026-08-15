@@ -1,0 +1,977 @@
+page 334 (
+    name: Task Management Dashboard
+    alias: TASK-MANAGEMENT-DASHBOARD
+    title: Task Management Dashboard
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    css {
+        inline:
+            ```css
+            .red {
+                color: red !important;
+                border: 1px solid red;
+                border-radius: 12px;
+            }
+            .amber {
+                color: #b06a00 !important;
+                border: 1px solid #b06a00;
+                border-radius: 12px;
+            }
+            .green {
+                color: green !important;
+                border: 1px solid green;
+                border-radius: 12px;
+            }
+            .blue {
+                color: #1a5fb4 !important;
+                border: 1px solid #1a5fb4;
+                border-radius: 12px;
+            }
+            ```
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region kpi-cards (
+        name: Task Metrics
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT 1 SEQ, 'Total Tasks' KPI_LABEL, COUNT(*) KPI_VALUE, 'blue' COLOR_CLASS, 'fa-tasks' KPI_ICON,
+                       APEX_PAGE.GET_URL(p_page => 722) AS TARGET
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  (:P334_VIEW_MODE = 'MY_TEAM'
+                        AND ASSIGNED_TO IN (SELECT USER_ID FROM RIM_USER_HIERARCHY
+                                            WHERE MANAGER_USER_ID = :SESSION_USER_CODE
+                                              AND CLIENT_ID = :SESSION_COMPANY_CODE AND IS_ACTIVE = 'Y')
+                        OR :P334_VIEW_MODE = 'MY_TASKS' AND ASSIGNED_TO = :SESSION_USER_CODE
+                        OR :P334_VIEW_MODE IS NULL AND (ASSIGNED_TO = :SESSION_USER_CODE OR ASSIGNED_BY = :SESSION_USER_CODE)
+                       )
+                union all
+                SELECT 2 SEQ, 'Open Tasks' KPI_LABEL,
+                       COUNT(CASE WHEN STATUS IN ('Assigned','Accepted','In Progress','Waiting Review') THEN 1 END) KPI_VALUE,
+                       'amber' COLOR_CLASS, 'fa-folder-open' KPI_ICON,
+                       APEX_PAGE.GET_URL(p_page => 722, p_items => 'P722_FILTER_GROUP', p_values => 'OPEN') AS TARGET
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  (:P334_VIEW_MODE = 'MY_TEAM'
+                        AND ASSIGNED_TO IN (SELECT USER_ID FROM RIM_USER_HIERARCHY
+                                            WHERE MANAGER_USER_ID = :SESSION_USER_CODE
+                                              AND CLIENT_ID = :SESSION_COMPANY_CODE AND IS_ACTIVE = 'Y')
+                        OR :P334_VIEW_MODE = 'MY_TASKS' AND ASSIGNED_TO = :SESSION_USER_CODE
+                        OR :P334_VIEW_MODE IS NULL AND (ASSIGNED_TO = :SESSION_USER_CODE OR ASSIGNED_BY = :SESSION_USER_CODE)
+                       )
+                union all
+                SELECT 3 SEQ, 'Completed' KPI_LABEL,
+                       COUNT(CASE WHEN STATUS IN ('Completed','Closed') THEN 1 END) KPI_VALUE,
+                       'green' COLOR_CLASS, 'fa-check-circle' KPI_ICON,
+                       APEX_PAGE.GET_URL(p_page => 722, p_items => 'P722_FILTER_GROUP', p_values => 'COMPLETED') AS TARGET
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  (:P334_VIEW_MODE = 'MY_TEAM'
+                        AND ASSIGNED_TO IN (SELECT USER_ID FROM RIM_USER_HIERARCHY
+                                            WHERE MANAGER_USER_ID = :SESSION_USER_CODE
+                                              AND CLIENT_ID = :SESSION_COMPANY_CODE AND IS_ACTIVE = 'Y')
+                        OR :P334_VIEW_MODE = 'MY_TASKS' AND ASSIGNED_TO = :SESSION_USER_CODE
+                        OR :P334_VIEW_MODE IS NULL AND (ASSIGNED_TO = :SESSION_USER_CODE OR ASSIGNED_BY = :SESSION_USER_CODE)
+                       )
+                union all
+                SELECT 4 SEQ, 'Overdue' KPI_LABEL,
+                       COUNT(CASE WHEN STATUS NOT IN ('Completed','Closed') AND DEADLINE < TRUNC(SYSDATE) THEN 1 END) KPI_VALUE,
+                       'red' COLOR_CLASS, 'fa-exclamation-triangle' KPI_ICON,
+                       APEX_PAGE.GET_URL(p_page => 722, p_items => 'P722_FILTER_GROUP', p_values => 'OVERDUE') AS TARGET
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  (:P334_VIEW_MODE = 'MY_TEAM'
+                        AND ASSIGNED_TO IN (SELECT USER_ID FROM RIM_USER_HIERARCHY
+                                            WHERE MANAGER_USER_ID = :SESSION_USER_CODE
+                                              AND CLIENT_ID = :SESSION_COMPANY_CODE AND IS_ACTIVE = 'Y')
+                        OR :P334_VIEW_MODE = 'MY_TASKS' AND ASSIGNED_TO = :SESSION_USER_CODE
+                        OR :P334_VIEW_MODE IS NULL AND (ASSIGNED_TO = :SESSION_USER_CODE OR ASSIGNED_BY = :SESSION_USER_CODE)
+                       )
+                union all
+                SELECT 5 SEQ, 'Due Today' KPI_LABEL,
+                       COUNT(CASE WHEN STATUS NOT IN ('Completed','Closed') AND TRUNC(DEADLINE) = TRUNC(SYSDATE) THEN 1 END) KPI_VALUE,
+                       'amber' COLOR_CLASS, 'fa-calendar' KPI_ICON,
+                       APEX_PAGE.GET_URL(p_page => 722, p_items => 'P722_FILTER_GROUP', p_values => 'DUE_TODAY') AS TARGET
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  (:P334_VIEW_MODE = 'MY_TEAM'
+                        AND ASSIGNED_TO IN (SELECT USER_ID FROM RIM_USER_HIERARCHY
+                                            WHERE MANAGER_USER_ID = :SESSION_USER_CODE
+                                              AND CLIENT_ID = :SESSION_COMPANY_CODE AND IS_ACTIVE = 'Y')
+                        OR :P334_VIEW_MODE = 'MY_TASKS' AND ASSIGNED_TO = :SESSION_USER_CODE
+                        OR :P334_VIEW_MODE IS NULL AND (ASSIGNED_TO = :SESSION_USER_CODE OR ASSIGNED_BY = :SESSION_USER_CODE)
+                       )
+                union all
+                SELECT 6 SEQ, 'Critical' KPI_LABEL,
+                       COUNT(CASE WHEN STATUS NOT IN ('Completed','Closed') AND PRIORITY = 'Critical' THEN 1 END) KPI_VALUE,
+                       'red' COLOR_CLASS, 'fa-fire' KPI_ICON,
+                       APEX_PAGE.GET_URL(p_page => 722, p_items => 'P722_FILTER_GROUP', p_values => 'CRITICAL') AS TARGET
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  (:P334_VIEW_MODE = 'MY_TEAM'
+                        AND ASSIGNED_TO IN (SELECT USER_ID FROM RIM_USER_HIERARCHY
+                                            WHERE MANAGER_USER_ID = :SESSION_USER_CODE
+                                              AND CLIENT_ID = :SESSION_COMPANY_CODE AND IS_ACTIVE = 'Y')
+                        OR :P334_VIEW_MODE = 'MY_TASKS' AND ASSIGNED_TO = :SESSION_USER_CODE
+                        OR :P334_VIEW_MODE IS NULL AND (ASSIGNED_TO = :SESSION_USER_CODE OR ASSIGNED_BY = :SESSION_USER_CODE)
+                       )
+                union all
+                SELECT 7 SEQ, 'Escalated' KPI_LABEL,
+                       COUNT(CASE WHEN ESCALATION_FLAG = 'Y' AND STATUS NOT IN ('Completed','Closed') THEN 1 END) KPI_VALUE,
+                       'red' COLOR_CLASS, 'fa-bolt' KPI_ICON,
+                       APEX_PAGE.GET_URL(p_page => 722, p_items => 'P722_FILTER_GROUP', p_values => 'ESCALATED') AS TARGET
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  (:P334_VIEW_MODE = 'MY_TEAM'
+                        AND ASSIGNED_TO IN (SELECT USER_ID FROM RIM_USER_HIERARCHY
+                                            WHERE MANAGER_USER_ID = :SESSION_USER_CODE
+                                              AND CLIENT_ID = :SESSION_COMPANY_CODE AND IS_ACTIVE = 'Y')
+                        OR :P334_VIEW_MODE = 'MY_TASKS' AND ASSIGNED_TO = :SESSION_USER_CODE
+                        OR :P334_VIEW_MODE IS NULL AND (ASSIGNED_TO = :SESSION_USER_CODE OR ASSIGNED_BY = :SESSION_USER_CODE)
+                       )
+                union all
+                SELECT 8 SEQ, 'Completion %' KPI_LABEL,
+                       ROUND(NVL(COUNT(CASE WHEN STATUS IN ('Completed','Closed') THEN 1 END) * 100.0 / NULLIF(COUNT(*), 0), 0)) KPI_VALUE,
+                       'green' COLOR_CLASS, 'fa-percent' KPI_ICON,
+                       APEX_PAGE.GET_URL(p_page => 722) AS TARGET
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  (:P334_VIEW_MODE = 'MY_TEAM'
+                        AND ASSIGNED_TO IN (SELECT USER_ID FROM RIM_USER_HIERARCHY
+                                            WHERE MANAGER_USER_ID = :SESSION_USER_CODE
+                                              AND CLIENT_ID = :SESSION_COMPANY_CODE AND IS_ACTIVE = 'Y')
+                        OR :P334_VIEW_MODE = 'MY_TASKS' AND ASSIGNED_TO = :SESSION_USER_CODE
+                        OR :P334_VIEW_MODE IS NULL AND (ASSIGNED_TO = :SESSION_USER_CODE OR ASSIGNED_BY = :SESSION_USER_CODE)
+                       )
+                ORDER BY 1
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/cards-container
+            templateOptions: [
+                #DEFAULT#
+                t-CardsRegion--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        componentAppearance {
+            layout: float
+        }
+        card {
+            cssClasses: &COLOR_CLASS.
+        }
+        title {
+            column: KPI_LABEL
+        }
+        subtitle {
+            advancedFormatting: true
+            htmlExpression: <h3 style="text-align:center;">&KPI_VALUE.</h3>
+        }
+        iconAndBadge {
+            iconSource: iconClass
+            iconCssClasses: fa &KPI_ICON.
+        }
+
+        action action (
+            type: fullCard
+            layout {
+                sequence: 10
+            }
+            behavior {
+                type: redirectUrl
+                targetUrl: &TARGET.
+            }
+        )
+
+    )
+
+    region overdue-chart (
+        name: Top Overdue Tasks
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT TASK_CODE,
+                       TASK_TITLE,
+                       ASSIGNED_TO_NAME,
+                       TRUNC(SYSDATE) - TRUNC(DEADLINE) AS DAYS_OVERDUE
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  IS_OVERDUE = 'Y'
+                ORDER BY DEADLINE ASC
+                FETCH FIRST 5 ROWS ONLY
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: body
+            startNewRow: false
+            column: 9
+            columnSpan: 4
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+        }
+
+        column ASSIGNED_TO_NAME (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Assigned To
+            }
+            layout {
+                sequence: 30
+            }
+        )
+
+        column DAYS_OVERDUE (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Days Overdue
+                alignment: end
+            }
+            layout {
+                sequence: 40
+                columnAlignment: end
+            }
+            columnFormatting {
+                htmlExpression: <span style="background-color:#CASE WHEN DAYS_OVERDUE >= 5 THEN '#e53935' WHEN DAYS_OVERDUE >= 2 THEN '#fb8c00' ELSE '#fdd835' END#; color:white; padding:2px 8px; border-radius:4px; font-size:11px;">#DAYS_OVERDUE#</span>
+            }
+        )
+
+        column TASK_CODE (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Task #
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column TASK_TITLE (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 20
+            }
+        )
+
+    )
+
+    region priority-chart (
+        name: Tasks by Priority
+        type: chart
+        layout {
+            sequence: 40
+            slot: body
+            column: 1
+            columnSpan: 4
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        chart {
+            type: donut
+        }
+        title {
+            title: Tasks by Priority
+        }
+        legend {
+            position: top
+        }
+
+        series priority-chart (
+            name: Tasks by Priority
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT PRIORITY AS LABEL,
+                           COUNT(*) AS VALUE,
+                           CASE PRIORITY
+                               WHEN 'Critical' THEN '#e53935'
+                               WHEN 'High'     THEN '#fb8c00'
+                               WHEN 'Medium'   THEN '#fdd835'
+                               WHEN 'Low'      THEN '#43a047'
+                           END AS SERIES_COLOR
+                    FROM   VW_TASK_DASHBOARD
+                    WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                      AND  STATUS NOT IN ('Completed','Closed')
+                    GROUP BY PRIORITY
+                    ORDER BY DECODE(PRIORITY, 'Critical', 1, 'High', 2, 'Medium', 3, 'Low', 4, 5)
+                    ```
+            }
+            columnMapping {
+                label: LABEL
+                value: VALUE
+            }
+            appearance {
+                color: &SERIES_COLOR.
+            }
+            label {
+                show: true
+                position: outsideSlice
+            }
+        )
+
+    )
+
+    region status-chart (
+        name: Tasks by Status
+        type: chart
+        layout {
+            sequence: 40
+            slot: body
+            startNewRow: false
+            column: 5
+            columnSpan: 4
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        chart {
+            type: donut
+        }
+        title {
+            title: Tasks by Status
+        }
+        legend {
+            position: top
+        }
+
+        series status-chart (
+            name: Tasks by Status
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT STATUS AS LABEL,
+                           COUNT(*) AS VALUE,
+                           CASE
+                               WHEN STATUS IN ('Completed','Closed')        THEN '#43a047'
+                               WHEN STATUS = 'In Progress'                  THEN '#1e88e5'
+                               WHEN STATUS = 'Waiting Review'               THEN '#8e24aa'
+                               WHEN STATUS IN ('Rejected','Escalated')      THEN '#e53935'
+                               ELSE '#fb8c00'
+                           END AS SERIES_COLOR
+                    FROM   VW_TASK_DASHBOARD
+                    WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                    GROUP BY STATUS
+                    ```
+            }
+            columnMapping {
+                label: LABEL
+                value: VALUE
+            }
+            appearance {
+                color: &SERIES_COLOR.
+            }
+            label {
+                show: true
+                position: outsideSlice
+            }
+        )
+
+    )
+
+    region tasks-grid (
+        name: Task Worklist
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT t.TASK_ID,
+                       t.TASK_CODE,
+                       t.TASK_TITLE,
+                       t.ASSIGNED_TO_NAME,
+                       t.ASSIGNED_BY_NAME,
+                       t.DEPT_NAME,
+                       t.PRIORITY,
+                       t.STATUS,
+                       t.PERCENT_COMPLETE,
+                       t.DEADLINE,
+                       t.IS_OVERDUE,
+                       t.DAYS_REMAINING,
+                       CASE t.PRIORITY
+                           WHEN 'Critical' THEN 'danger'
+                           WHEN 'High'     THEN 'warning'
+                           WHEN 'Medium'   THEN 'info'
+                           ELSE 'success'
+                       END AS PRIORITY_STATE,
+                       CASE
+                           WHEN t.STATUS IN ('Completed','Closed')   THEN 'success'
+                           WHEN t.STATUS = 'Waiting Review'          THEN 'warning'
+                           WHEN t.STATUS IN ('Rejected','Escalated') THEN 'danger'
+                           ELSE 'info'
+                       END AS STATUS_STATE,
+                       CASE
+                           WHEN t.STATUS = 'Waiting Review' AND t.ASSIGNED_BY = :SESSION_USER_CODE
+                               THEN 'Verify'
+                           WHEN t.STATUS IN ('Assigned','Accepted','In Progress')
+                                AND t.ASSIGNED_TO = :SESSION_USER_CODE
+                               THEN 'Update'
+                           ELSE 'View'
+                       END AS ACTION_LABEL,
+                       APEX_PAGE.GET_URL(p_page => 338, p_items => 'P338_TASK_ID', p_values => t.TASK_ID) AS ACTION_URL
+                FROM   VW_TASK_DASHBOARD t
+                WHERE  t.CLIENT_ID = :SESSION_COMPANY_CODE
+                ORDER BY DECODE(t.PRIORITY, 'Critical', 1, 'High', 2, 'Medium', 3, 'Low', 4, 5),
+                         t.DEADLINE
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            savedReportMappingIdentifier: 73633181801634723
+        }
+
+        column ACTION_LABEL (
+            type: plainText
+            heading {
+                heading: Action
+            }
+            layout {
+                sequence: 110
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <a href="#ACTION_URL#"
+                       class="t-Button t-Button--small t-Button--hot">
+                       #ACTION_LABEL#
+                    </a>
+                    ```
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column ACTION_URL (
+            type: hidden
+            heading {
+                heading: Action Url
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column ASSIGNED_BY_NAME (
+            type: plainText
+            heading {
+                heading: Assigned By
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column ASSIGNED_TO_NAME (
+            type: plainText
+            heading {
+                heading: Assigned To
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column DAYS_REMAINING (
+            type: plainText
+            heading {
+                heading: Days Remaining
+                alignment: end
+            }
+            layout {
+                sequence: 140
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column DEADLINE (
+            type: plainText
+            heading {
+                heading: Deadline
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column DEPT_NAME (
+            type: plainText
+            heading {
+                heading: Department
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column IS_OVERDUE (
+            type: plainText
+            heading {
+                heading: Is Overdue
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column PERCENT_COMPLETE (
+            type: plainText
+            heading {
+                heading: Progress %
+            }
+            layout {
+                sequence: 90
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <div style="background:#e0e0e0; border-radius:4px; width:80px; height:16px; position:relative;">
+                        <div style="background:#4CAF50; border-radius:4px; height:100%; width:#PERCENT_COMPLETE#%;"></div>
+                        <span style="position:absolute; top:0; left:50%; transform:translateX(-50%); font-size:10px; font-weight:bold;">#PERCENT_COMPLETE#%</span>
+                    </div>
+                    ```
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column PRIORITY (
+            type: themeTemplateComponent/badge
+            heading {
+                heading: Priority
+            }
+            settings {
+                label: Priority
+                value: PRIORITY
+                state: PRIORITY_STATE
+                style: subtle
+                shape: circular
+                size: medium
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column PRIORITY_STATE (
+            type: hidden
+            heading {
+                heading: Priority State
+            }
+            layout {
+                sequence: 75
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column STATUS (
+            type: themeTemplateComponent/badge
+            heading {
+                heading: Status
+            }
+            settings {
+                label: Status
+                value: STATUS
+                state: STATUS_STATE
+                style: subtle
+                shape: rounded
+                size: medium
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column STATUS_STATE (
+            type: hidden
+            heading {
+                heading: Status State
+            }
+            layout {
+                sequence: 85
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column TASK_CODE (
+            type: plainText
+            heading {
+                heading: Task #
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column TASK_ID (
+            type: hidden
+            heading {
+                heading: Task Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                primaryKey: true
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column TASK_TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTION_LABEL (
+                sequence: 11
+            )
+
+            displayColumn ACTION_URL (
+                sequence: 12
+            )
+
+            displayColumn ASSIGNED_BY_NAME (
+                sequence: 5
+            )
+
+            displayColumn ASSIGNED_TO_NAME (
+                sequence: 4
+            )
+
+            displayColumn DEADLINE (
+                sequence: 10
+            )
+
+            displayColumn DEPT_NAME (
+                sequence: 6
+            )
+
+            displayColumn PERCENT_COMPLETE (
+                sequence: 9
+            )
+
+            displayColumn PRIORITY (
+                sequence: 7
+            )
+
+            displayColumn STATUS (
+                sequence: 8
+            )
+
+            displayColumn TASK_CODE (
+                sequence: 2
+            )
+
+            displayColumn TASK_ID (
+                sequence: 1
+            )
+
+            displayColumn TASK_TITLE (
+                sequence: 3
+            )
+
+        )
+
+    )
+
+    region workflow-pipeline (
+        name: Task Workflow
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT 1 SEQ, 'Task Assigned' STAGE_LABEL, 'Task is assigned to the employee' STAGE_DESC, 'fa-user-plus' STAGE_ICON FROM DUAL
+                union all
+                SELECT 2 SEQ, 'Task Acknowledged' STAGE_LABEL, 'Employee acknowledges receipt of task' STAGE_DESC, 'fa-envelope-o' STAGE_ICON FROM DUAL
+                union all
+                SELECT 3 SEQ, 'In Progress' STAGE_LABEL, 'Employee updates the progress' STAGE_DESC, 'fa-cog' STAGE_ICON FROM DUAL
+                union all
+                SELECT 4 SEQ, 'Completed' STAGE_LABEL, 'Task marked as completed' STAGE_DESC, 'fa-check-circle' STAGE_ICON FROM DUAL
+                union all
+                SELECT 5 SEQ, 'Closed' STAGE_LABEL, 'Task reviewed and closed' STAGE_DESC, 'fa-lock' STAGE_ICON FROM DUAL
+                ORDER BY 1
+                ```
+        }
+        layout {
+            sequence: 25
+            slot: body
+        }
+        appearance {
+            template: @/cards-container
+            templateOptions: [
+                #DEFAULT#
+                t-CardsRegion--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        title {
+            column: STAGE_LABEL
+        }
+        body {
+            column: STAGE_DESC
+        }
+        iconAndBadge {
+            iconSource: iconClass
+            iconCssClasses: &STAGE_ICON.
+        }
+    )
+
+    pageItem P334_VIEW_MODE (
+        type: radioGroup
+        label {
+            label: View Mode
+            alignment: left
+        }
+        settings {
+            noOfCols: 3
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:My Tasks;MY_TASKS,My Team Tasks;MY_TEAM
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 5
+            slot: body
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: MY_TASKS
+        }
+    )
+
+    button create-task (
+        buttonName: CREATE_TASK
+        label: Create Task
+        layout {
+            sequence: 10
+            slot: CREATE
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: #DEFAULT#
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 721
+                clearCache: 721
+            }
+        }
+    )
+
+    dynamicAction refresh-tiles (
+        name: Refresh Tiles
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P334_VIEW_MODE
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @kpi-cards
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh_1 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @workflow-pipeline
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh_1_1 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @tasks-grid
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

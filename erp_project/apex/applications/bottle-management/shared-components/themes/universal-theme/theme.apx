@@ -1,0 +1,71 @@
+theme universal-theme (
+    name: Universal Theme
+    themeNumber: 42
+    baseTheme: ut-24.2
+    style {
+        currentThemeStyle: @travel-management
+    }
+    javaScript {
+        fileUrls: [
+            #APEX_FILES#libraries/apex/#MIN_DIRECTORY#widget.stickyWidget#MIN#.js?v=#APEX_VERSION#
+            #THEME_FILES#js/theme42#MIN#.js?v=#APEX_VERSION#
+        ]
+    }
+    css {
+        fileUrls: #THEME_FILES#css/Core#MIN#.css?v=#APEX_VERSION#
+    }
+    componentDefaults {
+        page: @/standard
+        navigationBarList: @/navigation-bar
+        navigationMenuListPosition: side
+        navigationMenuListTop: @/top-navigation-menu
+        navigationMenuListSide: @/side-navigation-menu
+        loginPage: @/login
+        errorPage: @/login
+        printerFriendlyPage: @/standard
+        breadcrumb: @/breadcrumb
+        button: @/text
+        defaultLabel: @/optional-floating
+        optionalLabel: @/optional-floating
+        requiredLabel: @/required-floating
+        list: @/links-list
+        region: @/standard
+        classicReport: @/standard
+    }
+    regionDefaults {
+        breadcrumbs: @/title-bar
+        charts: @/standard
+        forms: @/standard
+        lists: @/standard
+        reports: @/standard
+        wizards: @/standard
+        interactiveReports: @/interactive-report
+    }
+    dialogDefaults {
+        dialogContentRegion: @/blank-with-attributes
+        dialogButtonRegion: @/buttons-container
+        dialogPage: @/modal-dialog
+    }
+    icons {
+        library: fontApex
+    }
+    advanced {
+        filePrefix: #APEX_FILES#themes/theme_42/24.2/
+        identifier: UNIVERSAL_THEME
+    }
+
+    style travel-management (
+        name: Travel Management
+        themeRollerAttributes {
+            inputParameterFileUrls: #THEME_FILES#less/theme/Vita.less
+            outputCssFileUrl: #THEME_DB_FILES#156864269825333205.css
+            jsonConfig: "{\"classes\":[],\"vars\":{\"@g_Nav-BG\":\"#f0ede8\",\"@g_Nav-FG\":\"#000000\",\"@g_Nav-Active-BG\":\"#b8390f\",\"@g_Nav-Active-FG\":\"#ffffff\",\"@g_Accent-BG\":\"#b8390f\",\"@g_Link-Base\":\"#163d04\",\"@g_Form-BorderRadius\":\"4px\",\"@g_Container-BorderRadius\":\"8px\"},\"customCSS\":\"@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400 !important;500 !important;600 !important;700&family=Geist+Mono:wght@400 !important;500&display=swap') ;\\n\\nbody, .t-Body, .t-Region {\\n    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;\\n    font-weight: 400 !important;\\n    color: #374151 !important;\\n    background-color: #F0EDE8 !important;\\n}\\n\\n.t-Body-title{color: #374151 !important;\\n    background-color: #F0EDE8 !important;}\\n.t-MediaList{color: #374151 !important;\\n    background-color: #F0EDE8 !important;}\\n.t-NavBar, .t-TreeNav {\\n    background-color: #F7F4EF !important;\\n    border-right: 1px solid #E8E5DF !important;\\n}\\n.t-TreeNav-label {\\n    color: #6B7280 !important;\\n    font-size: 13px !important;\\n   \\n.t-TreeNav-label.is-active {\\n    color: #111827 !important;\\n    font-weight: 500 !important;\\n\\n}\\n}\\n.a-TreeView{\\n    background-color: #E8E5DF !important;\\n}\\n.t-Region{border-radius: 6px !important;}\\n.t-Button--hot, .t-Button--primary {\\n    background-color: #B8390F !important;\\n    color: #FFFFFF !important;\\n    border-radius: 8px !important;\\n    font-weight: 600 !important;\\n    border: none !important;\\n}\\n.t-Button--hot:hover {\\n    background-color: #C94A1A !important;\\n}\\n.t-Button--hot:active {\\n    background-color: #8B2A09 !important;\\n}\\n.t-Region {\\n    background-color: #FFFFFF !important;\\n    border: 1px solid #E8E5DF !important;\\n    border-radius: 12px !important;\\n}\\n.t-Region-header {\\n    background-color: #F7F4EF !important;\\n    border-bottom: 1px solid #E8E5DF !important;\\n}\\n.text_field,.number_field,.textarea ,.a-TMV-w-scroll,.popup_lov,.selectlist{\\n    font-family: 'Geist Mono', 'SF Mono', Consolas, monospace !important;\\n    background-color: white !important;\\n    border: 1px solid #c7ac94 !important;\\n    border-left: 4px solid #B8390F !important;\\n    border-radius: 6px !important;\\n \\n    font-size: 13px !important;\\n}\\n.apex-item-datepicker{\\n    font-family: 'Geist Mono', 'SF Mono', Consolas, monospace !important;\\n    background-color: white !important;\\n    border: 1px solid #c7ac94 !important;\\n    border-left: 4px solid #B8390F !important;\\n    border-right: 0px !important;\\n     border-top-left-radius: 6px !important;\\n     border-bottom-left-radius: 6px !important;\\n \\n    font-size: 13px !important;\\n}\\n.a-Button--calendar, .t-Button--passwordVisibility{\\n     font-family: 'Geist Mono', 'SF Mono', Consolas, monospace !important;\\n    background-color: white !important;\\n    border: 1px solid #c7ac94 !important;\\n    border-left: 0px !important;\\n     border-top-right-radius: 6px !important;\\n     border-bottom-right-radius: 6px !important;\\n}\\n\\n/*Read Only Test Item*/\\n.apex-item-text-readonly{\\n     font-family: 'Geist Mono', 'SF Mono', Consolas, monospace !important;\\n    background-color: #e3d6d6 !important;\\n    border: 1px solid #c7ac94 !important;\\n    border-left: 4px solid #B8390F !important;\\n    border-radius: 6px !important;\\n \\n    font-size: 13px !important;\\n}\\n.apex-item-datepicker-readonly{ font-family: 'Geist Mono', 'SF Mono', Consolas, monospace !important;\\n    background-color: #e3d6d6 !important;\\n    border: 1px solid #c7ac94 !important;\\n    border-left: 4px solid #B8390F !important;\\n    border-radius: 6px !important;\\n \\n    font-size: 13px !important;}\\n\\n.apex-item-has-icon\\n{  font-family: 'Geist Mono', 'SF Mono', Consolas, monospace !important;\\n    background-color: white !important;\\n    border: 1px solid #c7ac94 !important;\\n    border-left: 4px solid #B8390F !important;\\n    border-right: 0px !important;\\n     border-top-left-radius: 6px !important;\\n     border-bottom-left-radius: 6px !important;\\n \\n    font-size: 13px !important;}\\n.t-Header-branding {\\n    align-items: center;\\n    background: linear-gradient(to bottom, #ac350d, \\ncolor-mix(in srgb, #d8c24f 35%, transparent));\\n}\\n\\n.t-Footer {\\n    align-items: center;\\n    background: linear-gradient(to bottom, #ac350d, \\ncolor-mix(in srgb, #d8c24f 35%, transparent));\\ncolor: white !important;\\n}\",\"useCustomLess\":\"N\"}"
+        }
+        advanced {
+            endUserCanPick: true
+            accessibilityTested: true
+        }
+    )
+
+)
+

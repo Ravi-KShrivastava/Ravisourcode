@@ -1,0 +1,176 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Maximizing Uptime During an APEX Upgrade">
+      <meta name="abstract" content="Learn how to maximize uptime during an Oracle APEX upgrade.">
+      <meta name="description" content="Learn how to maximize uptime during an Oracle APEX upgrade.">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="David Bliss">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Salim Hlayel">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vlad Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-DE1EEE34-E79A-4937-8B5E-B405BE23F1B5">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Learn how to maximize uptime during an Oracle APEX upgrade.">
+      <meta name="description" content="Learn how to maximize uptime during an Oracle APEX upgrade.">
+      <title>Maximizing Uptime During an APEX Upgrade</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Installation Guide">
+      <meta property="og:description" content="Learn how to maximize uptime during an Oracle APEX upgrade.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Installation Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-installation-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:09:00-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26652-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="automating-the-apex-installation-process.html" title="Previous" type="text/html">
+      <link rel="next" href="apex-installation-troubleshooting.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Installation Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMIG">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Maximizing Uptime During an APEX Upgrade","description":"Learn how to maximize uptime during an Oracle APEX upgrade.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="automating-the-apex-installation-process.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="apex-installation-troubleshooting.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-DE1EEE34-E79A-4937-8B5E-B405BE23F1B5" name="GUID-DE1EEE34-E79A-4937-8B5E-B405BE23F1B5"></a>
+         
+         <h2 id="HTMIG-GUID-DE1EEE34-E79A-4937-8B5E-B405BE23F1B5" class="sect2"><span class="enumeration_chapter">B </span>Maximizing Uptime During an <span>APEX</span> Upgrade
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Learn how to maximize uptime during an <span>Oracle APEX</span> upgrade.
+               </p>
+               <p>Previously, <span>APEX</span> could only be upgraded by completely disabling application usage for an extended length of time. The following is an overview of the additional steps you can take to keep your applications usable for end users during most portions of an <span>APEX</span> upgrade.
+               </p>
+               <p>This advanced procedure is an alternative to the following the topics in <a href="downloading-installing-apex.html#GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE" title="Learn about downloading and installing APEX.">Downloading and Installing Oracle APEX</a>.
+               </p>
+               <div class="p">To upgrade the instance, administrators typically run these phases in one step by executing one of the following:
+                  <ul style="list-style-type: disc;">
+                     <li>
+                        <p>For full development environment:</p><pre class="pre codeblock"><code>@apexins.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre></li>
+                     <li>
+                        <p>For runtime-only environment:</p><pre class="pre codeblock"><code>@apxrtins.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre></li>
+                  </ul>
+               </div>
+               <p>Where:</p>
+               <ul style="list-style-type: disc;">
+                  <li><span class="italic"><code class="codeph">tablespace_apex</code></span> is the name of the tablespace for the <span>APEX</span> platform schema.
+                  </li>
+                  <li><span class="italic"><code class="codeph">tablespace_files</code></span> is the name of the tablespace for the <span>APEX</span> files schema.
+                  </li>
+                  <li><span class="italic"><code class="codeph">tablespace_temp</code></span> is the name of the temporary tablespace or tablespace group.
+                  </li>
+                  <li><span class="italic"><code class="codeph">images</code></span> is the virtual directory for <span>APEX</span> images.
+                  </li>
+               </ul>
+               <p>The upgrade of an <span>APEX</span> instance runs in four phases:
+               </p>
+               <ol>
+                  <li>Create database schemas and database objects (tables, packages).</li>
+                  <li>Migrate application metadata.</li>
+                  <li>Migrate data that runtime applications modify and switch to the new version.</li>
+                  <li>Migrate additional log and summary data.</li>
+               </ol>
+               <p>Phases 1 and 4 do not disable end users using the instance. Phase 2 only affects developers who modify applications, and new background processes for Page Processes do not run. Phase 3 affects all access to <span>APEX</span>.
+               </p>
+               <p><span>Oracle</span> now also provides alternative upgrade scripts to run the phases independently. Administrators can use these scripts instead of <code class="codeph">apexins.sql</code> and <code class="codeph">apxrtins.sql</code>, to reduce the effective downtime of an <span>APEX</span> instance from potentially hours to just a few minutes (depending on hardware performance).
+               </p>
+               <div class="infoboxnote" id="GUID-DE1EEE34-E79A-4937-8B5E-B405BE23F1B5__GUID-E95005E1-F766-4835-A128-0C428AE9F2AE">
+                  <p class="notep1">Note:</p>This feature is not supported when <span>APEX</span> is installed in <code class="codeph">CDB$ROOT</code>.
+               </div>
+               <p>Administrators must sequentially execute the following scripts to start phases 1, 2 and 3, respectively. At the end of phase 3, a scheduler job automatically starts to execute phase 4.</p>
+               <p>To reduce downtime during an <span>APEX</span> upgrade:
+               </p>
+               <ol>
+                  <li>
+                     <p>Execute phase 1 script: Development and runtime usage is not affected.</p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>For full development environment:</p><pre class="pre codeblock"><code>@apexins1.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre></li>
+                        <li>
+                           <p>For runtime-only environment:</p><pre class="pre codeblock"><code>@apxrtins1.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre></li>
+                     </ul>
+                     <p>Example:</p><pre class="pre codeblock"><code>@apexins1.sql sysaux sysaux temp /i/</code></pre></li>
+                  <li>
+                     <p>Execute phase 2 script: Development is disabled, but runtime usage is not affected.</p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>For full development environment:</p><pre class="pre codeblock"><code>@apexins2.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre></li>
+                        <li>
+                           <p>For runtime-only environment:</p><pre class="pre codeblock"><code>@apxrtins2.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre></li>
+                     </ul>
+                     <p>Example:</p><pre class="pre codeblock"><code>@apexins2.sql sysaux sysaux temp /i/</code></pre></li>
+                  <li>Disable web access for the web server, Oracle REST Data Services.</li>
+                  <li>
+                     <p>Execute phase 3 script: <span>APEX</span> can not be used.
+                     </p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>For full development environment:</p><pre class="pre codeblock"><code>@apexins3.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre></li>
+                        <li>
+                           <p>For runtime-only environment:</p><pre class="pre codeblock"><code>@apxrtins3.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre></li>
+                     </ul>
+                     <p>Example: <code class="codeph">@apexins3.sql sysaux sysaux temp /i/</code></p>
+                  </li>
+                  <li>
+                     <p>Install images of the new <span>APEX</span> version in your web server. Administrators can do this while phase 3 is running or even earlier, if the new version's images directory is different to the previous <span>APEX</span> version's ( for example: <span class="italic">/i212/</span> for the new version vs. <span class="italic">/i211/</span> for the old version).
+                     </p>
+                     <p>For details refer to the installation instructions for Oracle REST Data
+                                                  Services.</p>
+                  </li>
+                  <li>Re-enable web access for the web server and restart Oracle REST Data Services.</li>
+               </ol>
+               <p>After web access is restarted, developers and users can access the instance again, while phase 4 finishes in the background.</p>
+               <div class="infoboxnotealso" id="GUID-DE1EEE34-E79A-4937-8B5E-B405BE23F1B5__GUID-3F635E47-5792-4A6E-89AB-03964F4B2EFB">
+                  <p class="notep1">See Also:</p>
+                  
+                  <p><a href="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA" title="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">Installing and Configuring Oracle REST Data Services and Oracle APEX</a></p>
+                  
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="AUTHENTICATE Function">
+      <meta name="DC.subject" content="AUTHENTICATE function, APEX_LDAP">
+      <meta name="keywords" content="AUTHENTICATE function, APEX_LDAP">
+      <meta name="DC.Relation" scheme="URI" content="APEX_LDAP.html#GUID-0BE5C87B-BF08-4B80-BA42-5A08CE5923AC">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-6E036FCC-DF11-4696-91E0-879E87BE876B">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>AUTHENTICATE Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_LDAP.html" title="Previous" type="text/html">
+      <link rel="next" href="GET_ALL_USER_ATTRIBUTES-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AUTHENTICATE Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_LDAP.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="GET_ALL_USER_ATTRIBUTES-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-6E036FCC-DF11-4696-91E0-879E87BE876B" name="GUID-6E036FCC-DF11-4696-91E0-879E87BE876B"></a>
+         
+         <h2 id="AEAPI-GUID-6E036FCC-DF11-4696-91E0-879E87BE876B" class="sect2"><span class="enumeration_section">42.1 </span>AUTHENTICATE Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This function returns a boolean <code class="codeph">TRUE</code> if the user name and password can be used to perform a <code class="codeph">SIMPLE_BIND_S</code> call using the provided search base, host, and port.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-6E036FCC-DF11-4696-91E0-879E87BE876B__GUID-E175F84D-ACBA-4D0F-B0C2-8D68BEE6C183">Syntax</p><pre class="pre codeblock"><code>APEX_LDAP.AUTHENTICATE (
+    p_username     IN VARCHAR2 DEFAULT NULL,
+    p_password     IN VARCHAR2 DEFAULT NULL,
+    p_search_base  IN VARCHAR2,
+    p_host         IN VARCHAR2,
+    p_port         IN VARCHAR2 DEFAULT 389,
+    p_use_ssl      IN VARCHAR2 DEFAULT 'N' )
+RETURN BOOLEAN;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-6E036FCC-DF11-4696-91E0-879E87BE876B__GUID-B974FB2D-BF9F-47E2-96D5-CD2CD5CC17D7">Parameters</p>
+                  <div class="tblformal" id="GUID-6E036FCC-DF11-4696-91E0-879E87BE876B__CDEEEJBH">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="23%" id="d215645e77">Parameter</th>
+                              <th align="left" valign="bottom" width="77%" id="d215645e79">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d215645e83" headers="d215645e77 "><code class="codeph">p_username</code></td>
+                              <td align="left" valign="top" width="77%" headers="d215645e83 d215645e79 ">Login name of the user.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d215645e89" headers="d215645e77 "><code class="codeph">p_password</code></td>
+                              <td align="left" valign="top" width="77%" headers="d215645e89 d215645e79 ">Password for <code class="codeph">p_username</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d215645e98" headers="d215645e77 "><code class="codeph">p_search_base</code></td>
+                              <td align="left" valign="top" width="77%" headers="d215645e98 d215645e79 ">LDAP search base, for example, <code class="codeph">dc=users,dc=my,dc=org</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d215645e107" headers="d215645e77 "><code class="codeph">p_host</code></td>
+                              <td align="left" valign="top" width="77%" headers="d215645e107 d215645e79 ">LDAP server host name.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d215645e113" headers="d215645e77 "><code class="codeph">p_port</code></td>
+                              <td align="left" valign="top" width="77%" headers="d215645e113 d215645e79 ">LDAP server port number.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d215645e119" headers="d215645e77 "><code class="codeph">p_use_ssl</code></td>
+                              <td align="left" valign="top" width="77%" headers="d215645e119 d215645e79 ">
+                                 <p>(Default) Set to <code class="codeph">N</code> to not use SSL.
+                                 </p>
+                                 <p>Set to <code class="codeph">Y</code> to use SSL in bind to LDAP server.
+                                 </p>
+                                 <p>Set to <code class="codeph">A</code> to use SSL with one-way authentication (requires LDAP server certificate configured in an Oracle wallet).
+                                 </p>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-6E036FCC-DF11-4696-91E0-879E87BE876B__GUID-A5C02E9C-63D2-484C-924B-6A88CBBAE2D6">Example</p>
+                  <p>The following example demostrates how to use the <code class="codeph">APEX_LDAP.AUTHENTICATE</code> function to verify user credentials against an LDAP Server.
+                  </p><pre class="pre codeblock"><code>IF APEX_LDAP.AUTHENTICATE(
+    p_username =&gt; 'firstname.lastname',
+    p_password =&gt; 'abcdef',
+    p_search_base =&gt; 'cn=user,l=amer,dc=example,dc=com',
+    p_host =&gt; 'our_ldap_sever.example.com',
+    p_port =&gt; '636',
+    p_use_ssl =&gt; 'A') THEN
+ 
+    dbms_output.put_line('authenticated');
+ELSE
+    dbms_output.put_line('authentication failed');
+END IF;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_LDAP.html#GUID-0BE5C87B-BF08-4B80-BA42-5A08CE5923AC">APEX_LDAP</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

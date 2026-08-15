@@ -1,0 +1,144 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="DELETE_GEOM_METADATA Procedure">
+      <meta name="DC.subject" content="DELETE_GEOM_METADATA procedure, APEX_SPATIAL">
+      <meta name="keywords" content="DELETE_GEOM_METADATA procedure, APEX_SPATIAL">
+      <meta name="DC.Relation" scheme="URI" content="APEX_SPATIAL.html#GUID-B92B11BD-4A18-405F-AE84-0C85E6176BEA">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-645A08B4-FEAB-45D9-ADC1-9CBA3B340B89">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>DELETE_GEOM_METADATA Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="CIRCLE_POLYGON-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="INSERT_GEOM_METADATA-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DELETE_GEOM_METADATA Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="CIRCLE_POLYGON-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="INSERT_GEOM_METADATA-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-645A08B4-FEAB-45D9-ADC1-9CBA3B340B89" name="GUID-645A08B4-FEAB-45D9-ADC1-9CBA3B340B89"></a><a id="AEAPI29892"></a><a id="AEAPI29893"></a><a id="AEAPI29894"></a><a id="AEAPI29895"></a><a id="AEAPI29891"></a>
+         
+         <h2 id="AEAPI-GUID-645A08B4-FEAB-45D9-ADC1-9CBA3B340B89" class="sect2"><span class="enumeration_section">56.4 </span>DELETE_GEOM_METADATA Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure deletes a spatial metadata record.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-645A08B4-FEAB-45D9-ADC1-9CBA3B340B89__GUID-A189B11A-0FE2-43BC-81B7-4C58552D6EBB">Syntax</p><pre class="pre codeblock"><code>APEX_SPATIAL.DELETE_GEOM_METADATA (
+    p_table_name        IN VARCHAR2,
+    p_column_name       IN VARCHAR2,
+    p_drop_index        IN BOOLEAN DEFAULT FALSE );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-645A08B4-FEAB-45D9-ADC1-9CBA3B340B89__GUID-89D96071-A0DF-4917-886C-4788C9F7D9E0">Parameters</p>
+                  <div class="tblformal" id="GUID-645A08B4-FEAB-45D9-ADC1-9CBA3B340B89__GUID-808AAF72-1E00-43CE-88EB-64F784AD2109">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d258805e77">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d258805e79">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d258805e83" headers="d258805e77 "><code class="codeph">p_table_name</code></td>
+                              <td align="left" valign="top" width="69%" headers="d258805e83 d258805e79 ">Name of the feature table.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d258805e89" headers="d258805e77 "><code class="codeph">p_column_name</code></td>
+                              <td align="left" valign="top" width="69%" headers="d258805e89 d258805e79 ">Name of the column of type <code class="codeph">mdsys.sdo_geometry</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d258805e98" headers="d258805e77 "><code class="codeph">p_drop_index</code></td>
+                              <td align="left" valign="top" width="69%" headers="d258805e98 d258805e79 ">If TRUE (default is FALSE), drop the spatial index on the column.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-645A08B4-FEAB-45D9-ADC1-9CBA3B340B89__GUID-E1FDE8C9-C2DD-437B-A43C-43E14117C823">Example</p>
+                  <p>This example deletes metadata on column <code class="codeph">CITIES.SHAPE</code> and drops the spatial index on this column.
+                  </p><pre class="pre codeblock"><code>begin
+    apex_spatial.delete_geom_metadata (
+        p_table_name  =&gt; 'CITIES',
+        p_column_name =&gt; 'SHAPE',
+        p_drop_index  =&gt; true );
+end;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_SPATIAL.html#GUID-B92B11BD-4A18-405F-AE84-0C85E6176BEA">APEX_SPATIAL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

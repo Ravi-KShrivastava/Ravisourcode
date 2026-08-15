@@ -1,0 +1,134 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="STOP_APEX_ENGINE Procedure">
+      <meta name="DC.subject" content="STOP_APEX_ENGINE Procedure, APEX_APPLICATION">
+      <meta name="keywords" content="STOP_APEX_ENGINE Procedure, APEX_APPLICATION">
+      <meta name="DC.Relation" scheme="URI" content="APEX_APPLICATION.html#GUID-46D9B879-3180-480D-B5D6-54AABDD146F6">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-88F4A028-4759-433D-94F9-B7F38BFD4203">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>STOP_APEX_ENGINE Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="HELP-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_APPLICATION_ADMIN.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"STOP_APEX_ENGINE Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="HELP-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_APPLICATION_ADMIN.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-88F4A028-4759-433D-94F9-B7F38BFD4203" name="GUID-88F4A028-4759-433D-94F9-B7F38BFD4203"></a>
+         
+         <h2 id="AEAPI-GUID-88F4A028-4759-433D-94F9-B7F38BFD4203" class="sect2"><span class="enumeration_section">6.4 </span>STOP_APEX_ENGINE Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure signals the <span>Oracle APEX</span> engine to stop further processing and immediately exit to avoid adding additional HTML code to the HTTP buffer.
+                  </p>
+                  <div class="infoboxnote" id="GUID-88F4A028-4759-433D-94F9-B7F38BFD4203__GUID-C5DDD06D-C6BB-49E2-95FA-F600EADAFA4A">
+                     <p class="notep1">Note:</p>
+                     <p>This procedure raises the exception <code class="codeph">APEX_APPLICATION.E_STOP_APEX_ENGINE</code> internally. You must raise that exception again if you use a WHEN OTHERS exception handler.
+                     </p>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-88F4A028-4759-433D-94F9-B7F38BFD4203__GUID-7FCC4EDA-C402-4A92-9508-0E9F67C55F12">Syntax</p><pre class="pre codeblock"><code>APEX_APPLICATION.STOP_APEX_ENGINE</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-88F4A028-4759-433D-94F9-B7F38BFD4203__GUID-8A0FF177-4BBB-443D-97F4-686D999636BF">Parameters</p>
+                  <p>None.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-88F4A028-4759-433D-94F9-B7F38BFD4203__GUID-E5540C89-06B5-4B31-A2AB-19028162603B">Example 1</p>
+                  <p>This example tells the browser to redirect to <code class="codeph">http://apex.oracle.com/</code> and immediately stops further processing.
+                  </p><pre class="pre codeblock"><code>owa_util.redirect_url('http://apex.oracle.com');
+apex_application.stop_apex_engine;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-88F4A028-4759-433D-94F9-B7F38BFD4203__GUID-DA15DE01-8A34-4356-9307-94FC121CCAD3">Example 2</p>
+               </div>
+               <div class="section">
+                  <p>This example tells the browser to redirect to <code class="codeph">http://apex.oracle.com/</code> and immediately stops further processing. The code also contains a WHEN OTHERS exception handler which deals with the <code class="codeph">APEX_APPLICATION.E_STOP_APEX_ENGINE</code> used by <code class="codeph">APEX_APPLICATION.STOP_APEX_ENGINE</code>.
+                  </p><pre class="pre codeblock"><code>BEGIN
+    ... code which can raise an exception ...
+    owa_util.redirect_url('http://apex.oracle.com');
+    apex_application.stop_apex_engine;
+EXCEPTION
+    WHEN apex_application.e_stop_apex_engine THEN
+        RAISE; -- raise again the stop APEX engine exception
+    WHEN others THEN
+        ...; -- code to handle the exception
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_APPLICATION.html#GUID-46D9B879-3180-480D-B5D6-54AABDD146F6">APEX_APPLICATION</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

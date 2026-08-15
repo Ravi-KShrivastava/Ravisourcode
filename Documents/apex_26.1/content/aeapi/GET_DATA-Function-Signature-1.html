@@ -1,0 +1,233 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="GET_DATA Function Signature 1">
+      <meta name="DC.subject" content="GET_DATA function signature 1, APEX_PLUGIN_UTIL">
+      <meta name="keywords" content="GET_DATA function signature 1, APEX_PLUGIN_UTIL">
+      <meta name="DC.Relation" scheme="URI" content="APEX_PLUGIN_UTIL.html#GUID-E1FE05BA-E290-4446-82DC-5271B75FDD4C">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-2B38D0C3-50B3-4152-9834-8D018760D602">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>GET_DATA Function Signature 1</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="GET_CURRENT_DATABASE_TYPE-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="GET_DATA-Function-Signature-2.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GET_DATA Function Signature 1","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="GET_CURRENT_DATABASE_TYPE-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="GET_DATA-Function-Signature-2.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-2B38D0C3-50B3-4152-9834-8D018760D602" name="GUID-2B38D0C3-50B3-4152-9834-8D018760D602"></a>
+         
+         <h2 id="AEAPI-GUID-2B38D0C3-50B3-4152-9834-8D018760D602" class="sect2"><span class="enumeration_section">47.15 </span>GET_DATA Function Signature 1
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>Executes the specified SQL query restricted by the provided search string (optional) and returns the values for each column. All column values are returned as a string, independent of their data types. The search column is identified by providing a column number in the <code class="codeph">p_search_column_no</code> parameter. This function takes into account character value comparison globalization attributes defined for the application.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2B38D0C3-50B3-4152-9834-8D018760D602__GUID-F7E01734-9BDA-4D88-8E1D-BF11928BB8C0">Syntax</p><pre class="pre codeblock"><code>APEX_PLUGIN_UTIL.GET_DATA (
+    p_sql_statement    IN VARCHAR2,
+    p_min_columns      IN NUMBER,
+    p_max_columns      IN NUMBER,
+    p_component_name   IN VARCHAR2,
+    p_search_type      IN VARCHAR2,
+    p_search_column_no IN VARCHAR2,
+    p_search_string    IN VARCHAR2,
+    p_first_row        IN NUMBER      DEFAULT NULL,
+    p_max_rows         IN NUMBER      DEFAULT NULL,
+    p_auto_bind_items  IN BOOLEAN     DEFAULT TRUE,
+    p_bind_list        IN t_bind_list DEFAULT c_empty_bind_list,
+RETURN t_column_value_list;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2B38D0C3-50B3-4152-9834-8D018760D602__GUID-E59C5557-3B51-4CEC-82AE-B92872944A29">Parameters</p>
+                  <div class="tblformal" id="GUID-2B38D0C3-50B3-4152-9834-8D018760D602__BABGBDFD">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d230128e74">Parameters</th>
+                              <th align="left" valign="bottom" width="69%" id="d230128e76">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e80" headers="d230128e74 "><code class="codeph">p_sql_statement</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e80 d230128e76 ">SQL statement used for the lookup.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e86" headers="d230128e74 "><code class="codeph">p_min_columns</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e86 d230128e76 ">Minimum number of return columns.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e92" headers="d230128e74 "><code class="codeph">p_max_columns</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e92 d230128e76 ">Maximum number of return columns.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e98" headers="d230128e74 "><code class="codeph">p_component_name</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e98 d230128e76 ">In case an error is returned, this is the name of the page item or report column used to display the error message.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e104" headers="d230128e74 "><code class="codeph">p_search_type</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e104 d230128e76 ">Must be one of the c_search_* constants. They are as follows: <code class="codeph">c_search_contains_case</code>, <code class="codeph">c_search_contains_ignore</code>, <code class="codeph">c_search_exact_case</code>, <code class="codeph">c_search_exact_ignore</code> 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e122" headers="d230128e74 "><code class="codeph">p_search_column_no</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e122 d230128e76 ">Number of the column used to restrict the SQL statement. Must be within the <code class="codeph">p_min_columns</code> through <code class="codeph">p_max_columns</code> range.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e134" headers="d230128e74 "><code class="codeph">p_search_string</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e134 d230128e76 ">Value used to restrict the query.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e140" headers="d230128e74 "><code class="codeph">p_first_row</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e140 d230128e76 ">Start query at the specified row. All rows before the specified row are skipped.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e146" headers="d230128e74 "><code class="codeph">p_max_rows</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e146 d230128e76 ">Maximum number of return rows allowed.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e152" headers="d230128e74 "><code class="codeph">p_auto_bind_items</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e152 d230128e76 ">Whether to auto-bind <span>APEX</span> items (page and application items).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e161" headers="d230128e74 "><code class="codeph">p_bind_list</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e161 d230128e76 ">Additional bind variables to be used for the SQL query.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2B38D0C3-50B3-4152-9834-8D018760D602__GUID-137FDE12-E4F4-4B91-BD85-D4D2D494E9C7">Return</p>
+                  <div class="tblformal" id="GUID-2B38D0C3-50B3-4152-9834-8D018760D602__CHDJCDCE">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Returns for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d230128e177">Return</th>
+                              <th align="left" valign="bottom" width="69%" id="d230128e179">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d230128e183" headers="d230128e177 "><code class="codeph">t_column_value_list</code></td>
+                              <td align="left" valign="top" width="69%" headers="d230128e183 d230128e179 ">Table of <code class="codeph">apex_application_global.vc_arr2</code> indexed by column number.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2B38D0C3-50B3-4152-9834-8D018760D602__GUID-101AC2D0-C09B-4C82-890A-FEE5692D7CA2">Example</p>
+                  <p>The following example shows a simple item type plug-in rendering function which executes the LOV defined for the page item and does a case sensitive LIKE filtering with the current value of the page item. The result is then generated as a HTML list.</p><pre class="pre codeblock"><code>
+function render_list (
+    p_item                in apex_plugin.t_page_item,
+    p_value               in varchar2,
+    p_is_readonly         in boolean,
+    p_is_printer_friendly in boolean )
+    return apex_plugin.t_page_item_render_result
+is
+    l_column_value_list   apex_plugin_util.t_column_value_list;
+begin
+    l_column_value_list :=
+        apex_plugin_util.get_data (
+            p_sql_statement    =&gt; p_item.lov_definition,
+            p_min_columns      =&gt; 2,
+            p_max_columns      =&gt; 2,
+            p_component_name   =&gt; p_item.name,
+            p_search_type      =&gt; apex_plugin_util.c_search_contains_case,
+            p_search_column_no =&gt; 1,
+            p_search_string    =&gt; p_value );
+ 
+    sys.htp.p('&lt;ul&gt;');
+    for i in 1 .. l_column_value_list(1).count
+    loop
+        sys.htp.p(
+            '&lt;li&gt;'||
+            sys.htf.escape_sc(l_column_value_list(1)(i))|| -- display column
+            '-'||
+            sys.htf.escape_sc(l_column_value_list(2)(i))|| -- return column
+            '&lt;/li&gt;');
+    end loop;
+    sys.htp.p('&lt;/ul&gt;');
+end render_list;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_PLUGIN_UTIL.html#GUID-E1FE05BA-E290-4446-82DC-5271B75FDD4C">APEX_PLUGIN_UTIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

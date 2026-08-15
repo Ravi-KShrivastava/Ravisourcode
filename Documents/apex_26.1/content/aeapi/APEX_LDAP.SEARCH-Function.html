@@ -1,0 +1,211 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="SEARCH Function">
+      <meta name="DC.subject" content="SEARCH function, APEX_LDAP">
+      <meta name="keywords" content="SEARCH function, APEX_LDAP">
+      <meta name="DC.Relation" scheme="URI" content="APEX_LDAP.html#GUID-0BE5C87B-BF08-4B80-BA42-5A08CE5923AC">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-A4A143A2-DFD9-4AF1-B871-16123339905B">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>SEARCH Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="MEMBER_OF2-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_MAIL.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SEARCH Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="MEMBER_OF2-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_MAIL.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-A4A143A2-DFD9-4AF1-B871-16123339905B" name="GUID-A4A143A2-DFD9-4AF1-B871-16123339905B"></a>
+         
+         <h2 id="AEAPI-GUID-A4A143A2-DFD9-4AF1-B871-16123339905B" class="sect2"><span class="enumeration_section">42.7 </span>SEARCH Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>The <code class="codeph">SEARCH</code> function searches the LDAP repository and returns an object table of (dn, name, val) that can be used in table queries.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A4A143A2-DFD9-4AF1-B871-16123339905B__GUID-DE16D3E2-6017-4710-8FCC-3BDC256DBB3B">Syntax</p><pre class="pre codeblock"><code>APEX_LDAP.SEARCH (
+    p_username             IN VARCHAR2 DEFAULT NULL,
+    p_pass                 IN VARCHAR2 DEFAULT NULL,
+    p_auth_base            IN VARCHAR2 DEFAULT NULL,
+    p_host                 IN VARCHAR2,
+    p_port                 IN NUMBER   DEFAULT 389,
+    p_use_ssl              IN VARCHAR2 DEFAULT 'N',
+    p_search_base          IN VARCHAR2,
+    p_search_filter        IN VARCHAR2,
+    p_scope                IN binary_integer DEFAULT
+                                   sys.dbms_ldap.scope_subtree,
+    p_timeout_sec          IN binary_integer DEFAULT 3,
+    p_attribute_names      IN VARCHAR2,
+    p_credential_static_id IN VARCHAR2 DEFAULT NULL )
+    RETURN apex_t_ldap_attributes pipelined;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A4A143A2-DFD9-4AF1-B871-16123339905B__GUID-96C90866-04F3-4867-B3A1-88A7ABC22ECD">Parameters</p>
+                  <div class="tblformal" id="GUID-A4A143A2-DFD9-4AF1-B871-16123339905B__BEHGEFDA">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="36%" id="d218262e74">Parameter</th>
+                              <th align="left" valign="bottom" width="64%" id="d218262e76">Descriptions</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e80" headers="d218262e74 "><code class="codeph">p_username</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e80 d218262e76 ">Username to connect as (can be <code class="codeph">null</code> for anonymous binds).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e89" headers="d218262e74 "><code class="codeph">p_pass</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e89 d218262e76 ">Password of <code class="codeph">p_username</code> (can be <code class="codeph">null</code> for anonymous binds).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e101" headers="d218262e74 "><code class="codeph">p_auth_base</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e101 d218262e76 ">Authentication base dn for <code class="codeph">p_username</code> (can be <code class="codeph">null</code> for anonymous binds).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e113" headers="d218262e74 "><code class="codeph">p_host</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e113 d218262e76 ">LDAP server hostname.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e119" headers="d218262e74 "><code class="codeph">p_port</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e119 d218262e76 ">LDAP server port (default <code class="codeph">389</code>).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e128" headers="d218262e74 "><code class="codeph">p_use_ssl</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e128 d218262e76 "><code class="codeph">Y</code> if a SSL connection is required (default <code class="codeph">N</code>).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e139" headers="d218262e74 "><code class="codeph">p_search_base</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e139 d218262e76 ">dn base for the search.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e145" headers="d218262e74 "><code class="codeph">p_search_filter</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e145 d218262e76 ">LDAP search filter expression.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e151" headers="d218262e74 "><code class="codeph">p_scope</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e151 d218262e76 ">Search scope (default descends into sub-trees).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e157" headers="d218262e74 "><code class="codeph">p_timeout_sec</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e157 d218262e76 ">Timeout for the search (default <code class="codeph">3</code> seconds).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e166" headers="d218262e74 "><code class="codeph">p_attribute_names</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e166 d218262e76 ">Comma-separated list of return attribute names.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d218262e173" headers="d218262e74 "><code class="codeph">p_credential_static_id</code></td>
+                              <td align="left" valign="top" width="64%" headers="d218262e173 d218262e76 ">The credential static ID (can be <code class="codeph">null</code> for anonymous or username/pass binds). If it is not null and the credential could not be found, then raises the error <code class="codeph">no_data_found</code>.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A4A143A2-DFD9-4AF1-B871-16123339905B__GUID-E07D0F48-9014-4FA1-BFE4-DF464B2C2768">Example 1</p><pre class="pre codeblock"><code>SELECT val group_dns
+  FROM table(apex_ldap.search (
+           p_host            =&gt; 'ldap.example.com',
+           p_port            =&gt; '636',
+           p_use_ssl         =&gt; 'A',
+           p_search_base     =&gt; 'dc=example,dc=com',
+           p_search_filter   =&gt; 'uid='||apex_escape.ldap_search_filter(:APP_USER),
+           p_attribute_names =&gt; 'memberof' ));</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A4A143A2-DFD9-4AF1-B871-16123339905B__GUID-4BAC36F0-F9A0-4255-8CCD-2C838AA09E94">Example 2</p><pre class="pre codeblock"><code>SELECT dn, mail, dispname, phone
+  FROM ( select dn, name, val
+           from table(apex_ldap.search (
+                          p_host            =&gt; 'ldap.example.com',
+                          p_port            =&gt; '636',
+                          p_use_ssl         =&gt; 'A',
+                          p_search_base     =&gt; 'dc=example,dc=com',
+                          p_search_filter   =&gt; '&amp;(objectClass=person)(ou=Test)',
+                          p_attribute_names =&gt; 'mail,displayname,telephonenumber' )))
+  pivot (min(val) for name in ( 'mail'            mail,
+                                'displayname'     dispname,
+                                'telephonenumber' phone ))</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_LDAP.html#GUID-0BE5C87B-BF08-4B80-BA42-5A08CE5923AC">APEX_LDAP</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

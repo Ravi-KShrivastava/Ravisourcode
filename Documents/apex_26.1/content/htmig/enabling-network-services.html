@@ -1,0 +1,250 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Enabling Network Services in Oracle Database">
+      <meta name="abstract" content="Database administrators must enable network services in Oracle Database to send outbound mail, invoke web services, or use template-based PDF report printing with external print servers in Oracle APEX.">
+      <meta name="description" content="Database administrators must enable network services in Oracle Database to send outbound mail, invoke web services, or use template-based PDF report printing with external print servers in Oracle APEX.">
+      <meta name="DC.subject" content="installation, enabling network services, network services, enabling, granting connect privileges, Oracle Database 12c, invalid ACL error">
+      <meta name="keywords" content="installation, enabling network services, network services, enabling, granting connect privileges, Oracle Database 12c, invalid ACL error">
+      <meta name="DC.Relation" scheme="URI" content="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA">
+      <meta name="DC.Relation" scheme="URI" content="enabling-network-services.html#GUID-DEA26C53-0220-40F1-86FB-482163CA5681">
+      <meta name="DC.Relation" scheme="URI" content="enabling-network-services.html#GUID-CA19B8DF-B210-46FC-BC3A-F0DC76AE5625">
+      <meta name="DC.Relation" scheme="URI" content="enabling-network-services.html#GUID-C795F54B-D05F-4463-8424-052FD4C1CE52">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="David Bliss">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Salim Hlayel">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vlad Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-8D125731-989A-4A51-AFFE-00181729F87F">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Database administrators must enable network services in Oracle Database to send outbound mail, invoke web services, or use template-based PDF report printing with external print servers in Oracle APEX.">
+      <meta name="description" content="Database administrators must enable network services in Oracle Database to send outbound mail, invoke web services, or use template-based PDF report printing with external print servers in Oracle APEX.">
+      <title>Enabling Network Services in Oracle Database</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Installation Guide">
+      <meta property="og:description" content="Database administrators must enable network services in Oracle Database to send outbound mail, invoke web services, or use template-based PDF report printing with external print servers in Oracle APEX.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Installation Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-installation-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:09:00-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26652-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="downloading-installing-apex.html" title="Previous" type="text/html">
+      <link rel="next" href="performing-security-tasks.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Installation Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMIG">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Enabling Network Services in Oracle Database","description":"Database administrators must enable network services in Oracle Database to send outbound mail, invoke web services, or use template-based PDF report printing with external print servers in Oracle APEX.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="downloading-installing-apex.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="performing-security-tasks.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-8D125731-989A-4A51-AFFE-00181729F87F" name="GUID-8D125731-989A-4A51-AFFE-00181729F87F"></a><a id="HTMIG29160"></a>
+         
+         <h2 id="HTMIG-GUID-8D125731-989A-4A51-AFFE-00181729F87F" class="sect2"><span class="enumeration_section">6.6 </span>Enabling Network Services in <span>Oracle Database</span></h2>
+         <div class="ind">
+            <div>
+               <p>Database administrators must enable network services in <span>Oracle Database</span> to send outbound mail, invoke web services, or use template-based PDF report printing
+        with external print servers in <span>Oracle APEX</span>.
+               </p>
+               <div class="infoboxnote" id="GUID-8D125731-989A-4A51-AFFE-00181729F87F__GUID-77BAC68F-D6E2-430B-AD80-68CB2C9F3884">
+                  <p class="notep1">Note:</p>Enabling network services does not apply to <span>APEX</span> instances running on <span>Oracle</span>
+                  <span>Autonomous AI Database</span>. <span>APEX</span> can communicate with external endpoints over the internet without additional
+            configuration.
+               </div>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="enabling-network-services.html#GUID-DEA26C53-0220-40F1-86FB-482163CA5681">When and Why Network Services Must be Enabled</a><br>Enabling network services enables support for sending outbound mail in <span>Oracle APEX</span>, using REST Services, REST Enabled SQL, or other web services, and using a remote server for report printing.
+                  </li>
+                  <li class="ulchildlink"><a href="enabling-network-services.html#GUID-CA19B8DF-B210-46FC-BC3A-F0DC76AE5625">Granting Connect Privileges</a><br></li>
+                  <li class="ulchildlink"><a href="enabling-network-services.html#GUID-C795F54B-D05F-4463-8424-052FD4C1CE52">Troubleshooting an Invalid ACL Error</a><br>Learn how to identify any invalid ACL error by running the query.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA" title="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">Installing and Configuring Oracle REST Data Services and Oracle APEX</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMIG29161"></a><div class="props_rev_3"><a id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681" name="GUID-DEA26C53-0220-40F1-86FB-482163CA5681"></a><h3 id="HTMIG-GUID-DEA26C53-0220-40F1-86FB-482163CA5681" class="sect3"><span class="enumeration_section">6.6.1 </span>When and Why Network Services Must be Enabled
+               </h3>
+               <div>
+                  <p>Enabling network services enables support for sending outbound mail in <span>Oracle APEX</span>, using REST Services, REST Enabled SQL, or other web services, and using a remote server for report printing.
+                  </p>
+                  <p>By default, the ability to interact with network services is disabled in <span>Oracle Database</span>. Therefore, you must use the <code class="codeph">DBMS_NETWORK_ACL_ADMIN</code> package to grant network connect privileges to the database user that owns the <span>APEX</span> schema (<span><code class="codeph">APEX_260100</code></span>). Failing to grant these privileges results in issues with:
+                  </p>
+                  <ul style="list-style-type: disc;" id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681__UL_AQL_N4Q_NNB">
+                     <li>
+                        <p>Sending outbound mail in <span>Oracle APEX</span>.
+                        </p>
+                        <p>Users can call methods from the <code class="codeph">APEX_MAIL</code> package, but issues arise when sending outbound email.
+                        </p>
+                     </li>
+                     <li>Consuming REST services and other web services from <span>APEX</span>.
+                     </li>
+                     <li>Making outbound LDAP calls from <span>APEX</span>.
+                     </li>
+                     <li>Using a remote print server for report printing.</li>
+                  </ul>
+                  <p>The granted network connect privileges apply to the entire <span>APEX</span> instance and enable all applications in all workspaces to perform outbound network calls. You do <span class="italic">not</span> need to grant network connect privileges to individual workspace schemas unless applications also use native database PL/SQL API such as <code class="codeph">UTL_HTTP</code> and <code class="codeph">UTL_SMTP</code>.
+                  </p>
+                  <div class="infoboxnote" id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681__GUID-040C12F5-33AB-4A6D-AC86-6FD39A132BD6">
+                     <p class="notep1">Note:</p>When upgrading <span>APEX</span>, the upgrade automatically configures Network Services based on the configuration of the previous <span>APEX</span> version.
+                  </div>
+                  <div class="infobox-tip" id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681__GUID-068BABE0-716A-4DD8-90D9-0D1D555E9335">
+                     <p class="notep1">Tip:</p>
+                     <p>To run the examples described in this section, the compatible initialization parameter of the database must be set to at least <code class="codeph">11.1.0.0.0</code>. By default, the parameter is set properly, but a database upgraded from a version prior to 11<span class="italic">g</span> may require an update. For information about changing database initialization parameters, see <a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=MULTI-GUID-A94F7344-C772-4573-955C-4DDD0971183F" target="_blank">Specifying the Database Compatibility Level</a> in <span><cite>Oracle Multitenant
+                                        Administrator's Guide</cite></span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681__GUID-D7F83F48-AA76-4676-B0D6-2008D85B1495">
+                     <p class="notep1">See Also:</p><a href="../htmdb/printing-report-regions.html#HTMDB-GUID-BBC0ECE1-2130-417E-AE33-4128588C5BA1" target="_blank">About Report Printing</a> in <span><cite>Oracle APEX App Builder
+                                        User’s Guide</cite></span>.
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="enabling-network-services.html#GUID-8D125731-989A-4A51-AFFE-00181729F87F" title="Database administrators must enable network services in Oracle Database to send outbound mail, invoke web services, or use template-based PDF report printing with external print servers in Oracle APEX.">Enabling Network Services in Oracle Database</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMIG29487"></a><div class="props_rev_3"><a id="GUID-CA19B8DF-B210-46FC-BC3A-F0DC76AE5625" name="GUID-CA19B8DF-B210-46FC-BC3A-F0DC76AE5625"></a><h3 id="HTMIG-GUID-CA19B8DF-B210-46FC-BC3A-F0DC76AE5625" class="sect3"><span class="enumeration_section">6.6.2 </span>Granting Connect Privileges
+               </h3>
+               <div>
+                  <div class="section">
+                     <p> The following example demonstrates how to grant connect privileges to any host for the the database user that owns the <span>APEX</span> schema (<span><code class="codeph">APEX_260100</code></span>). This example assumes you connected to the database where <span>Oracle APEX</span> is installed as <code class="codeph">SYS</code> specifying the <code class="codeph">SYSDBA</code> role.
+                     </p><pre class="pre codeblock"><code>BEGIN
+    DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE(
+        host =&gt; '*',
+        ace =&gt; xs$ace_type(privilege_list =&gt; xs$name_list('connect'),
+                           principal_name =&gt; APEX_APPLICATION.g_flow_schema_owner,
+                           principal_type =&gt; xs_acl.ptype_db));
+END;
+/</code></pre><p>The following example demonstrates how to provide less privileged access to local network resources. This example enables access only to servers running on the same database host (<code class="codeph">localhost</code>), such as email and report printing servers.
+                     </p><pre class="pre codeblock"><code>BEGIN
+    DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE(
+        host =&gt; 'localhost',
+        ace =&gt; xs$ace_type(privilege_list =&gt; xs$name_list('connect'),
+                           principal_name =&gt; APEX_APPLICATION.g_flow_schema_owner,
+                           principal_type =&gt; xs_acl.ptype_db));
+END;
+/</code></pre></div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="enabling-network-services.html#GUID-8D125731-989A-4A51-AFFE-00181729F87F" title="Database administrators must enable network services in Oracle Database to send outbound mail, invoke web services, or use template-based PDF report printing with external print servers in Oracle APEX.">Enabling Network Services in Oracle Database</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMIG29163"></a><div class="props_rev_3"><a id="GUID-C795F54B-D05F-4463-8424-052FD4C1CE52" name="GUID-C795F54B-D05F-4463-8424-052FD4C1CE52"></a><h3 id="HTMIG-GUID-C795F54B-D05F-4463-8424-052FD4C1CE52" class="sect3"><span class="enumeration_section">6.6.3 </span>Troubleshooting an Invalid ACL Error
+               </h3>
+               <div>
+                  <p>Learn how to identify any invalid ACL error by running the query.</p>
+                  <div class="section">
+                     <p>If you receive an <code class="codeph">ORA-44416: Invalid ACL</code> error after running the previous script, use the following query to identify the invalid ACL:
+                     </p><pre class="pre codeblock"><code>REM Show the dangling references to dropped users in the ACL that is assigned
+REM to '*'.
+
+SELECT ACL, PRINCIPAL
+  FROM DBA_NETWORK_ACLS NACL, XDS_ACE ACE
+ WHERE HOST = '*' AND LOWER_PORT IS NULL AND UPPER_PORT IS NULL AND
+       NACL.ACLID = ACE.ACLID AND
+       NOT EXISTS (SELECT NULL FROM ALL_USERS WHERE USERNAME = PRINCIPAL);</code></pre><p>Next, run the following code to fix the ACL:</p><pre class="pre codeblock"><code>DECLARE
+  ACL_ID   RAW(16);
+  CNT      NUMBER;
+BEGIN
+  -- Look for the object ID of the ACL currently assigned to '*'
+  SELECT ACLID INTO ACL_ID FROM DBA_NETWORK_ACLS
+   WHERE HOST = '*' AND LOWER_PORT IS NULL AND UPPER_PORT IS NULL;
+
+  -- If just some users referenced in the ACL are invalid, remove just those
+  -- users in the ACL. Otherwise, drop the ACL completely.
+  SELECT COUNT(PRINCIPAL) INTO CNT FROM XDS_ACE
+   WHERE ACLID = ACL_ID AND
+         EXISTS (SELECT NULL FROM ALL_USERS WHERE USERNAME = PRINCIPAL);
+
+  IF (CNT &gt; 0) THEN
+
+    FOR R IN (SELECT PRINCIPAL FROM XDS_ACE
+               WHERE ACLID = ACL_ID AND
+                     NOT EXISTS (SELECT NULL FROM ALL_USERS
+                                  WHERE USERNAME = PRINCIPAL)) LOOP
+      UPDATE XDB.XDB$ACL
+         SET OBJECT_VALUE =
+               DELETEXML(OBJECT_VALUE,
+                         '/ACL/ACE[PRINCIPAL="'||R.PRINCIPAL||'"]')
+       WHERE OBJECT_ID = ACL_ID;
+    END LOOP;
+
+  ELSE
+    DELETE FROM XDB.XDB$ACL WHERE OBJECT_ID = ACL_ID;
+  END IF;
+
+END;
+/
+
+REM commit the changes.
+
+COMMIT;</code></pre><p>Once the ACL has been fixed, you must run the first script in this section to apply the ACL to the <span><code class="codeph">APEX_260100</code></span> user.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="enabling-network-services.html#GUID-8D125731-989A-4A51-AFFE-00181729F87F" title="Database administrators must enable network services in Oracle Database to send outbound mail, invoke web services, or use template-based PDF report printing with external print servers in Oracle APEX.">Enabling Network Services in Oracle Database</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

@@ -1,0 +1,225 @@
+page 332 (
+    name: Voucher Details
+    alias: VOUCHER-DETAILS2
+    title: Voucher Details
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    css {
+        inline:
+            ```css
+            .vchd-widget {
+                background    : #ffffff;
+                border        : 1px solid #d7d2c4;
+                border-radius : 4px;
+                overflow      : hidden;
+                margin        : 0;
+            }
+            .vchd-header {
+                display        : flex;
+                align-items    : center;
+                gap            : 10px;
+                padding        : 9px 16px;
+                background     : #5c7d78;
+                color          : #ffffff;
+                font-size      : 0.92rem;
+                font-weight    : 700;
+            }
+            .vchd-header span { flex-grow: 1; }
+            .vchd-status {
+                padding        : 3px 10px;
+                border-radius  : 10px;
+                font-size      : 0.68rem;
+                font-weight    : 700;
+                text-transform : uppercase;
+            }
+            .vchd-status.vchd-pending  { background: #f0ad4e; color: #ffffff; }
+            .vchd-status.vchd-approved { background: #4f9d69; color: #ffffff; }
+            .vchd-info-grid {
+                display               : grid;
+                grid-template-columns : repeat(auto-fit, minmax(220px, 1fr));
+                gap                   : 12px;
+                padding               : 14px 16px;
+                background            : #faf8f2;
+                border-bottom         : 1px solid #e4e0d4;
+            }
+            .vchd-info-section--wide { grid-column: 1 / -1; }
+            .vchd-info-section {
+                background    : #ffffff;
+                border        : 1px solid #dedad0;
+                border-left   : 3px solid #3e8e6e;
+                border-radius : 3px;
+                padding       : 8px 12px 10px;
+            }
+            .vchd-section-title {
+                font-size      : 0.68rem;
+                font-weight    : 700;
+                text-transform : uppercase;
+                letter-spacing : 0.06em;
+                color          : #2e7d5f;
+                margin-bottom  : 6px;
+                padding-bottom : 4px;
+                border-bottom  : 1px solid #ece8dc;
+            }
+            .vchd-info-item {
+                display         : flex;
+                justify-content : space-between;
+                gap             : 10px;
+                padding         : 3px 0;
+                font-size       : 0.78rem;
+            }
+            .vchd-info-label { color: #4a7a6e; white-space: nowrap; }
+            .vchd-info-value { color: #22281f; font-weight: 600; text-align: right; }
+            .vchd-remarks { font-size: 0.82rem; color: #22281f; }
+            .vchd-table-wrap { overflow-x: auto; max-height: 45vh; }
+            .vchd-table {
+                border-collapse : collapse;
+                font-size       : 0.78rem;
+                color           : #2a2f27;
+                width           : 100%;
+                min-width       : 480px;
+            }
+            .vchd-table thead th {
+                padding       : 8px 10px;
+                background    : #ffffff;
+                color         : #2e7d5f;
+                font-weight   : 700;
+                font-size     : 0.74rem;
+                white-space   : nowrap;
+                border-bottom : 2px solid #5c7d78;
+                text-align    : left;
+            }
+            .vchd-table tbody tr { border-bottom: 1px solid #ece8dc; }
+            .vchd-table tbody tr:nth-child(even) { background: #faf8f2; }
+            .vchd-table td { padding: 6px 10px; vertical-align: middle; }
+            .vchd-num { color: #6d8a83; text-align: center; }
+            .vchd-account { color: #1c231b; font-weight: 600; white-space: nowrap; }
+            .vchd-amount { text-align: right; white-space: nowrap; }
+            .vchd-debit { color: #a83232; }
+            .vchd-credit { color: #1c5c3f; }
+            .vchd-total-row { font-weight: 700; border-top: 2px solid #5c7d78; }
+            .vchd-total-label { text-align: right; color: #2e7d5f; }
+            .vchd-empty { text-align: center; padding: 18px; color: #8a8672; font-style: italic; }
+            ```
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region voucher-detail (
+        name: Voucher Detail
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                sys.htp.p(FUN_VOUCHER_DETAILS_HTML(
+                    P_CLIENT_ID   => :SESSION_COMPANY_CODE,
+                    P_TRANS_NO    => :P332_TRANS_NO,
+                    P_TRANS_DATE  => :P332_TRANS_DATE,
+                    P_LOCATION_ID => :P332_LOCATION_ID
+                ));
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    pageItem P332_LOCATION_ID (
+        type: hidden
+        layout {
+            sequence: 7
+            region: @buttons
+            slot: regionBody
+        }
+    )
+
+    pageItem P332_TRANS_DATE (
+        type: hidden
+        layout {
+            sequence: 6
+            region: @buttons
+            slot: regionBody
+        }
+    )
+
+    pageItem P332_TRANS_NO (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @buttons
+            slot: regionBody
+        }
+    )
+
+    button close (
+        buttonName: CLOSE
+        label: Close
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @close
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

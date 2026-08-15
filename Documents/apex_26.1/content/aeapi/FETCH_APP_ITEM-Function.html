@@ -1,0 +1,145 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="FETCH_APP_ITEM Function">
+      <meta name="DC.subject" content="FETCH_APP_ITEM function, APEX_UTIL, session state, fetching for current application">
+      <meta name="keywords" content="FETCH_APP_ITEM function, APEX_UTIL, session state, fetching for current application">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-308BAC59-9DAA-44A6-9227-3996B07AD6D0">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>FETCH_APP_ITEM Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="FEEDBACK_ENABLED-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="FETCH_USER-Procedure-Signature-1.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FETCH_APP_ITEM Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="FEEDBACK_ENABLED-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="FETCH_USER-Procedure-Signature-1.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-308BAC59-9DAA-44A6-9227-3996B07AD6D0" name="GUID-308BAC59-9DAA-44A6-9227-3996B07AD6D0"></a><a id="AEAPI1576"></a><a id="AEAPI1577"></a><a id="AEAPI1578"></a><a id="AEAPI1579"></a><a id="AEAPI122"></a>
+         
+         <h2 id="AEAPI-GUID-308BAC59-9DAA-44A6-9227-3996B07AD6D0" class="sect2"><span class="enumeration_section">61.33 </span>FETCH_APP_ITEM Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This function fetches session state for the current or specified application in the current or specified session.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-308BAC59-9DAA-44A6-9227-3996B07AD6D0__GUID-E52E4191-60E2-4EA2-BEF6-F86B86B1B6B5">Syntax</p><pre class="pre codeblock"><code>APEX_UTIL.FETCH_APP_ITEM (
+    p_item    IN VARCHAR2,
+    p_app     IN NUMBER DEFAULT NULL,
+    p_session IN NUMBER DEFAULT NULL )
+RETURN VARCHAR2;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-308BAC59-9DAA-44A6-9227-3996B07AD6D0__GUID-DF93A1B9-96FB-4145-AE37-3E66FB43DC02">Parameters</p>
+                  <div class="tblformal" id="GUID-308BAC59-9DAA-44A6-9227-3996B07AD6D0__GUID-141C238F-1AF1-45BB-A651-89C8AFCCB6F0">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d288865e81">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d288865e83">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d288865e87" headers="d288865e81 "><code class="codeph">p_item</code></td>
+                              <td align="left" valign="top" width="69%" headers="d288865e87 d288865e83 ">The name of an application-level item (not a page item) whose current value is to be fetched.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d288865e93" headers="d288865e81 "><code class="codeph">p_app</code></td>
+                              <td align="left" valign="top" width="69%" headers="d288865e93 d288865e83 ">The ID of the application that owns the item (leave null for the current application).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d288865e99" headers="d288865e81 "><code class="codeph">p_session</code></td>
+                              <td align="left" valign="top" width="69%" headers="d288865e99 d288865e83 ">The session ID from which to obtain the value (leave null for the current session).</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-308BAC59-9DAA-44A6-9227-3996B07AD6D0__GUID-E9B0CE9B-F070-4BA2-9C55-BA3FF151BB2C">Example</p>
+                  <p>The following example shows how to use the <code class="codeph">FETCH_APP_ITEM</code> function to obtain the value of the application item '<code class="codeph">F300_NAME</code>' in application 300. As no value is passed for <code class="codeph">p_session</code>, this defaults to the current session state value.
+                  </p><pre class="pre codeblock"><code>DECLARE
+    VAL VARCHAR2(30);
+BEGIN
+    VAL := APEX_UTIL.FETCH_APP_ITEM(
+        p_item =&gt; 'F300_NAME',
+        p_app =&gt; 300);
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">APEX_UTIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

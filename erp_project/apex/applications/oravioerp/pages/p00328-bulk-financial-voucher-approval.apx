@@ -1,0 +1,987 @@
+page 328 (
+    name: Bulk Financial Voucher Approval
+    alias: BULK-FINANCIAL-VOUCHER-APPROVAL
+    title: Bulk Financial Voucher Approval
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            //function to select and deselect all orders
+            function selectDeselectAll(p_select){ 
+                var hasErrors =false ;
+                apex.item("P328_ERROR_MESSAGE").setValue('');
+            apex.server.process( 'SELECT_DESELECT_ALL', {
+                x01: '',
+                f01: [],
+                PAGE_ITEMS: '#P328_SELECT_ALL,#P328_SESSIONID'
+            },
+            {
+                dataType: "text", // default is json
+                success: function( pdata )  {
+                 // handle success
+                },
+                error: function( jqXHR, textStatus, errorThrown ) {
+                    // handle error
+                }
+            } );
+            }
+            ```
+    }
+    security {
+        authorizationScheme: @page-access-rights
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region pending-orders (
+        name: Pending Vouchers
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select 
+                APEX_ITEM.CHECKBOX2(
+                    p_idx                      => 1,
+                    p_value                    => NVL(:P328_SELECT_ALL,'N'),
+                    p_attributes               => 'class="selected"',
+                    p_checked_values           => 'Y',
+                    p_checked_values_delimiter => ':',
+                    p_item_id                  => a.TRANS_NO||'/'||to_char(a.TRANS_DATE,'DD-MM-RRRR'),
+                    p_item_label               => NULL) check_box, 
+                a.TRANS_NO,
+                       a.TRANS_DATE,
+                       a.TRANS_TYPE,
+                       a.TYPE_DESCRIPTION,
+                       a.TRANS_DESC,
+                       decode(PRE_PAYMENT,'A','On Account','B','Bill By Bill') PRE_PAYMENT,
+                       a.TRANS_CURRENCY_ID,
+                       a.ACCOUNT_ID,
+                       a.ACCOUNT_NAME,
+                       (TRANS_AMOUNT_DEBIT) Dr ,
+                       (TRANS_AMOUNT_CREDIT) Cr,
+                       a.INV_BILL_NO,
+                       a.INV_BILL_DATE,
+                       a.REFERENCE_NO,
+                       a.REFERENCE_DATE,A.SERIAL_NO,
+                       REMARKS
+                from  VW_FINANCE_ENTRY a
+                where nvl(a.AUTH_FLAG,'N')='N'
+                and   a.CLIENT_ID=:session_company_code
+                AND A.SERIAL_NO !=1
+                order by TYPE_DESCRIPTION,a.TRANS_DATE,a.TRANS_NO;
+                
+                ```
+            pageItemsToSubmit: [
+                P328_SELECT_ALL
+                P328_CHECKED_HEADING
+            ]
+        }
+        layout {
+            sequence: 80
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        advanced {
+            savedReportMappingIdentifier: 235172884826202412
+        }
+
+        column ACCOUNT_ID (
+            type: plainText
+            heading {
+                heading: Account Id
+                alignment: end
+            }
+            layout {
+                sequence: 150
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column ACCOUNT_NAME (
+            type: plainText
+            heading {
+                heading: Account Name
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column CHECK_BOX (
+            type: plainText
+            heading {
+                heading: <input type="checkbox" id="selectAll" name="Select All" value="Y" &P328_CHECKED_HEADING.>
+                alignment: center
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: AB
+            }
+            enableUsersTo {
+                hide: false
+                sort: false
+                filter: false
+                highlight: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column CR (
+            type: plainText
+            heading {
+                heading: Cr
+                alignment: end
+            }
+            layout {
+                sequence: 170
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column DR (
+            type: plainText
+            heading {
+                heading: Dr
+                alignment: end
+            }
+            layout {
+                sequence: 160
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column INV_BILL_DATE (
+            type: plainText
+            heading {
+                heading: Inv Bill Date
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column INV_BILL_NO (
+            type: plainText
+            heading {
+                heading: Inv Bill No
+            }
+            layout {
+                sequence: 180
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column PRE_PAYMENT (
+            type: plainText
+            heading {
+                heading: Pre Payment
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column REFERENCE_DATE (
+            type: plainText
+            heading {
+                heading: Reference Date
+            }
+            layout {
+                sequence: 210
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        column REFERENCE_NO (
+            type: plainText
+            heading {
+                heading: Reference No
+            }
+            layout {
+                sequence: 200
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column REMARKS (
+            type: plainText
+            heading {
+                heading: Remarks
+            }
+            layout {
+                sequence: 220
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column SERIAL_NO (
+            type: plainText
+            heading {
+                heading: Serial No
+                alignment: end
+            }
+            layout {
+                sequence: 230
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        column TRANS_CURRENCY_ID (
+            type: plainText
+            heading {
+                heading: Trans Currency Id
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column TRANS_DATE (
+            type: plainText
+            heading {
+                heading: Trans Date
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column TRANS_DESC (
+            type: plainText
+            heading {
+                heading: Trans Desc
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column TRANS_NO (
+            type: plainText
+            heading {
+                heading: Trans No
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column TRANS_TYPE (
+            type: plainText
+            heading {
+                heading: Trans Type
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column TYPE_DESCRIPTION (
+            type: plainText
+            heading {
+                heading: Type Description
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Pending Orders
+        }
+
+        savedReport 82640 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACCOUNT_NAME (
+                sequence: 5
+            )
+
+            displayColumn CHECK_BOX (
+                sequence: 1
+            )
+
+            displayColumn CR (
+                sequence: 7
+            )
+
+            displayColumn DR (
+                sequence: 8
+            )
+
+            displayColumn PRE_PAYMENT (
+                sequence: 6
+            )
+
+            displayColumn REMARKS (
+                sequence: 9
+            )
+
+            displayColumn TRANS_DATE (
+                sequence: 3
+            )
+
+            displayColumn TRANS_NO (
+                sequence: 2
+            )
+
+            displayColumn TYPE_DESCRIPTION (
+                sequence: 4
+            )
+
+        )
+
+    )
+
+    pageItem P328_CHECKED_HEADING (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 40
+            slot: body
+        }
+    )
+
+    pageItem P328_ERROR_MESSAGE (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 70
+            slot: body
+        }
+    )
+
+    pageItem P328_SELECTED_ORDER (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 60
+            slot: body
+        }
+    )
+
+    pageItem P328_SELECT_ALL (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+    )
+
+    pageItem P328_SESSIONID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 50
+            slot: body
+        }
+    )
+
+    button approve (
+        buttonName: APPROVE
+        label: Approve
+        layout {
+            sequence: 40
+            region: @breadcrumb
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-file-signature
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: Sure you want to Approve selected Voucher(s).
+        }
+    )
+
+    button close (
+        buttonName: CLOSE
+        label: Close
+        layout {
+            sequence: 40
+            region: @breadcrumb
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-circle-arrow-out-west
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 1
+                clearCache: 328
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction select-all (
+        name: Select All
+        execution {
+            sequence: 20
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: #selectAll
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    if ($('#selectAll').is(":checked")) {
+                    apex.item("P328_SELECT_ALL").setValue('Y');
+                    apex.item("P328_CHECKED_HEADING").setValue('checked');
+                    selectDeselectAll('Y');
+                    
+                    } else {
+                        apex.item("P328_SELECT_ALL").setValue('N');
+                        apex.item("P328_CHECKED_HEADING").setValue('un-checked');
+                        selectDeselectAll('N');
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @pending-orders
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction select-order (
+        name: Select Order
+        execution {
+            sequence: 30
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .selected
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    DECLARE
+                    l_orderno     RID_FINANCE_ENTRY.TRANS_NO%TYPE;
+                    l_orderdate   RID_FINANCE_ENTRY.TRANS_DATE%TYPE;
+                    l_count       NUMBER;
+                    l_result      VARCHAR2(250);
+                    BEGIN
+                    IF :P328_SELECTED_ORDER IS NULL THEN 
+                       :P328_ERROR_MESSAGE :='Please select Order No.';
+                       RETURN;
+                    END IF;
+                        BEGIN
+                             SELECT SUBSTR(:P328_SELECTED_ORDER,1,(INSTR(:P328_SELECTED_ORDER,'/')-1)),
+                                    SUBSTR(:P328_SELECTED_ORDER,(INSTR(:P328_SELECTED_ORDER,'/'))+1)
+                             INTO    l_orderno
+                                   , l_orderdate
+                             FROM DUAL;
+                        EXCEPTION WHEN OTHERS THEN 
+                        :P328_ERROR_MESSAGE :='Error While spliting Voucher No and Date';
+                        RETURN;
+                        END;
+                    
+                    BEGIN
+                    SELECT SEQ_ID
+                    INTO   l_count  
+                    FROM   apex_collections
+                    WHERE  collection_name = 'APPROVE_VO'
+                    AND    c050            = :P328_SESSIONID
+                    AND    c001            = l_orderno
+                    AND    TODATE(c002)    = TODATE(l_orderdate);
+                    EXCEPTION WHEN NO_DATA_FOUND THEN 
+                    l_count := 0;
+                    END ;
+                    
+                    IF l_count >0 THEN 
+                        PROC_COLLECTION (P_COLLECTIONNAME => 'APPROVE_VO',
+                                      P_ACTION          => 'DM',
+                                      P_SEQID           => l_count,
+                                      P_RESULT          => l_result);
+                    ELSE
+                      PROC_COLLECTION ( P_COLLECTIONNAME =>  'APPROVE_VO'
+                                         , P_ACTION          =>  'AM'
+                                         , P_RESULT          =>  l_result
+                                         , P_PRIMARYKEY      =>  :P328_SELECTED_ORDER
+                                         , p_c050            =>  :P328_SESSIONID
+                                         , p_c001            =>  l_orderno
+                                         , p_c002             =>  l_orderdate
+                      );
+                    END IF;
+                    
+                    IF NVL(l_result ,'OK') <>'OK' THEN 
+                       :P328_ERROR_MESSAGE :='Unexpected error occured while selecting voucher.';
+                       RETURN;
+                    END IF;
+                    
+                    :P328_ERROR_MESSAGE  := NULL;
+                    
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P328_SELECTED_ORDER
+                    P328_SESSIONID
+                ]
+                itemsToReturn: P328_ERROR_MESSAGE
+                showProcessing: true
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: this.triggeringElement.id
+            }
+            affectedElements {
+                selectionType: items
+                items: P328_SELECTED_ORDER
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-select-all-to-n (
+        name: Set Select All to N
+        execution {
+            sequence: 10
+        }
+        when {
+            event: ready
+        }
+
+        action create-collections (
+            name: Create Collections
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                     DECLARE
+                     v_result    VARCHAR2(250);
+                     BEGIN
+                     PROC_COLLECTION (P_COLLECTIONNAME => 'APPROVE_VO',
+                                      P_ACTION          => 'CC',
+                                      P_RESULT          => v_result);
+                     END ;
+                    ```
+            }
+            execution {
+                sequence: 40
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                value: N
+            }
+            affectedElements {
+                selectionType: items
+                items: P328_SELECT_ALL
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        action native-set-value-2 (
+            action: setValue
+            settings {
+                value: un-checked
+            }
+            affectedElements {
+                selectionType: items
+                items: P328_CHECKED_HEADING
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-set-value-3 (
+            action: setValue
+            settings {
+                type: plsqlExpression
+                plsqlExpression: :SESSION_COMPANY_CODE||:SESSION_USER_CODE||TO_CHAR(SYSDATE,'DDMMRRRRHH24MISS')
+            }
+            affectedElements {
+                selectionType: items
+                items: P328_SESSIONID
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+    )
+
+    dynamicAction show-error (
+        name: Show Error
+        execution {
+            sequence: 40
+        }
+        when {
+            selectionType: items
+            items: P328_ERROR_MESSAGE
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P328_ERROR_MESSAGE
+        }
+
+        action plugin-be-ctb-alertify (
+            action: plugin/alertify
+            settings {
+                messageType: notification
+                message: &P328_ERROR_MESSAGE.
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation check-selected-po (
+        name: Check Selected PO
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                DECLARE
+                l_count     NUMBER :=0;
+                BEGIN
+                
+                SELECT  COUNT(*)
+                INTO    l_count
+                from    apex_collections
+                WHERE   collection_name = 'APPROVE_VO'
+                AND     c050            = :P328_SESSIONID;
+                
+                IF l_count =0 THEN 
+                   RETURN 'Please select at least one Voucher to Approve.';
+                END IF;
+                END;
+                ```
+        }
+    )
+
+    process approve-purchase-orders (
+        name: Approve VOUCHER
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE
+                
+                CURSOR cur_VOUCHERS IS 
+                select  c001         TRANS_NO
+                      , TODATE(c002) TRANS_DATE
+                from  apex_collections
+                WHERE collection_name = 'APPROVE_VO'
+                AND   c050            = :P328_SESSIONID;
+                
+                l_count      NUMBER;
+                
+                BEGIN
+                FOR r IN cur_VOUCHERS
+                LOOP
+                    l_count:= 0;
+                    SELECT COUNT(*)
+                    INTO   l_count
+                    FROM   VW_FINANCE_ENTRY
+                    WHERE  CLIENT_ID       = :SESSION_COMPANY_CODE
+                    AND    TRANS_NO           = r.TRANS_NO
+                    AND    TODATE(TRANS_DATE) = r.TRANS_DATE
+                    AND   nvl(AUTH_FLAG,'N')='N'
+                    AND   SERIAL_NO !=1;
+                
+                
+                
+                    IF l_count >0 THEN 
+                       PKG_A300_P600.approve(p_companycode => :SESSION_COMPANY_CODE, p_transno => r.TRANS_NO, p_transdate => r.TRANS_DATE);
+                    END IF;
+                END LOOP;
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Select Vocuher(s) Approved Successfully.
+        }
+        advanced {
+            executionMappingIdentifier: 33035987396892769
+        }
+    )
+
+    process select-deselect-all (
+        name: SELECT_DESELECT_ALL
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE
+                l_result    VARCHAR2(250);
+                
+                CURSOR cur_vouchers IS 
+                select 
+                  a.TRANS_NO
+                 ,a.TRANS_DATE
+                FROM VW_FINANCE_ENTRY a
+                WHERE a.CLIENT_ID  = :SESSION_COMPANY_CODE
+                and  nvl(a.AUTH_FLAG,'N')='N'
+                and   a.CLIENT_ID=:session_company_code
+                AND A.SERIAL_NO !=1 ;
+                
+                BEGIN
+                IF :P328_SELECT_ALL ='Y' THEN 
+                   FOR r in cur_vouchers
+                   LOOP
+                       PROC_COLLECTION ( P_COLLECTIONNAME =>  'APPROVE_VO'
+                                     , P_ACTION          =>  'AM'
+                                     , P_RESULT          =>  l_result
+                                     , P_PRIMARYKEY      => r.TRANS_NO||'/'||TODATE(r.TRANS_DATE)
+                                     , P_C001            => r.TRANS_NO
+                                     , P_C002            => r.TRANS_DATE
+                                     , P_C050            => :P328_SESSIONID
+                    );
+                   END LOOP;
+                ELSE
+                    PROC_COLLECTION ( P_COLLECTIONNAME =>  'APPROVE_VO'
+                                     , P_ACTION          =>  'DC'
+                                     , P_RESULT          =>  l_result
+                    );
+                
+                END IF;
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 33036367039892769
+        }
+    )
+
+)
+

@@ -1,0 +1,372 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Understanding REST Data Sources">
+      <meta name="abstract" content="REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.">
+      <meta name="description" content="REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.">
+      <meta name="DC.subject" content="REST Data Sources, understanding, about, Data Profile, differences from Legacy Web Service References, about authentication, about credentials">
+      <meta name="keywords" content="REST Data Sources, understanding, about, Data Profile, differences from Legacy Web Service References, about authentication, about credentials">
+      <meta name="DC.Relation" scheme="URI" content="managing-REST-data-sources.html#GUID-93D7A596-03A9-48AF-9FC9-6538BCC25DED">
+      <meta name="DC.Relation" scheme="URI" content="understanding-rest-data-sources.html#GUID-D9CA8CD7-2AB2-4412-8143-0991734EEAB1">
+      <meta name="DC.Relation" scheme="URI" content="understanding-rest-data-sources.html#GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1">
+      <meta name="DC.Relation" scheme="URI" content="understanding-rest-data-sources.html#GUID-C3A946AD-F1CB-494D-8CF4-6F4E797E82EE">
+      <meta name="DC.Relation" scheme="URI" content="understanding-rest-data-sources.html#GUID-D50B445A-B573-481A-97EF-8D183C7F565F">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-36EE20FE-C015-4CAC-9A3B-5D49223F7DE2">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.">
+      <meta name="description" content="REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.">
+      <title>Understanding REST Data Sources</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="managing-REST-data-sources.html" title="Previous" type="text/html">
+      <link rel="next" href="creating-a-REST-data-source.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Understanding REST Data Sources","description":"REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="managing-REST-data-sources.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="creating-a-REST-data-source.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-36EE20FE-C015-4CAC-9A3B-5D49223F7DE2" name="GUID-36EE20FE-C015-4CAC-9A3B-5D49223F7DE2"></a>
+         
+         <h2 id="HTMDB-GUID-36EE20FE-C015-4CAC-9A3B-5D49223F7DE2" class="sect2"><span class="enumeration_section">18.5.1 </span>Understanding REST Data Sources
+         </h2>
+         <div class="ind">
+            <p>REST Data Sources enable developers to access to Representational State
+                Transfer (REST) services or generic JSON data feeds in applications and use the data
+                in <span>Oracle APEX</span> components.
+            </p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="understanding-rest-data-sources.html#GUID-D9CA8CD7-2AB2-4412-8143-0991734EEAB1">About REST Data Source Types</a><br>Use REST Data Sources to access to REST services or generic JSON data         feeds in applications and use the data <span>Oracle APEX</span> components.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-rest-data-sources.html#GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1">Understanding Data Profiles</a><br>A Data Profile describes how a Data Source format is being parsed and         converted to rows and columns.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-rest-data-sources.html#GUID-C3A946AD-F1CB-494D-8CF4-6F4E797E82EE">How REST Data Sources Differ from Legacy Web Service References</a><br>Learn how REST Data Sources differ from Legacy Web Service         References.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-rest-data-sources.html#GUID-D50B445A-B573-481A-97EF-8D183C7F565F">About Authentication and Credentials in REST Data Sources</a><br>Learn about supported authentication types and credentials in REST Data         Sources.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-REST-data-sources.html#GUID-93D7A596-03A9-48AF-9FC9-6538BCC25DED" title="Oracle APEX REST Data Sources enable developers to access to REST services or generic JSON data feeds in applications.">Managing REST Data Sources</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="sect2"><a id="GUID-D9CA8CD7-2AB2-4412-8143-0991734EEAB1" name="GUID-D9CA8CD7-2AB2-4412-8143-0991734EEAB1"></a><h3 id="HTMDB-GUID-D9CA8CD7-2AB2-4412-8143-0991734EEAB1" class="sect3"><span class="enumeration_section">18.5.1.1 </span>About REST Data Source
+        Types
+               </h3>
+               <div>
+                  <p>Use REST Data Sources to access to REST services or generic JSON data
+        feeds in applications and use the data <span>Oracle APEX</span> components.
+                  </p>
+                  <p><span>Oracle APEX</span> provides direct integration of REST Data Sources in classic reports, interactive
+            reports, CSS Calendar, and JET Charts. A REST Data Source can contain one or many
+            Operations which are the references to a concrete external web service. Configurations
+            at the REST source level are shared across all contained operations.
+                  </p>
+                  <p><span>Oracle APEX</span> supports the following built-in REST Data Sources types:
+                  </p>
+                  <ul style="list-style-type: disc;" id="GUID-D9CA8CD7-2AB2-4412-8143-0991734EEAB1__UL_WBN_LPK_DTB">
+                     <li>
+                        
+                        <p><span class="uicontrol bold">Simple HTTP</span> - Select this option for a simple
+                    HTTP data feed.  <span>Oracle APEX</span> assumes that all data is returned with the first request and that the server
+                    does not support server-side filtering, ordering, or other advanced REST service
+                    feature. All invocation details and parameters must be configured manually.
+                        </p>
+                        
+                     </li>
+                     <li>
+                        
+                        <p><span class="uicontrol bold">Oracle REST Data Services</span> - Denotes <span>Oracle REST Data Services</span> (ORDS). These REST services follow the Oracle REST standard, which means that
+                        <code class="codeph">GET</code>, <code class="codeph">POST</code>, <code class="codeph">PUT</code>, or
+                        <code class="codeph">DELETE</code> operations are standardized. Server-side filtering
+                    and ordering are supported. <span>Oracle APEX</span> can leverage these features by delegating report order-bys and filters to the
+                    REST service.
+                        </p>
+                        
+                     </li>
+                     <li>
+                        
+                        <p><span class="uicontrol bold">REST Enabled SQL Query</span> - Denotes a REST
+                    Source on top of a SQL Query executed on a REST Enabled SQL reference. <span>Oracle APEX</span> supports filtering and pagination, but no DML on these endpoints.
+                        </p>
+                        
+                        <p>Advantages of the REST Enabled SQL Query type include:</p>
+                        
+                        <ul style="list-style-type: disc;" id="GUID-D9CA8CD7-2AB2-4412-8143-0991734EEAB1__UL_FW5_FNC_WVB">
+                           <li>Provides a REST Source for a dedicated SQL query to all
+                        components in the <span>APEX</span> application.
+                           </li>
+                           <li>Components can simply use the REST Source and do not have to
+                        replicate the remote SQL query.</li>
+                           <li>REST Source Synchronization enables you to download data from a
+                        REST Enabled SQL Source to a local table.</li>
+                        </ul>
+                        
+                     </li>
+                     <li>
+                        
+                        <p><span class="uicontrol bold">Oracle Cloud Applications (SaaS) REST Service
+                    </span>- Denotes RESTful web services provided by Oracle Cloud SaaS
+                    Applications. Use this web service type to integrate Oracle SaaS REST Services
+                    into your <span>Oracle APEX</span> application. Oracle <span>Oracle APEX</span> supports pagination for these services.
+                        </p>
+                        
+                        <p>See <a href="working-with-REST-data-sources-for-oracle-cloud-apps.html#GUID-AA383BD4-DA87-4921-B94B-B24AD84FFCF9" title="Learn about using APEX REST Data Sources with Oracle Cloud SaaS applications.">Working with REST Data Sources for Oracle Cloud SaaS Applications</a></p>
+                        
+                     </li>
+                     <li>
+                        
+                        <p><span class="uicontrol bold">Oracle Cloud Infrastructure (OCI) REST
+                        Service</span> - Denotes RESTful web services provided by Oracle Cloud
+                    Infrastructure. Use this web service type to integrate OCI REST Services (for
+                    example, accessing the Object Store) into your <span>Oracle APEX</span> application. <span>Oracle APEX</span> supports pagination for these services.
+                        </p>
+                        
+                     </li>
+                     <li>
+                        
+                        <p><span class="uicontrol bold">OData REST Service</span> - Denotes a REST service
+                    which implements the Open Data (OData) protocol, which is an ISO/IEC approved,
+                    OASIS standard that defines a set of best practices for building and consuming
+                    RESTful APIs. <span>Oracle APEX</span> supports OData version 4.0.1 or later.
+                        </p>
+                        
+                     </li>
+                     <li>
+                        
+                        <p><span class="uicontrol bold">Oracle Cloud Applications (BOSS) REST Service</span>
+                    - Denotes a REST service used to build <span>Oracle APEX</span> apps that query, insert, update, and delete data from Business Object Spectra
+                    Service (BOSS) REST endpoints.
+                        </p>
+                        
+                        <p>See <a href="about-oracle-cloud-applications-boss-rest-services.html#GUID-3BD15B01-4DB6-42CE-A97A-6BBF30CCE307" title="Learn about REST Data Source support for Oracle Cloud Applications BOSS REST Services.">About Oracle Cloud Applications BOSS REST Services</a>.
+                        </p>
+                        
+                     </li>
+                  </ul>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-D9CA8CD7-2AB2-4412-8143-0991734EEAB1__GUID-94A4D7C1-D7E4-4576-BAAA-69B95F376276">
+                     <p class="notep1">See Also:</p><a href="managing-data-synchronization.html#GUID-107C7CB8-F3DF-4C82-89E5-F4BFE6750096" title="Enable Data Synchronization to keep the contents of a local table automatically in sync with the data from a REST service.">Managing Data Synchronization</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-rest-data-sources.html#GUID-36EE20FE-C015-4CAC-9A3B-5D49223F7DE2" title="REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.">Understanding REST Data Sources</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1" name="GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1"></a><h3 id="HTMDB-GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1" class="sect3"><span class="enumeration_section">18.5.1.2 </span>Understanding Data
+        Profiles
+               </h3>
+               <div>
+                  <p>A Data Profile describes how a Data Source format is being parsed and
+        converted to rows and columns.</p>
+                  <p>The Data Profile of a REST Data Source contains information about how the response of
+            a REST API must be parsed in order to extract data. A Data Profile stores the following
+            information:</p>
+                  <ul style="list-style-type: disc;" id="GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1__UL_F5Y_HYV_2BC">
+                     <li>The Response Format, that is, whether a REST Source returns data in
+                JSON, XML or CSV formats.</li>
+                     <li>Information about Array Columns. An <strong class="term">Array Column</strong> within the
+                response contains a set of rows.
+                     </li>
+                     <li>Data Profile Columns store information about its name, the data type and the name of
+                the attribute within the response from the REST API.</li>
+                  </ul>
+                  <p>The example that follows shows a sample Data Profile named <code class="codeph">emp</code> with a
+            Format of <code class="codeph">JSON</code>.
+                  </p>
+                  <div class="figure" id="GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1__FIG_WJS_GF2_FBC"><br><div class="imageleft"><img class="imageleft" id="GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1__IMAGE_XJS_GF2_FBC" height="686" width="1214" src="img/data_profile.png" alt="Description of data_profile.png follows" title="Description of data_profile.png follows" longdesc="img_text/data_profile.html"><br><a href="img_text/data_profile.html">Description of the illustration data_profile.png</a></div><br></div>
+                  <p><span>APEX</span> uses the information within the data profile to automatically parse the response and
+            to provide the data in rows and columns, using the configured data types so that <span>APEX</span> components, such as reports, charts, calendars or others, can use them.
+                  </p>
+                  <p>The <span class="uicontrol bold">Row Selector</span> of the data profile determines which
+            XML or JSON attribute contains the set of rows. <span>APEX</span> makes that collection of rows available to the consuming component. Each Data Profile
+            column represents an attribute of the response data, within the row set denoted by the
+            Row Selector. For XML or CSV formats, <span>APEX</span> always treats the response as a flat, table-like data structure.
+                  </p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1__GUID-F7612D50-9365-4B89-B199-14DD6092C808">JSON Data Profiles</p>
+                     
+                     
+                     <p><span>APEX</span> supports defining <strong class="term">Array Columns</strong> to represent a nested
+                array within a row set. The nested array can have one or many Data Profile columns
+                which reference the array column as their parent. Note that cyclical references are
+                not allowed. In other words, a column cannot reference an Array Column as a parent
+                if that column is a child or grandchild of the current column.
+                     </p>
+                     
+                     <p>If an <span>APEX</span> component is created based on a REST Data Source and the Data Profile contains
+                array columns, Page Designer enables you to choose an array column. The direct
+                children of that chosen array column, and its parent columns are then available to
+                the <span>APEX</span> component. In the example that follows, the Data Profile, Array Columns select
+                list is selected.
+                     </p>
+                     
+                     <div class="figure" id="GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1__FIG_YXZ_BF2_FBC"><br><div class="imageleft"><img class="imageleft" id="GUID-1A633661-8A07-4912-A6A9-C1D89A47F5E1__IMAGE_ZXZ_BF2_FBC" height="708" width="1436" src="img/component_on_rest_data_source.png" alt="Description of component_on_rest_data_source.png follows" title="Description of component_on_rest_data_source.png follows" longdesc="img_text/component_on_rest_data_source.html"><br><a href="img_text/component_on_rest_data_source.html">Description of the illustration component_on_rest_data_source.png</a></div><br></div>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-rest-data-sources.html#GUID-36EE20FE-C015-4CAC-9A3B-5D49223F7DE2" title="REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.">Understanding REST Data Sources</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-C3A946AD-F1CB-494D-8CF4-6F4E797E82EE" name="GUID-C3A946AD-F1CB-494D-8CF4-6F4E797E82EE"></a><h3 id="HTMDB-GUID-C3A946AD-F1CB-494D-8CF4-6F4E797E82EE" class="sect3"><span class="enumeration_section">18.5.1.3 </span>How REST Data Sources Differ from Legacy
+        Web Service References
+               </h3>
+               <div>
+                  <p>Learn how REST Data Sources differ from Legacy Web Service
+        References.</p>
+                  <div class="section">
+                     <p>Unlike Legacy Web Service References, a REST Data Source contains metadata about the Web service which can be used by <span>APEX</span> Components or PL/SQL processes to invoke the service and to process the responses. 
+                     </p>
+                     <p>REST Data Sources contain multiple operators that differ depending upon the Web
+                service target. For a REST services, an operation is a specific&nbsp;service
+                handler&nbsp;(such as, <code class="codeph">GET</code>, <code class="codeph">PUT</code>, <code class="codeph">POST</code>,
+                or <code class="codeph">DELETE</code>).&nbsp;Developers assign Operation a Database Action such as
+                    <code class="codeph">Fetch Multiple Rows</code>, <code class="codeph">Fetch Single Row</code>,
+                    <code class="codeph">Insert Row</code>, <code class="codeph">Update Row</code>, and <code class="codeph">Delete
+                    Row</code>. However, you can assign each Database Operation only once to a
+                REST Data Source Operation.
+                     </p>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-C3A946AD-F1CB-494D-8CF4-6F4E797E82EE__GUID-6880173B-1073-4883-825D-A7030B222D7D">
+                     <p class="notep1">See Also:</p><a href="implementing-web-services.html#GUID-C4ACD3CB-DA25-49E4-A3CF-437AE94B4946" title="Legacy Web services enable applications to interact with one another over the web in a platform-neutral, language independent environment.">Managing Legacy Web Services</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-rest-data-sources.html#GUID-36EE20FE-C015-4CAC-9A3B-5D49223F7DE2" title="REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.">Understanding REST Data Sources</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-D50B445A-B573-481A-97EF-8D183C7F565F" name="GUID-D50B445A-B573-481A-97EF-8D183C7F565F"></a><h3 id="HTMDB-GUID-D50B445A-B573-481A-97EF-8D183C7F565F" class="sect3"><span class="enumeration_section">18.5.1.4 </span>About Authentication and Credentials in
+        REST Data Sources
+               </h3>
+               <div>
+                  <p>Learn about supported authentication types and credentials in REST Data
+        Sources.</p>
+                  <div class="section">
+                     
+                     <p>REST Data Sources supports various authentication types. Authentication
+                credentials can be specified at the Remote Server-level for all REST Data Sources
+                using the Remote Server). If credentials are set at the REST Data Source-level, that
+                setting supersedes credentials stored at the Remote Server level. </p>
+                     
+                     <p>A Credential denotes the Authentication method, a Client ID (or user
+                name) and a Client Secret (or password). Credentials are stored as a named entity
+                within Shared Components and can be re-used across multiple REST Data Sources or
+                Remote Servers.</p>
+                     
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-D50B445A-B573-481A-97EF-8D183C7F565F__GUID-11B59961-E590-47EB-94E8-9BCC10B0EB5D">
+                     <p class="notep1">See Also:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-D50B445A-B573-481A-97EF-8D183C7F565F__UL_EWQ_WRJ_2MB">
+                        <li><a href="understanding-web-credentials.html#GUID-39085D26-BD3C-472B-93F9-A1D24267098B__GUID-9D8DB405-EFB9-4E03-A7C7-1D0596D0DC73">About Supported Authentication Types</a> in <a href="understanding-web-credentials.html#GUID-39085D26-BD3C-472B-93F9-A1D24267098B" title="Protect Web credentials by adding valid URLs.">Protecting Web Credentials by Defining Valid URLs</a></li>
+                        <li><a href="managing-credentials.html#GUID-5409A100-3FEE-424A-AF45-07211F69A0BA" title="Store authentication credentials for external REST services or REST Enabled SQL services.">Managing Web Credentials</a></li>
+                     </ul>
+                     
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-rest-data-sources.html#GUID-36EE20FE-C015-4CAC-9A3B-5D49223F7DE2" title="REST Data Sources enable developers to access to Representational State Transfer (REST) services or generic JSON data feeds in applications and use the data in Oracle APEX components.">Understanding REST Data Sources</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

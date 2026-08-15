@@ -1,0 +1,41 @@
+page 512 (
+    name: Item Listing
+    alias: ITEM-LISTING
+    title: Item Listing
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region item-listing (
+        name: Item Listing
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT ITEM_CODE,
+                       ITEM_NAME
+                  FROM RIM_STOCK_ITEMS
+                 ORDER BY ITEM_CODE
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+    )
+
+)

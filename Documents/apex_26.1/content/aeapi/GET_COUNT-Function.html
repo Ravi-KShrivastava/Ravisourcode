@@ -1,0 +1,175 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="GET_COUNT Function">
+      <meta name="DC.subject" content="GET_COUNT function, APEX_JSON">
+      <meta name="keywords" content="GET_COUNT function, APEX_JSON">
+      <meta name="DC.Relation" scheme="URI" content="APEX_JSON.html#GUID-11919ED6-CE3D-4497-8733-F56CD27B6BFF">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>GET_COUNT Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="GET_CLOB_OUTPUT-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="GET_DATE-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GET_COUNT Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="GET_CLOB_OUTPUT-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="GET_DATE-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2" name="GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2"></a>
+         
+         <h2 id="AEAPI-GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2" class="sect2"><span class="enumeration_section">39.13 </span>GET_COUNT Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This function returns the number of array elements or object members.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2__GUID-38411B34-7AB3-4204-B028-85A951AD572C">Syntax</p><pre class="pre codeblock"><code>APEX_JSON.GET_COUNT (
+    p_path             IN VARCHAR2,
+    p0                 IN VARCHAR2 DEFAULT NULL,
+    p1                 IN VARCHAR2 DEFAULT NULL,
+    p2                 IN VARCHAR2 DEFAULT NULL,
+    p3                 IN VARCHAR2 DEFAULT NULL,
+    p4                 IN VARCHAR2 DEFAULT NULL,
+    p_values           IN t_values DEFAULT g_values )
+RETURN NUMBER;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2__GUID-E45DC540-9F1C-466E-A1F6-4B6747F7F404">Parameters</p>
+                  <div class="tblformal" id="GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2__GUID-FDC96970-8064-4924-A194-1067E78A7FC8">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d198153e71">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d198153e73">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d198153e77" headers="d198153e71 "><code class="codeph">p_path</code></td>
+                              <td align="left" valign="top" width="69%" headers="d198153e77 d198153e73 ">Index into <code class="codeph">p_values</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d198153e86" headers="d198153e71 "><code class="codeph">p[0-4]</code></td>
+                              <td align="left" valign="top" width="69%" headers="d198153e86 d198153e73 ">Each %N in <code class="codeph">p_path</code> is replaced by <code class="codeph">pN</code> and every i-th %s or %d is replaced by the <code class="codeph">p[i-1]</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d198153e101" headers="d198153e71 "><code class="codeph">p_values</code></td>
+                              <td align="left" valign="top" width="69%" headers="d198153e101 d198153e73 ">Parsed JSON members. The default is <code class="codeph">g_values</code>.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2__GUID-5D99763D-9ACF-4F83-B0BE-C697E7F91196">Returns/Raised Errors</p>
+                  <div class="tblformal" id="GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2__GUID-BEFDAA90-7EAC-4320-9ECC-8947E9174B02">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Returns and errors for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d198153e120">Return/Error</th>
+                              <th align="left" valign="bottom" width="69%" id="d198153e122">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d198153e126" headers="d198153e120 "><code class="codeph">NUMBER</code></td>
+                              <td align="left" valign="top" width="69%" headers="d198153e126 d198153e122 ">The number of array elements or object members or null if the array or object could not be found</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d198153e132" headers="d198153e120 "><code class="codeph">VALUE_ERROR</code></td>
+                              <td align="left" valign="top" width="69%" headers="d198153e132 d198153e122 ">Raises this error if <code class="codeph">p_values(p_path)</code> is not an array or object.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-00808027-C1E0-4FFF-8983-BCDFE44B7BD2__GUID-C291F1A2-2ABA-48E0-B7B0-F22D67D06EDC">Example</p>
+                  <p>This example parses a JSON string and prints the number of members at positions.</p><pre class="pre codeblock"><code>DECLARE 
+    j apex_json.t_values; 
+BEGIN 
+    apex_json.parse(j, '{ "foo": 3, "bar": [1, 2, 3, 4] }'); 
+    dbms_output.put_line(apex_json.get_count(p_path=&gt;'.',p_values=&gt;j)); -- 2 (foo and bar) 
+    dbms_output.put_line(apex_json.get_count(p_path=&gt;'bar',p_values=&gt;j)); -- 4 
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_JSON.html#GUID-11919ED6-CE3D-4497-8733-F56CD27B6BFF">APEX_JSON</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

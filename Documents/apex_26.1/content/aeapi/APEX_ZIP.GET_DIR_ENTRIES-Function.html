@@ -1,0 +1,179 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="GET_DIR_ENTRIES Function">
+      <meta name="DC.subject" content="GET_DIR_ENTRIES function, APEX_ZIP">
+      <meta name="keywords" content="GET_DIR_ENTRIES function, APEX_ZIP">
+      <meta name="DC.Relation" scheme="URI" content="APEX_ZIP.html#GUID-270BFF3A-5FB1-4089-894E-978608F9BD87">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>GET_DIR_ENTRIES Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_ZIP.FINISH-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_ZIP.GET_FILE_CONTENT-Function-Signature-1.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GET_DIR_ENTRIES Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_ZIP.FINISH-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_ZIP.GET_FILE_CONTENT-Function-Signature-1.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA" name="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA"></a>
+         
+         <h2 id="AEAPI-GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA" class="sect2"><span class="enumeration_section">64.4 </span>GET_DIR_ENTRIES Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This function returns a table of directory entries containing information about each file in the provided ZIP file. The returned table of records is indexed by the file names (including the path).</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA__GUID-57B7B085-7589-4463-9A4B-CA608AEB16A7">Syntax</p>
+                  <pre class="pre codeblock"><code>APEX_ZIP.GET_DIR_ENTRIES (
+    p_zipped_blob IN BLOB,
+    p_only_files  IN BOOLEAN  DEFAULT TRUE,
+    p_encoding    IN VARCHAR2 DEFAULT NULL ) 
+    RETURN t_dir_entries;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA__GUID-2118C338-643E-4828-B981-F63B51FF8CA0">Parameters</p>
+                  <div class="tblformal" id="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA__GUID-AFEF5317-38DA-4552-89F3-FCB6A18A7292">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="42%" id="d331124e72">Parameter</th>
+                              <th align="left" valign="bottom" width="58%" id="d331124e74">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d331124e78" headers="d331124e72 "><code class="codeph">p_zipped_blob</code></td>
+                              <td align="left" valign="top" width="58%" headers="d331124e78 d331124e74 ">The BLOB containing the ZIP file.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d331124e84" headers="d331124e72 "><code class="codeph">p_only_files</code></td>
+                              <td align="left" valign="top" width="58%" headers="d331124e84 d331124e74 ">Only return files, not directories, in the directory listing.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d331124e90" headers="d331124e72 "><code class="codeph">p_encoding</code></td>
+                              <td align="left" valign="top" width="58%" headers="d331124e90 d331124e74 ">The encoding used to compress the file.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA__GUID-3E5BC3C9-B9AC-48AD-9866-4CEB114829DF">Returns</p>
+                  <p>A table of directory entries.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA__GUID-BD217647-FAFB-4D84-A2E1-4DCBBD38D3C9">Example</p>
+                  
+                  <p>The following example reads a ZIP file from a table, extracts it, and stores all files of the ZIP file into <code class="codeph">my_files</code>.
+                  </p><pre class="pre codeblock"><code>DECLARE
+    l_zip_file      blob;
+    l_unzipped_file blob;
+    l_dir           apex_zip.t_dir_entries;
+    l_file_path     varchar2(32767);
+BEGIN
+    SELECT file_content
+      INTO l_zip_file
+      FROM my_zip_files
+     WHERE file_name = 'my_file.zip';
+
+    l_dir := apex_zip.get_dir_entries (
+                   p_zipped_blob =&gt; l_zip_file );
+
+    l_file_path := l_dir.first;
+    WHILE l_file_path IS NOT NULL LOOP
+        l_unzipped_file := apex_zip.get_file_content (
+                               p_zipped_blob =&gt; l_zip_file,
+                               p_dir_entry   =&gt; l_dir(l_file_path) );
+
+        INSERT INTO my_files ( file_name, file_content )
+        values ( l_file_path, l_unzipped_file );
+
+        l_file_path := l_dir.next(l_file_path);
+    END LOOP;
+END;</code></pre></div>
+               <div class="section">
+                  <div class="infoboxnotealso" id="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA__GUID-EB37F8F3-DF07-4003-A0E4-776B11CBA001">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;" id="GUID-9AE91D64-2EF6-468B-BD5B-DE218EF282FA__UL_UZL_22L_TBC">
+                        <li><a href="APEX_ZIP.GET_FILE_CONTENT-Function-Signature-2.html#GUID-FD9C60C0-1DC1-4B5D-9A5F-FA36BE4DC916">GET_FILE_CONTENT Function Signature 2</a></li>
+                        <li><a href="APEX_ZIP.GET_FILES-Function.html#GUID-04C49D54-E547-42CC-8A70-E400D14FB5D6">GET_FILES Function (Deprecated)</a></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_ZIP.html#GUID-270BFF3A-5FB1-4089-894E-978608F9BD87">APEX_ZIP</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

@@ -1,0 +1,313 @@
+page 346 (
+    name: Task Reports
+    alias: TASK-REPORTS
+    title: Task Reports
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region dept-distribution-chart (
+        name: Task Distribution by Department
+        type: chart
+        layout {
+            sequence: 15
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        chart {
+            type: donut
+        }
+        title {
+            title: Task Distribution by Department
+        }
+        legend {
+            position: top
+        }
+
+        series dept-distribution (
+            name: Task Distribution by Department
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT NVL(DEPT_NAME, 'Unassigned') AS LABEL,
+                           COUNT(*) AS VALUE
+                    FROM   VW_TASK_DASHBOARD
+                    WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                    GROUP BY DEPT_NAME
+                    ORDER BY COUNT(*) DESC
+                    ```
+            }
+            columnMapping {
+                label: LABEL
+                value: VALUE
+            }
+            label {
+                show: true
+                position: outsideSlice
+                displayAs: labelPercentageValue
+            }
+        )
+
+    )
+
+    region dept-summary-report (
+        name: Department Task Distribution
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT NVL(DEPT_NAME, 'Unassigned') AS DEPARTMENT,
+                       COUNT(*) AS TOTAL_TASKS,
+                       COUNT(CASE WHEN STATUS NOT IN ('Completed','Closed') THEN 1 END) AS PENDING_TASKS,
+                       COUNT(CASE WHEN STATUS IN ('Completed','Closed') THEN 1 END) AS COMPLETED_TASKS,
+                       COUNT(CASE WHEN IS_OVERDUE = 'Y' THEN 1 END) AS OVERDUE_TASKS
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                GROUP BY DEPT_NAME
+                ORDER BY TOTAL_TASKS DESC
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+        }
+
+        column COMPLETED_TASKS (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Completed
+                alignment: end
+            }
+            layout {
+                sequence: 40
+                columnAlignment: end
+            }
+        )
+
+        column DEPARTMENT (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Department
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column OVERDUE_TASKS (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Overdue
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+        )
+
+        column PENDING_TASKS (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Pending
+                alignment: end
+            }
+            layout {
+                sequence: 30
+                columnAlignment: end
+            }
+        )
+
+        column TOTAL_TASKS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Total Tasks
+                alignment: end
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+        )
+
+    )
+
+    region user-summary-report (
+        name: Employee Workload Summary
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT ASSIGNED_TO_NAME,
+                       COUNT(*) AS TOTAL_ASSIGNED,
+                       COUNT(CASE WHEN STATUS IN ('Assigned','Accepted','In Progress') THEN 1 END) AS OPEN_COUNT,
+                       COUNT(CASE WHEN STATUS = 'Waiting Review' THEN 1 END) AS REVIEW_COUNT,
+                       COUNT(CASE WHEN STATUS IN ('Completed','Closed') THEN 1 END) AS COMPLETED_COUNT,
+                       COUNT(CASE WHEN IS_OVERDUE = 'Y' THEN 1 END) AS OVERDUE_COUNT,
+                       ROUND(AVG(EMPLOYEE_RATING), 1) AS AVG_EMP_RATING,
+                       ROUND(AVG(QUALITY_RATING), 1) AS AVG_QTY_RATING
+                FROM   VW_TASK_DASHBOARD
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                GROUP BY ASSIGNED_TO_NAME
+                ORDER BY TOTAL_ASSIGNED DESC
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+        }
+
+        column ASSIGNED_TO_NAME (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Employee
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column AVG_EMP_RATING (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: Avg Emp Rating
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+        )
+
+        column AVG_QTY_RATING (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            heading {
+                heading: Avg Quality Rating
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+        )
+
+        column COMPLETED_COUNT (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Completed
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+        )
+
+        column OPEN_COUNT (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Open
+                alignment: end
+            }
+            layout {
+                sequence: 30
+                columnAlignment: end
+            }
+        )
+
+        column OVERDUE_COUNT (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Overdue
+                alignment: end
+            }
+            layout {
+                sequence: 60
+                columnAlignment: end
+            }
+        )
+
+        column REVIEW_COUNT (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: In Review
+                alignment: end
+            }
+            layout {
+                sequence: 40
+                columnAlignment: end
+            }
+        )
+
+        column TOTAL_ASSIGNED (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Total Assigned
+                alignment: end
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+        )
+
+    )
+
+)
+

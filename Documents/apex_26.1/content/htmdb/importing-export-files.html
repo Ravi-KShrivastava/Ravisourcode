@@ -1,0 +1,1185 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Importing Export Files">
+      <meta name="abstract" content="After you create Export files, you then import them into the target Oracle APEX instance.">
+      <meta name="description" content="After you create Export files, you then import them into the target Oracle APEX instance.">
+      <meta name="DC.subject" content="exported application, importing, export files, deployment, importing files, importing export files, application, importing export file, page, application, background process, re-importing, application with background processes, themes, importing, themes, plug-in, plug-ins, UI Defaults, UI Defaults, import, feedback, REST Source Catalog">
+      <meta name="keywords" content="exported application, importing, export files, deployment, importing files, importing export files, application, importing export file, page, application, background process, re-importing, application with background processes, themes, importing, themes, plug-in, plug-ins, UI Defaults, UI Defaults, import, feedback, REST Source Catalog">
+      <meta name="DC.Relation" scheme="URI" content="exporting-and-importing-from-app-builder.html#GUID-F89C2B8C-68B7-404F-8CC9-FE0A99AB34C0">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-EF12E2F2-8547-4E1A-A8E6-0EE927F01E59">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-0F5D5332-E4C9-4272-A2AC-518B4AFABF3B">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-C35440FD-FE8A-4799-A63F-2DB7D34087A2">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-93F1FD5F-D72A-42D4-B673-11F6EA1CF40E">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-4029C40E-C138-4676-9D10-87D560352DB3">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-4AFE6517-ADBB-4FF8-9136-24ADF9A44324">
+      <meta name="DC.Relation" scheme="URI" content="importing-export-files.html#GUID-D27D7BA9-037A-4A3B-B760-09EBC138FB77">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-16650312-4E36-489E-8012-940924ADF2E9">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="After you create Export files, you then import them into the target Oracle APEX instance.">
+      <meta name="description" content="After you create Export files, you then import them into the target Oracle APEX instance.">
+      <title>Importing Export Files</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="After you create Export files, you then import them into the target Oracle APEX instance.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="exporting-script-files-from-the-script-repository.html" title="Previous" type="text/html">
+      <link rel="next" href="managing-export-files-from-the-export-repository.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Importing Export Files","description":"After you create Export files, you then import them into the target Oracle APEX instance.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="exporting-script-files-from-the-script-repository.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="managing-export-files-from-the-export-repository.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-16650312-4E36-489E-8012-940924ADF2E9" name="GUID-16650312-4E36-489E-8012-940924ADF2E9"></a><a id="HTMDB11006"></a><a id="4000:460"></a><a id="4000:163"></a><a id="4000:67"></a><a id="4000:48"></a><a id="4000:598"></a><a id="4000:57"></a><a id="4000:49"></a><a id="4000:2160"></a>
+         
+         <h2 id="HTMDB-GUID-16650312-4E36-489E-8012-940924ADF2E9" class="sect2"><span class="enumeration_section">25.3.3 </span>Importing Export Files
+         </h2>
+         <div class="ind">
+            <div>
+               <p>After you create Export files, you then import them into the target <span>Oracle APEX</span> instance.
+               </p>
+               <p>After you upload export files, you have the option to immediately import
+            them. You can also import them at a later time by navigating to the Export
+            Repository.</p>
+               <p>Note that you cannot import an application created in a specific release into an earlier version. As a general rule, always import the application first and then the related files.</p>
+               <div class="infobox-tip" id="GUID-16650312-4E36-489E-8012-940924ADF2E9__GUID-65FF8B56-BFFC-4185-ADA3-FFF64DE8E458">
+                  <p class="notep1">Tip:</p>To simplify the steps needed to
+            deploy an application, Oracle recommends creating a custom application.  See <a href="how-to-create-a-custom-packaged-application.html#GUID-A50AB849-243B-4F50-BAB4-0D7FF386B926" title="Simplify the steps needed to deploy an application by creating a custom application using the Supporting Objects utility.">How to Create a Custom Application</a>.
+               </div>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61">Importing an Application Export</a><br>Import a SQL or <span>APEXlang</span> application export on the Import page.
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38">Importing a Page</a><br>Import a SQL page export on the Import page.
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B">Importing a Component</a><br>Import a Component on the Import page.
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA">Re-importing an Application Containing Background Processes</a><br>Learn about the workflow when re-importing an application with background         processes.
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-EF12E2F2-8547-4E1A-A8E6-0EE927F01E59">About Importing Applications and Application Groups</a><br>Application groups are exported with an application, Application                                                 exports include a group ID, name, and comments. 
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-0F5D5332-E4C9-4272-A2AC-518B4AFABF3B">Importing Themes</a><br>Import a Theme on the Import page.
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-C35440FD-FE8A-4799-A63F-2DB7D34087A2">Importing Plug-ins</a><br>Import the Plug-in on the Import page.
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-93F1FD5F-D72A-42D4-B673-11F6EA1CF40E">Importing UI Defaults</a><br>Import the UI Defaults on the Import page.
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-4029C40E-C138-4676-9D10-87D560352DB3">Importing Team Development Feedback</a><br>Import a Team Development Feedback Export on the Import         page.
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-4AFE6517-ADBB-4FF8-9136-24ADF9A44324">Importing a REST Source Catalog</a><br>Import a REST Source Catalog Export on the Import page.
+                  </li>
+                  <li class="ulchildlink"><a href="importing-export-files.html#GUID-D27D7BA9-037A-4A3B-B760-09EBC138FB77">Importing an Application Blueprint</a><br>Import an Application Blueprint on the Import page.
+                  </li>
+               </ul>
+               <div class="infoboxnotealso" id="GUID-16650312-4E36-489E-8012-940924ADF2E9__GUID-352AB054-F42A-4724-9D1B-31F99BCDA734">
+                  <p class="notep1">See Also:</p>
+                  <ul style="list-style-type: disc;">
+                     <li><a href="understanding-the-export-and-import-process.html#GUID-6FF01286-ADFB-4E45-81AC-B29915F260BA" title="Move a workspace, application, application components, or related file by creating an export file and then importing it into another APEX instance.">Understanding the Export and Import Process</a></li>
+                     <li><a href="managing-export-files-from-the-export-repository.html#GUID-B552F865-2AD5-4CD7-ACEA-EB2E7EEC2AB1" title="Import, install, or delete export files stored in the Export Repository.">Managing Export Files from the Export Repository</a></li>
+                     <li><a href="../aeadm/exporting-and-importing-from-a-command-line.html#AEADM-GUID-2B31CB5D-D450-47C8-A796-0F44B57CE669" target="_blank">Exporting and Importing from a Command Line</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></li>
+                  </ul>
+               </div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="exporting-and-importing-from-app-builder.html#GUID-F89C2B8C-68B7-404F-8CC9-FE0A99AB34C0" title="Move a workspace, an application, application components, or related files by creating an export script file and then importing and installing it into another APEX instance.">Exporting and Importing from App Builder</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB25833"></a><div class="props_rev_3"><a id="GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61" name="GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61"></a><h3 id="HTMDB-GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61" class="sect3"><span class="enumeration_section">25.3.3.1 </span>Importing an Application Export
+               </h3>
+               <div>
+                  <p>Import a SQL or <span>APEXlang</span> application export on the Import page.
+                  </p>
+                  <div class="p">
+                     
+                     <p>Importing an <span>APEXlang</span> application export using  <span>App Builder</span> has the following requirements:
+                     </p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61__UL_KC1_R2J_2JC">
+                        <li>Oracle REST Data Services (ORDS) 26.1.1 or later - Your instance
+                    must be running Oracle REST Data Services (ORDS) 26.1.1 or later. </li>
+                        <li>REST Enabled Schema - At least one schema in the workspace must be REST
+                    enabled.</li>
+                     </ul>
+                     
+                     <p>Failure to meet these requirements may an error to display.</p>
+                     
+                  </div>
+                  <div class="section">
+                     
+                     <div class="infobox-tip" id="GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61__GUID-AD7096C8-5C62-4F63-997B-7E854D6ADB5F">
+                        <p class="notep1">Tip:</p>You can also import a
+                SQL application export from the Export Repository. Navigate to the Export Repository
+                and click the <span class="uicontrol bold">Import File</span> and then go to step 3. 
+                     </div>
+                     
+                  </div>
+                  <p>To import a SQL or <span>APEXlang</span> application export:
+                  </p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Import page:</span><ol type="a">
+                           <li><span>On the Workspace home page, select <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, select <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>On Import:</span><ol type="a">
+                           <li class="substepexpand"><span>Drag and drop, or navigate to the file.</span></li>
+                           <li class="substepexpand"><span>File Type - Indicate the type of export file to be imported.</span><div>
+                                 
+                                 <p> Select <span class="uicontrol bold">Application, Page or Component
+                                Export</span>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>File Character Set - Verify that the File Character Set is
+                            correct.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span> to import the file.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>Once you upload a file, you have the option to import it. You can
+                        also import the file at a later time by navigating to the Export
+                        Repository.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On Import Application:</span><ol type="a">
+                           <li class="substepexpand"><span>Review the details.</span></li>
+                           <li class="substepexpand"><span>Parsing Schema - Select a schema. After the installation finishes
+                            successfully, this schema will be used to set the owner of the
+                            application.</span></li>
+                           <li class="substepexpand"><span>Build Status - Set the build status of the application. Options
+                            include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Run Application Only</span> -
+                                        Users can only run an application.
+                                       </p>
+                                       
+                                       <p>Selecting <span class="uicontrol bold">Run Application
+                                            Only</span> is an effective way to protect an
+                                        application from modifications from other developers. 
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Run and Build Application</span>
+                                        - Users can run an application and developers can both run
+                                        and edit an application.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                              <div>
+                                 
+                                 <div class="infobox-tip" id="GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61__GUID-827EE5B8-1479-4BDC-B0E2-8B1D4BAFD33A">
+                                    <p class="notep1">Tip:</p>If you
+                                select <span class="uicontrol bold">Run Application Only</span>, you can only
+                                change this setting after you import the application by signing in
+                                to Administration Services.
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Import As Application - Select how to import this application. You must
+                            specify an application ID that is unique across all workspaces. Options
+                            include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Auto Assign New Application
+                                            ID</span> - A new application ID will be created
+                                        for you.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Reuse Application ID XX From Imported
+                                            Application</span> - The application ID attached to
+                                        the imported application will be used. When you import an
+                                        application with the same ID as an existing application in
+                                        the current workspace, the existing application is deleted
+                                        and then replaced by the new application.
+                                       </p>
+                                       
+                                       <div class="infoboxnote" id="GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61__GUID-ED5B8C8F-E1B4-4AC2-B447-FF0CCA108081">
+                                          <p class="notep1">Note:</p>Importing
+                                        an application that is currently locked by another user is
+                                        not allowed. The user will be redirected to a notification
+                                        page indicating that the application is locked.
+                                       </div>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Change Application ID</span> -
+                                        Specify a new application ID.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                              <div>
+                                 
+                                 <p>You must specify an application ID that is unique across
+                                all <span>APEX</span> workspaces.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                           <li class="substepexpand"><span>Subscriptions (conditional) - Only displays if the application contains
+                            subscribed components, plug-ins, or themes:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61__UL_IXK_QYM_1JC">
+                                    <li>Subscription Mode - Select how subscriptions should be handled
+                                    during the application import. Options include
+                                        <span class="uicontrol bold">Strict</span>, <span class="uicontrol bold">Ignore
+                                        Errors</span>, <span class="uicontrol bold">Remove</span>, or
+                                        <span class="uicontrol bold">Legacy</span>. To learn more, see item
+                                    Help.
+                                    </li>
+                                    <li>Review subscription master application mappings. If applicable,
+                                    review the <span class="uicontrol bold">Master Application ID</span> from
+                                    export file and <span class="uicontrol bold">To Application ID</span> in the
+                                    target workspace.
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Import Application</span>.</span><div>The file is imported. What appears next, depends upon the
+                            type of export. For example, the export could include Credentials,
+                            Remote Servers, or supporting objects.</div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>If Credentials or Remote Servers are detected, follow the on-screen
+                    instructions to set up the Credentials or Remote Servers for your workspace.
+                </span></li>
+                     <li class="stepexpand"><span>If supporting objects are detected, the wizard guides you through the
+                    installation process. Click <span class="uicontrol bold">Install Supporting Objects</span>
+                    and follow the on-screen instructions.</span></li>
+                     <li class="stepexpand"><span>On the confirmation page, select the appropriate button:</span><ul id="GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61__CHOICES_M44_Y13_KKB">
+                           <li><span class="uicontrol bold">Upgrade Application</span></li>
+                           <li><span class="uicontrol bold">Edit Application</span></li>
+                           <li><span class="uicontrol bold">Run Application</span></li>
+                        </ul>
+                     </li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61__GUID-4AAD2E51-59E8-4397-A499-1F4AC2C68622">
+                     <p class="notep1">See Also:</p>
+                     
+                     <p><a href="../aeadm/changing-app-build-status-in-administration-services.html#AEADM289" target="_blank">Changing Application Build Status Set During Deployment</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></p>
+                     
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38" name="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38"></a><h3 id="HTMDB-GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38" class="sect3"><span class="enumeration_section">25.3.3.2 </span>Importing a Page
+               </h3>
+               <div>
+                  <p>Import a SQL page export on the Import page.</p>
+                  <div class="section">
+                     
+                     
+                     <div class="infoboxnote" id="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38__GUID-2D65753A-CDEC-469A-A4CB-D38ECD9E7195">
+                        <p class="notep1">Note:</p>Importing an APEXlang page export using the <span>App Builder</span>, Import page is not available in this <span>Oracle APEX</span> release. Oracle recommends using SQLcl or SQL Developer for VS Code to import
+                APEXlang application exports.
+                     </div>
+                     
+                     <div class="infobox-tip" id="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38__GUID-AD7096C8-5C62-4F63-997B-7E854D6ADB5F">
+                        <p class="notep1">Tip:</p>You can also import an
+                export file from the Export Repository. Navigate to the Export Repository and click
+                the <span class="uicontrol bold">Import File</span> and then go to step 3.
+                     </div>
+                     
+                  </div>
+                  <p>To import a SQL page export:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Import page:</span><ol type="a" id="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38__SUBSTEPS_BHR_T2Y_VCC">
+                           <li><span>On the Workspace home page, select <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, select <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>On Import:</span><ol type="a" id="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38__SUBSTEPS_XZV_V2Y_VCC">
+                           <li class="substepexpand"><span>Drag and drop, or navigate to the file.</span></li>
+                           <li class="substepexpand"><span>File Type - Indicate the type of export file to be imported.</span><div>
+                                 
+                                 <p> Select <span class="uicontrol bold">Application, Page or Component
+                                    Export</span>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>File Character Set - Verify that the File Character Set is
+                            correct.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span> to import the file.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>Once you upload a file, you have the option to import it. You can
+                        also import the file at a later time from the Export Repository.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On Import Page:</span><ol type="a">
+                           <li class="substepexpand"><span>Review the details.</span></li>
+                           <li class="substepexpand"><span>Import Into Application - Select the target application. You can import
+                            the page into the same application or into a different application.
+                        </span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Import Page</span>.</span><div>
+                                 
+                                 <div class="infobox-tip" id="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38__GUID-F69BD164-9B73-4B3F-A3DB-D831EF2A7BE9">
+                                    <p class="notep1">Tip:</p>When you
+                                import the page into the current application, <span class="uicontrol bold">Confirm
+                                    Replace Page</span> appears. To have the new page overwrite
+                                the existing page click <span class="uicontrol bold">Replace Page</span>. 
+                                 </div>
+                                 
+                                 <div class="infoboxnote" id="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38__GUID-93FBB8B2-C149-46C3-99BC-02D3EAF5D6F1">
+                                    <p class="notep1">Note:</p>Importing a page
+                                into an application that is locked by another user is not allowed.
+                                The user will be redirected to a notification page indicating that
+                                the application is locked.
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>On the confirmation page, select the appropriate button:</span><ul id="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38__CHOICES_M44_Y13_KKB">
+                           <li><span class="uicontrol bold">Edit Application</span></li>
+                           <li><span class="uicontrol bold">Edit Page</span></li>
+                           <li><span class="uicontrol bold">Run Page</span></li>
+                        </ul>
+                     </li>
+                  </ol>
+                  <div class="section">
+                     
+                     <div class="infoboxnote" id="GUID-28128CA3-F3BB-45D8-B15F-9A2C29D66F38__GUID-01AFA0BC-E4FF-4815-BABB-A10AF7BA74B1">
+                        <p class="notep1">Note:</p>If you attempt to import a page that includes a shared component or a table not
+                available in the target workspace, an error will occur because the import process
+                will reference a non-existent component or table. To resolve this, ensure that the
+                necessary components or tables are imported first.
+                     </div>
+                  </div>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="../aeadm/changing-app-build-status-in-administration-services.html#AEADM-GUID-ACDDC67C-FFAE-4576-9B63-E07A247F94FE" target="_blank">Changing Application Build Status in Administration Services in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B" name="GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B"></a><h3 id="HTMDB-GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B" class="sect3"><span class="enumeration_section">25.3.3.3 </span>Importing a Component
+               </h3>
+               <div>
+                  <p>Import a Component on the Import page.</p>
+                  <div class="section">
+                     
+                     <div class="infobox-tip" id="GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B__GUID-AD7096C8-5C62-4F63-997B-7E854D6ADB5F">
+                        <p class="notep1">Tip:</p>You can also import an export file from the Export Repository. Navigate to the Export Repository and click <span class="uicontrol bold">Import File</span> and then go to step 3.
+                     </div>
+                     
+                  </div>
+                  <p>To import a Component:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Import page:</span><ol type="a">
+                           <li><span>On the Workspace home page, select <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, select <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>On Import:</span><ol type="a">
+                           <li class="substepexpand"><span>Drag and drop, or navigate to the file.</span></li>
+                           <li class="substepexpand"><span>File Type - Indicate the type of export file to be imported.</span><div>
+                                 
+                                 <p> Select <span class="uicontrol bold">Application, Page or Component
+                                    Export</span>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>File Character Set - Verify that the File Character Set is
+                            correct.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span> to import the file.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>When you install components from a component import file into an
+                        application, the existing components are first deleted and then the new
+                        components are installed. If all statements are successful the install
+                        commits and the changes become permanent. If any errors are encountered, the
+                        install is rolled back, resulting in no permanent changes.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On Import Application Components:</span><ol type="a" id="GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B__SUBSTEPS_VBS_MHH_1JC">
+                           <li class="substepexpand"><span>Import Into Application - Select the target application. You can import
+                            into the same application or into a different application. </span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                           <li class="substepexpand"><span>Subscriptions (conditional) - Only displays if the import contains at
+                            least one subscribed component:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B__UL_IXK_QYM_1JC">
+                                    <li>Subscription Mode - Select how subscriptions should
+                                    be handled during the import. Options include
+                                        <span class="uicontrol bold">Strict</span>, <span class="uicontrol bold">Ignore
+                                        Errors</span>, <span class="uicontrol bold">Remove</span>, or
+                                        <span class="uicontrol bold">Legacy</span>. To learn more, see item
+                                    Help.
+                                    </li>
+                                    <li>Review subscription master application mappings. If
+                                    applicable, review the <span class="uicontrol bold">Master Application
+                                        ID</span> from export file and <span class="uicontrol bold">To
+                                        Application ID</span> in the target workspace.
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Import Application Components</span>.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>You can import a component into the application you exported it
+                        from or into a different application.</p>
+                           
+                           <div class="infobox-tip" id="GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B__GUID-8A7F599D-6514-497D-BAA4-AB8558175A6E">
+                              <p class="notep1">Tip:</p>When you import
+                        components into the current application, <span class="uicontrol bold">Confirm
+                            Components</span> appears. To have existing application components
+                        be replaced by components defined in the export file. click
+                            <span class="uicontrol bold">Replace Application Components</span>.
+                           </div>
+                           
+                           <div class="infoboxnote" id="GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B__GUID-61D42E13-9A91-41F0-8C0C-C071DD66460B">
+                              <p class="notep1">Note:</p>Importing a component into
+                        an application that is locked by another user is not allowed. The user will
+                        be redirected to a notification page indicating that the application is
+                        locked.
+                           </div>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On the confirmation page, select the appropriate button:</span><ul id="GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B__CHOICES_M44_Y13_KKB">
+                           <li><span class="uicontrol bold">Edit Application</span></li>
+                           <li><span class="uicontrol bold">Edit Page</span></li>
+                           <li><span class="uicontrol bold">Run Page</span></li>
+                        </ul>
+                     </li>
+                  </ol>
+                  <div class="section">
+                     <div class="infoboxnote" id="GUID-18106DFD-8D13-4B13-902A-6C54A0FA294B__GUID-82ACC95A-F98B-40FC-8635-9E8ABDBAE2F4">
+                        <p class="notep1">Note:</p>Importing templates to different applications or workspaces is not currently supported.
+                     </div>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA" name="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA"></a><h3 id="HTMDB-GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA" class="sect3"><span class="enumeration_section">25.3.3.4 </span>Re-importing an Application Containing
+        Background Processes
+               </h3>
+               <div>
+                  <p>Learn about the workflow when re-importing an application with background
+        processes.</p>
+                  <div class="section">
+                     
+                     <p>Re-importing (or redeploying) an application which has background
+                processes has a slightly different workflow compared to an initial Application
+                Export import.</p>
+                     
+                     <div class="infobox-tip" id="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA__GUID-6F490E15-2935-4A56-AB0D-4685D2505678">
+                        <p class="notep1">Tip:</p>You can also import an export file from the Export Repository. Navigate
+                to the Export Repository and click the <span class="uicontrol bold">Import File</span> and then
+                go to step 3
+                     </div>
+                     
+                  </div>
+                  <p>To re-import an Application Export with background
+                processes:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Import page:</span><ol type="a">
+                           <li><span>On the Workspace home page, select <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, select <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>On Import:</span><ol type="a">
+                           <li class="substepexpand"><span>Drag and drop, or navigate to the file.</span></li>
+                           <li class="substepexpand"><span>File Type - Indicate the type of export file to be imported.</span><div>
+                                 
+                                 <p> Select <span class="uicontrol bold">Application, Page or Component
+                                    Export</span>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>File Character Set - Verify that the File Character Set is
+                            correct.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span> to import the file.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>Once you upload a file, you have the option to import it. You can
+                        also import the file at a later time by navigating to the Export
+                        Repository.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On Import Application:</span><div>On <span class="uicontrol bold">Install Application Wizard</span>:
+                        </div>
+                        <ol type="a" id="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA__SUBSTEPS_M1N_FC3_VWB">
+                           <li class="substepexpand"><span>Parsing Schema - Select a schema. After the installation finishes
+                            successfully, this will be used to set the owner of the
+                            application.</span></li>
+                           <li class="substepexpand"><span>Build Status - Set the build status of the application. Options
+                            include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA__UL_OWP_GC3_VWB">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Run Application Only</span> -
+                                        Users can only run an application.
+                                       </p>
+                                       
+                                       <p>Selecting <span class="uicontrol bold">Run Application
+                                            Only</span> is an effective way to protect an
+                                        application from modifications from other developers. 
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Run and Build Application</span>
+                                        - Users can run an application and developers can both run
+                                        and edit an application.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                              <div>
+                                 
+                                 <div class="infoboxnote" id="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA__GUID-BD48D125-FC47-4136-93D0-DD15E76563FF">
+                                    <p class="notep1">Note:</p>If you select
+                                    <span class="uicontrol bold">Run Application Only</span>, you can only change
+                                this setting after you import the application by signing in to
+                                Administration Services.
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Install as Application - Since you are importing an application export
+                            again, select <span class="uicontrol bold">Change Application ID</span>.</span></li>
+                           <li class="substepexpand"><span><span class="uicontrol bold">New Application</span> - Enter the ID of the
+                            application from your first import.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Import Application</span>.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>A variation on the following message appears:</p>
+                           
+                           <p><code class="codeph">The application to be replaced has page processes with
+                            background executions enabled. <span class="uicontrol bold">No process
+                                execution</span> is running right now (9:45:24
+                        PM).</code></p>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA__UL_M5D_N23_VWB">
+                              <li><code class="codeph">Use the <span class="uicontrol bold">Disable Background
+                                    Execution</span> button to prevent new executions to be
+                                kicked off (by setting the Maximum Scheduler Jobs attribute to zero)
+                                and to return to this page.</code></li>
+                              <li><code class="codeph">Use the <span class="uicontrol bold">Replace Application</span>
+                                button to install the imported application now. Running background
+                                executions will be terminated; waiting ones will be
+                                deleted.</code></li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Select the appropriate button:</span><div>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA__UL_SVH_V23_VWB">
+                              <li><span class="uicontrol bold">Disable Background Execution</span> -
+                            Prevents new executions from starting.
+                              </li>
+                              <li><span class="uicontrol bold">Replace Application</span> -  Install the imported
+                            application now. No background executions will run and any waiting
+                            executions will be deleted.
+                              </li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span><span class="uicontrol bold">Install Supporting Objects</span> - To continue and install
+                    supporting objects, enable <span class="uicontrol bold">Install Supporting Objects</span> and
+                    click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>If Credentials or Remote Servers are detected, follow the on-screen
+                    instructions to set up the Credentials or Remote Servers for your workspace.
+                </span></li>
+                     <li class="stepexpand"><span>If supporting objects are detected, the wizard guides you through the
+                    installation process. Click <span class="uicontrol bold">Install Supporting Objects</span>
+                    and follow the on-screen instructions.</span></li>
+                     <li class="stepexpand"><span>On the confirmation page, select the appropriate button:</span><ul id="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA__CHOICES_M44_Y13_KKB">
+                           <li><span class="uicontrol bold">Install Summary</span></li>
+                           <li><span class="uicontrol bold">Edit Application</span></li>
+                           <li><span class="uicontrol bold">Run Application</span></li>
+                        </ul>
+                     </li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-C4FFAB70-EC96-4A9D-9699-E1573F7B04FA__GUID-4AAD2E51-59E8-4397-A499-1F4AC2C68622">
+                     <p class="notep1">See Also:</p>
+                     
+                     <p><a href="../aeadm/changing-app-build-status-in-administration-services.html#AEADM289" target="_blank">Changing Application Build Status Set During Deployment</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></p>
+                     
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB25834"></a><div class="props_rev_3"><a id="GUID-EF12E2F2-8547-4E1A-A8E6-0EE927F01E59" name="GUID-EF12E2F2-8547-4E1A-A8E6-0EE927F01E59"></a><h3 id="HTMDB-GUID-EF12E2F2-8547-4E1A-A8E6-0EE927F01E59" class="sect3"><span class="enumeration_section">25.3.3.5 </span>About Importing Applications  and Application
+                        Groups
+               </h3>
+               <div>
+                  <p>Application groups are exported with an application, Application
+                                                exports include a group ID, name, and comments. </p>
+                  <p>When importing an application, the application import follows these rules:</p>
+                  <ul style="list-style-type: disc;">
+                     <li>On import, an application uses an existing group if the ID matches.</li>
+                     <li>If no application group exists with the same ID on the target system, then application import looks for another group ID with the same name. If a name match is found, the application is imported with the ID corresponding to this application group name. </li>
+                     <li>If no ID or name matches existing application groups on the target system then a new application group is created. The new application group uses the application group ID if that ID is not used in that <span>Oracle APEX</span> instance. If the group ID is being used, then a new ID is generated.
+                     </li>
+                  </ul>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB25838"></a><div class="props_rev_3"><a id="GUID-0F5D5332-E4C9-4272-A2AC-518B4AFABF3B" name="GUID-0F5D5332-E4C9-4272-A2AC-518B4AFABF3B"></a><h3 id="HTMDB-GUID-0F5D5332-E4C9-4272-A2AC-518B4AFABF3B" class="sect3"><span class="enumeration_section">25.3.3.6 </span>Importing Themes
+               </h3>
+               <div>
+                  <p>Import a Theme on the Import page.</p>
+                  <p>To import a Theme Export: </p>
+                  <ol>
+                     <li class="stepexpand"><span>Sign in to the <span>APEX</span> instance.</span></li>
+                     <li class="stepexpand"><span>Navigate to the Import page:</span><ol type="a">
+                           <li><span>On the Workspace home page, select <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, select <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>On Import:</span><ol type="a">
+                           <li><span>Drag and drop, or navigate to the file.</span></li>
+                           <li><span>File Type - Select <span class="uicontrol bold">Theme Export</span>.</span></li>
+                           <li><span>File Character Set - Verify that the File Character Set is
+                            correct.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>Once you upload a file, you have the option to install it. You
+                        can also import the file at a later time from the Export Repository.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>To install the file, click <span class="uicontrol bold">Next</span>. </span></li>
+                     <li class="stepexpand"><span>On Import Theme:</span><ol type="a" id="GUID-0F5D5332-E4C9-4272-A2AC-518B4AFABF3B__SUBSTEPS_ACJ_44K_1JC">
+                           <li class="substepexpand"><span>Import Into Application - Select the target application. You can import
+                            into the same application or into a different application. </span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                           <li class="substepexpand"><span>Subscriptions (conditional) - Only displays if the imported theme
+                            subscribes to another theme:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-0F5D5332-E4C9-4272-A2AC-518B4AFABF3B__UL_IXK_QYM_1JC">
+                                    <li>Subscription Mode - Select how subscriptions should
+                                    be handled during the import. Options include
+                                        <span class="uicontrol bold">Strict</span>, <span class="uicontrol bold">Ignore
+                                        Errors</span>, <span class="uicontrol bold">Remove</span>, or
+                                        <span class="uicontrol bold">Legacy</span>. To learn more, see item
+                                    Help.
+                                    </li>
+                                    <li>Review subscription master application mappings. If
+                                    applicable, review the <span class="uicontrol bold">Master Application
+                                        ID</span> from export file and <span class="uicontrol bold">To
+                                        Application ID</span> in the target workspace.
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Import Theme</span>.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <div class="infoboxnote" id="GUID-0F5D5332-E4C9-4272-A2AC-518B4AFABF3B__GUID-C885C731-87A3-46A6-A113-7075BDB9156E">
+                              <p class="notep1">Note:</p>Installing a theme into an
+                        application that is locked by another user is not allowed. A validation
+                        error will appear when a locked application is selected.
+                           </div>
+                           
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="using-themes.html#GUID-4E92199A-A679-4DA9-8406-55390F80CAFA" title="Learn about the Universal theme and how to control the layout of your application using theme styles, Theme Roller, and template options.">Using Themes</a></li>
+                        <li><a href="exporting-themes.html#GUID-4DBA1A41-BBF2-461F-BE61-AB6DF0D222BF" title="Move or copy a theme by exporting it.">Exporting Themes</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div><a id="HTMDB26010"></a><div class="props_rev_3"><a id="GUID-C35440FD-FE8A-4799-A63F-2DB7D34087A2" name="GUID-C35440FD-FE8A-4799-A63F-2DB7D34087A2"></a><h3 id="HTMDB-GUID-C35440FD-FE8A-4799-A63F-2DB7D34087A2" class="sect3"><span class="enumeration_section">25.3.3.7 </span>Importing Plug-ins
+               </h3>
+               <div>
+                  <p>Import the Plug-in on the Import page.</p>
+                  <p>To import a Plug-in Export: </p>
+                  <ol>
+                     <li><span>Sign in to the <span>APEX</span> instance.</span></li>
+                     <li><span>Navigate to the Import page:</span><ol type="a">
+                           <li><span>On the Workspace home page, select <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, select <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li><span>On Import:</span><ol type="a">
+                           <li class="substepexpand"><span>Drag and drop, or navigate to the file.</span></li>
+                           <li class="substepexpand"><span>File Type - Select <span class="uicontrol bold">Plug-in</span>.</span></li>
+                           <li class="substepexpand"><span><span class="uicontrol bold">File Character Set</span> - Verify that File Character
+                            Set is correct.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span><div>
+                                 
+                                 <p>Once you upload a file, you have the option to install
+                                it. You can also install the file at a later time from the Export
+                                Repository. </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li><span>On Import Plug-in:</span><ol type="a" id="GUID-C35440FD-FE8A-4799-A63F-2DB7D34087A2__SUBSTEPS_M5W_LDP_KKB">
+                           <li class="substepexpand"><span>Import Into Application - Select the target application. You can import
+                            into the same application or into a different application. </span><div>
+                                 
+                                 <p>When you install a plug-in into the current application,
+                                the new plug-in will overwrite an existing plug-in having the same
+                                plug-in name. If the installation succeeds, the installation of the
+                                plug-in becomes permanent. If any errors are encountered, the
+                                actions are rolled back, resulting in no permanent changes.</p>
+                                 
+                                 <div class="infoboxnote" id="GUID-C35440FD-FE8A-4799-A63F-2DB7D34087A2__GUID-5BA51DCC-7E2F-4365-A3C0-642EBF27DFB9">
+                                    <p class="notep1">Note:</p>Installing a plug-in into an application that is locked by another
+                                user is not allowed. A validation error will appear when a locked
+                                application is selected.
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                           <li class="substepexpand"><span>Subscriptions (conditional) - Only displays if the import contains a
+                            subscribed a plug-in:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-C35440FD-FE8A-4799-A63F-2DB7D34087A2__UL_IXK_QYM_1JC">
+                                    <li>Subscription Mode - Select how subscriptions should
+                                    be handled during the import. Options include
+                                        <span class="uicontrol bold">Strict</span>, <span class="uicontrol bold">Ignore
+                                        Errors</span>, <span class="uicontrol bold">Remove</span>, or
+                                        <span class="uicontrol bold">Legacy</span>. To learn more, see item
+                                    Help.
+                                    </li>
+                                    <li>Review subscription master application mappings. If
+                                    applicable, review the <span class="uicontrol bold">Master Application
+                                        ID</span> from export file and <span class="uicontrol bold">To
+                                        Application ID</span> in the target workspace.
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Import Plug-in</span>. </span></li>
+                        </ol>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="exporting-plug-ins.html#GUID-48F158B5-96B5-4751-9499-7780DA6D8D06" title="Move or copy plug-ins by exporting them.">Exporting Plug-ins</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div><a id="HTMDB25839"></a><div class="props_rev_3"><a id="GUID-93F1FD5F-D72A-42D4-B673-11F6EA1CF40E" name="GUID-93F1FD5F-D72A-42D4-B673-11F6EA1CF40E"></a><h3 id="HTMDB-GUID-93F1FD5F-D72A-42D4-B673-11F6EA1CF40E" class="sect3"><span class="enumeration_section">25.3.3.8 </span>Importing UI  Defaults
+               </h3>
+               <div>
+                  <p>Import the UI Defaults on the Import page.</p>
+                  <div class="section">
+                     
+                     <p>You can install a UI  Defaults Table Dictionary export into any schema
+                provisioned in the workspace. When you install a Table Dictionary export, the old
+                defaults will be overwritten. UI  Defaults Attribute Dictionary imports replace any
+                matching attribute definitions that are found but will not remove any existing
+                attribute definitions that are not contained in the export. If the installation
+                succeeds, the installation of the UI  Defaults becomes permanent. If any errors are
+                encountered, the actions are rolled back, resulting in no permanent changes.</p>
+                     
+                  </div>
+                  <p>To import a UI  Defaults Export: </p>
+                  <ol>
+                     <li><span>Navigate to the Import page:</span><ol type="a">
+                           <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, click <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li><span>On Import:</span><ol type="a" id="GUID-93F1FD5F-D72A-42D4-B673-11F6EA1CF40E__SUBSTEPS_QMZ_M2P_KKB">
+                           <li class="substepexpand"><span>Drag and drop, or navigate to the file.</span></li>
+                           <li class="substepexpand"><span>File Type - Select <span class="uicontrol bold">UI Defaults</span>.</span></li>
+                           <li class="substepexpand"><span><span class="uicontrol bold">File Character Set</span> - Verify that File Character
+                            Set is correct.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span><div>
+                                 
+                                 <p>Once you upload a file, you have the option to install
+                                it. You can also install the file at a later time from the Export
+                                Repository. </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li><span>To install an imported file, click <span class="uicontrol bold">Next</span>. </span></li>
+                     <li><span>Click <span class="uicontrol bold">Install UI  Defaults</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="../aeutl/managing-ui-defaults.html#AEUTL-GUID-320D73C0-F50E-4167-AA2E-89D2809AC416" target="_blank">Managing User Interface Defaults (UI Defaults) in <span><cite>Oracle APEX SQL Workshop
+                                        Guide</cite></span></a></li>
+                        <li><a href="exporting-ui-defaults.html#GUID-E4F817B0-EA3A-4606-9B21-71754685E3B4" title="Move or copy a UI Defaults by exporting them.">Exporting UI Defaults</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div><a id="HTMDB26014"></a><div class="props_rev_3"><a id="GUID-4029C40E-C138-4676-9D10-87D560352DB3" name="GUID-4029C40E-C138-4676-9D10-87D560352DB3"></a><h3 id="HTMDB-GUID-4029C40E-C138-4676-9D10-87D560352DB3" class="sect3"><span class="enumeration_section">25.3.3.9 </span>Importing Team Development Feedback
+               </h3>
+               <div>
+                  <p>Import a Team Development Feedback Export on the Import
+        page.</p>
+                  <p>To import a Team Development Feedback Export: </p>
+                  <ol>
+                     <li><span>Sign in to the <span>APEX</span> instance.</span></li>
+                     <li><span>Navigate to the Import page:</span><ol type="a">
+                           <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, click <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li><span>On Import:</span><ol type="a" id="GUID-4029C40E-C138-4676-9D10-87D560352DB3__SUBSTEPS_BMQ_KFP_KKB">
+                           <li class="substepexpand"><span>Drag and drop, or navigate to the file.</span></li>
+                           <li class="substepexpand"><span>File Type -  - Select <span class="uicontrol bold">Team Development
+                            Feedback</span>.</span></li>
+                           <li class="substepexpand"><span>File Character Set - Verify that File Character Set is correct.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span><div>
+                                 
+                                 <p>Once you upload a file, you have the option to install
+                                it. You can also install the file at a later time from the Export
+                                Repository. </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li><span>To install an imported file, click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li><span>Click <span class="uicontrol bold">Import Feedback</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="exporting-team-development-feedback.html#GUID-6BF7C68B-728E-4935-B0A2-132765EA9D63" title="Move or copy user-provided feedback from the current APEX instance.">Exporting Team Development Feedback</a></li>
+                        <li><a href="managing-feedback.html#GUID-67337450-52D3-4341-B550-21C81605BC6D" title="Feedback provides a mechanism for end users to post general comments for application administrators and developers.">Managing Feedback</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-4AFE6517-ADBB-4FF8-9136-24ADF9A44324" name="GUID-4AFE6517-ADBB-4FF8-9136-24ADF9A44324"></a><h3 id="HTMDB-GUID-4AFE6517-ADBB-4FF8-9136-24ADF9A44324" class="sect3"><span class="enumeration_section">25.3.3.10 </span>Importing a REST Source Catalog
+               </h3>
+               <div>
+                  <p>Import a REST Source Catalog Export on the Import page.</p>
+                  <p>To import a REST Source Catalog Export: </p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Import page:</span><ol type="a">
+                           <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, click <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <div class="infobox-tip" id="GUID-4AFE6517-ADBB-4FF8-9136-24ADF9A44324__GUID-BED0BF6D-D145-457C-8159-AA82A28DAA50">
+                              <p class="notep1">Tip:</p>You can also access the Import page from the REST Source
+                        Catalogs page by selecting <span class="uicontrol bold">Import Catalog</span>  from the
+                        Tasks list on the right side of the page.
+                           </div>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On Import:</span><ol type="a" id="GUID-4AFE6517-ADBB-4FF8-9136-24ADF9A44324__SUBSTEPS_BMQ_KFP_KKB">
+                           <li class="substepexpand"><span>Drag and drop or navigate to the file.</span></li>
+                           <li class="substepexpand"><span>File Type - Select <span class="uicontrol bold">REST Source Catalog</span>.</span></li>
+                           <li class="substepexpand"><span>File Character Set - Verify that File Character Set is correct.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span>.</span><div>
+                                 
+                                 <p>Once you upload a file, you have the option to install
+                                it. You can also install the file at a later time from the Export
+                                Repository. </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To install an imported file, click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Import REST Catalog</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="exporting-a-REST-source-catalog.html#GUID-8C6E2596-3C11-4B5B-9B38-B268F3BD0FE5" title="Move a REST Source Catalog to another instance on the Export page.">Exporting a REST Source Catalog</a></li>
+                        <li><a href="managing-REST-source-catalogs.html#GUID-727977BE-2811-431E-BA77-F6BC7F7F6B24" title="Create a catalog of REST Data Source metadata that can be used by all applications in a workspace to create REST Data Sources.">Managing REST Source Catalogs</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-D27D7BA9-037A-4A3B-B760-09EBC138FB77" name="GUID-D27D7BA9-037A-4A3B-B760-09EBC138FB77"></a><h3 id="HTMDB-GUID-D27D7BA9-037A-4A3B-B760-09EBC138FB77" class="sect3"><span class="enumeration_section">25.3.3.11 </span>Importing an Application Blueprint
+               </h3>
+               <div>
+                  <p>Import an Application Blueprint on the Import page.</p>
+                  <div class="section"><span>Oracle APEX</span> supports a Markdown-based blueprint format for Spec-Driven Development (SDD) with AI
+            coding assistants. With SDD, the specification becomes the durable source of truth. The
+            specification describes what the application should do, what the database means, and how
+            users should work with the data. An AI assistant can use those specifications to
+            generate an inspectable APEX application design artifact that can be reviewed before
+            creating the application.
+                  </div>
+                  <p>To import an Application Blueprint:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Import page:</span><ol type="a" id="GUID-D27D7BA9-037A-4A3B-B760-09EBC138FB77__SUBSTEPS_BHR_T2Y_VCC">
+                           <li><span>On the Workspace home page, select <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li><span>On the <span>App Builder</span> home page, select <span class="uicontrol bold">Import</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>On Import:</span><ol type="a" id="GUID-D27D7BA9-037A-4A3B-B760-09EBC138FB77__SUBSTEPS_XZV_V2Y_VCC">
+                           <li class="substepexpand"><span>Drag and drop, or navigate to the file.</span></li>
+                           <li class="substepexpand"><span>File Type - Indicate the type of export file to be imported.</span><div>
+                                 
+                                 <p> Select <span class="uicontrol bold">Application
+                                Blueprint</span>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>File Character Set - Verify that the File Character Set is
+                            correct.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Next</span> to import the file.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>Once you upload a file, you have the option to import it. You can
+                        also import the file at a later time from the Export Repository.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On Import Blueprint:</span><ol type="a">
+                           <li class="substepexpand"><span>Generative AI Service - Select a default Generative AI Service for this
+                            application. Generative AI Services can be configured from Workspace
+                            Utilities. </span></li>
+                           <li class="substepexpand"><span>Parsing Schema - Select a schema. After the installation finishes
+                            successfully, this will be used to set the owner of the
+                            application.</span></li>
+                           <li class="substepexpand"><span>Application ID - Specify a new application ID. The application ID is an
+                            integer value that identifies the application and must be unique within
+                            your <span>APEX</span> instance.</span><div>
+                                 
+                                 <p> Application IDs in the range of 3000 to 9000 are reserved for
+                                internal use by <span>Oracle APEX</span>. 
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Import Application</span>. </span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>On the confirmation page, select the appropriate button:</span><ul id="GUID-D27D7BA9-037A-4A3B-B760-09EBC138FB77__CHOICES_M44_Y13_KKB">
+                           <li><span class="uicontrol bold">Edit Application</span></li>
+                           <li><span class="uicontrol bold">Edit Page</span></li>
+                           <li><span class="uicontrol bold">Run Page</span></li>
+                        </ul>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="managing-generative-ai-in-apex.html#GUID-FDA021EF-D1A4-42AB-886F-617BE89B2557" title="Create Generative AI Services to include AI features in App Builder and enable support for developers to include Generative AI in their applications.">Managing Generative AI in APEX</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="importing-export-files.html#GUID-16650312-4E36-489E-8012-940924ADF2E9" title="After you create Export files, you then import them into the target Oracle APEX instance.">Importing Export Files</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

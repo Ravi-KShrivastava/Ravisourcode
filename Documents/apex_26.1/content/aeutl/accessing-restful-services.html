@@ -1,0 +1,295 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="How to Access RESTful Services">
+      <meta name="abstract" content="Access RESTful Services from SQL Workshop.">
+      <meta name="description" content="Access RESTful Services from SQL Workshop.">
+      <meta name="DC.subject" content="RESTful services, accessing, Oracle REST Data Services, registering, ORDS RESTful services, about dashboard">
+      <meta name="keywords" content="RESTful services, accessing, Oracle REST Data Services, registering, ORDS RESTful services, about dashboard">
+      <meta name="DC.Relation" scheme="URI" content="using-restful-services.html#GUID-9EF9F122-554D-40C3-B14D-70C3ACF1A48D">
+      <meta name="DC.Relation" scheme="URI" content="accessing-restful-services.html#GUID-0D67C4ED-0491-48D9-B463-3930334D197C">
+      <meta name="DC.Relation" scheme="URI" content="accessing-restful-services.html#GUID-DE5D8763-A650-4FBA-9CC5-17E141C8406C">
+      <meta name="DC.Relation" scheme="URI" content="accessing-restful-services.html#GUID-A25B4302-15EC-4B6C-A443-46003DF966B6">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-0142DB17-2A5F-4135-892F-E3751F11776F">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Access RESTful Services from SQL Workshop.">
+      <meta name="description" content="Access RESTful Services from SQL Workshop.">
+      <title>How to Access RESTful Services</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="SQL Workshop Guide">
+      <meta property="og:description" content="Access RESTful Services from SQL Workshop.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="SQL Workshop Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-sql-workshop-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:10:49-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2008, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26653-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="enabling-authorization-for-rest-enabled-objects.html" title="Previous" type="text/html">
+      <link rel="next" href="how-to-create-restful-service-module-example.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX SQL Workshop Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEUTL">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"How to Access RESTful Services","description":"Access RESTful Services from SQL Workshop.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="enabling-authorization-for-rest-enabled-objects.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="how-to-create-restful-service-module-example.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-0142DB17-2A5F-4135-892F-E3751F11776F" name="GUID-0142DB17-2A5F-4135-892F-E3751F11776F"></a>
+         
+         <h2 id="AEUTL-GUID-0142DB17-2A5F-4135-892F-E3751F11776F" class="sect2"><span class="enumeration_section">7.4 </span>How to Access RESTful Services
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Access RESTful Services from SQL Workshop.</p>
+               <p></p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="accessing-restful-services.html#GUID-0D67C4ED-0491-48D9-B463-3930334D197C">Accessing RESTful Services</a><br>Access RESTful Services from the Workspace home page by clicking SQL Workshop and then RESTful Services.
+                  </li>
+                  <li class="ulchildlink"><a href="accessing-restful-services.html#GUID-DE5D8763-A650-4FBA-9CC5-17E141C8406C">Registering Schema with ORDS</a><br>If you are accessing ORDS Restful Services in a new workspace, you must register the schema with ORDS RESTful Data Services.
+                  </li>
+                  <li class="ulchildlink"><a href="accessing-restful-services.html#GUID-A25B4302-15EC-4B6C-A443-46003DF966B6">About ORDS RESTful Services Dashboard</a><br>Learn about ORDS RESTful Services dashboard.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="using-restful-services.html#GUID-9EF9F122-554D-40C3-B14D-70C3ACF1A48D" title="RESTful Services enable the declarative specification of RESTful services used to access the database.">Enabling Data Exchange with RESTful Services</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="props_rev_3"><a id="GUID-0D67C4ED-0491-48D9-B463-3930334D197C" name="GUID-0D67C4ED-0491-48D9-B463-3930334D197C"></a><h3 id="AEUTL-GUID-0D67C4ED-0491-48D9-B463-3930334D197C" class="sect3"><span class="enumeration_section">7.4.1 </span>Accessing RESTful Services
+               </h3>
+               <div>
+                  <p>Access RESTful Services from the Workspace home page by clicking SQL Workshop and then RESTful Services.</p>
+                  <div class="section">
+                     <p>To access RESTful Services:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click <span class="uicontrol bold">SQL Workshop</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">RESTful Services</span>.</span><div><img id="GUID-0D67C4ED-0491-48D9-B463-3930334D197C__IMAGE_JN2_3XY_GLB" height="253" width="683" src="img/r_service.png" alt="Description of r_service.png follows" title="Description of r_service.png follows" longdesc="img_text/r_service.html"><br><a href="img_text/r_service.html">Description of the illustration r_service.png</a><p>The RESTful Services home page appears.</p>
+                        </div>
+                     </li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-0D67C4ED-0491-48D9-B463-3930334D197C__GUID-C02E05C2-20E1-482D-B912-17544181B476">
+                     <p class="notep1">See Also:</p>
+                     <p><a href="managing-restful-service-modules.html#GUID-6AA3593C-BE29-485D-B974-CEAA092AFA14" title="Learn how to create an ORDS RESTful Service Module.">Creating an ORDS RESTful Service Module</a></p>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-restful-services.html#GUID-0142DB17-2A5F-4135-892F-E3751F11776F" title="Access RESTful Services from SQL Workshop.">How to Access RESTful Services</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-DE5D8763-A650-4FBA-9CC5-17E141C8406C" name="GUID-DE5D8763-A650-4FBA-9CC5-17E141C8406C"></a><h3 id="AEUTL-GUID-DE5D8763-A650-4FBA-9CC5-17E141C8406C" class="sect3"><span class="enumeration_section">7.4.2 </span>Registering Schema with ORDS
+               </h3>
+               <div>
+                  <p>If you are accessing ORDS Restful Services in a new workspace, you must register the schema with ORDS RESTful Data Services.</p>
+                  <div class="section">
+                     <p>To register a schema with ORDS RESTful Data Services:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click <span class="uicontrol bold">SQL Workshop</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">RESTful Services</span>.</span><div>
+                           <p>The RESTful Services home page appears.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">ORDS Based RESTful Services</span>.</span><div>
+                           <p>ORDS RESTful Services page appears. If your schema is not registered with ORDS RESTful Data Services, the following message appears: <span class="q">"Schema not registered with ORDS"</span></p>
+                        </div>
+                        <div><img height="295" width="937" src="img/ords_restful_services.png" alt="Description of ords_restful_services.png follows" title="Description of ords_restful_services.png follows" longdesc="img_text/ords_restful_services.html"><br><a href="img_text/ords_restful_services.html">Description of the illustration ords_restful_services.png</a></div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Register Schema with ORDS</span>.</span><div>
+                           <p>ORDS Schema Attributes dialog appears.</p>
+                           <div class="infoboxnote" id="GUID-DE5D8763-A650-4FBA-9CC5-17E141C8406C__GUID-B5293EF2-3A98-4531-B638-3BF035BACA87">
+                              <p class="notep1">Note:</p>
+                              <p>ORDS enabling a schema that is assigned to more than one workspace as the default schema causes issues with workspace related static files.</p>
+                           </div>
+                           <div class="figure" id="GUID-DE5D8763-A650-4FBA-9CC5-17E141C8406C__GUID-4A7903FF-B222-413D-A92C-290625222757"><img height="302" width="539" src="img/ords_schema_attributes.png" alt="Description of ords_schema_attributes.png follows" title="Description of ords_schema_attributes.png follows" longdesc="img_text/ords_schema_attributes.html"><br><a href="img_text/ords_schema_attributes.html">Description of the illustration ords_schema_attributes.png</a></div>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Enter the attribute details:</span><ol type="a">
+                           <li><span><span class="bold">Enable RESTful Access</span> - Select <span class="uicontrol bold">On</span> to
+                            enable or <span class="uicontrol bold">Off</span> to disable access to any REST
+                            services defined in the schema.</span></li>
+                           <li><span><span class="bold">Schema Alias </span> - Enter the name of the schema alias to be used in the formation of the URL referencing any RESTful service within the schema.</span></li>
+                           <li><span><span class="bold">Install Sample Service</span> - Select <span class="uicontrol bold">On</span> or
+                                <span class="uicontrol bold">Off</span>. Selecting <span class="uicontrol bold">On</span>
+                            installs sample <code class="codeph">oracle.example.hr</code> RESTful
+                            service.</span></li>
+                           <li><span><span class="bold">Authorization Required for Metadata Access</span> - Select
+                                <span class="uicontrol bold">On</span> or <span class="uicontrol bold">Off</span>. Selecting
+                                <span class="uicontrol bold">On</span> requires Oracle REST Data Services user
+                            authorization before allowing access to the ORDS metadata catalog of the
+                            schema.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save Schema Attributes</span>.</span><div>
+                           <p>ORDS RESTful page appears with a message Schema enabled for use with ORDS RESTful Services and sample RESTful Service successfully installed.</p>
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-restful-services.html#GUID-0142DB17-2A5F-4135-892F-E3751F11776F" title="Access RESTful Services from SQL Workshop.">How to Access RESTful Services</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-A25B4302-15EC-4B6C-A443-46003DF966B6" name="GUID-A25B4302-15EC-4B6C-A443-46003DF966B6"></a><h3 id="AEUTL-GUID-A25B4302-15EC-4B6C-A443-46003DF966B6" class="sect3"><span class="enumeration_section">7.4.3 </span>About ORDS RESTful Services Dashboard
+               </h3>
+               <div>
+                  <p>Learn about ORDS RESTful Services dashboard.</p>
+                  <p>Upon registering the schema with ORDS, the ORDS RESTful Services dashboard page appears displaying the ORDS version.</p>
+                  <div class="figure" id="GUID-A25B4302-15EC-4B6C-A443-46003DF966B6__GUID-99FFA222-DACD-4273-91F2-7589B7FE7D13"><img height="698" width="1106" src="img/restful_services_dashboard.png" alt="Description of restful_services_dashboard.png follows" title="Description of restful_services_dashboard.png follows" longdesc="img_text/restful_services_dashboard.html"><br><a href="img_text/restful_services_dashboard.html">Description of the illustration restful_services_dashboard.png</a></div>
+                  <div class="p">The following table displays the information available in the ORDS RESTful Services Dashboard:
+                     <div class="tblformal" id="GUID-A25B4302-15EC-4B6C-A443-46003DF966B6__GUID-A275D6D8-CEEA-42E6-949F-E365860865BF">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for ORDS RESTful Services dashboard." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" id="d39295e380">Name</th>
+                                 <th align="left" valign="bottom" id="d39295e382">Description</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e386" headers="d39295e380 ">ORDS Version</td>
+                                 <td align="left" valign="top" headers="d39295e386 d39295e382 ">Version of ORDS.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e391" headers="d39295e380 ">De- Register Schema from ORDS</td>
+                                 <td align="left" valign="top" headers="d39295e391 d39295e382 ">Click to de-register schema.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e396" headers="d39295e380 ">Reset Sample Service</td>
+                                 <td align="left" valign="top" headers="d39295e396 d39295e382 ">
+                                    <p>Click to reset the installed sample service.</p>
+                                    <p>Note: The <span class="bold">Reset Sample Service Verification</span> dialog displays to warn the user that the service will be completely deleted and re-created.
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e407" headers="d39295e380 ">Import</td>
+                                 <td align="left" valign="top" headers="d39295e407 d39295e382 ">Click to import ORDS based RESTful service definitions from a SQL script generated by SQL Developer or <span>Oracle APEX</span>.
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e415" headers="d39295e380 ">Export</td>
+                                 <td align="left" valign="top" headers="d39295e415 d39295e382 ">
+                                    <p>Click to export ORDS based RESTful Service metadata to SQL script file format.</p>
+                                    <p>Note: If you are running ORDS 18.3 or later , dipalys the <span class="uicontrol bold">Include Enable Schema</span> and <span class="uicontrol bold">Include Privilages</span> fields.
+                                    </p>
+                                    <p><span class="uicontrol bold">Include Enable Schema</span> - (Default: Enabled) This dictates whether the resulting export script contains <code class="codeph">ORDS.ENABLE_SCHEMA</code> statement
+                                    </p>
+                                    <p><span class="uicontrol bold">Include Privileges</span> - (Default: Enabled) This dictates whether the resulting export script contains the privilege definitions associated with the chosen module(s). (includes protected module, roles, and resource patterns)
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e440" headers="d39295e380 ">Configure</td>
+                                 <td align="left" valign="top" headers="d39295e440 d39295e382 ">
+                                    <p>Click to configure ORDS schema attributes.</p>
+                                    <p>Note: ORDS Enabling a schema that is assigned to more than one workspace as the default schema causes issues with workspace related static files.</p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e448" headers="d39295e380 ">Schema Access</td>
+                                 <td align="left" valign="top" headers="d39295e448 d39295e382 ">Displays whether access to the RESTful services defined within the schema is enabled or disabled.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e453" headers="d39295e380 ">Metadata Access</td>
+                                 <td align="left" valign="top" headers="d39295e453 d39295e382 ">Displays whether Oracle REST Data Services should require user authorization before allowing access to the ORDS metadata catalog of this schema.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e458" headers="d39295e380 ">Schema Aliased</td>
+                                 <td align="left" valign="top" headers="d39295e458 d39295e382 ">Displays alias name for the current schema.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e463" headers="d39295e380 ">Modules</td>
+                                 <td align="left" valign="top" headers="d39295e463 d39295e382 ">Displays total number of modules defined within the schema. Click to view list of defined modules.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e468" headers="d39295e380 ">Privileges</td>
+                                 <td align="left" valign="top" headers="d39295e468 d39295e382 ">Displays total number of privileges defined. Click to view list of defined privileges.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e474" headers="d39295e380 ">Roles</td>
+                                 <td align="left" valign="top" headers="d39295e474 d39295e382 ">Displays total number of roles associated. Click to view the associated roles.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e479" headers="d39295e380 ">Enabled Objects</td>
+                                 <td align="left" valign="top" headers="d39295e479 d39295e382 ">Displays the total number of REST enabled database objects in the schema. Click to view list of REST enabled objects.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e484" headers="d39295e380 ">Module Status</td>
+                                 <td align="left" valign="top" headers="d39295e484 d39295e382 ">Displays the status of published and unpublished modules.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e489" headers="d39295e380 ">Module Security</td>
+                                 <td align="left" valign="top" headers="d39295e489 d39295e382 ">Displays the status of protected and unprotected modules.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" id="d39295e494" headers="d39295e380 ">Object Aliases</td>
+                                 <td align="left" valign="top" headers="d39295e494 d39295e382 ">Displays the status of Aliased and Unaliased objects.</td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-restful-services.html#GUID-0142DB17-2A5F-4135-892F-E3751F11776F" title="Access RESTful Services from SQL Workshop.">How to Access RESTful Services</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

@@ -1,0 +1,597 @@
+/* ============================================================
+   FCB app shell — shared styles for every screen fragment.
+   Mobile-first, card-based, single column.
+
+   Theme: Teal (brand/primary — "fresh beverage") + Amber (accent /
+   calls to action), on a soft neutral background so white cards and
+   product rows stand out. Every screen shares these classes, so this
+   file alone re-themes the whole app; only the two bulk entry grids
+   (beverage_stock_entry / beverage_sales_entry) also got new markup
+   for a mobile "shopping cart" product-card layout.
+   ============================================================ */
+
+/* Pin APEX's own Universal Theme header (top) and footer (bottom) so
+   they're always visible, with only the page body scrolling between
+   them — reversed from an earlier attempt to hide the header entirely,
+   per explicit direction: the native APEX chrome should stay, not be
+   replaced. #t_Header/#t_Footer are Universal Theme's standard IDs for
+   these elements across recent APEX versions; .t-Header/.t-Footer are
+   class-based fallbacks in case this instance's template markup
+   differs. If either doesn't visually pin (inspect via devtools), the
+   selector needs adjusting to the actual element.
+   body gets matching top/bottom padding so no content renders
+   underneath either fixed bar — --fcb-apex-header-h/--fcb-apex-footer-h
+   are best-effort estimates of Universal Theme's default bar heights;
+   adjust these two variables if there's a visible gap or overlap on the
+   live app. */
+:root {
+  --fcb-apex-header-h: 56px;
+  --fcb-apex-footer-h: 46px;
+}
+/* !important + a forced compositing layer (translateZ/backface-visibility)
+   on the header specifically: mobile Safari has a long-standing bug
+   where a plain "position: fixed" top bar can visually detach and
+   scroll away during the page's rubber-band/momentum scroll — promoting
+   it to its own GPU layer is the standard workaround. Also guards
+   against Universal Theme's own responsive JS possibly re-applying an
+   inline style/transform to the header on narrow viewports (some APEX
+   themes auto-collapse the header on mobile to save space) — if the
+   header still moves after this, that theme behavior is the more likely
+   cause and needs to be found by inspecting the live element on a real
+   device while scrolling (check its class list / inline style for
+   anything Universal Theme's own JS adds), not something this CSS file
+   alone can override blindly. */
+#t_Header,
+.t-Header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 100 !important;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+#t_Footer,
+.t-Footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+body {
+  padding-top: var(--fcb-apex-header-h);
+  padding-bottom: var(--fcb-apex-footer-h);
+}
+
+:root {
+  --fcb-bg:          #eef2f3;
+  --fcb-bg-grad:     linear-gradient(180deg, #f5f7f6 0%, #eef2f3 220px);
+  --fcb-card-bg:      #ffffff;
+  --fcb-border:       #e2e8ea;
+  --fcb-border-soft:  #edf1f2;
+  --fcb-text:         #16211f;
+  --fcb-muted:        #6b7c79;
+
+  --fcb-primary:      #0d9488;
+  --fcb-primary-d:    #0b7a70;
+  --fcb-primary-l:    #ccfbf1;
+  --fcb-primary-xl:   #f0fdfa;
+
+  --fcb-accent:       #f59e0b;
+  --fcb-accent-d:     #d97706;
+  --fcb-accent-l:     #fef3c7;
+
+  --fcb-success:      #16a34a;
+  --fcb-success-l:    #dcfce7;
+  --fcb-danger:       #dc2626;
+  --fcb-danger-l:     #fee2e2;
+  --fcb-warning:      #d97706;
+  --fcb-warning-l:    #fef3c7;
+
+  --fcb-radius:       16px;
+  --fcb-radius-sm:    10px;
+  --fcb-gap:          12px;
+  --fcb-shadow:       0 1px 2px rgba(16,40,34,.04), 0 4px 12px rgba(16,40,34,.06);
+  --fcb-shadow-sm:    0 1px 2px rgba(16,40,34,.06);
+}
+
+* { box-sizing: border-box; }
+
+/* Mobile/tablet only, phone-portrait-first — overflow-x:hidden on both
+   html and body is a deliberate safety net: this app targets phones
+   almost exclusively, and any single element that's even a few px wider
+   than the viewport (a long unwrapped title, a fixed-px-width control)
+   makes the WHOLE page horizontally scrollable, which reads as the page
+   "shaking"/rubber-banding left-right on iOS/Android when the user
+   drags. Clipping here is safer than allowing that. Real fixes for the
+   specific causes (flex items not shrinking, fixed-px widths) are also
+   applied below and in the two entry-grid screens — this is belt and
+   suspenders, not a substitute for fixing them individually. */
+html, body {
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--fcb-bg);
+  color: var(--fcb-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+html { padding: 0; }
+/* body's top/bottom padding (clearance for the fixed APEX header/footer)
+   is set once, further up this file, via --fcb-apex-header-h/-footer-h —
+   deliberately not repeated/reset here so that rule remains the one
+   source of truth for it. */
+body { padding-left: 0; padding-right: 0; }
+
+#fcb-app {
+  max-width: 480px;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--fcb-gap);
+  background: var(--fcb-bg-grad);
+}
+
+/* ── Top bar / header ─────────────────────────────────────────────
+   Normal in-flow element, not fixed/sticky — APEX's own header (pinned
+   further up this file) is now the app's always-visible top chrome, so
+   this screen-title/back-button bar just scrolls with the rest of the
+   page's content instead of also being independently pinned (avoids two
+   competing fixed bars stacked on top of each other). ───────────────── */
+.fcb-topbar {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--fcb-gap));
+  padding: 10px var(--fcb-gap) 14px;
+  background: var(--fcb-card-bg);
+  box-shadow: 0 2px 10px rgba(16,40,34,.07);
+}
+.fcb-topbar h1 {
+  flex: 1;
+  min-width: 0; /* flex items don't shrink below their content's natural
+                   width by default — without this, a long title (e.g.
+                   "Empty Bottle Type Master") forces the whole topbar,
+                   and with it the page, wider than the viewport instead
+                   of wrapping to a second line. */
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -.01em;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+.fcb-topbar .fcb-back {
+  border: 1.5px solid var(--fcb-border-soft);
+  background: var(--fcb-card-bg);
+  box-shadow: var(--fcb-shadow-sm);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--fcb-primary-d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.fcb-topbar .fcb-back:active { background: var(--fcb-primary-l); }
+.fcb-topbar > span { width: 44px; flex: none; }
+.fcb-welcome {
+  font-size: 13px;
+  color: var(--fcb-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* ── Card / section box ───────────────────────────────────────── */
+.fcb-card {
+  background: var(--fcb-card-bg);
+  border: 1px solid var(--fcb-border-soft);
+  border-radius: var(--fcb-radius);
+  box-shadow: var(--fcb-shadow);
+  padding: 16px;
+  margin-bottom: var(--fcb-gap);
+}
+.fcb-card-title {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  margin: 4px 4px 14px;
+  color: var(--fcb-primary-d);
+}
+
+/* ── Dashboard tiles ───────────────────────────────────────────────
+   One consistent style for every tile — white card, shadow, a colored
+   left accent bar identifying its section — instead of the old
+   per-section solid-color blocks (which left most tiles a plain near-
+   white gradient next to a few fully-colored ones and read as
+   inconsistent). Logout is intentionally NOT a tile — see .fcb-logout
+   below — it's a different kind of action (exit, not navigate) and
+   mixing it into the tile grid made it look like just another
+   destination. ───────────────────────────────────────────────── */
+.fcb-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  background: var(--fcb-card-bg);
+  border: 1px solid var(--fcb-border-soft);
+  border-radius: var(--fcb-radius-sm);
+  box-shadow: var(--fcb-shadow-sm);
+  cursor: pointer;
+  color: var(--fcb-text);
+  text-decoration: none;
+  transition: transform .08s ease, background-color .08s ease;
+}
+.fcb-tile:active { transform: scale(.98); background: var(--fcb-primary-xl); }
+.fcb-tile::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 30px;
+  border-radius: 5px;
+  background: var(--fcb-tile-accent, var(--fcb-primary));
+}
+.fcb-tile-1 { --fcb-tile-accent: var(--fcb-primary); }   /* Bottle & Beverage Entry */
+.fcb-tile-2 { --fcb-tile-accent: var(--fcb-accent); }    /* Reports */
+.fcb-tile-3 { --fcb-tile-accent: #64748b; }              /* Admin (slate — distinct from brand colors) */
+
+/* Logout — a secondary/outline action, not a nav tile, so it can't be
+   mistaken for a destination and doesn't visually compete with them. */
+.fcb-logout {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 13px 18px;
+  margin-top: 4px;
+  background: var(--fcb-card-bg);
+  border: 1.5px solid var(--fcb-danger-l);
+  border-radius: var(--fcb-radius-sm);
+  color: var(--fcb-danger);
+  text-decoration: none;
+  cursor: pointer;
+}
+.fcb-logout:active { background: var(--fcb-danger-l); }
+
+/* ── Forms ─────────────────────────────────────────────────────── */
+.fcb-field { margin-bottom: var(--fcb-gap); }
+.fcb-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--fcb-muted);
+  margin-bottom: 6px;
+}
+.fcb-field input[type="text"],
+.fcb-field input[type="number"],
+.fcb-field input[type="date"],
+.fcb-field textarea,
+.fcb-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1.5px solid var(--fcb-border);
+  border-radius: var(--fcb-radius-sm);
+  font-size: 16px; /* iOS Safari auto-zooms the whole page in on focus for
+                       any input under 16px, then zooms back out on blur —
+                       exactly the kind of jarring shift "shaking" would
+                       describe. 16px is the documented threshold. */
+  background: #fff;
+  color: var(--fcb-text);
+  transition: border-color .1s ease;
+}
+/* iOS Safari renders <input type="date"> with its own native chrome
+   underneath/around author CSS (border, border-radius, padding, background)
+   unless -webkit-appearance is explicitly reset — without this, Safari's
+   native control fights our custom box, producing exactly the
+   wider-than-its-card, overlapping-the-next-card look reported on a real
+   device. This makes our CSS the only thing drawing the box. */
+.fcb-field input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+}
+.fcb-field input:focus,
+.fcb-field textarea:focus,
+.fcb-field select:focus {
+  outline: none;
+  border-color: var(--fcb-primary);
+  box-shadow: 0 0 0 3px var(--fcb-primary-l);
+}
+.fcb-field input:disabled {
+  background: #f4f6f5;
+  color: var(--fcb-muted);
+}
+.fcb-field-readonly-value {
+  padding: 11px 12px;
+  border-radius: var(--fcb-radius-sm);
+  background: var(--fcb-primary-xl);
+  color: var(--fcb-primary-d);
+  font-weight: 700;
+}
+/* Two fields side by side used to squeeze native controls (date pickers,
+   searchable dropdowns with long placeholders like "Select bottle type")
+   into ~150px on a phone, causing exactly the clipped/overflowing look
+   reported on real devices. Stacked full-width instead — costs some
+   vertical space, guarantees every control has room to render properly
+   on any phone or tablet width this app targets. */
+.fcb-row { display: flex; flex-direction: column; gap: var(--fcb-gap); }
+.fcb-row > .fcb-field { width: 100%; }
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+.fcb-btn {
+  display: inline-block;
+  border: none;
+  border-radius: var(--fcb-radius-sm);
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: transform .08s ease, opacity .1s ease;
+}
+.fcb-btn:active { transform: scale(.98); }
+.fcb-btn-primary { background: var(--fcb-primary); color: #fff; box-shadow: 0 4px 12px rgba(13,148,136,.28); }
+.fcb-btn-primary:active { background: var(--fcb-primary-d); }
+.fcb-btn-secondary { background: var(--fcb-card-bg); color: var(--fcb-text); border: 1.5px solid var(--fcb-border); }
+.fcb-btn-danger { background: var(--fcb-danger); color: #fff; }
+.fcb-btn-small { width: auto; padding: 7px 14px; font-size: 13px; border-radius: 8px; }
+.fcb-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* Bottom action bar for entry screens — normal in-flow element, not
+   fixed. APEX's own footer (pinned further up this file) is the app's
+   always-visible bottom chrome now, so the Save button just scrolls
+   with the rest of the page like everything else. */
+.fcb-save-bar {
+  margin: -8px calc(-1 * var(--fcb-gap)) 0;
+  background: var(--fcb-card-bg);
+  padding: 14px var(--fcb-gap);
+  box-shadow: 0 -2px 10px rgba(16,40,34,.07);
+}
+
+/* ── Messages ──────────────────────────────────────────────────── */
+.fcb-msg {
+  padding: 12px 14px;
+  border-radius: var(--fcb-radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--fcb-gap);
+  display: none;
+}
+.fcb-msg.fcb-msg-error   { display: block; background: var(--fcb-danger-l);  color: var(--fcb-danger); }
+.fcb-msg.fcb-msg-success { display: block; background: var(--fcb-success-l); color: var(--fcb-success); }
+/* Inline currency-conversion preview (Day Expense, Credit Collection) —
+   shown/hidden via inline style rather than the error/success modifiers
+   above, since it's neither. */
+.fcb-msg.fcb-msg-info { display: block; background: var(--fcb-primary-xl); color: var(--fcb-primary-d); }
+
+/* ── Badges / chips ────────────────────────────────────────────── */
+.fcb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.fcb-badge-muted   { background: #eef2f1; color: var(--fcb-muted); }
+.fcb-badge-success { background: var(--fcb-success-l); color: var(--fcb-success); }
+.fcb-badge-warning { background: var(--fcb-warning-l); color: var(--fcb-warning); }
+.fcb-badge-danger  { background: var(--fcb-danger-l);  color: var(--fcb-danger); }
+
+/* ── Product cards (Beverage Stock/Sales Entry — mobile cart style) ── */
+.fcb-product-list { display: flex; flex-direction: column; gap: 10px; }
+.fcb-product-card {
+  background: var(--fcb-card-bg);
+  border: 1px solid var(--fcb-border-soft);
+  border-radius: var(--fcb-radius-sm);
+  box-shadow: var(--fcb-shadow-sm);
+  padding: 12px 14px;
+}
+.fcb-product-card.fcb-has-qty { border-color: var(--fcb-primary); background: var(--fcb-primary-xl); }
+.fcb-pc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.fcb-pc-top > div:first-child { min-width: 0; }
+.fcb-pc-name { font-weight: 700; font-size: 15px; overflow-wrap: break-word; }
+.fcb-pc-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; }
+.fcb-pc-price { font-size: 13px; color: var(--fcb-muted); font-weight: 600; }
+.fcb-pc-amount { font-weight: 700; font-size: 15px; color: var(--fcb-primary-d); white-space: nowrap; flex: none; }
+.fcb-pc-amount-usd { display: block; font-weight: 600; font-size: 11px; color: var(--fcb-muted); }
+.fcb-pc-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fcb-pc-row + .fcb-pc-row { margin-top: 8px; }
+.fcb-pc-label { font-size: 12px; color: var(--fcb-muted); font-weight: 700; width: 60px; flex: none; }
+
+/* A field's compact "header" line (label + optional unit selector +
+   optional Recorded badge) stacked ABOVE its stepper, which then gets
+   the card's full width on its own line below. Cramming the unit
+   selector + badge into the SAME row as the stepper (the original
+   design) let those fixed-width pieces claim space first, squeezing the
+   stepper's number input down to a barely-visible sliver on a real
+   phone — flex-wrap doesn't help here because a flex:1 child with
+   min-width:0 always shrinks instead of ever wrapping. Stacking removes
+   the contest entirely: the stepper is never sharing a row with anything
+   else. */
+.fcb-pc-field + .fcb-pc-field { margin-top: 14px; }
+.fcb-pc-field-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+
+/* Inline Pcs/Case selector next to a Received/Damaged field's label
+   (Beverage Stock/Sales Entry) — fixed, modest width; never the thing
+   that's squeezed since it now shares a row only with the label/badge,
+   never with the stepper. */
+.fcb-pc-row select,
+.fcb-pc-field-head select {
+  flex: none;
+  width: auto;
+  max-width: 150px;
+  padding: 8px 8px;
+  border: 1.5px solid var(--fcb-border);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+  color: var(--fcb-text);
+}
+
+/* Quantity stepper: − [ number ] + */
+.fcb-stepper { display: flex; align-items: center; gap: 8px; }
+.fcb-stepper-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid var(--fcb-border);
+  background: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fcb-primary-d);
+  cursor: pointer;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.fcb-stepper-btn:active { background: var(--fcb-primary-l); }
+.fcb-stepper input[type="number"] {
+  width: 100%;
+  min-width: 64px;
+  text-align: center;
+  padding: 8px 4px;
+  border: 1.5px solid var(--fcb-border);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.fcb-stepper input[type="number"]:focus {
+  outline: none;
+  border-color: var(--fcb-primary);
+  box-shadow: 0 0 0 3px var(--fcb-primary-l);
+}
+.fcb-pc-price-input {
+  width: 100%;
+  max-width: 84px;
+  padding: 8px 8px;
+  border: 1.5px solid var(--fcb-border);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Grand total summary card, pinned above the sticky save bar */
+.fcb-total-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--fcb-primary);
+  color: #fff;
+  border-radius: var(--fcb-radius);
+  padding: 16px 18px;
+  box-shadow: 0 4px 14px rgba(13,148,136,.3);
+}
+.fcb-total-card .fcb-total-label { font-size: 13px; font-weight: 700; opacity: .85; text-transform: uppercase; letter-spacing: .04em; }
+.fcb-total-card .fcb-total-value { font-size: 22px; font-weight: 800; }
+.fcb-total-card .fcb-total-value-usd { font-size: 13px; font-weight: 600; opacity: .85; margin-left: 8px; }
+
+/* ── Simple line-item grid (Day Expense, Credit Collection, admin lists) ── */
+.fcb-grid { width: 100%; border-collapse: collapse; font-size: 14px; }
+.fcb-grid th, .fcb-grid td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--fcb-border-soft);
+}
+.fcb-grid th { color: var(--fcb-muted); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+.fcb-grid td.fcb-num, .fcb-grid th.fcb-num { text-align: right; }
+.fcb-grid tr.fcb-total-row td { font-weight: 800; border-top: 2px solid var(--fcb-text); border-bottom: none; }
+.fcb-grid .fcb-remove-line {
+  border: none;
+  background: none;
+  color: var(--fcb-danger);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* ── Report matrix table ──────────────────────────────────────── */
+.fcb-matrix-wrap { overflow-x: auto; border-radius: var(--fcb-radius-sm); }
+.fcb-matrix { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+.fcb-matrix th, .fcb-matrix td {
+  border: 1px solid var(--fcb-border-soft);
+  padding: 8px 12px;
+  text-align: right;
+}
+.fcb-matrix th:first-child, .fcb-matrix td:first-child { text-align: left; }
+.fcb-matrix thead th { background: var(--fcb-primary-xl); color: var(--fcb-primary-d); }
+.fcb-matrix tr.fcb-row-closing td { font-weight: 800; background: #f8fafc; }
+
+/* ── Searchable dropdown widget (see dropdown.js) ─────────────── */
+.fcb-dropdown { position: relative; }
+.fcb-dropdown-input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--fcb-border);
+  border-radius: var(--fcb-radius-sm);
+  font-size: 16px;
+}
+.fcb-dropdown-input:focus {
+  outline: none;
+  border-color: var(--fcb-primary);
+  box-shadow: 0 0 0 3px var(--fcb-primary-l);
+}
+.fcb-dropdown-list {
+  position: absolute;
+  z-index: 50;
+  left: 0; right: 0;
+  top: calc(100% + 4px);
+  max-height: 240px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid var(--fcb-border-soft);
+  border-radius: var(--fcb-radius-sm);
+  box-shadow: 0 10px 30px rgba(16,40,34,.16);
+  display: none;
+}
+.fcb-dropdown.fcb-open .fcb-dropdown-list { display: block; }
+.fcb-dropdown-option {
+  padding: 11px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.fcb-dropdown-option:hover,
+.fcb-dropdown-option.fcb-active {
+  background: var(--fcb-primary-xl);
+}
+.fcb-dropdown-empty {
+  padding: 11px 14px;
+  color: var(--fcb-muted);
+  font-size: 13px;
+}
+
+/* ── Loading state ─────────────────────────────────────────────── */
+.fcb-loading { text-align: center; padding: 28px; color: var(--fcb-muted); font-weight: 600; }

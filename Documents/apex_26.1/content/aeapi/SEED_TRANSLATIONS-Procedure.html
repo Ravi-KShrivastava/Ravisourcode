@@ -1,0 +1,160 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="SEED_TRANSLATIONS Procedure">
+      <meta name="DC.subject" content="SEED_TRANSLATIONS procedure, APEX_LANG">
+      <meta name="keywords" content="SEED_TRANSLATIONS procedure, APEX_LANG">
+      <meta name="DC.Relation" scheme="URI" content="APEX_LANG.html#GUID-68DF9D22-3C3A-418A-B27A-868A569BD990">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-0CB1D45D-3C21-4859-8B41-381F31D1A204">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>SEED_TRANSLATIONS Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="PUBLISH_APPLICATION-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="UPDATE_LANGUAGE_MAPPING-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SEED_TRANSLATIONS Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="PUBLISH_APPLICATION-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="UPDATE_LANGUAGE_MAPPING-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-0CB1D45D-3C21-4859-8B41-381F31D1A204" name="GUID-0CB1D45D-3C21-4859-8B41-381F31D1A204"></a>
+         
+         <h2 id="AEAPI-GUID-0CB1D45D-3C21-4859-8B41-381F31D1A204" class="sect2"><span class="enumeration_section">41.17 </span>SEED_TRANSLATIONS Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure seeds the translation repository for the specified application and language. This procedure populates the translation repository with all of the new, updated, and removed translatable strings from your application. Perform a seed and publish process each time you want to update the translated version of your application and synchronize it with the primary application.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-0CB1D45D-3C21-4859-8B41-381F31D1A204__GUID-BEF65F74-1583-470E-848C-8E841A395F19">Syntax</p><pre class="pre codeblock"><code>APEX_LANG.SEED_TRANSLATIONS (
+    p_application_id    IN NUMBER,
+    p_language          IN VARCHAR2 )</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-0CB1D45D-3C21-4859-8B41-381F31D1A204__GUID-A2F7E09A-9181-4CB8-85B0-6F3992A15700">Parameters</p>
+                  <div class="tblformal" id="GUID-0CB1D45D-3C21-4859-8B41-381F31D1A204__GUID-E964C468-DEBB-4C64-B5AC-9298BEF2F673">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="26%" id="d214246e71">Parameter</th>
+                              <th align="left" valign="bottom" width="74%" id="d214246e73">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="26%" id="d214246e77" headers="d214246e71 "><code class="codeph">p_application_id</code></td>
+                              <td align="left" valign="top" width="74%" headers="d214246e77 d214246e73 ">The ID of the application for which you want to update the translation repository. This is the ID of the primary language application.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="26%" id="d214246e83" headers="d214246e71 "><code class="codeph">p_language</code></td>
+                              <td align="left" valign="top" width="74%" headers="d214246e83 d214246e73 ">The IANA language code for the existing translation mapping. Examples include <code class="codeph">en-us</code>, <code class="codeph">fr-ca</code>, <code class="codeph">ja</code>, <code class="codeph">he</code>.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-0CB1D45D-3C21-4859-8B41-381F31D1A204__GUID-A40151F1-8A4B-4F9E-957C-D82FCEE30DB4">Example</p>
+                  <p>The following example demonstrates the seeding process of the translation repository for an <span>Oracle APEX</span> application and language.
+                  </p><pre class="pre codeblock"><code>begin
+    --
+    -- If running from <span>SQLcl</span>, we need to set the environment
+    -- for the <span>Oracle APEX</span> workspace associated with this schema. The
+    -- call to apex_util.set_security_group_id is not necessary if
+    -- you're running within the context of the App Builder
+    -- or an <span>APEX</span> application.
+    --
+    for c1 in (select workspace_id
+                 from apex_workspaces) loop
+        apex_util.set_security_group_id( c1.workspace_id );
+        exit;
+    end loop;
+    -- Now, seed the translation repository
+    apex_lang.seed_translations(
+        p_application_id =&gt; 63969,
+        p_language =&gt; 'ja' );
+    commit;
+    -- Print out the total number of potentially translatable strings
+    --
+    for c1 in (select count(*) thecount
+                 from apex_application_trans_repos
+                where application_id = 63969) loop
+        dbms_output.put_line( 'Potentially translatable strings found: ' || c1.thecount );
+    end loop;
+end;
+/</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_LANG.html#GUID-68DF9D22-3C3A-418A-B27A-868A569BD990">APEX_LANG</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

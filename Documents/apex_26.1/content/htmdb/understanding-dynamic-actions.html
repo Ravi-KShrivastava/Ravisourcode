@@ -1,0 +1,576 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Understanding Dynamic Actions">
+      <meta name="abstract" content="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">
+      <meta name="description" content="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">
+      <meta name="DC.subject" content="Dynamic Actions, understanding, about, about Actions">
+      <meta name="keywords" content="Dynamic Actions, understanding, about, about Actions">
+      <meta name="DC.Relation" scheme="URI" content="managing-dynamic-actions.html#GUID-7E564715-E963-44AA-B620-5FFB5EFA62EE">
+      <meta name="DC.Relation" scheme="URI" content="understanding-dynamic-actions.html#GUID-93732CF5-42AD-4400-B1B9-5F6AA3D80715">
+      <meta name="DC.Relation" scheme="URI" content="understanding-dynamic-actions.html#GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B">
+      <meta name="DC.Relation" scheme="URI" content="understanding-dynamic-actions.html#GUID-08122188-9C24-4329-B9AE-8767268A1B6B">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Topic">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-6226D877-6854-42F5-802C-9A7FD445B5C5">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">
+      <meta name="description" content="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">
+      <title>Understanding Dynamic Actions</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="managing-dynamic-actions.html" title="Previous" type="text/html">
+      <link rel="next" href="creating-and-editing-dynamic-actions.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Understanding Dynamic Actions","description":"Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="managing-dynamic-actions.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="creating-and-editing-dynamic-actions.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-6226D877-6854-42F5-802C-9A7FD445B5C5" name="GUID-6226D877-6854-42F5-802C-9A7FD445B5C5"></a>
+         
+         <h2 id="HTMDB-GUID-6226D877-6854-42F5-802C-9A7FD445B5C5" class="sect2"><span class="enumeration_section">13.2.1 </span>Understanding Dynamic Actions
+         </h2>
+         <div class="ind">
+            <p>Learn how dynamic actions can provide complex client-side behavior
+        declaratively without the need for JavaScript.</p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="understanding-dynamic-actions.html#GUID-93732CF5-42AD-4400-B1B9-5F6AA3D80715">About Dynamic Actions</a><br>Learn about dynamic actions.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-dynamic-actions.html#GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B">About Dynamic Action Events</a><br>Learn about supported dynamic action events.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-dynamic-actions.html#GUID-08122188-9C24-4329-B9AE-8767268A1B6B">About Supported Actions</a><br>Learn about supported action types.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-dynamic-actions.html#GUID-7E564715-E963-44AA-B620-5FFB5EFA62EE" title="Dynamic actions enable developers to define complex client-side behavior declaratively without the need for JavaScript.">Managing Dynamic Actions</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB28002"></a><div class="props_rev_3"><a id="GUID-93732CF5-42AD-4400-B1B9-5F6AA3D80715" name="GUID-93732CF5-42AD-4400-B1B9-5F6AA3D80715"></a><h3 id="HTMDB-GUID-93732CF5-42AD-4400-B1B9-5F6AA3D80715" class="sect3"><span class="enumeration_section">13.2.1.1 </span>About Dynamic Actions
+               </h3>
+               <div>
+                  <p>Learn about dynamic actions.</p>
+                  <p>Dynamic actions enable you to declaratively define how components
+                              respond to various user interactions (such as button clicks, items
+                              changing, and so on) without any complex coding or JavaScript
+                              knowledge.</p>
+                  <p>When you create a dynamic action, you specify an action that will
+                              be performed when a defined set of conditions occur. You can also
+                              specify which elements are affected by the action and how and when
+                              they are affected.</p>
+                  <p>A dynamic action consists two parts: <strong class="term">Triggers</strong> and <strong class="term">Actions</strong>. The
+                                        <strong class="term">Trigger</strong> defines the condition upon
+                              which the Action takea place. The <span class="uicontrol bold">Action</span>
+                              enables you to dynamically do anything you would normally achieve
+                              using a combination of JavaScript and CSS such as showing or hiding
+                              page components, setting values, executing PL/SQL code and so on.
+                  </p>
+                  <p>When working with dynamic actions, keep in mind that the more dynamic actions you add
+                              to a page, the greater your overall page size. The dynamic action
+                              framework emits additional code to the client for each dynamic action
+                              defined, which then must be downloaded and executed by the framework
+                              in the client.</p>
+                  <p>The process of implementing a dynamic action involves the following steps:</p>
+                  <ol>
+                     <li>Create (or use an existing) page component such as an item, button or region. This component is referenced within the dynamic action, in defining when it fires.</li>
+                     <li>Create a dynamic action on the application page that invokes the action.</li>
+                     <li>Run your application to test the dynamic action.</li>
+                  </ol>
+                  <div class="infobox-tip" id="GUID-93732CF5-42AD-4400-B1B9-5F6AA3D80715__GUID-18DE4C2E-ACA8-4085-9749-2CF343014C8D">
+                     <p class="notep1">Tip:</p>
+                     <p>See <a href="debugging-dynamic-actions.html#GUID-EDE0D674-67EA-4DFF-B7CF-D7085615BD18" title="Learn how to debug dynamic actions in APEX.">Debugging Dynamic Actions</a> for information on how to debug problems.
+                     </p>
+                  </div>
+                  <div class="infobox-tip" id="GUID-93732CF5-42AD-4400-B1B9-5F6AA3D80715__GUID-109E72C6-5F6E-42ED-A026-ED65B0034906">
+                     <p class="notep1">Tip:</p>
+                     
+                     <p>To view dynamic action examples, install the sample app, <span class="italic">Sample Dynamic Actions</span>. To learn more, see <a href="using-the-app-gallery.html#GUID-BA858DEB-1828-4FCE-8955-D14CC3D1F29C" title="Install Sample and Starter Apps directly from the Gallery by clicking Install.">Installing Apps from the Gallery</a>.
+                     </p>
+                     <p>For guidance on creating Dynamic Actions that use Generative AI, see <a href="about-including-generative-ai-in-applications.html#GUID-DAB0826B-936C-466D-A179-737A36F53631" title="Learn about including Generative AI (such as an AI Assistant) in your applications.">About Including Generative AI in Applications</a>.
+                     </p>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-dynamic-actions.html#GUID-6226D877-6854-42F5-802C-9A7FD445B5C5" title="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">Understanding Dynamic Actions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB29976"></a><a id="HTMDB29977"></a><a id="HTMDB29978"></a><a id="HTMDB29975"></a><div class="props_rev_3"><a id="GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B" name="GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B"></a><h3 id="HTMDB-GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B" class="sect3"><span class="enumeration_section">13.2.1.2 </span>About Dynamic Action Events
+               </h3>
+               <div>
+                  <p>Learn about supported dynamic action events.</p>
+                  <div class="section">You can define dynamic actions to fire based on events that happen on
+            the page. <span>APEX</span> includes four different categories of events: <strong class="term">Browser
+                events</strong>, <strong class="term">Framework events</strong>, <strong class="term">Component events</strong>, and <strong class="term">Custom events</strong>. This section
+            describes all supported events, including the internal JavaScript event name in
+            brackets.
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B__GUID-2C602C95-B139-405C-A6EB-81867AEF6482">Browser Events</p>
+                  </div>
+                  <div class="section">
+                     <div class="infoboxnote" id="GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B__GUID-AA9D244C-74AA-436F-9877-D05C555E671D">
+                        <p class="notep1">Note:</p>Refer to the W3C UI Events specification for
+                details about browser events or consult a reputable JavaScript reference. The events
+                that begin with <code class="codeph">apex</code> are events that wrap native touch
+                events.
+                     </div>
+                     <ul style="list-style-type: disc;">
+                        <li>Change (<code class="codeph">change</code>) - Fires when a control loses the input focus and its value has been modified since gaining focus. 
+                        </li>
+                        <li>Click (<code class="codeph">click</code>) - Fires when the pointing device button is clicked over the triggering element. 
+                        </li>
+                        <li>Double Click (<code class="codeph">dblclick</code>) - Fires when the pointing device button is double clicked over the triggering element.
+                        </li>
+                        <li>Double Tap (<code class="codeph">apexdoubletap</code>) - Fires when the pointer is doing a double tap/click.
+                        </li>
+                        <li>Get Focus (<code class="codeph">focusin</code>) - Fires when the triggering element receives
+                    focus by either a pointing device or by tabbing into the element. 
+                        </li>
+                        <li>Input (<code class="codeph">input</code>) - This event is triggered every time the value of
+                    the element changes. It differs from the change event, which is only triggered
+                    when the value is committed, for example, by pressing the enter key or selecting
+                    a value from a list of options. Use the input event when you want to respond
+                    immediately to user input, whether it's typed using the keyboard or pasted from
+                    the clipboard.
+                        </li>
+                        <li>Key Down (<code class="codeph">keydown</code>) - Fires when a key on the keyboard is pressed. Use this event when you want to capture special keystrokes such as arrow keys, after a key has been pressed.
+                        </li>
+                        <li>Key Press (<code class="codeph">keypress</code>) - Fires when a key on the keyboard is pressed resulting in text being entered. Use this event when you want to capture actual text entry. 
+                        </li>
+                        <li>Key Release (<code class="codeph">keyup</code>) - Fires when a key on the keyboard is released. Use this event when you want to capture special keystrokes such as arrow keys, after a key has been released. 
+                        </li>
+                        <li>Lose Focus (<code class="codeph">focusout</code>) - Fires when the triggering element loses focus either by the pointing device or by tabbing out of the element.
+                        </li>
+                        <li>Mouse Button Press (<code class="codeph">mousedown</code>) - Fires when the pointing device button is pressed over the triggering element. 
+                        </li>
+                        <li>Mouse Button Release (<code class="codeph">mouseup</code>) - Fires when the pointing device button is released over the triggering element.
+                        </li>
+                        <li>Mouse Enter (<code class="codeph">mouseenter</code>) - Fires once when the pointing device is moved into the triggering element.
+                        </li>
+                        <li>Mouse Leave (<code class="codeph">mouseleave</code>) - Fires once when the pointing device is moved away from the triggering element. 
+                        </li>
+                        <li>Mouse Move (<code class="codeph">mousemove</code>) - Fires when the pointing device is moved while it is over the triggering element.
+                        </li>
+                        <li>Page Load - Fires when the page DOM content has loaded using the jQuery ready
+                    handler.</li>
+                        <li>Page Unload (<code class="codeph">unload</code>) - Fires when a page is unloaded.
+                        </li>
+                        <li>Pan (<code class="codeph">apexpan</code>) - Fires when the pointer is down,
+                    then moved in a horizontal direction.
+                        </li>
+                        <li>Press (<code class="codeph">apexpress</code>) - Fires when the pointer is down for greater than 250ms.
+                        </li>
+                        <li>Resize (<code class="codeph">resize</code>) - Fires when the browser window is resized.
+                        </li>
+                        <li>Resource Load (<code class="codeph">load</code>) - When the triggering element is the window element (using a JavaScript Expression value of <code class="codeph">window</code> in the When attributes), the event fires when the browser finishes loading all content within a document, including window, frames, objects and images. For other elements, this event can only be used for elements associated with a URL: images, scripts, frames, iframes.
+                        </li>
+                        <li>Scroll (<code class="codeph">scroll</code>) - Fires when a scrollable triggering element is scrolled. This could be the browser window (using a JavaScript Expression value of <code class="codeph">window</code> in the When attributes), scrollable frames or elements with the <code class="codeph">overflow</code> CSS property set to <code class="codeph">scroll</code> (or <code class="codeph">auto</code> when the element's explicit height is less than the height of its contents).
+                        </li>
+                        <li>Select (<code class="codeph">select</code>) - Fires when a user selects some text in a text field.
+                        </li>
+                        <li>
+                           <p>Swipe (<code class="codeph">apexswipe</code>)  - Fires when the pointer is moving fast in a horizontal direction.
+                           </p>
+                        </li>
+                        <li>
+                           <p>Tap (<code class="codeph">apextap</code>)  - Fires when the pointer is doing a small tap click.
+                           </p>
+                        </li>
+                     </ul>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B__GUID-349E31C6-845E-49D5-AF4D-2B545176B792">Framework Events</p>
+                  </div>
+                  <div class="section">
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p>After Refresh (<code class="codeph">apexafterrefresh</code>) - Fires after the triggering
+                        element has been refreshed. The event is only valid for triggering elements
+                        that perform Partial Page Refresh and fire this event. The native components
+                        that support this are Interactive reports, classic reports, charts, list
+                        view, and all item types with cascading LOV support. Plug-ins might support
+                        this event as well. This event can be sent by the
+                            <code class="codeph">apex.server.plugin</code> and
+                            <code class="codeph">apex.server.process</code> APIs when the
+                            <code class="codeph">refreshObject</code> option is provided. See <a href="https://docs.oracle.com/en/database/oracle/application-express/19.1/aexjs/apex.server.html" target="_blank">apex.server</a> in <span><cite>Oracle APEX API
+                                        Reference</cite></span>
+                              
+                           </p>
+                        </li>
+                        <li>
+                           <p>Before Page Submit (<code class="codeph">apexbeforepagesubmit</code>) - Fires before a page being submitted.
+                           </p>
+                        </li>
+                        <li>
+                           <p>Before Refresh (<code class="codeph">apexbeforerefresh</code>) - Fires before the triggering
+                        element has been refreshed. The event is only valid for triggering elements
+                        that perform Partial Page Refresh and fire this event. The native components
+                        that support this are interactive reports, classic reports, charts, list
+                        view, and all item types with cascading LOV support. Plug-ins might support
+                        this event as well. This event can be sent by the
+                            <code class="codeph">apex.server.plugin</code> and
+                            <code class="codeph">apex.server.process</code> APIs when the refreshObject option
+                        is provided. See <a href="https://docs.oracle.com/en/database/oracle/application-express/19.1/aexjs/apex.server.html" target="_blank">apex.server</a> in <span><cite>Oracle APEX JavaScript
+                                        API Reference</cite></span>.
+                           </p>
+                        </li>
+                        <li>
+                           
+                           <p>Dialog Closed (<code class="codeph">apexafterclosedialog</code>) - Fires
+                        when an <span>APEX</span>&nbsp;dialog is closed. This event only fires when the dialog is closed using
+                            the&nbsp;<code class="codeph">Close Dialog</code> page process, or the <code class="codeph">Close
+                            Dialog</code> dynamic action.
+                           </p>
+                           
+                        </li>
+                        <li>
+                           <p>Dialog Closed or Canceled (<code class="codeph">apexafterclosecanceldialog</code>)  - Fires when
+                        an <span>APEX</span> dialog is closed or canceled. This event fires when the dialog is closed
+                        using the <code class="codeph">Close Dialog</code> page process or the <code class="codeph">Close
+                            Dialog</code> dynamic action. This event also fires the user cancels
+                        the dialog (for example by pressing the pressing the ESC key or using the
+                            <code class="codeph">Cancel Dialog</code> dynamic action).
+                           </p>
+                        </li>
+                     </ul>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B__GUID-832E5964-0E64-4208-A702-84DF00D13730">Component Events</p>
+                  </div>
+                  <div class="section">
+                     <p>These events are available when there is a component (either an item, region, or
+                dynamic action) available to your application that triggers a custom event. These
+                events appear in the following format <code class="codeph">Event name <span class="codeinlineitalic">[Component
+                    Name]</span></code>, for example the Change Order event triggered by the Shuttle
+                native item type appears as <code class="codeph">Change Order [Shuttle]</code>. Component
+                events are either triggered from native components shipped with <span>APEX</span>, or from plug-in components you have installed into your application.
+                     </p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           
+                           <p>Events triggered by native components: </p>
+                           
+                           <p>These will be in the format <code class="codeph">Event name <span class="codeinlineitalic">[Component
+                                Name]</span></code>. For help related to events raised by our native
+                        components, see <code class="codeph">interactiveGrid</code> and
+                            <code class="codeph">treeView</code>. See <a href="https://docs.oracle.com/en/database/oracle/application-express/19.1/aexjs/interactiveGrid.html" target="_blank">interactiveGrid</a> and
+                            <a href="https://docs.oracle.com/en/database/oracle/application-express/19.1/aexjs/treeView.html" target="_blank">treeView</a> in <span><cite>Oracle APEX JavaScript
+                                        API Reference</cite></span>.
+                           </p>
+                           
+                        </li>
+                        <li>
+                           <p>Events triggered by plug-in components: </p>
+                           <p>These will be available when added to your current application and will be in the
+                        format <code class="codeph">Event name [<span class="codeinlineitalic">Component Name</span>]</code>. 
+                           </p>
+                           
+                           <div class="infobox-tip" id="GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B__GUID-22428A7C-573E-48E8-A8D7-3A3F8B830B2F">
+                              <p class="notep1">Tip:</p>For help related to events raised by plug-ins, refer to Help
+                        text on the plug-in configuration page. Navigate to Shared Components,
+                        Plug-ins, <span class="italic">plug-in name</span>, Help Text. Help Text content is provided by
+                        the plug-in author.
+                           </div>
+                        </li>
+                     </ul>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B__GUID-70A52D65-626E-4278-9BEF-6E80AD4B40D3">Custom Events</p>
+                     
+                     
+                     <ul style="list-style-type: disc;" id="GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B__UL_CMB_QCX_ZKB">
+                        <li>
+                           
+                           <p>Custom Events: </p>
+                           
+                           <p>By selecting Custom an additional field displays enabling you to
+                        define of a custom event. This is useful when the native or plug-in provided
+                        events are insufficient.</p>
+                           
+                        </li>
+                     </ul>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-dynamic-actions.html#GUID-6226D877-6854-42F5-802C-9A7FD445B5C5" title="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">Understanding Dynamic Actions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B" name="GUID-08122188-9C24-4329-B9AE-8767268A1B6B"></a><h3 id="HTMDB-GUID-08122188-9C24-4329-B9AE-8767268A1B6B" class="sect3"><span class="enumeration_section">13.2.1.3 </span>About Supported Actions
+               </h3>
+               <div>
+                  <p>Learn about supported action types.</p>
+                  <div class="section">
+                     
+                     <p>After you specify Dynamic Action attributes in the Property Editor, you
+                define the <strong class="term">TRUE Action</strong> or <strong class="term">FALSE Action</strong> you want to
+                perform. The following section lists supported action types.
+                     </p>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__GUID-0F06616D-0E78-4A0E-985C-E65B1C87DBC2">AI</p>
+                     
+                     
+                     <ul style="list-style-type: disc;" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__UL_PF2_NDG_KFC">
+                        <li><span class="uicontrol bold">Generate Text With AI</span> - Invokes the
+                    configured Generative AI Service to generate a one-time response based on user
+                    content. This action is ideal for tasks like summarizing or translating text,
+                    extracting keywords, or drafting an email.
+                        </li>
+                        <li><span class="uicontrol bold">Show AI Assistant</span> - Shows the AI Assistant, an AI-powered
+                    chat service, displayed either as a dialog or inline.
+                        </li>
+                     </ul>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__GUID-6281548D-ED70-46EC-9194-7D8BA679796A">Component</p>
+                     
+                     
+                     <ul style="list-style-type: disc;" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__UL_D33_LTG_KFC">
+                        <li><span class="uicontrol bold">Clear</span> - Clears the affected elements. Clear Errors -
+                    Clear errors displayed on the page.
+                        </li>
+                        <li><span class="uicontrol bold">Close Region</span> - Closes a region, such as inline dialog,
+                    inline popup, or collapsible, that supports being opened and is opened.
+                        </li>
+                        <li><span class="uicontrol bold">Collapse Tree</span> - Collapse the current node in a tree
+                    region.
+                        </li>
+                        <li><span class="uicontrol bold">Disable</span> - Disables the affected elements. Disabling makes
+                    these elements non-editable so that they do not retain item values when the page
+                    is submitted.
+                        </li>
+                        <li><span class="uicontrol bold">Enable</span> - Enables the affected elements.
+                        </li>
+                        <li><span class="uicontrol bold">Expand Tree</span> - Expand the current node in a tree
+                    region.
+                        </li>
+                        <li><span class="uicontrol bold">Hide</span> - Hides the affected elements.
+                        </li>
+                        <li><span class="uicontrol bold">Open Region</span> - Opens a region, such as inline dialog,
+                    inline popup, or collapsible, that supports being opened. 
+                        </li>
+                        <li><span class="uicontrol bold">Refresh</span> - Refresh the data content of an item or region
+                    component such as Template Reports, Interactive Reports, or Interactive Grids or
+                    cascading LOV items. Not all regions and items support refresh. 
+                        </li>
+                        <li><span class="uicontrol bold">Set Focus</span> - Sets the focus to the affected elements. This
+                    will default to the 1st of the affected elements if there are multiple. This can
+                    be especially useful when used in conjunction with the Show and Enable actions
+                    to take the user straight to the appropriate item.
+                        </li>
+                        <li><span class="uicontrol bold">Set Value</span> - Sets the value of the affected elements.
+                        </li>
+                        <li><span class="uicontrol bold">Show</span> - Shows the affected elements.
+                        </li>
+                        <li><span class="uicontrol bold">Trigger Geocoding</span> - Manually trigger the geocoding search
+                    of an Geocoded Address item.
+                        </li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__GUID-CEE6ECF1-9A91-4FA6-95E6-EA88399B9F9C">Execute</p>
+                     
+                     
+                     <ul style="list-style-type: disc;" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__UL_UN1_2VG_KFC">
+                        <li><span class="uicontrol bold">Download</span> - Downloads one or multiple files. 
+                        </li>
+                        <li><span class="uicontrol bold">Execute JavaScript Code</span> - Enables you to define or call
+                    custom, page specific JavaScript code to use within the dynamic action
+                    framework. If you are defining JavaScript code that is specific to just one
+                    page, you can use the page-level attribute Function and Global Variable
+                    Declaration to define this. Functions and variables defined there can then be
+                    referenced from this action.
+                        </li>
+                        <li><span class="uicontrol bold">Execute Server-side Code</span> - Executes code on
+                    the server. 
+                           <div class="infobox-tip" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__GUID-70580F02-9AD7-4D66-BC6C-1E2C9AE8364F">
+                              <p class="notep1">Tip:</p>Enable the <span class="uicontrol bold">Show Processing</span>
+                        attribute to display a wait spinner automatically for long-running PL/SQL
+                        code. To learn more, see Page Designer help.
+                           </div>
+                        </li>
+                        <li><span class="uicontrol bold">Invoke Interactive Report Dialog</span> - Invoke
+                    Interactive Report Dialog triggers a tailored dialog based on the selected
+                    action, allowing users to customize reports by choosing columns, applying
+                    filters, highlighting data, and more.. 
+                        </li>
+                        <li><span class="uicontrol bold">Print Report</span> - Prints a Report Query.
+                        </li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__GUID-42C5637B-E54D-4F47-AB20-841EB3511A7F">Miscellaneous</p>
+                     
+                     
+                     <ul style="list-style-type: disc;" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__UL_SWT_NVG_KFC">
+                        <li><span class="uicontrol bold">Cancel Event</span> - Cancels the current event.
+                        </li>
+                        <li><span class="uicontrol bold">Get Current Position</span> - Triggers the device to return its
+                    current position. The device will ask permission to first time users.
+                        </li>
+                        <li><span class="uicontrol bold">Share</span> - Share the current page of this application, a
+                    different URL or files with other applications.
+                        </li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__GUID-D75E3577-2EF7-4076-BFD7-E4DAAC344D82">Navigation</p>
+                     
+                     
+                     <ul style="list-style-type: disc;" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__UL_TTD_1WG_KFC">
+                        <li><span class="uicontrol bold">Cancel Event</span> - Cancels the current event.
+                        </li>
+                        <li><span class="uicontrol bold">Cancel Dialog</span> - Cancels the current dialog page.
+                        </li>
+                        <li><span class="uicontrol bold">Submit Page</span> - Submits the page.
+                        </li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__GUID-59AE2463-D236-4258-9119-FA2AC287DB52">Notification</p>
+                     
+                     
+                     <ul style="list-style-type: disc;" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__UL_S4V_GWG_KFC">
+                        <li><span class="uicontrol bold">Alert</span> - Displays an alert message, with a single Ok
+                    button. Use to display information that must be responded to, by pressing the
+                    button, but continues executing the event.
+                        </li>
+                        <li><span class="uicontrol bold">Clear Errors</span> - Clear errors displayed on the page.
+                        </li>
+                        <li><span class="uicontrol bold">Confirm</span> - Displays a confirmation dialog, with Cancel and
+                    Confirm buttons. If the user chooses Cancel then the proceeding actions are not
+                    executed and the current event is canceled.
+                        </li>
+                        <li><span class="uicontrol bold">Show Success Message</span> - Displays a success message on the
+                    page.
+                        </li>
+                        <li><span class="uicontrol bold">Show Error Message</span> - Displays an error message on the
+                    page.
+                        </li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__GUID-1D3EDD28-5AA5-45AA-8EDC-1A0B279E0F0E">Style</p>
+                     
+                     
+                     <ul style="list-style-type: disc;" id="GUID-08122188-9C24-4329-B9AE-8767268A1B6B__UL_EFZ_RSH_KFC">
+                        <li><span class="uicontrol bold">Add Class</span> - Adds one or more CSS classes to the affected
+                    elements.
+                        </li>
+                        <li><span class="uicontrol bold">Remove Class</span> - Removes one or more CSS classes from the
+                    affected elements.
+                        </li>
+                        <li><span class="uicontrol bold">Set Style</span> - Sets a style (CSS) property to the affected
+                    elements.
+                        </li>
+                     </ul>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-dynamic-actions.html#GUID-6226D877-6854-42F5-802C-9A7FD445B5C5" title="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">Understanding Dynamic Actions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

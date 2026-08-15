@@ -1,0 +1,199 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="HTML_CLOB Function">
+      <meta name="DC.subject" content="HTML_CLOB function, APEX_ESCAPE">
+      <meta name="keywords" content="HTML_CLOB function, APEX_ESCAPE">
+      <meta name="DC.Relation" scheme="URI" content="APEX_ESCAPE.html#GUID-889DE8EF-ED8C-4E52-A3CE-7DA9A9A79B88">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>HTML_CLOB Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="HTML_ATTRIBUTE_CLOB-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="HTML_TRUNC-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"HTML_CLOB Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="HTML_ATTRIBUTE_CLOB-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="HTML_TRUNC-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893" name="GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893"></a>
+         
+         <h2 id="AEAPI-GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893" class="sect2"><span class="enumeration_section">27.12 </span>HTML_CLOB Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This function escapes characters which can change the context in an HTML environment. It is an extended version of the well-known <code class="codeph">SYS.HTF.ESCAPE_SC</code>.
+                  </p>
+                  <p>The function's result depends on the escaping mode that is defined by using <code class="codeph">SET_HTML_ESCAPING_MODE</code>. By default, the escaping mode is <span class="q">"Extended"</span>, but it can be overridden by manually calling <code class="codeph">SET_HTML_ESCAPING_MODE</code> or by setting the <span class="q">"application security attribute HTML Escaping Mode"</span> to <span class="q">"Basic."</span> If the mode is Basic, the function behaves like <code class="codeph">SYS.HTF.ESCAPE_SC</code>. Otherwise, the rules below apply.
+                  </p>
+                  <p>The following table, depicts ASCII characters that the function transforms and their escaped values:</p>
+                  <div class="tblformal" id="GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893__BABBBEAD">
+                     <p class="titleintable">Table 27-1 Escaped Values for Transformed ASCII Characters</p>
+                     <table cellpadding="4" cellspacing="0" class="Formal" title="Escaped Values for Transformed ASCII Characters" summary="Parameters for the Escaped Values for Transformed ASCII Characters." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="18%" id="d114322e91">Raw ASCII Characters</th>
+                              <th align="left" valign="bottom" width="82%" id="d114322e93">Returned Escaped Characters</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="18%" id="d114322e97" headers="d114322e91 "><code class="codeph">&amp;</code></td>
+                              <td align="left" valign="top" width="82%" headers="d114322e97 d114322e93 "><code class="codeph">&amp;amp;</code></td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="18%" id="d114322e104" headers="d114322e91 "><code class="codeph">"</code></td>
+                              <td align="left" valign="top" width="82%" headers="d114322e104 d114322e93 "><code class="codeph">&amp;quot;</code></td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="18%" id="d114322e111" headers="d114322e91 "><code class="codeph">&lt;</code></td>
+                              <td align="left" valign="top" width="82%" headers="d114322e111 d114322e93 "><code class="codeph">&amp;lt;</code></td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="18%" id="d114322e118" headers="d114322e91 "><code class="codeph">&gt;</code></td>
+                              <td align="left" valign="top" width="82%" headers="d114322e118 d114322e93 "><code class="codeph">&amp;gt;</code></td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="18%" id="d114322e125" headers="d114322e91 ">'</td>
+                              <td align="left" valign="top" width="82%" headers="d114322e125 d114322e93 "><code class="codeph">&amp;#x27;</code></td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="18%" id="d114322e131" headers="d114322e91 "><code class="codeph">/</code></td>
+                              <td align="left" valign="top" width="82%" headers="d114322e131 d114322e93 "><code class="codeph">&amp;#x2F;</code></td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+                  <p>In addition, the function may escape unicode characters if the database NLS character set is <span class="italic">not</span> UTF-8 or if the <code class="codeph">REQUEST_IANA_CHARSET</code> HTTP header variable is set to something different than UTF-8 (which is the default). If unicode escaping applies, these characters are escaped via <code class="codeph">&amp;#xHHHH;</code> where <code class="codeph">HHHH</code> is the unicode hex code.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893__GUID-4BACA0A5-CA13-4765-914C-C9A5F5275A82">Syntax</p>
+                  <pre class="pre codeblock"><code>APEX_ESCAPE.HTML_CLOB (
+    p_string    IN CLOB )
+    RETURN CLOB deterministic;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893__GUID-2118C338-643E-4828-B981-F63B51FF8CA0">Parameters</p>
+                  <div class="tblformal" id="GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893__GUID-AFEF5317-38DA-4552-89F3-FCB6A18A7292">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="42%" id="d114322e168">Parameter</th>
+                              <th align="left" valign="bottom" width="58%" id="d114322e170">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d114322e174" headers="d114322e168 "><code class="codeph">p_string</code></td>
+                              <td align="left" valign="top" width="58%" headers="d114322e174 d114322e170 ">The string text that is escaped.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893__GUID-BD217647-FAFB-4D84-A2E1-4DCBBD38D3C9">Example</p>
+                  
+                  <p>The following example tests escaping in basic (<code class="codeph">B</code>) and extended (<code class="codeph">E</code>) mode.
+                  </p><pre class="pre codeblock"><code>DECLARE
+  procedure eq(p_str1 in clob,p_str2 in clob)
+  is
+  BEGIN
+    IF dbms_lob.compare(p_str1||'.', p_str2||'.') &lt;&gt; 0 THEN
+      raise_application_error(-20001,'p_str1 &lt;&gt; p_str2');
+    END IF;
+  END eq;
+BEGIN
+  apex_escape.set_html_escaping_mode('B');
+  eq(apex_escape.html_clob('hello &amp;"&lt;&gt;''/'), 'hello &amp;amp;&amp;quot;&amp;lt;&amp;gt;''/');
+  apex_escape.set_html_escaping_mode('E');
+  eq(apex_escape.html_clob('hello &amp;"&lt;&gt;''/'), 'hello &amp;amp;&amp;quot;&amp;lt;&amp;gt;&amp;#x27;&amp;#x2F;');
+END;</code></pre></div>
+               <div class="section">
+                  <div class="infoboxnotealso" id="GUID-C8B67ED0-D768-4A32-BB10-0662BCCA9893__GUID-2B4238FF-BAB7-45C6-A9E0-AAAD41F2914F">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;">
+                        <li><a href="HTML-Function.html#GUID-E52EBEB9-048F-49CA-8A98-C3A92AA696A1">HTML Function</a></li>
+                        <li><a href="HTML_TRUNC-Function-Signature-2.html#GUID-21471D1D-AE22-46E9-B151-5A4CD2724E01">HTML_TRUNC Function Signature 2</a></li>
+                        <li><a href="HTML_ALLOWLIST_CLOB-Function.html#GUID-CDE891B3-BECF-444A-9918-F406149EC5CD">HTML_ALLOWLIST_CLOB Function</a></li>
+                        <li><a href="HTML_ATTRIBUTE_CLOB-Function.html#GUID-A357E38B-FA27-4144-B240-26EAE24112D2">HTML_ATTRIBUTE_CLOB Function</a></li>
+                        <li><a href="SET_HTML_ESCAPING_MODE-Procedure.html#GUID-29152A21-03A9-4607-A03E-2D6F8BEBFFFA">SET_HTML_ESCAPING_MODE Procedure</a></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_ESCAPE.html#GUID-889DE8EF-ED8C-4E52-A3CE-7DA9A9A79B88">APEX_ESCAPE</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

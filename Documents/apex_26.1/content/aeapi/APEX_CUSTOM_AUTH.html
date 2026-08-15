@@ -1,0 +1,137 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="APEX_CUSTOM_AUTH">
+      <meta name="DC.subject" content="APEX_CUSTOM_AUTH">
+      <meta name="keywords" content="APEX_CUSTOM_AUTH">
+      <meta name="DC.Relation" scheme="URI" content="APPLICATION_PAGE_ITEM_EXISTS-Function.html#GUID-7252D07F-C762-4894-B8C0-09284B62177F">
+      <meta name="DC.Relation" scheme="URI" content="CURRENT_PAGE_IS_PUBLIC-Function.html#GUID-8101AA16-D385-47BF-8B52-8DF0A39D0ACA">
+      <meta name="DC.Relation" scheme="URI" content="DEFINE_USER_SESSION-Procedure.html#GUID-074370BA-C80B-4C2D-BEB8-12FE895D48CB">
+      <meta name="DC.Relation" scheme="URI" content="GET_COOKIE_PROPS-Procedure.html#GUID-F21A8AC5-49DE-4E9D-BF33-0E1F3CACB7EA">
+      <meta name="DC.Relation" scheme="URI" content="GET_LDAP_PROPS-Procedure.html#GUID-D9070BB8-009F-4BCE-914A-3D6C8FAECFCA">
+      <meta name="DC.Relation" scheme="URI" content="GET_NEXT_SESSION_ID-Function.html#GUID-EFD81F68-2FA1-4EE3-974F-4B22C456FD16">
+      <meta name="DC.Relation" scheme="URI" content="GET_SECURITY_GROUP_ID-Function.html#GUID-C0A955EC-D940-4898-8A8F-F3655C045540">
+      <meta name="DC.Relation" scheme="URI" content="GET_SESSION_ID-Function.html#GUID-A5136D4E-FFE0-4498-BA8B-4CD008F5ABE5">
+      <meta name="DC.Relation" scheme="URI" content="GET_SESSION_ID_FROM_COOKIE-Function.html#GUID-5465B60E-5CC5-43CE-94E9-1BC8E69E7704">
+      <meta name="DC.Relation" scheme="URI" content="GET_USER-Function.html#GUID-8ED1A03E-5D85-4DD9-80CE-EC2370D1B318">
+      <meta name="DC.Relation" scheme="URI" content="GET_USERNAME-Function.html#GUID-0D7A6D5A-F46F-49D4-98B1-43F98A031DBA">
+      <meta name="DC.Relation" scheme="URI" content="IS_SESSION_VALID-Function.html#GUID-DC6EACB2-80B1-47ED-BBF1-2ABECC065880">
+      <meta name="DC.Relation" scheme="URI" content="LDAP_DNPREP-Function.html#GUID-B26FE8AE-D110-47D4-9453-77E15D03C652">
+      <meta name="DC.Relation" scheme="URI" content="LOGIN-Procedure-2.html#GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD">
+      <meta name="DC.Relation" scheme="URI" content="LOGOUT-Procedure-DEPRECATED.html#GUID-8EB16B9D-53F9-41A6-B0E2-AAB55D0D1425">
+      <meta name="DC.Relation" scheme="URI" content="POST_LOGIN-Procedure-2.html#GUID-4F23BA8C-909E-46C0-A015-032BBE256D5B">
+      <meta name="DC.Relation" scheme="URI" content="SESSION_ID_EXISTS-Function.html#GUID-10D0470F-29A5-4920-924D-3BF231887413">
+      <meta name="DC.Relation" scheme="URI" content="SET_SESSION_ID-Procedure.html#GUID-3FE8E03F-EDE3-48A3-8192-FEB154E32CD7">
+      <meta name="DC.Relation" scheme="URI" content="SET_SESSION_ID_TO_NEXT_VALUE-Procedure.html#GUID-0B9D256F-84E1-46B6-B9C1-BA6D16E567E5">
+      <meta name="DC.Relation" scheme="URI" content="SET_USER-Procedure.html#GUID-19B6B91C-9471-4DFB-993F-A767F70909F1">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-44772E73-B910-400C-869C-8CA23D3C88E0">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>APEX_CUSTOM_AUTH</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="ADD_FILE-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APPLICATION_PAGE_ITEM_EXISTS-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"APEX_CUSTOM_AUTH","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="ADD_FILE-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APPLICATION_PAGE_ITEM_EXISTS-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-44772E73-B910-400C-869C-8CA23D3C88E0" name="GUID-44772E73-B910-400C-869C-8CA23D3C88E0"></a>
+         
+         <h2 id="AEAPI-GUID-44772E73-B910-400C-869C-8CA23D3C88E0" class="sect2"><span class="enumeration_chapter">18 </span> APEX_CUSTOM_AUTH
+         </h2>
+         <div class="ind">
+            <div>
+               <p>You can use the <code class="codeph">APEX_CUSTOM_AUTH</code> package to perform various operations related to authentication and session management.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="APPLICATION_PAGE_ITEM_EXISTS-Function.html#GUID-7252D07F-C762-4894-B8C0-09284B62177F">APPLICATION_PAGE_ITEM_EXISTS Function</a><br></li>
+                  <li class="ulchildlink"><a href="CURRENT_PAGE_IS_PUBLIC-Function.html#GUID-8101AA16-D385-47BF-8B52-8DF0A39D0ACA">CURRENT_PAGE_IS_PUBLIC Function</a><br></li>
+                  <li class="ulchildlink"><a href="DEFINE_USER_SESSION-Procedure.html#GUID-074370BA-C80B-4C2D-BEB8-12FE895D48CB">DEFINE_USER_SESSION Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="GET_COOKIE_PROPS-Procedure.html#GUID-F21A8AC5-49DE-4E9D-BF33-0E1F3CACB7EA">GET_COOKIE_PROPS Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="GET_LDAP_PROPS-Procedure.html#GUID-D9070BB8-009F-4BCE-914A-3D6C8FAECFCA">GET_LDAP_PROPS Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="GET_NEXT_SESSION_ID-Function.html#GUID-EFD81F68-2FA1-4EE3-974F-4B22C456FD16">GET_NEXT_SESSION_ID Function</a><br></li>
+                  <li class="ulchildlink"><a href="GET_SECURITY_GROUP_ID-Function.html#GUID-C0A955EC-D940-4898-8A8F-F3655C045540">GET_SECURITY_GROUP_ID Function</a><br></li>
+                  <li class="ulchildlink"><a href="GET_SESSION_ID-Function.html#GUID-A5136D4E-FFE0-4498-BA8B-4CD008F5ABE5">GET_SESSION_ID Function</a><br></li>
+                  <li class="ulchildlink"><a href="GET_SESSION_ID_FROM_COOKIE-Function.html#GUID-5465B60E-5CC5-43CE-94E9-1BC8E69E7704">GET_SESSION_ID_FROM_COOKIE Function</a><br></li>
+                  <li class="ulchildlink"><a href="GET_USER-Function.html#GUID-8ED1A03E-5D85-4DD9-80CE-EC2370D1B318">GET_USER Function</a><br></li>
+                  <li class="ulchildlink"><a href="GET_USERNAME-Function.html#GUID-0D7A6D5A-F46F-49D4-98B1-43F98A031DBA">GET_USERNAME Function</a><br></li>
+                  <li class="ulchildlink"><a href="IS_SESSION_VALID-Function.html#GUID-DC6EACB2-80B1-47ED-BBF1-2ABECC065880">IS_SESSION_VALID Function</a><br></li>
+                  <li class="ulchildlink"><a href="LDAP_DNPREP-Function.html#GUID-B26FE8AE-D110-47D4-9453-77E15D03C652">LDAP_DNPREP Function</a><br></li>
+                  <li class="ulchildlink"><a href="LOGIN-Procedure-2.html#GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD">LOGIN Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="LOGOUT-Procedure-DEPRECATED.html#GUID-8EB16B9D-53F9-41A6-B0E2-AAB55D0D1425">LOGOUT Procedure (Deprecated)</a><br></li>
+                  <li class="ulchildlink"><a href="POST_LOGIN-Procedure-2.html#GUID-4F23BA8C-909E-46C0-A015-032BBE256D5B">POST_LOGIN Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="SESSION_ID_EXISTS-Function.html#GUID-10D0470F-29A5-4920-924D-3BF231887413">SESSION_ID_EXISTS Function</a><br></li>
+                  <li class="ulchildlink"><a href="SET_SESSION_ID-Procedure.html#GUID-3FE8E03F-EDE3-48A3-8192-FEB154E32CD7">SET_SESSION_ID Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="SET_SESSION_ID_TO_NEXT_VALUE-Procedure.html#GUID-0B9D256F-84E1-46B6-B9C1-BA6D16E567E5">SET_SESSION_ID_TO_NEXT_VALUE Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="SET_USER-Procedure.html#GUID-19B6B91C-9471-4DFB-993F-A767F70909F1">SET_USER Procedure</a><br></li>
+               </ul>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

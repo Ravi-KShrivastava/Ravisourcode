@@ -1,0 +1,161 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="GET_SUPPORTING_OBJECT_SCRIPT Procedure">
+      <meta name="DC.subject" content="GET_SUPPORTING_OBJECT_SCRIPT procedure, APEX_UTIL">
+      <meta name="keywords" content="GET_SUPPORTING_OBJECT_SCRIPT procedure, APEX_UTIL">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-6CB69835-1A81-4865-855D-07E322A9C401">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>GET_SUPPORTING_OBJECT_SCRIPT Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="GET_SUPPORTING_OBJECT_SCRIPT-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="GET_USER_ID-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GET_SUPPORTING_OBJECT_SCRIPT Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="GET_SUPPORTING_OBJECT_SCRIPT-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="GET_USER_ID-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-6CB69835-1A81-4865-855D-07E322A9C401" name="GUID-6CB69835-1A81-4865-855D-07E322A9C401"></a>
+         
+         <h2 id="AEAPI-GUID-6CB69835-1A81-4865-855D-07E322A9C401" class="sect2"><span class="enumeration_section">61.76 </span>GET_SUPPORTING_OBJECT_SCRIPT Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure gets supporting object scripts and outputs to <code class="codeph">sys.dbms_output</code> buffer or download as a file.
+                  </p>
+                  <div class="infoboxnote" id="GUID-6CB69835-1A81-4865-855D-07E322A9C401__GUID-9ADA1A83-1536-45A7-9D52-390767B7E453">
+                     <p class="notep1">Note:</p>
+                     <p>The workspace ID must be set before the call.</p>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-6CB69835-1A81-4865-855D-07E322A9C401__GUID-F1DE7AF0-9F75-42BF-85F9-2F3187DF638D">Syntax</p><pre class="pre codeblock"><code>APEX_UTIL.GET_SUPPORTING_OBJECT_SCRIPT (
+    p_application_id  IN NUMBER,
+    p_script_type     IN VARCHAR2,
+    p_output_type     IN VARCHAR2 DEFAULT c_output_as_dbms_output );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-6CB69835-1A81-4865-855D-07E322A9C401__GUID-65E73FB4-2FAC-4BCE-87CE-4D06E30AD55F">Parameters</p>
+                  <div class="tblformal" id="GUID-6CB69835-1A81-4865-855D-07E322A9C401__GUID-C8677EC1-FC75-40B8-B2AC-3F04CD9EB61B">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" id="d298582e77">Parameter</th>
+                              <th align="left" valign="bottom" id="d298582e79">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d298582e83" headers="d298582e77 "><code class="codeph">p_application_id</code></td>
+                              <td align="left" valign="top" headers="d298582e83 d298582e79 ">The application ID to get supporting objects from.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d298582e89" headers="d298582e77 "><code class="codeph">p_script_type</code></td>
+                              <td align="left" valign="top" headers="d298582e89 d298582e79 ">The supporting objects script type. Valid values are <code class="codeph">apex_util.c_install_script</code>, <code class="codeph">apex_util.c_upgrade_script</code>, <code class="codeph">apex_util.c_deinstall_script</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d298582e104" headers="d298582e77 "><code class="codeph">p_output_type</code></td>
+                              <td align="left" valign="top" headers="d298582e104 d298582e79 ">The script can be output to <code class="codeph">sys.dbms_output</code> buffer or download as a file. Valid values are <code class="codeph">apex_util.c_output_as_dbms_output</code>, <code class="codeph">apex_util.c_output_as_file</code>. The default is <code class="codeph">c_output_as_dbms_output</code>.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-6CB69835-1A81-4865-855D-07E322A9C401__GUID-34986358-AC6A-4CEC-91B1-639712EAA80C">Example 1</p>
+                  <p>The following example shows how to set workspace ID for workspace <code class="codeph">FRED</code>, then get install script from application <code class="codeph">ID 100</code> and output to the command-line buffer.
+                  </p><pre class="pre codeblock"><code>set serveroutput on;
+begin
+    apex_util.set_workspace( p_workspace =&gt; 'FRED');
+    apex_util.get_supporting_object_script(
+        p_application_id =&gt; 100,
+        p_script_type    =&gt; apex_util.c_install_script );
+end;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-6CB69835-1A81-4865-855D-07E322A9C401__GUID-3AC01C31-11EE-4205-92FC-9C178D5E02BE">Example 2</p>
+                  <p>The following example shows how to download upgrade script file from application <code class="codeph">ID 100</code> in the browser. Useful if the script needs to be downloaded using an application process.
+                  </p><pre class="pre codeblock"><code>begin
+    apex_util.set_workspace( p_workspace =&gt; 'FRED');
+    apex_util.get_supporting_object_script(
+        p_application_id =&gt; 100,
+        p_script_type    =&gt; apex_util.c_upgrade_script,
+        p_output_type    =&gt; apex_util.c_output_as_file );
+end;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">APEX_UTIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

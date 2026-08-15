@@ -1,0 +1,437 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="Reading Business Objects with Nested Collections">
+      <meta name="abstract" content="Define REST Data Source profile columns of type Array to work programmatically with nested collections of BOSS business objects.">
+      <meta name="description" content="Define REST Data Source profile columns of type Array to work programmatically with nested collections of BOSS business objects.">
+      <meta name="DC.subject" content="BOSS REST Data Source, reading business objects with nested collections">
+      <meta name="keywords" content="BOSS REST Data Source, reading business objects with nested collections">
+      <meta name="DC.Relation" scheme="URI" content="working-with-oracle-cloud-applications-boss-rest-services.html#GUID-F93EB097-52C9-476F-9585-B45CA4429DC3">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Reference">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-CAB5CE29-9105-4634-B93F-71EC3BCD4DA3">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Define REST Data Source profile columns of type Array to work programmatically with nested collections of BOSS business objects.">
+      <meta name="description" content="Define REST Data Source profile columns of type Array to work programmatically with nested collections of BOSS business objects.">
+      <title>Reading Business Objects with Nested Collections</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Define REST Data Source profile columns of type Array to work programmatically with nested collections of BOSS business objects.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="performing-dml-operations-on-objects-with-etags.html" title="Previous" type="text/html">
+      <link rel="next" href="writing-business-objects-with-nested-collections.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Reading Business Objects with Nested Collections","description":"Define REST Data Source profile columns of type Array to work programmatically with nested collections of BOSS business objects.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="performing-dml-operations-on-objects-with-etags.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="writing-business-objects-with-nested-collections.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-CAB5CE29-9105-4634-B93F-71EC3BCD4DA3" name="GUID-CAB5CE29-9105-4634-B93F-71EC3BCD4DA3"></a>
+         
+         <h2 id="HTMDB-GUID-CAB5CE29-9105-4634-B93F-71EC3BCD4DA3" class="sect2"><span class="enumeration_section">18.5.8.10 </span>Reading Business Objects with Nested
+        Collections
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Define REST Data Source profile columns of type Array to work
+        programmatically with nested collections of BOSS business objects.</p>
+               <div class="section">
+                  
+                  <p>When defining an array column, use the relative path from the parent array for the
+                    <strong class="term">Selector</strong>. In the <span class="uicontrol bold">Remote Attribute Name</span>
+                field, enter the full path from the root if that is different from the selector.
+                Then, you can use the <code class="codeph">APEX_EXEC</code> package to work with the nested
+                arrays by using the <code class="codeph">open_array()</code> and <code class="codeph">close_array()</code>
+                functions to set the context of the current array to work with. :
+                  </p>
+                  
+                  <p>For example, suppose you are working with an <code class="codeph">Order</code> business object,
+                that has a composed collection of <code class="codeph">OrderLineItem</code> business objects,
+                each of which has a composed collection of <code class="codeph">OrderLineFulfillment</code>
+                objects. The following tables shows some example data profile columns from an Orders
+                with Details REST Data Source with static id
+                <code class="codeph">orders_with_details</code>:
+                  </p>
+                  
+                  <div class="tblformalwide" id="GUID-CAB5CE29-9105-4634-B93F-71EC3BCD4DA3__TABLE_D5L_HVC_4DC">
+                     <table cellpadding="4" cellspacing="0" class="FormalWide" title summary="Example data profile columns from an Orders with Details REST Data Source with&#xA;                    static id orders_with_details." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="0%" id="d265704e130">Column Name / <span class="italic">Parent Column</span></th>
+                              <th align="left" valign="bottom" width="0%" id="d265704e134">Data Type</th>
+                              <th align="left" valign="bottom" width="0%" id="d265704e136">Selector / <span class="italic">Remote Attribute Name</span></th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="0%" id="d265704e142" headers="d265704e130 ">
+                                 
+                                 <p>ORDER_STATUS</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e142 d265704e134 ">
+                                 
+                                 <p>VARCHAR2</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e142 d265704e136 ">
+                                 
+                                 <p><code class="codeph">orderStatus</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="0%" id="d265704e159" headers="d265704e130 ">
+                                 
+                                 <p>TOTAL_AMOUNT</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e159 d265704e134 ">
+                                 
+                                 <p>NUMBER</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e159 d265704e136 ">
+                                 
+                                 <p><code class="codeph">totalAmount</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="0%" id="d265704e176" headers="d265704e130 ">
+                                 
+                                 <p>ORDERLINES</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e176 d265704e134 ">
+                                 
+                                 <p><span class="italic">Array</span></p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e176 d265704e136 ">
+                                 
+                                 <p><code class="codeph">orderLines.items</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="0%" id="d265704e194" headers="d265704e130 ">
+                                 
+                                 <p>ORDERLINES_QUANTITY</p>
+                                 
+                                 <p><span class="italic">ORDERLINES</span></p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e194 d265704e134 ">
+                                 
+                                 <p>NUMBER</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e194 d265704e136 ">
+                                 
+                                 <p><code class="codeph">quantity</code></p>
+                                 
+                                 <p><code class="codeph"><span class="codeinlineitalic">orderLines.quantity</span></code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="0%" id="d265704e220" headers="d265704e130 ">
+                                 
+                                 <p>ORDERLINES_PRODUCTNAME</p>
+                                 
+                                 <p><span class="italic">ORDERLINES</span></p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e220 d265704e134 ">
+                                 
+                                 <p>VARCHAR2</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e220 d265704e136 ">
+                                 
+                                 <p><code class="codeph">product.productName</code></p>
+                                 
+                                 <p><code class="codeph"><span class="codeinlineitalic">orderLines.product.productName</span></code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="0%" id="d265704e246" headers="d265704e130 ">
+                                 
+                                 <p>FULFILLMENTS</p>
+                                 
+                                 <p><span class="italic">ORDERLINES</span></p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e246 d265704e134 ">
+                                 
+                                 <p><span class="italic">Array</span></p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e246 d265704e136 ">
+                                 
+                                 <p><code class="codeph">fulfillments.items</code></p>
+                                 
+                                 <p><code class="codeph"><span class="codeinlineitalic">orderLines.fulfillments.items</span></code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="0%" id="d265704e273" headers="d265704e130 ">
+                                 
+                                 <p>FULLFILLMENTS_QUANTITY</p>
+                                 
+                                 <p><span class="italic">FULFILLMENTS</span></p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e273 d265704e134 ">
+                                 
+                                 <p>NUMBER</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e273 d265704e136 ">
+                                 
+                                 <p><code class="codeph">quantity</code></p>
+                                 
+                                 <p><code class="codeph"><span class="codeinlineitalic">orderLines.fulfillments.quantity</span></code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="0%" id="d265704e299" headers="d265704e130 ">
+                                 
+                                 <p>FULLFILLMENTS_WAREHOUSE</p>
+                                 
+                                 <p><span class="italic">FULFILLMENTS</span></p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e299 d265704e134 ">
+                                 
+                                 <p>VARCHAR2</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="0%" headers="d265704e299 d265704e136 ">
+                                 
+                                 <p><code class="codeph">warehousedProduct.warehouse.name</code></p>
+                                 
+                                 <p><code class="codeph"><span class="codeinlineitalic">orderLines.fulfillments.warehousedProduct.warehouse.name</span></code></p>
+                                 
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+                  
+                  <p>To retrieve the three-level hierarchy of data for an order whose id is
+                passed to a <code class="codeph">get_order()</code> function, write code like the following
+                example function.
+                  </p>
+                  <pre class="pre codeblock"><code>function get_order_exec(
+   p_order_id in number)
+   return t_order
+is
+   l_order t_order;
+   l_ctx apex_exec.t_context;
+   l_additional varchar2(255);
+   l_cur_line t_order_line;
+   l_ord_line pls_integer;
+   l_ful_line pls_integer;
+begin
+   -- get_order_columns() returns apex_exec.t_columns for all fields
+   l_ctx := apex_exec.open_rest_source_query(
+      p_static_id               =&gt; 'orders_with_details',
+      p_columns                 =&gt; get_order_columns,
+      p_external_filter_expr    =&gt; 'orderId = '||p_order_id);
+   if apex_exec.next_row(l_ctx) then
+      l_order.order_id := apex_exec.get_number(l_ctx, 'ORDERID');
+      l_order.tax_amount := apex_exec.get_number(l_ctx, 'TAXAMOUNT');
+      l_order.total_amount := apex_exec.get_number(l_ctx, 'TOTALAMOUNT');
+      l_order.order_date := apex_exec.get_date(l_ctx, 'ORDERDATE');
+      l_order.order_status := apex_exec.get_varchar2(l_ctx, 'ORDERSTATUS');
+      l_order.customer_first_name := apex_exec.get_varchar2(l_ctx, 'CUSTOMER_FIRSTNAME');
+      l_order.customer_last_name := apex_exec.get_varchar2(l_ctx, 'CUSTOMER_LASTNAME');
+      l_order.customer_phone := apex_exec.get_varchar2(l_ctx, 'CUSTOMER_PHONE');
+      l_order.customer_email := apex_exec.get_varchar2(l_ctx, 'CUSTOMER_EMAILADDRESS');
+      l_order.customer_loyalty_level := apex_exec.get_varchar2(l_ctx, 'CUSTOMER_LOYALTYLEVEL');
+      l_additional := apex_exec.get_varchar2(l_ctx, 'SHIPTO_ADDITIONAL');
+      l_order.ship_address := apex_exec.get_varchar2(l_ctx, 'SHIPTO_ADDRESS')
+                              || case when l_additional is not null then ', ' end
+                              || l_additional;
+      l_order.ship_city := apex_exec.get_varchar2(l_ctx, 'SHIPTO_CITY');
+      l_order.ship_state := apex_exec.get_varchar2(l_ctx, 'SHIPTO_STATE');
+      l_order.ship_zip := apex_exec.get_varchar2(l_ctx, 'SHIPTO_ZIP');
+      -- open &amp; loop over Order Lines for current order
+      apex_exec.open_array(l_ctx,'ORDERLINES');
+      while apex_exec.next_array_row(l_ctx) loop
+          l_ord_line := l_order.order_lines.count + 1;
+          l_order.order_lines(l_ord_line).quantity
+               := apex_exec.get_number(l_ctx, 'ORDERLINES_QUANTITY');
+          l_order.order_lines(l_ord_line).list_price
+               := apex_exec.get_number(l_ctx, 'ORDERLINES_LISTPRICE');
+          l_order.order_lines(l_ord_line).amount
+               := apex_exec.get_number(l_ctx, 'ORDERLINES_AMOUNT');
+          l_order.order_lines(l_ord_line).product_name
+               := apex_exec.get_varchar2(l_ctx, 'ORDERLINES_PRODUCTNAME');
+          -- open &amp; loop over Order Line Fulfillments for current order line
+          apex_exec.open_array(l_ctx,'FULFILLMENTS');
+          while apex_exec.next_array_row(l_ctx) loop
+              l_ful_line := l_order.order_lines(l_ord_line).fulfillments.count + 1;
+              l_order.order_lines(l_ord_line).fulfillments(l_ful_line).quantity
+                  := apex_exec.get_number(l_ctx, 'FULFILLMENTS_QUANTITY');
+              l_order.order_lines(l_ord_line).fulfillments(l_ful_line).warehouse_name
+                  := apex_exec.get_varchar2(l_ctx, 'FULFILLMENTS_WAREHOUSE');
+          end loop;
+          apex_exec.close_array(l_ctx);
+      end loop;
+      apex_exec.close_array(l_ctx);
+  end if;
+  apex_exec.close(l_ctx);
+  return l_order;
+end get_order_exec;</code></pre>
+                  <p>The code above references a <code class="codeph">get_order_columns()</code> function
+                shown below. It returns the <code class="codeph">apex_exec.t_columns</code> table of
+                    <code class="codeph">apex_exec.t_column</code> records defining the columns participating
+                in the query:
+                  </p>
+                  <pre class="pre codeblock"><code>function get_order_columns
+return apex_exec.t_columns
+is
+    l_columns apex_exec.t_columns;
+begin
+    apex_exec.add_column( /* orderId */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'ORDERID',
+        p_data_type       =&gt; apex_exec.c_data_type_number);
+    apex_exec.add_column( /* orderDate */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'ORDERDATE',
+        p_data_type       =&gt; apex_exec.c_data_type_date);
+    -- etc. (other top-level columns here)
+    apex_exec.add_column( /* orderLines.items */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'ORDERLINES',
+        p_data_type       =&gt; apex_exec.c_data_type_array);
+    apex_exec.add_column( /* orderLines.product.productName */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'ORDERLINES_PRODUCTNAME',
+        p_data_type       =&gt; apex_exec.c_data_type_varchar2,
+        p_parent_column_path =&gt; '"ORDERLINES"');
+    apex_exec.add_column( /* orderLines.quantity */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'ORDERLINES_QUANTITY',
+        p_data_type       =&gt; apex_exec.c_data_type_number,
+        p_parent_column_path =&gt; '"ORDERLINES"');
+    apex_exec.add_column( /* orderLines.listPrice */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'ORDERLINES_LISTPRICE',
+        p_data_type       =&gt; apex_exec.c_data_type_number,
+        p_parent_column_path =&gt; '"ORDERLINES"');
+    apex_exec.add_column( /* orderLines.amount */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'ORDERLINES_AMOUNT',
+        p_data_type       =&gt; apex_exec.c_data_type_number,
+        p_parent_column_path =&gt; '"ORDERLINES"');
+    apex_exec.add_column( /* orderLines.fulfillments.items */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'FULFILLMENTS',
+        p_data_type       =&gt; apex_exec.c_data_type_array,
+        p_parent_column_path =&gt; '"ORDERLINES"');
+    apex_exec.add_column( /* orderLines.fulfillments.warehousedProduct.warehouse.name */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'FULFILLMENTS_WAREHOUSE',
+        p_data_type       =&gt; apex_exec.c_data_type_varchar2,
+        p_parent_column_path =&gt; '"ORDERLINES"."FULFILLMENTS"');
+    apex_exec.add_column( /* orderLines.fulfillments.quantity */
+        p_columns         =&gt; l_columns,
+        p_column_name     =&gt; 'FULFILLMENTS_QUANTITY',
+        p_data_type       =&gt; apex_exec.c_data_type_number,
+        p_parent_column_path =&gt; '"ORDERLINES"."FULFILLMENTS"');
+    return l_columns;
+end get_order_columns;</code></pre>
+                  </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="working-with-oracle-cloud-applications-boss-rest-services.html#GUID-F93EB097-52C9-476F-9585-B45CA4429DC3" title="Learn about using APEX REST Data Sources for Oracle Cloud Applications (BOSS) REST Services.">Working with Oracle Cloud Applications BOSS REST Services</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

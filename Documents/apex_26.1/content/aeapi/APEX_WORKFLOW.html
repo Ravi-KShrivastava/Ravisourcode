@@ -1,0 +1,148 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="APEX_WORKFLOW">
+      <meta name="DC.subject" content="APEX_WORKFLOW">
+      <meta name="keywords" content="APEX_WORKFLOW">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.Constants-and-Data-Types.html#GUID-F74FDBF6-0525-44CF-AD58-63F0E5CF0006">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.CONTINUE_ACTIVITY-Procedure-Signature-1.html#GUID-6FEB1A64-FE41-439A-9393-AFB2859573E0">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.CONTINUE_ACTIVITY-Procedure-Signature-2.html#GUID-2F4B6F46-CFC7-4789-A503-94076E161596">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.DELETE_WORKFLOWS-Procedure.html#GUID-9E1681AD-B7BE-4939-B0F3-F9F4034BC327">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.GET_LOV_ACTIVITY_STATE-Function.html#GUID-6D36834B-D845-4C5E-B8D8-268D5B1D26CF">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.GET_LOV_WORKFLOW_STATE-Function.html#GUID-47D8E45C-F039-4E69-85AD-AF9F984E2A52">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.GET_NEXT_PURGE_TIMESTAMP-Function.html#GUID-BEB5EA98-79F6-4746-98BC-B55DA011BC25">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.GET_VARIABLE_CLOB_VALUE-Function.html#GUID-484C37E5-808F-42D6-A935-076A4D845D81">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.GET_VARIABLE_VALUE-Function.html#GUID-2E130DE2-0D38-42A6-8E20-82B8D1E3B63E">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.GET_WORKFLOW_STATE-Function.html#GUID-B4960E64-32FA-4DFE-B1BA-6787FA25647F">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.GET_WORKFLOWS-Function.html#GUID-DF6F82C9-464A-4A80-811D-25CBB22163E5">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.IS_ADMIN-Function.html#GUID-A075B17E-167B-4DF8-B85A-506A03A84B70">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.IS_ALLOWED-Function.html#GUID-9E25181B-DD7A-4AAE-AD6F-3A7E90C323AF">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.IS_OF_PARTICIPANT_TYPE-Function.html#GUID-0FA6FB19-579B-471A-9702-E793A88FC4D1">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.REFRESH_PARTICIPANTS-Procedure.html#GUID-9508FAE8-00A5-4A41-A8E3-B2686618BE6A">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.REMOVE_DEVELOPMENT_INSTANCES-Procedure.html#GUID-A49F2E2F-1D13-4272-9D61-A0505DC647D5">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.RESUME-Procedure.html#GUID-52C1BAFA-119E-4E97-8341-149430825197">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.RETRY-Procedure.html#GUID-46E78BD0-DE6F-4F75-B593-09804F99E88C">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.SET_ACTIVITY_DUE_DATE-Procedure.html#GUID-9E0CEC5F-A126-44DB-829D-B2433E3499AB">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.SET_LOG_LEVEL-Procedure.html#GUID-54EF2D64-6DDE-440B-BFF5-E1C040129E88">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.START_WORKFLOW-Function.html#GUID-EC513C91-8A56-46FD-A25D-16A9BF071804">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.SUSPEND-Procedure.html#GUID-7D298306-4337-41FB-8186-57C61DC5995A">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.TERMINATE-Procedure.html#GUID-457E9783-B876-4294-80E8-66EA4174A330">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.TERMINATE_FAULTED_WORKFLOWS-Procedure.html#GUID-D9289E89-E93E-4DC8-911E-906AFA8E714C">
+      <meta name="DC.Relation" scheme="URI" content="APEX_WORKFLOW.UPDATE_VARIABLES-Procedure.html#GUID-515FBAC9-5EC6-4D14-BBF4-2708A0B5CDDB">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Orientation">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-4FAAF38B-BB10-4BC8-8A87-9BF3C0CA6772">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>APEX_WORKFLOW</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="SET_REQUEST_HEADERS-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_WORKFLOW.Constants-and-Data-Types.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"APEX_WORKFLOW","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="SET_REQUEST_HEADERS-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_WORKFLOW.Constants-and-Data-Types.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-4FAAF38B-BB10-4BC8-8A87-9BF3C0CA6772" name="GUID-4FAAF38B-BB10-4BC8-8A87-9BF3C0CA6772"></a>
+         
+         <h2 id="AEAPI-GUID-4FAAF38B-BB10-4BC8-8A87-9BF3C0CA6772" class="sect2"><span class="enumeration_chapter">63 </span>APEX_WORKFLOW
+         </h2>
+         <div class="ind">
+            <div>
+               <p>The APEX_WORKFLOW package provides API's for the management of Workflows in <span>Oracle APEX</span>. This package is part of the <span>APEX</span> Workflow functionality. This package requires a valid <span>APEX</span> session.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.Constants-and-Data-Types.html#GUID-F74FDBF6-0525-44CF-AD58-63F0E5CF0006">Constants and Data Types</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.CONTINUE_ACTIVITY-Procedure-Signature-1.html#GUID-6FEB1A64-FE41-439A-9393-AFB2859573E0">CONTINUE_ACTIVITY Procedure Signature 1</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.CONTINUE_ACTIVITY-Procedure-Signature-2.html#GUID-2F4B6F46-CFC7-4789-A503-94076E161596">CONTINUE_ACTIVITY Procedure Signature 2</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.DELETE_WORKFLOWS-Procedure.html#GUID-9E1681AD-B7BE-4939-B0F3-F9F4034BC327">DELETE_WORKFLOWS Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.GET_LOV_ACTIVITY_STATE-Function.html#GUID-6D36834B-D845-4C5E-B8D8-268D5B1D26CF">GET_LOV_ACTIVITY_STATE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.GET_LOV_WORKFLOW_STATE-Function.html#GUID-47D8E45C-F039-4E69-85AD-AF9F984E2A52">GET_LOV_WORKFLOW_STATE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.GET_NEXT_PURGE_TIMESTAMP-Function.html#GUID-BEB5EA98-79F6-4746-98BC-B55DA011BC25">GET_NEXT_PURGE_TIMESTAMP Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.GET_VARIABLE_CLOB_VALUE-Function.html#GUID-484C37E5-808F-42D6-A935-076A4D845D81">GET_VARIABLE_CLOB_VALUE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.GET_VARIABLE_VALUE-Function.html#GUID-2E130DE2-0D38-42A6-8E20-82B8D1E3B63E">GET_VARIABLE_VALUE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.GET_WORKFLOW_STATE-Function.html#GUID-B4960E64-32FA-4DFE-B1BA-6787FA25647F">GET_WORKFLOW_STATE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.GET_WORKFLOWS-Function.html#GUID-DF6F82C9-464A-4A80-811D-25CBB22163E5">GET_WORKFLOWS Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.IS_ADMIN-Function.html#GUID-A075B17E-167B-4DF8-B85A-506A03A84B70">IS_ADMIN Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.IS_ALLOWED-Function.html#GUID-9E25181B-DD7A-4AAE-AD6F-3A7E90C323AF">IS_ALLOWED Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.IS_OF_PARTICIPANT_TYPE-Function.html#GUID-0FA6FB19-579B-471A-9702-E793A88FC4D1">IS_OF_PARTICIPANT_TYPE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.REFRESH_PARTICIPANTS-Procedure.html#GUID-9508FAE8-00A5-4A41-A8E3-B2686618BE6A">REFRESH_PARTICIPANTS Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.REMOVE_DEVELOPMENT_INSTANCES-Procedure.html#GUID-A49F2E2F-1D13-4272-9D61-A0505DC647D5">REMOVE_DEVELOPMENT_INSTANCES Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.RESUME-Procedure.html#GUID-52C1BAFA-119E-4E97-8341-149430825197">RESUME Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.RETRY-Procedure.html#GUID-46E78BD0-DE6F-4F75-B593-09804F99E88C">RETRY Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.SET_ACTIVITY_DUE_DATE-Procedure.html#GUID-9E0CEC5F-A126-44DB-829D-B2433E3499AB">SET_ACTIVITY_DUE_DATE Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.SET_LOG_LEVEL-Procedure.html#GUID-54EF2D64-6DDE-440B-BFF5-E1C040129E88">SET_LOG_LEVEL Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.START_WORKFLOW-Function.html#GUID-EC513C91-8A56-46FD-A25D-16A9BF071804">START_WORKFLOW Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.SUSPEND-Procedure.html#GUID-7D298306-4337-41FB-8186-57C61DC5995A">SUSPEND Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.TERMINATE-Procedure.html#GUID-457E9783-B876-4294-80E8-66EA4174A330">TERMINATE Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.TERMINATE_FAULTED_WORKFLOWS-Procedure.html#GUID-D9289E89-E93E-4DC8-911E-906AFA8E714C">TERMINATE_FAULTED_WORKFLOWS Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_WORKFLOW.UPDATE_VARIABLES-Procedure.html#GUID-515FBAC9-5EC6-4D14-BBF4-2708A0B5CDDB">UPDATE_VARIABLES Procedure</a><br></li>
+               </ul>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

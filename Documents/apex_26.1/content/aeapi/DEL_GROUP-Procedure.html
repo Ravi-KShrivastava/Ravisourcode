@@ -1,0 +1,137 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="DEL_GROUP Procedure">
+      <meta name="DC.subject" content="DEL_GROUP procedure, APEX_UI_DEFAULT_UPDATE">
+      <meta name="keywords" content="DEL_GROUP procedure, APEX_UI_DEFAULT_UPDATE">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UI_DEFAULT_UPDATE.html#GUID-90E0D15A-4EBB-4C12-B66E-8FA76A4F31F5">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-138DF419-EF73-4CDB-AA08-6A20BFA8591B">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>DEL_GROUP Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="DEL_COLUMN-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="DEL_TABLE-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DEL_GROUP Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="DEL_COLUMN-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="DEL_TABLE-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-138DF419-EF73-4CDB-AA08-6A20BFA8591B" name="GUID-138DF419-EF73-4CDB-AA08-6A20BFA8591B"></a>
+         
+         <h2 id="AEAPI-GUID-138DF419-EF73-4CDB-AA08-6A20BFA8591B" class="sect2"><span class="enumeration_section">60.6 </span>DEL_GROUP Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>If the provided table and group exists within the user's schema's table based User Interface Defaults, the UI Defaults for it are deleted and any column within the table that references that group has the group_id set to null.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-138DF419-EF73-4CDB-AA08-6A20BFA8591B__GUID-5C8BCC11-01B1-4283-AEDF-F83930C2D297">Syntax</p><pre class="pre codeblock"><code>APEX_UI_DEFAULT_UPDATE.DEL_GROUP (
+    p_table_name            IN VARCHAR2,
+    p_group_name            IN VARCHAR2 );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-138DF419-EF73-4CDB-AA08-6A20BFA8591B__GUID-DC382166-23CA-453B-B8B5-65F820CE5F7E">Parameters</p>
+                  <div class="tblformal" id="GUID-138DF419-EF73-4CDB-AA08-6A20BFA8591B__CHDHBHAI">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d274595e71">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d274595e73">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d274595e77" headers="d274595e71 "><code class="codeph">p_table_name</code></td>
+                              <td align="left" valign="top" width="69%" headers="d274595e77 d274595e73 ">Name of table whose group UI Defaults are to be deleted.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d274595e83" headers="d274595e71 "><code class="codeph">p_group_name</code></td>
+                              <td align="left" valign="top" width="69%" headers="d274595e83 d274595e73 ">Name of group whose UI Defaults are to be deleted.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-138DF419-EF73-4CDB-AA08-6A20BFA8591B__GUID-30D16AB2-E036-4D9B-9A7B-AD0BDDC1C8DD">Example</p>
+                  <p>The following example deletes the group <code class="codeph">AUDIT_INFO</code> from the <code class="codeph">EMP</code> table definition within the UI Defaults Table Dictionary within the current schema.
+                  </p><pre class="pre codeblock"><code>BEGIN
+    apex_ui_default_update.del_group (
+       p_table_name =&gt; 'EMP',
+       p_group_name =&gt; 'AUDIT_INFO' );
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UI_DEFAULT_UPDATE.html#GUID-90E0D15A-4EBB-4C12-B66E-8FA76A4F31F5">APEX_UI_DEFAULT_UPDATE</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

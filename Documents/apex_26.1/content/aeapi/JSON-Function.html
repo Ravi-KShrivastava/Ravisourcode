@@ -1,0 +1,152 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="JSON Function">
+      <meta name="DC.subject" content="JSON function, APEX_ESCAPE">
+      <meta name="keywords" content="JSON function, APEX_ESCAPE">
+      <meta name="DC.Relation" scheme="URI" content="APEX_ESCAPE.html#GUID-889DE8EF-ED8C-4E52-A3CE-7DA9A9A79B88">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>JSON Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="JS_LITERAL_CLOB-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="JSON_CLOB-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"JSON Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="JS_LITERAL_CLOB-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="JSON_CLOB-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9" name="GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9"></a>
+         
+         <h2 id="AEAPI-GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9" class="sect2"><span class="enumeration_section">27.17 </span>JSON Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This function returns <code class="codeph">p_string</code> with all special characters escaped.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9__GUID-E3A1519B-49AE-45CA-B9D8-F75987547857">Syntax</p><pre class="pre codeblock"><code>APEX_ESCAPE.JSON (
+    p_string  IN VARCHAR2 )
+RETURN VARCHAR2;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9__GUID-19DCBB7B-6E72-4B2F-B986-0411665E4B1B">Parameters</p>
+               </div>
+               <div class="tblformal" id="GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9__GUID-29D571EE-0C31-409A-AD5E-9ED7208DE09E">
+                  <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                     <thead>
+                        <tr align="left" valign="top">
+                           <th align="left" valign="bottom" width="31%" id="d115808e74">Parameter</th>
+                           <th align="left" valign="bottom" width="69%" id="d115808e76">Description</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="31%" id="d115808e80" headers="d115808e74 "><code class="codeph">p_string</code></td>
+                           <td align="left" valign="top" width="69%" headers="d115808e80 d115808e76 ">The string to be escaped.</td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9__GUID-08A9369E-A8F6-4198-8144-6E99B643C50F">Returns</p>
+                  <div class="tblformal" id="GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9__GUID-431AD7E5-8CC0-4F6D-80EF-81F8EE4184D8">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d115808e96">Return</th>
+                              <th align="left" valign="bottom" width="69%" id="d115808e98">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d115808e102" headers="d115808e96 "><code class="codeph">VARCHAR2</code></td>
+                              <td align="left" valign="top" width="69%" headers="d115808e102 d115808e98 ">The escaped string.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FB99C59D-B7B5-443C-B087-62F06B5B15C9__GUID-D3933648-BF2E-4F79-BC7C-A91BBEBC360D">Example</p>
+                  <p>The following example prints this: <code class="codeph">{ "name": "O\u0027Brien"}</code></p><pre class="pre codeblock"><code>DECLARE
+    l_string varchar2(4000) := 'O''Brien';
+BEGIN
+    sys.htp.p('{ "name": "'||apex_escape.json(l_string)||'"}');
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_ESCAPE.html#GUID-889DE8EF-ED8C-4E52-A3CE-7DA9A9A79B88">APEX_ESCAPE</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="HTML_PCT_GRAPH_MASK Function">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-0E81A607-DEA7-430E-93F6-F930B2729171">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>HTML_PCT_GRAPH_MASK Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="HOST_URL-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="INCREMENT_CALENDAR-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"HTML_PCT_GRAPH_MASK Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="HOST_URL-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="INCREMENT_CALENDAR-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-0E81A607-DEA7-430E-93F6-F930B2729171" name="GUID-0E81A607-DEA7-430E-93F6-F930B2729171"></a><a id="AEAPI1711"></a><a id="AEAPI1712"></a><a id="AEAPI1713"></a><a id="AEAPI1714"></a><a id="AEAPI1710"></a>
+         
+         <h2 id="AEAPI-GUID-0E81A607-DEA7-430E-93F6-F930B2729171" class="sect2"><span class="enumeration_section">61.81 </span>HTML_PCT_GRAPH_MASK Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>Use this function to scale a graph. This function can also be used by classic and interactive reports with format mask of GRAPH. This generates a <code class="codeph">&lt;div&gt;</code> tag with inline styles.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-0E81A607-DEA7-430E-93F6-F930B2729171__GUID-A5AF5887-118A-4504-8817-84FABAD9E6B8">Syntax</p><pre class="pre codeblock"><code>APEX_UTIL.HTML_PCT_GRAPH_MASK (
+    p_number          IN NUMBER    DEFAULT NULL,
+    p_size            IN NUMBER    DEFAULT 100,
+    p_background      IN VARCHAR2  DEFAULT NULL,
+    p_bar_background  IN VARCHAR2  DEFAULT NULL,
+    p_format          IN VARCHAR2  DEFAULT NULL,
+    p_aria_labelledby IN VARCHAR2  DEFAULT NULL,
+    p_aria_label      IN VARCHAR2  DEFAUL  NULL )
+RETURN VARCHAR2;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-0E81A607-DEA7-430E-93F6-F930B2729171__GUID-DBECDA38-BA91-4F8C-8A18-61702D7E9DF9">Parameters</p>
+                  <div class="tblformal" id="GUID-0E81A607-DEA7-430E-93F6-F930B2729171__GUID-E1381ADE-3F19-4BE4-94F6-B32943676D5D">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="23%" id="d299586e73">Parameter</th>
+                              <th align="left" valign="bottom" width="77%" id="d299586e75">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d299586e79" headers="d299586e73 "><code class="codeph">p_number</code></td>
+                              <td align="left" valign="top" width="77%" headers="d299586e79 d299586e75 ">Number between 0 and 100.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d299586e85" headers="d299586e73 "><code class="codeph">p_size</code></td>
+                              <td align="left" valign="top" width="77%" headers="d299586e85 d299586e75 ">Width of graph in pixels.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d299586e91" headers="d299586e73 "><code class="codeph">p_background</code></td>
+                              <td align="left" valign="top" width="77%" headers="d299586e91 d299586e75 ">Six character hexadecimal background color of chart bar (not bar color).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d299586e97" headers="d299586e73 "><code class="codeph">p_bar_background</code></td>
+                              <td align="left" valign="top" width="77%" headers="d299586e97 d299586e75 ">Six character hexadecimal background color of chart bar (bar color).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d299586e103" headers="d299586e73 "><code class="codeph">p_format</code></td>
+                              <td align="left" valign="top" width="77%" headers="d299586e103 d299586e75 ">
+                                 <p>If this parameter is supplied, <code class="codeph">p_size</code>, <code class="codeph">p_background</code> and <code class="codeph">p_bar_background</code> are ignored. 
+                                 </p>
+                                 <p>This parameter uses the following format:</p>
+                                 <p><code class="codeph">PCT_GRAPH</code>:&lt;<code class="codeph">BACKGROUND</code>&gt;:&lt;<code class="codeph">FOREGROUND</code>&gt;:&lt;<code class="codeph">CHART_WIDTH</code>&gt;
+                                 </p>
+                                 <p>position 1: PCT_GRAPH format mask indicator</p>
+                                 <p>position 2: Background color in hexadecimal, 6 characters (optional)</p>
+                                 <p>position 3: Foreground "bar" color in hexadecimal, 6 characters (optional)</p>
+                                 <p>position 4: Chart width in pixels. Numeric and defaults to 100. </p>
+                                 <p><code class="codeph">p_number</code> is automatically scaled so that 50 is half of <code class="codeph">chart_width</code> (optional).
+                                 </p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d299586e149" headers="d299586e73 "><code class="codeph">p_aria_labelledby</code></td>
+                              <td align="left" valign="top" width="77%" headers="d299586e149 d299586e75 ">Space-separated list of one or more ID values referencing the elements that label the percent graph.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="23%" id="d299586e155" headers="d299586e73 "><code class="codeph">p_aria_label</code></td>
+                              <td align="left" valign="top" width="77%" headers="d299586e155 d299586e75 ">Value that labels the percent graph.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-0E81A607-DEA7-430E-93F6-F930B2729171__GUID-DFA83688-F79E-4ECA-BC3B-69A81BE20269">Example</p>
+                  <p>The following is an SQL example.</p><pre class="pre codeblock"><code>select apex_util.html_pct_graph_mask(33) from dual</code></pre><p>The following is a report numeric column format mask example.</p><pre class="pre codeblock"><code>PCT_GRAPH:777777:111111:200</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">APEX_UTIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

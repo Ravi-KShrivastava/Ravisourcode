@@ -1,0 +1,168 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="GET_BUILDER_LINK Function">
+      <meta name="DC.subject" content="GET_BUILDER_LINK function, APEX_EXTENSION">
+      <meta name="keywords" content="GET_BUILDER_LINK function, APEX_EXTENSION">
+      <meta name="DC.Relation" scheme="URI" content="APEX_EXTENSION.html#GUID-1DB896FA-5BC4-4BB6-A566-D865009EDA52">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-2612F2AA-8B0C-4636-AD61-C14342B55A47">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>GET_BUILDER_LINK Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_EXTENSION.ADD_MENU_ENTRY-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_EXTENSION.GET_GRANTOR_WORKSPACE-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GET_BUILDER_LINK Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_EXTENSION.ADD_MENU_ENTRY-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_EXTENSION.GET_GRANTOR_WORKSPACE-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-2612F2AA-8B0C-4636-AD61-C14342B55A47" name="GUID-2612F2AA-8B0C-4636-AD61-C14342B55A47"></a>
+         
+         <h2 id="AEAPI-GUID-2612F2AA-8B0C-4636-AD61-C14342B55A47" class="sect2"><span class="enumeration_section">30.2 </span>GET_BUILDER_LINK Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>Generate an action fragment or action data attributes to open the APEX Builder window or tab, redirect, and focus on a specific component.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2612F2AA-8B0C-4636-AD61-C14342B55A47__GUID-57B7B085-7589-4463-9A4B-CA608AEB16A7">Syntax</p>
+                  <pre class="pre codeblock"><code>APEX_EXTENSION.GET_BUILDER_LINK (
+    p_app_id          IN NUMBER,
+    p_page_id         IN NUMBER   DEFAULT NULL,
+    p_view_name       IN VARCHAR2 DEFAULT NULL,
+    p_component_id    IN NUMBER   DEFAULT NULL,
+    p_as_data_action  IN VARCHAR2 DEFAULT 'N' )
+RETURN VARCHAR2;
+</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2612F2AA-8B0C-4636-AD61-C14342B55A47__GUID-2118C338-643E-4828-B981-F63B51FF8CA0">Parameters</p>
+                  <div class="tblformal" id="GUID-2612F2AA-8B0C-4636-AD61-C14342B55A47__GUID-AFEF5317-38DA-4552-89F3-FCB6A18A7292">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="42%" id="d143899e72">Parameter</th>
+                              <th align="left" valign="bottom" width="58%" id="d143899e74">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d143899e78" headers="d143899e72 "><code class="codeph">p_app_id</code></td>
+                              <td align="left" valign="top" width="58%" headers="d143899e78 d143899e74 ">ID of application to open in the Builder</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d143899e84" headers="d143899e72 "><code class="codeph">p_page_id</code></td>
+                              <td align="left" valign="top" width="58%" headers="d143899e84 d143899e74 ">Optional ID of page in application to open. <code class="codeph">NULL</code> if <code class="codeph">p_component_id</code> references a shared component, but mandatory if referencing a component defined on a page, like page items, regions, or report columns.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d143899e96" headers="d143899e72 "><code class="codeph">p_view_name</code></td>
+                              <td align="left" valign="top" width="58%" headers="d143899e96 d143899e74 ">APEX Dictionary view of component identified in <code class="codeph">p_component_id</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d143899e105" headers="d143899e72 "><code class="codeph">p_component_id</code></td>
+                              <td align="left" valign="top" width="58%" headers="d143899e105 d143899e74 ">ID of component to focus on in the Designer or redirect to the corresponding edit page in Builder. </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d143899e111" headers="d143899e72 "><code class="codeph">p_as_data_action</code></td>
+                              <td align="left" valign="top" width="58%" headers="d143899e111 d143899e74 ">Default is <code class="codeph">N</code>, which will generate an action fragment to be used in a href attribute of an anchor element. If set to <code class="codeph">Y</code>, this function returns the corresponding data attributes for a button action.
+                                 <div class="infoboxnote" id="GUID-2612F2AA-8B0C-4636-AD61-C14342B55A47__GUID-B28D5561-D418-4560-8805-680DEADF26EF">
+                                    <p class="notep1">Note:</p>When set to <code class="codeph">Y</code> to generate the link as data attributes for a button and referencing the column value as a substitution string, the <span class="uicontrol bold">Escape Special Characters</span> must be switched off for the column that uses the <code class="codeph">get_builder_link</code> function.
+                                 </div>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2612F2AA-8B0C-4636-AD61-C14342B55A47__GUID-BD217647-FAFB-4D84-A2E1-4DCBBD38D3C9">Example</p>
+                  
+                  <p>Generates a Builder Backlink url as action fragment for each List Entry of all Lists in the current workspace.</p><pre class="pre codeblock"><code>select workspace,
+       application_name,
+       list_name,
+       display_sequence,
+       entry_text,
+       parent_entry_text,
+       apex_extension.get_builder_link(p_app_id       =&gt; application_id,
+                                       p_page_id      =&gt; null,
+                                       p_view_name    =&gt; 'APEX_APPLICATION_LIST_ENTRIES',
+                                       p_component_id =&gt; list_entry_id) as backlink
+from apex_application_list_entries;
+</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_EXTENSION.html#GUID-1DB896FA-5BC4-4BB6-A566-D865009EDA52">APEX_EXTENSION</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

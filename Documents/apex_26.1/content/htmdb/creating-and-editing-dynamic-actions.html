@@ -1,0 +1,608 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Creating and Editing Dynamic Actions">
+      <meta name="abstract" content="Create and edit dynamic actions in Page Designer.">
+      <meta name="description" content="Create and edit dynamic actions in Page Designer.">
+      <meta name="DC.subject" content="Dynamic Actions, creating, editing, frequency and scope, JavaScript, using a dynamic action">
+      <meta name="keywords" content="Dynamic Actions, creating, editing, frequency and scope, JavaScript, using a dynamic action">
+      <meta name="DC.Relation" scheme="URI" content="managing-dynamic-actions.html#GUID-7E564715-E963-44AA-B620-5FFB5EFA62EE">
+      <meta name="DC.Relation" scheme="URI" content="creating-and-editing-dynamic-actions.html#GUID-C76B8764-BCA1-4112-8FB6-3991869F497D">
+      <meta name="DC.Relation" scheme="URI" content="creating-and-editing-dynamic-actions.html#GUID-2AFD3FA1-2CC8-47DB-83CC-E4BC8891F1E3">
+      <meta name="DC.Relation" scheme="URI" content="creating-and-editing-dynamic-actions.html#GUID-639B578E-17DA-43A1-B449-871460AA4700">
+      <meta name="DC.Relation" scheme="URI" content="creating-and-editing-dynamic-actions.html#GUID-D1FA7529-5586-4CCA-8AFA-1A85C8FA6995">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Topic">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-A03C2858-8631-4B1A-9F27-04DCECBFB7BD">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Create and edit dynamic actions in Page Designer.">
+      <meta name="description" content="Create and edit dynamic actions in Page Designer.">
+      <title>Creating and Editing Dynamic Actions</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Create and edit dynamic actions in Page Designer.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="understanding-dynamic-actions.html" title="Previous" type="text/html">
+      <link rel="next" href="deleting-a-dynamic-action.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Creating and Editing Dynamic Actions","description":"Create and edit dynamic actions in Page Designer.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="understanding-dynamic-actions.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="deleting-a-dynamic-action.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-A03C2858-8631-4B1A-9F27-04DCECBFB7BD" name="GUID-A03C2858-8631-4B1A-9F27-04DCECBFB7BD"></a>
+         
+         <h2 id="HTMDB-GUID-A03C2858-8631-4B1A-9F27-04DCECBFB7BD" class="sect2"><span class="enumeration_section">13.2.2 </span>Creating and Editing Dynamic Actions
+         </h2>
+         <div class="ind">
+            <p>Create and edit dynamic actions in Page Designer.</p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="creating-and-editing-dynamic-actions.html#GUID-C76B8764-BCA1-4112-8FB6-3991869F497D">Creating a Dynamic Action</a><br>Creating a dynamic action involves specifying when the action happens (with         optional conditions), what action or actions are performed, and what elements are affected         by the action. 
+                  </li>
+                  <li class="ulchildlink"><a href="creating-and-editing-dynamic-actions.html#GUID-2AFD3FA1-2CC8-47DB-83CC-E4BC8891F1E3">Editing Dynamic Actions</a><br>Once you create a dynamic action, you can modify attributes defined during the creation process, specify attributes not available during the process (such as specifying an Authorization Scheme) and add additional true actions.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-and-editing-dynamic-actions.html#GUID-639B578E-17DA-43A1-B449-871460AA4700">Defining Dynamic Action Event Scope</a><br>After creating the dynamic action, the scope of the action can be modified to trigger only once, for the lifetime of the current page, or until triggering elements are updated by a Partial Page Refresh (PPR).
+                  </li>
+                  <li class="ulchildlink"><a href="creating-and-editing-dynamic-actions.html#GUID-D1FA7529-5586-4CCA-8AFA-1A85C8FA6995">About Calling JavaScript Using a Dynamic Action</a><br>You can execute JavaScript code by creating a dynamic action.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-dynamic-actions.html#GUID-7E564715-E963-44AA-B620-5FFB5EFA62EE" title="Dynamic actions enable developers to define complex client-side behavior declaratively without the need for JavaScript.">Managing Dynamic Actions</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB29735"></a><div class="props_rev_3"><a id="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D" name="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D"></a><h3 id="HTMDB-GUID-C76B8764-BCA1-4112-8FB6-3991869F497D" class="sect3"><span class="enumeration_section">13.2.2.1 </span>Creating a Dynamic Action
+               </h3>
+               <div>
+                  <p>Creating a dynamic action involves specifying when the action happens (with
+        optional conditions), what action or actions are performed, and what elements are affected
+        by the action. </p>
+                  <div class="section">
+                     
+                     <div class="infobox-tip" id="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D__GUID-58D1FB43-4E9C-4B24-AA64-E83542E1281A">
+                        <p class="notep1">Tip:</p>To learn more about any Property Editor attribute, select the attribute
+                and click the <span class="uicontrol bold">Help</span> tab in the central pane.
+                     </div>
+                     
+                  </div>
+                  <p>To create a dynamic action:</p>
+                  <ol>
+                     <li class="stepexpand"><span>View the page in Page Designer:</span><ol type="a">
+                           <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li><span>Select an application.</span></li>
+                           <li><span>Select a page.</span></li>
+                        </ol>
+                        <div>Page Designer appears. </div>
+                     </li>
+                     <li class="stepexpand"><span>Click the <span class="uicontrol bold">Dynamic Actions</span> tab in the left pane.</span><div>
+                           
+                           <p>The Dynamic Actions tab displays with the existing Events types
+                            <span class="uicontrol bold">Page Load</span>, <span class="uicontrol bold">Change</span>,
+                            <span class="uicontrol bold">Click</span>, and <span class="uicontrol bold">Dialog
+                        Close</span>.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Under Dynamic Actions, right-click <span class="uicontrol bold">Events</span> and select <span class="uicontrol bold">Create Dynamic Action</span>.</span><div>
+                           
+                           <div class="infobox-tip" id="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D__GUID-334C3C00-A034-474D-83CF-635D611D7977">
+                              <p class="notep1">Tip:</p>You can also
+                        right-click one of the existing Events types (<span class="uicontrol bold">Page
+                            Load</span>, <span class="uicontrol bold">Change</span>,
+                            <span class="uicontrol bold">Click</span>, or <span class="uicontrol bold">Dialog Close</span>),
+                        and select <span class="uicontrol bold">Create Dynamic Action</span>.
+                           </div>
+                           
+                           <p>The Property Editor adds a dynamic action called
+                            <span class="uicontrol bold">New</span> under the group, <span class="uicontrol bold">Not
+                            Specified</span>.
+                           </p>
+                           
+                           <p>Page Designer indicates what actions are required next. If there
+                        is an error, a <span class="uicontrol bold">Messages</span> icon displays. Click the
+                            <span class="uicontrol bold">Messages</span> icon to view a dialog listing all the
+                        errors. Select an error to highlight the associated attribute in the
+                        Property Editor.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>In the Property Editor, edit the following Dynamic Action attributes:</span><ol type="a" id="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D__SUBSTEPS_LHB_FXH_KFC">
+                           <li class="substepexpand"><span>Identification, Name - Enter the name of the dynamic action.</span></li>
+                           <li class="substepexpand"><span>Execution , Sequence - Specify the sequence for this component. The
+                            sequence determines the order of execution.</span></li>
+                           <li class="substepexpand"><span>Execution , Event Scope - Select the scope of the event. Event Scope
+                            determines when the event is evaluated a second or successive time.
+                            Options include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D__UL_ADS_3XH_KFC">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Static</span> - Binds the event
+                                        handler to the triggering element(s) for the lifetime of the
+                                        current page, but is no longer bound if a triggering element
+                                        is updated using Partial Page Refresh (PPR).
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Dynamic</span> - Binds the event
+                                        handler to the triggering element(s) for the lifetime of the
+                                        current page, irrespective of any triggering elements being
+                                        recreated using Partial Page Refresh (PPR). 
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Once</span> - Binds the event
+                                        handler to the triggering element(s) only once. The dynamic
+                                        action is not triggered again until after the page has been
+                                        fully refeshed.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Execution , Static Container (jQuery Selector) - Only displays if
+                                <span class="uicontrol bold">Event Scope</span> is
+                            <span class="uicontrol bold">Dynamic</span>. Enter the jQuery Selector of a static
+                            container for use by this dynamic action.</span><div>
+                                 
+                                 <p>You can improve the performance of dynamic actions that
+                                have an event scope of Dynamic. This must be an element on the page
+                                that itself does not get recreated, but contains the triggering
+                                elements that are recreated using Partial Page Refresh (PPR). This
+                                element reference needs to be defined as a jQuery selector.</p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Execution , Type - Choose the type of execution method for the dynamic
+                            action. This defines if the actions are fired immediately, debounced, or
+                            throttled. Options include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D__UL_XTS_5FZ_K5B">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Immediate</span> - Actions are
+                                        executed immediately.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Debounce</span> - Actions are
+                                        only executed once after a specified time at the end of a
+                                        single or series of events.
+                                       </p>
+                                       
+                                       <p>Example 1: Update a text field if the user has
+                                        stopped typing for 2 seconds and use the values last
+                                        entered.</p>
+                                       
+                                       <p>Example 2: Refresh a region once after a click
+                                        and ignore all other clicks in the next 5 seconds.</p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Throttle</span> - Actions are
+                                        executed at timed intervals when the action is fired
+                                        multiple times.
+                                       </p>
+                                       
+                                       <p>Example 1: During scrolling, update the current
+                                        screen position at least every 2 seconds. The action will
+                                        continue to fire if the user keeps scrolling.</p>
+                                       
+                                       <p>Example 2: As a user types, update a text field
+                                        with the values entered at least every 2 seconds. The action
+                                        will continue to fire as the user keeps typing.</p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>When, Event - Specify the event that causes the dynamic action to fire.
+                            To learn more, see <a href="understanding-dynamic-actions.html#GUID-95E8C5A5-6A25-4786-BD7A-809C18F17D3B" title="Learn about supported dynamic action events.">About Dynamic Action Events</a>.</span></li>
+                           <li class="substepexpand"><span>When, Selection Type - Select the type of page element or construct to
+                            be used to trigger the event. </span><div>
+                                 
+                                 <div class="infoboxnote" id="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D__GUID-46E0FEEE-CA5E-4F1D-BB02-3D41D2CD3F13">
+                                    <p class="notep1">Note:</p>Only available if
+                                the event selected supports definition of a page element. Selecting
+                                any of the following events hides this attribute: Page Load, Page
+                                Unload, Resize, Before Page Submit, Orientation Change. All other
+                                event types show this field.
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Client-side Condition, Type - Optionally select the type of condition
+                            you want to control the true and false action processing of the dynamic
+                            action. If no client-side condition is defined, only true actions will
+                            fire. If a client-side condition is defined, the true action will fire
+                            when the condition is met, and the false action will fire when it is
+                            not.</span><div>
+                                 
+                                 <div class="infoboxnote" id="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D__GUID-7D95F03F-5A4F-4AB8-AE74-8080608171BF">
+                                    <p class="notep1">Note:</p>Other properties
+                                will display conditionally based on the type, to declaratively allow
+                                you to define the condition. For example for the condition type
+                                    <code class="codeph">Item = Value</code>, you will see an
+                                    <code class="codeph">Item</code> and <code class="codeph">Value</code> property, which
+                                will be checked in evaluating the condition.
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                        <div>
+                           
+                           <p>Next, define the action that to be performed if the event evaluates to True
+                        or False.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>To edit an existing action:</span><ol type="a" id="GUID-C76B8764-BCA1-4112-8FB6-3991869F497D__SUBSTEPS_SNJ_VZH_KFC">
+                           <li class="substepexpand"><span>Expand the dynamic action node and select an existing action (that is,
+                            select either <span class="uicontrol bold">True</span> or
+                                <span class="uicontrol bold">False</span>).</span></li>
+                           <li class="substepexpand"><span>In Property Editor, edit the <span class="uicontrol bold">Action</span>
+                            attributes.</span></li>
+                           <li class="substepexpand"><span>Identification, Name - Enter the name of the action to help identify
+                            what the action does.</span></li>
+                           <li class="substepexpand"><span>Identification, Action - Specify which action you want to perform. To
+                            learn more about supported actions, see <a href="understanding-dynamic-actions.html#GUID-08122188-9C24-4329-B9AE-8767268A1B6B" title="Learn about supported action types.">About Supported Actions</a> or Page Designer Help.</span></li>
+                           <li class="substepexpand"><span>Affected Elements, Selection Type- Select the page components to be
+                            affected when this action is executed. Additional options display
+                            depending upon the type of component selected.</span></li>
+                           <li class="substepexpand"><span>Execution , Sequence - Specify the sequence for this component. The
+                            sequence determines the order of execution.</span></li>
+                           <li class="substepexpand"><span>Execution , Event - Select the appropriate dynamic action event from
+                            the available list.</span></li>
+                           <li class="substepexpand"><span>Execution , Fire When Event Result Is - Specify whether this action
+                            fires when the triggering element condition is met by selecting
+                                <span class="uicontrol bold">True</span> (True Action), or when it is not met by
+                            selecting <span class="uicontrol bold">False</span> (False Action). If no condition
+                            is specified, only True Actions fire.</span></li>
+                           <li class="substepexpand"><span>Execution , Fire on Initialization - Specify if the action fires on
+                            initialization. </span><div>
+                                 
+                                 <p><span class="italic">Initialization</span> has a slightly different meaning
+                                depending on how the dynamic action is defined. For dynamic actions
+                                defined to fire on interactive grid columns, this specifies if the
+                                action fires when the interactive grid row is activated for editing.
+                                For all other dynamic actions, this specifies if the action fires
+                                when the page loads.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To add a new action:</span><div>
+                           <ol type="a">
+                              <li>Expand the dynamic action node.</li>
+                              <li>Right-click the dynamic action and select either <span class="uicontrol bold">Create TRUE Action</span> or <span class="uicontrol bold">Create FALSE Action</span>.
+                              </li>
+                              <li>Edit the action in the Property Editor as described in the previous step.</li>
+                           </ol>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="understanding-dynamic-actions.html#GUID-6226D877-6854-42F5-802C-9A7FD445B5C5" title="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">Understanding Dynamic Actions</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-and-editing-dynamic-actions.html#GUID-A03C2858-8631-4B1A-9F27-04DCECBFB7BD" title="Create and edit dynamic actions in Page Designer.">Creating and Editing Dynamic Actions</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div><a id="HTMDB29736"></a><div class="props_rev_3"><a id="GUID-2AFD3FA1-2CC8-47DB-83CC-E4BC8891F1E3" name="GUID-2AFD3FA1-2CC8-47DB-83CC-E4BC8891F1E3"></a><h3 id="HTMDB-GUID-2AFD3FA1-2CC8-47DB-83CC-E4BC8891F1E3" class="sect3"><span class="enumeration_section">13.2.2.2 </span>Editing Dynamic Actions
+               </h3>
+               <div>
+                  <p>Once you create a dynamic action, you can modify attributes defined during the creation process, specify attributes not available during the process (such as specifying an Authorization Scheme) and add additional true actions.</p>
+                  <div class="p">
+                     
+                     <div class="infoboxnote" id="GUID-2AFD3FA1-2CC8-47DB-83CC-E4BC8891F1E3__GUID-1314071B-F729-457B-BBCA-2DCA1011AD13">
+                        <p class="notep1">Note:</p>For details about available Dynamic Action attributes and Action attributes, see
+                    <a href="creating-and-editing-dynamic-actions.html#GUID-C76B8764-BCA1-4112-8FB6-3991869F497D" title="Creating a dynamic action involves specifying when the action happens (with optional conditions), what action or actions are performed, and what elements are affected by the action.">Creating a Dynamic Action</a>.
+                     </div>
+                     
+                  </div>
+                  <p>To edit a dynamic action:</p>
+                  <ol>
+                     <li class="stepexpand"><span>View the page in Page Designer:</span><ol type="a">
+                           <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li><span>Select an application.</span></li>
+                           <li><span>Select a page.</span></li>
+                        </ol>
+                        <div>Page Designer appears. </div>
+                     </li>
+                     <li class="stepexpand"><span>Click the <span class="uicontrol bold">Dynamic Actions</span> tab in the left pane. Dynamic actions are organized by events.</span></li>
+                     <li class="stepexpand"><span>Expand the appropriate event and select the dynamic action.</span><div>
+                           
+                           <p>The Property Editor displays Dynamic Action attributes.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>In Property Editor, edit the appropriate Dynamic Action attributes.</span><div>
+                           
+                           <p>To learn more about an attribute, select the attribute in the
+                        Property Editor and click the <span class="uicontrol bold">Help</span> tab in the central
+                        pane or review 
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>To edit an existing action:</span><ol type="a">
+                           <li><span>Expand the dynamic action node and select an existing action (that is,
+                            select either <span class="uicontrol bold">True</span> or
+                                <span class="uicontrol bold">False</span>).</span></li>
+                           <li><span>In Property Editor, edit the <span class="uicontrol bold">Action</span>
+                            attributes.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To add a new action:</span><ol type="a">
+                           <li><span>Expand the dynamic action tree.</span></li>
+                           <li><span>Right-click the dynamic action and select either <span class="uicontrol bold">Create TRUE Action</span> or <span class="uicontrol bold">Create FALSE Action</span>.</span></li>
+                           <li><span>Edit the action in the Property Editor.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span>.</span></li>
+                  </ol>
+                  <div class="section">
+                     
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-2AFD3FA1-2CC8-47DB-83CC-E4BC8891F1E3__GUID-9C6887A2-9540-4BDE-B4EF-DDC0D55BDA86">
+                     <p class="notep1">See Also:</p><a href="understanding-dynamic-actions.html#GUID-6226D877-6854-42F5-802C-9A7FD445B5C5" title="Learn how dynamic actions can provide complex client-side behavior declaratively without the need for JavaScript.">Understanding Dynamic Actions</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-and-editing-dynamic-actions.html#GUID-A03C2858-8631-4B1A-9F27-04DCECBFB7BD" title="Create and edit dynamic actions in Page Designer.">Creating and Editing Dynamic Actions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB29740"></a><div class="props_rev_3"><a id="GUID-639B578E-17DA-43A1-B449-871460AA4700" name="GUID-639B578E-17DA-43A1-B449-871460AA4700"></a><h3 id="HTMDB-GUID-639B578E-17DA-43A1-B449-871460AA4700" class="sect3"><span class="enumeration_section">13.2.2.3 </span>Defining Dynamic Action Event Scope
+               </h3>
+               <div>
+                  <p>After creating the dynamic action, the scope of the action can be modified to trigger only once, for the lifetime of the current page, or until triggering elements are updated by a Partial Page Refresh (PPR).</p>
+                  <div class="section">
+                     <p>To specify event scope:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>View the page in Page Designer:</span><ol type="a">
+                           <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li><span>Select an application.</span></li>
+                           <li><span>Select a page.</span></li>
+                        </ol>
+                        <div>Page Designer appears. </div>
+                     </li>
+                     <li class="stepexpand"><span>Click the <span class="uicontrol bold">Dynamic Actions</span> tab in the left pane.</span></li>
+                     <li class="stepexpand"><span>Under Dynamic Actions, select the dynamic action.</span><div>
+                           <p>The Property Editor displays attributes for the dynamic action. Attributes are organized in groups.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Execution , Event Scope - Select the scope of the event. Event Scope determines
+                    when the event is evaluated a second or successive time. Options include:</span><div>
+                           
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Static</span> - Binds the event handler
+                                to the triggering element(s) for the lifetime of the current page,
+                                but is no longer bound if a triggering element is updated using
+                                Partial Page Refresh (PPR).
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Dynamic</span> - Binds the event handler
+                                to the triggering element(s) for the lifetime of the current page,
+                                irrespective of any triggering elements being recreated using
+                                Partial Page Refresh (PPR). 
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Once</span> - Binds the event handler to
+                                the triggering element(s) only once. The dynamic action is not
+                                triggered again until after the page has been fully refeshed.
+                                 </p>
+                                 
+                              </li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Execution , Static Container (jQuery Selector) - Only displays if
+                        <span class="uicontrol bold">Sequence</span> is <span class="uicontrol bold">Dynamic</span>. Enter the
+                    jQuery Selector, of a static container, for use by this dynamic action.</span><div>
+                           
+                           <p>You can improve the performance of dynamic actions that have an
+                        event scope of Dynamic. This must be an element on the page that itself does
+                        not get recreated, but contains the triggering elements that are recreated
+                        using Partial Page Refresh (PPR). This element reference needs to be defined
+                        as a jQuery selector.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Execution , Type - Choose the type of execution method for the dynamic action.
+                    This defines if the actions are fired immediately, debounced, or throttled.
+                    Options include:</span><div>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-639B578E-17DA-43A1-B449-871460AA4700__UL_YWK_LGZ_K5B">
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Immediate</span> - Actions are executed
+                                immediately.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Debounce</span> - Actions are only
+                                executed once after a specified time at the end of a single or
+                                series of events.
+                                 </p>
+                                 
+                                 <p>Example 1: Update a text field if the user has stopped
+                                typing for 2 seconds and use the values last entered.</p>
+                                 
+                                 <p>Example 2: Refresh a region once after a click and ignore
+                                all other clicks in the next 5 seconds.</p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Throttle</span> - Actions are executed
+                                at timed intervals when the action is fired multiple times.
+                                 </p>
+                                 
+                                 <p>Example 1: During scrolling, update the current screen
+                                position at least every 2 seconds. The action will continue to fire
+                                if the user keeps scrolling.</p>
+                                 
+                                 <p>Example 2: As a user types, update a text field with the
+                                values entered at least every 2 seconds. The action will continue to
+                                fire as the user keeps typing.</p>
+                                 
+                              </li>
+                           </ul>
+                           
+                           <div class="infoboxnote" id="GUID-639B578E-17DA-43A1-B449-871460AA4700__GUID-675DD851-AEE2-494B-BD07-E748D3BC8A10">
+                              <p class="notep1">Note:</p>If a Client-side Condition
+                        is defined, it will be evaluated when the dynamic action and itsActions are
+                        executed, not when the event fires.
+                           </div>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-and-editing-dynamic-actions.html#GUID-A03C2858-8631-4B1A-9F27-04DCECBFB7BD" title="Create and edit dynamic actions in Page Designer.">Creating and Editing Dynamic Actions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB28452"></a><div class="props_rev_3"><a id="GUID-D1FA7529-5586-4CCA-8AFA-1A85C8FA6995" name="GUID-D1FA7529-5586-4CCA-8AFA-1A85C8FA6995"></a><h3 id="HTMDB-GUID-D1FA7529-5586-4CCA-8AFA-1A85C8FA6995" class="sect3"><span class="enumeration_section">13.2.2.4 </span>About Calling JavaScript Using a Dynamic Action
+               </h3>
+               <div>
+                  <p>You can execute JavaScript code by creating a dynamic action.</p>
+                  <p>You can also execute JavaScript code by creating a dynamic action with an Action of
+            type <span class="uicontrol bold">Execute</span> and <span class="uicontrol bold">Set Value</span>. You can also
+            use JavaScript code for the condition of a dynamic action by setting the Client-side
+            Condition type to <span class="uicontrol bold">JavaScript Expression</span>.&nbsp; 
+                  </p>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-D1FA7529-5586-4CCA-8AFA-1A85C8FA6995__GUID-8A02ADFD-F926-4F76-80D8-7306EF3551A4">
+                     <p class="notep1">See Also:</p><a href="understanding-dynamic-actions.html#GUID-08122188-9C24-4329-B9AE-8767268A1B6B" title="Learn about supported action types.">About Supported Actions</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-and-editing-dynamic-actions.html#GUID-A03C2858-8631-4B1A-9F27-04DCECBFB7BD" title="Create and edit dynamic actions in Page Designer.">Creating and Editing Dynamic Actions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

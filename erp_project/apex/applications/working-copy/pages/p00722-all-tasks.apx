@@ -1,0 +1,693 @@
+page 722 (
+    name: All Tasks
+    alias: ALL-TASKS
+    title: All Tasks
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region tasks-list (
+        name: Tasks List
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT t.TASK_ID,
+                       t.TASK_CODE,
+                       t.TASK_TITLE,
+                       t.TASK_DESCRIPTION,
+                       t.ASSIGNED_TO_NAME,
+                       t.ASSIGNED_BY_NAME,
+                       t.DEPT_NAME,
+                       t.PRIORITY,
+                       t.STATUS,
+                       t.PERCENT_COMPLETE,
+                       t.DATE_ASSIGNED,
+                       t.DEADLINE,
+                       t.IS_OVERDUE,
+                       t.IS_DUE_TODAY,
+                       t.DAYS_REMAINING,
+                       t.ESCALATION_FLAG,
+                       t.EMPLOYEE_RATING,
+                       t.QUALITY_RATING,
+                       t.TAGS,
+                       t.CREATION_DATE,
+                       CASE t.PRIORITY
+                           WHEN 'Critical' THEN 'danger'
+                           WHEN 'High'     THEN 'warning'
+                           WHEN 'Medium'   THEN 'info'
+                           ELSE 'success'
+                       END AS PRIORITY_STATE,
+                       CASE
+                           WHEN t.STATUS IN ('Completed','Closed')   THEN 'success'
+                           WHEN t.STATUS = 'Waiting Review'          THEN 'warning'
+                           WHEN t.STATUS IN ('Rejected','Escalated') THEN 'danger'
+                           ELSE 'info'
+                       END AS STATUS_STATE,
+                       -- Action column
+                       CASE
+                           WHEN t.STATUS = 'Waiting Review' AND t.ASSIGNED_BY = :SESSION_USER_CODE
+                               THEN 'Verify'
+                           WHEN t.STATUS IN ('Assigned','Accepted','In Progress')
+                                AND t.ASSIGNED_TO = :SESSION_USER_CODE
+                               THEN 'Update'
+                           ELSE 'View'
+                       END AS ACTION_LABEL,
+                       APEX_PAGE.GET_URL(p_page => 723, p_items => 'P723_TASK_ID', p_values => t.TASK_ID) AS ACTION_URL
+                FROM   VW_TASK_DASHBOARD t
+                WHERE  t.CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  (:P722_FILTER_GROUP IS NULL
+                        OR (:P722_FILTER_GROUP = 'OPEN' AND t.STATUS IN ('Assigned','Accepted','In Progress','Waiting Review'))
+                        OR (:P722_FILTER_GROUP = 'COMPLETED' AND t.STATUS IN ('Completed','Closed'))
+                        OR (:P722_FILTER_GROUP = 'OVERDUE' AND t.IS_OVERDUE = 'Y')
+                        OR (:P722_FILTER_GROUP = 'DUE_TODAY' AND t.IS_DUE_TODAY = 'Y')
+                        OR (:P722_FILTER_GROUP = 'CRITICAL' AND t.PRIORITY = 'Critical' AND t.STATUS NOT IN ('Completed','Closed'))
+                        OR (:P722_FILTER_GROUP = 'ESCALATED' AND t.ESCALATION_FLAG = 'Y')
+                       )
+                ORDER BY DECODE(t.PRIORITY, 'Critical', 1, 'High', 2, 'Medium', 3, 'Low', 4, 5),
+                         t.DEADLINE
+                ```
+            pageItemsToSubmit: P722_FILTER_GROUP
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: [
+                #DEFAULT#
+                t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 723
+                items: {
+                    P723_TASK_ID: #TASK_ID#
+                }
+                clearCache: 723
+            }
+            linkIcon: <span role="img" aria-label="View" class="fa fa-eye" title="View"></span>
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 100000
+        }
+        advanced {
+            savedReportMappingIdentifier: 32675644957570312
+        }
+
+        column ACTION_LABEL (
+            type: plainText
+            heading {
+                heading: Action
+            }
+            layout {
+                sequence: 210
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <a href="#ACTION_URL#"
+                       class="t-Button t-Button--small t-Button--hot"
+                       style="font-size:11px;">
+                       <span class="fa fa-#CASE WHEN ACTION_LABEL = 'Verify' THEN 'check-circle' WHEN ACTION_LABEL = 'Update' THEN 'pencil' ELSE 'eye' END#"></span> #ACTION_LABEL#
+                    </a>
+                    ```
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column ACTION_URL (
+            type: hidden
+            heading {
+                heading: Action Url
+            }
+            layout {
+                sequence: 220
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column ASSIGNED_BY_NAME (
+            type: plainText
+            heading {
+                heading: Assigned By
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column ASSIGNED_TO_NAME (
+            type: plainText
+            heading {
+                heading: Assigned To
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column CREATION_DATE (
+            type: hidden
+            heading {
+                heading: Created
+            }
+            layout {
+                sequence: 180
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column DATE_ASSIGNED (
+            type: plainText
+            heading {
+                heading: Assigned Date
+            }
+            layout {
+                sequence: 200
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column DAYS_REMAINING (
+            type: plainText
+            heading {
+                heading: Days Left
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column DEADLINE (
+            type: plainText
+            heading {
+                heading: Deadline
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column DEPT_NAME (
+            type: plainText
+            heading {
+                heading: Department
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column EMPLOYEE_RATING (
+            type: hidden
+            heading {
+                heading: Emp Rating
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column ESCALATION_FLAG (
+            type: hidden
+            heading {
+                heading: Escalated
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column IS_DUE_TODAY (
+            type: hidden
+            heading {
+                heading: Due Today
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column IS_OVERDUE (
+            type: hidden
+            heading {
+                heading: Overdue
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column PERCENT_COMPLETE (
+            type: plainText
+            heading {
+                heading: Progress
+            }
+            layout {
+                sequence: 90
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <div style="background:#e0e0e0; border-radius:4px; width:80px; height:16px; position:relative;">
+                        <div style="background:#4CAF50; border-radius:4px; height:100%; width:#PERCENT_COMPLETE#%;"></div>
+                        <span style="position:absolute; top:0; left:50%; transform:translateX(-50%); font-size:10px; font-weight:bold;">#PERCENT_COMPLETE#%</span>
+                    </div>
+                    ```
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column PRIORITY (
+            type: themeTemplateComponent/badge
+            heading {
+                heading: Priority
+            }
+            settings {
+                label: Priority
+                value: PRIORITY
+                state: PRIORITY_STATE
+                style: subtle
+                shape: circular
+                size: medium
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column PRIORITY_STATE (
+            type: hidden
+            heading {
+                heading: Priority State
+            }
+            layout {
+                sequence: 75
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column QUALITY_RATING (
+            type: hidden
+            heading {
+                heading: Quality Rating
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column STATUS (
+            type: themeTemplateComponent/badge
+            heading {
+                heading: Status
+            }
+            settings {
+                label: Status
+                value: STATUS
+                state: STATUS_STATE
+                style: subtle
+                shape: rounded
+                size: medium
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column STATUS_STATE (
+            type: hidden
+            heading {
+                heading: Status State
+            }
+            layout {
+                sequence: 85
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column TAGS (
+            type: hidden
+            heading {
+                heading: Tags
+            }
+            layout {
+                sequence: 170
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column TASK_CODE (
+            type: plainText
+            heading {
+                heading: Task #
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column TASK_DESCRIPTION (
+            type: hidden
+            heading {
+                heading: Description
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column TASK_ID (
+            type: hidden
+            heading {
+                heading: Task Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                primaryKey: true
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column TASK_TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTION_LABEL (
+                sequence: 21
+            )
+
+            displayColumn ACTION_URL (
+                sequence: 22
+            )
+
+            displayColumn ASSIGNED_BY_NAME (
+                sequence: 5
+            )
+
+            displayColumn ASSIGNED_TO_NAME (
+                sequence: 4
+            )
+
+            displayColumn CREATION_DATE (
+                sequence: 18
+            )
+
+            displayColumn DATE_ASSIGNED (
+                sequence: 20
+            )
+
+            displayColumn DAYS_REMAINING (
+                sequence: 13
+            )
+
+            displayColumn DEADLINE (
+                sequence: 10
+            )
+
+            displayColumn DEPT_NAME (
+                sequence: 6
+            )
+
+            displayColumn EMPLOYEE_RATING (
+                sequence: 15
+            )
+
+            displayColumn ESCALATION_FLAG (
+                sequence: 14
+            )
+
+            displayColumn IS_DUE_TODAY (
+                sequence: 12
+            )
+
+            displayColumn IS_OVERDUE (
+                sequence: 11
+            )
+
+            displayColumn PERCENT_COMPLETE (
+                sequence: 9
+            )
+
+            displayColumn PRIORITY (
+                sequence: 7
+            )
+
+            displayColumn QUALITY_RATING (
+                sequence: 16
+            )
+
+            displayColumn STATUS (
+                sequence: 8
+            )
+
+            displayColumn TAGS (
+                sequence: 17
+            )
+
+            displayColumn TASK_CODE (
+                sequence: 2
+            )
+
+            displayColumn TASK_DESCRIPTION (
+                sequence: 19
+            )
+
+            displayColumn TASK_ID (
+                sequence: 1
+            )
+
+            displayColumn TASK_TITLE (
+                sequence: 3
+            )
+
+        )
+
+    )
+
+    pageItem P722_FILTER_GROUP (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @breadcrumb
+            slot: regionBody
+        }
+    )
+
+    button create-task (
+        buttonName: CREATE_TASK
+        label: + Create Task
+        layout {
+            sequence: 10
+            region: @breadcrumb
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: #DEFAULT#
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 721
+                clearCache: 721
+            }
+        }
+    )
+
+)
+

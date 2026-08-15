@@ -1,0 +1,140 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="Escape Function">
+      <meta name="DC.subject" content="ESCAPE function, APEX_JAVASCRIPT">
+      <meta name="keywords" content="ESCAPE function, APEX_JAVASCRIPT">
+      <meta name="DC.Relation" scheme="URI" content="APEX_JAVASCRIPT.html#GUID-D43D6DA7-9A22-4B53-8138-AC97C00C7622">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-150431EA-998E-4559-851B-416846527E9F">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>Escape Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="ADD_VALUE-Function-Signature-4.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_JSON.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Escape Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="ADD_VALUE-Function-Signature-4.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_JSON.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-150431EA-998E-4559-851B-416846527E9F" name="GUID-150431EA-998E-4559-851B-416846527E9F"></a><a id="AEAPI2275"></a><a id="AEAPI1147"></a><a id="AEAPI1148"></a><a id="AEAPI1149"></a><a id="AEAPI1150"></a><a id="AEAPI1145"></a>
+         
+         <h2 id="AEAPI-GUID-150431EA-998E-4559-851B-416846527E9F" class="sect2"><span class="enumeration_section">38.17 </span>Escape Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This function escapes text to be used in JavaScript. This function uses <code class="codeph">APEX_ESCAPE.JS_LITERAL</code> to escape characters and provide a reference to that other API.
+                  </p>
+               </div>
+               <div class="section">
+                  <div class="infoboxnote" id="GUID-150431EA-998E-4559-851B-416846527E9F__GUID-E21B5EB8-C24E-4E5C-9743-029BA58C08F0">
+                     <p class="notep1">Note:</p>
+                     <p>This function prevents HTML tags from breaking the JavaScript object attribute assignment and also escapes the HTML tags '&lt;' and '&gt;'. It does not escape other HTML tags, therefore to be sure to prevent XSS (cross site scripting) attacks, you must also call <code class="codeph">SYS.HTF.ESCAPE_SC</code> to prevent embedded JavaScript code from being executed when you inject the string into the HTML page.
+                     </p>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-150431EA-998E-4559-851B-416846527E9F__GUID-90B45071-E598-4248-96BC-94801C4F86A5">Syntax</p><pre class="pre codeblock"><code>APEX_JAVASCRIPT.ESCAPE (
+    p_text  IN VARCHAR2 )
+RETURN VARCHAR2;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-150431EA-998E-4559-851B-416846527E9F__GUID-6CE84FE0-7E09-45EB-B7BE-800979897001">Parameters</p>
+                  <div class="tblformal" id="GUID-150431EA-998E-4559-851B-416846527E9F__BCEHFGHA">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d195295e88">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d195295e90">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d195295e94" headers="d195295e88 "><code class="codeph">p_text</code> 
+                              </td>
+                              <td align="left" valign="top" width="69%" headers="d195295e94 d195295e90 ">Text to be escaped.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-150431EA-998E-4559-851B-416846527E9F__GUID-968099C9-1B20-4DE3-A3D2-6779A47377B7">Example</p>
+                  <p>Adds some JavaScript code to the onload buffer. The value of <code class="codeph">p_item.attribute_01</code> is first escaped with <code class="codeph">htf.escape_sc</code> to prevent XSS attacks and then escaped with <code class="codeph">apex_javascript.escape</code> to prevent special characters like a quotation mark from breaking the JavaScript code.
+                  </p><pre class="pre codeblock"><code>apex_javascript.add_onload_code (
+    'var lTest = "'||apex_javascript.escape(sys.htf.escape_sc(p_item.attribute_01))||'";'||chr(10)||
+    'showMessage(lTest);' );</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_JAVASCRIPT.html#GUID-D43D6DA7-9A22-4B53-8138-AC97C00C7622">APEX_JAVASCRIPT</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

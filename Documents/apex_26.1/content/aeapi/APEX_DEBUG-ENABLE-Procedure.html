@@ -1,0 +1,139 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="ENABLE Procedure">
+      <meta name="DC.subject" content="ENABLE procedure, APEX_DEBUG">
+      <meta name="keywords" content="ENABLE procedure, APEX_DEBUG">
+      <meta name="DC.Relation" scheme="URI" content="APEX_DEBUG.html#GUID-8E80E46E-CCEF-4CCC-8D00-8EC3A5C36FDE">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-EFBF6BEB-2BE4-4AC2-9C89-B4CD4867394A">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>ENABLE Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="DISABLE_DBMS_OUTPUT-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="ENTER-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ENABLE Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="DISABLE_DBMS_OUTPUT-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="ENTER-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-EFBF6BEB-2BE4-4AC2-9C89-B4CD4867394A" name="GUID-EFBF6BEB-2BE4-4AC2-9C89-B4CD4867394A"></a>
+         
+         <h2 id="AEAPI-GUID-EFBF6BEB-2BE4-4AC2-9C89-B4CD4867394A" class="sect2"><span class="enumeration_section">24.4 </span>ENABLE Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure turns on debug messaging. You can specify the types of debug messages that are logged by level of importance.</p>
+                  <div class="infoboxnote" id="GUID-EFBF6BEB-2BE4-4AC2-9C89-B4CD4867394A__GUID-33D78DEF-6E0F-48A5-9B79-9A57E35A1A8A">
+                     <p class="notep1">Note:</p>
+                     <p>You only need to call <code class="codeph">ENABLE</code> procedure once per page view or page accept. 
+                     </p>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-EFBF6BEB-2BE4-4AC2-9C89-B4CD4867394A__GUID-5E13F997-5B65-40A1-A7BC-12C027E3E192">Syntax</p>
+               </div>
+               <div class="section"><pre class="pre codeblock"><code>APEX_DEBUG.ENABLE (
+    p_level    IN  t_log_level DEFAULT c_log_level_info )</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-EFBF6BEB-2BE4-4AC2-9C89-B4CD4867394A__GUID-8B7C1C94-7100-4507-8B2F-E50C416950CA">Parameters</p>
+                  <div class="tblformal" id="GUID-EFBF6BEB-2BE4-4AC2-9C89-B4CD4867394A__BCGIIEDF">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d93121e78">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d93121e80">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d93121e84" headers="d93121e78 "><code class="codeph">p_level</code></td>
+                              <td align="left" valign="top" width="69%" headers="d93121e84 d93121e80 ">Level or levels of messages to log. Must be an integer from 1 to 9, where level 1 is the most important messages and level 4 (the default) is the least important. Setting to a specific level logs messages both at that level and below that level. For example, setting <code class="codeph">p_level</code> to 2 logs any message at level 1 and 2.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-EFBF6BEB-2BE4-4AC2-9C89-B4CD4867394A__GUID-5D14106C-BF98-4BB3-BCFA-ACAA467D2668">Example</p>
+                  <p>This examples enables logging of messages for levels <code class="codeph">1</code>, <code class="codeph">2</code> and <code class="codeph">4</code>. Messages at higher levels are not logged.
+                  </p><pre class="pre codeblock"><code>BEGIN
+    APEX_DEBUG.ENABLE(
+        apex_debug.c_log_level_info);
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_DEBUG.html#GUID-8E80E46E-CCEF-4CCC-8D00-8EC3A5C36FDE">APEX_DEBUG</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

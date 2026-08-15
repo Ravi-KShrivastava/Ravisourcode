@@ -1,0 +1,154 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="JS_LITERAL Function">
+      <meta name="DC.subject" content="JS_LITERAL function, APEX_ESCAPE">
+      <meta name="keywords" content="JS_LITERAL function, APEX_ESCAPE">
+      <meta name="DC.Relation" scheme="URI" content="APEX_ESCAPE.html#GUID-889DE8EF-ED8C-4E52-A3CE-7DA9A9A79B88">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-680F2EA0-7923-4578-BFEF-7CE505DEB310">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>JS_LITERAL Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="HTML_TRUNC-Function-Signature-2.html" title="Previous" type="text/html">
+      <link rel="next" href="JS_LITERAL_CLOB-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"JS_LITERAL Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="HTML_TRUNC-Function-Signature-2.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="JS_LITERAL_CLOB-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-680F2EA0-7923-4578-BFEF-7CE505DEB310" name="GUID-680F2EA0-7923-4578-BFEF-7CE505DEB310"></a>
+         
+         <h2 id="AEAPI-GUID-680F2EA0-7923-4578-BFEF-7CE505DEB310" class="sect2"><span class="enumeration_section">27.15 </span>JS_LITERAL Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>The <code class="codeph">JS_LITERAL</code> function escapes and optionally enquotes a JavaScript string. This function replaces non-immune characters with <code class="codeph">\xHH</code> or <code class="codeph">\uHHHH</code> equivalents. The result can be injected into JavaScript code, within <code class="codeph">&lt;script&gt;</code> tags or inline (<code class="codeph">javascript:nnn</code>). Immune characters include:
+                  </p>
+                  <ul style="list-style-type: disc;" id="GUID-680F2EA0-7923-4578-BFEF-7CE505DEB310__UL_RP2_BBG_LVB">
+                     <li><code class="codeph">a</code> through <code class="codeph">z</code></li>
+                     <li><code class="codeph">A</code> through <code class="codeph">Z</code></li>
+                     <li><code class="codeph">0</code> through <code class="codeph">9</code></li>
+                     <li>commas <code class="codeph">,</code></li>
+                     <li>periods <code class="codeph">.</code></li>
+                     <li>underscores <code class="codeph">_</code></li>
+                  </ul>
+                  <p>If the output should not be enclosed in quotes, then the parameter <code class="codeph">p_quote</code> is NULL.
+                  </p>
+                  <p>If <code class="codeph">p_quote</code> has a value, printable <code class="codeph">ASCII 7</code> characters are not escaped except for &amp; &lt; &gt; " ' ` / \ %
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-680F2EA0-7923-4578-BFEF-7CE505DEB310__GUID-B870214F-1AAF-49A1-AD78-AA0C7C5B0748">Syntax</p>
+               </div>
+               <div class="section"><pre class="pre codeblock"><code>APEX_ESCAPE.JS_LITERAL (
+    p_string IN VARCHAR2,
+    p_quote  IN VARCHAR2 DEFAULT '''' )
+    return VARCHAR2;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-680F2EA0-7923-4578-BFEF-7CE505DEB310__GUID-36A1F95E-48FF-4C5F-9DBD-A37F609515FC">Parameters</p>
+                  <div class="tblformal" id="GUID-680F2EA0-7923-4578-BFEF-7CE505DEB310__BABGJEEG">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d115296e131">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d115296e133">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d115296e137" headers="d115296e131 "><code class="codeph">p_string</code></td>
+                              <td align="left" valign="top" width="69%" headers="d115296e137 d115296e133 ">The text string that is escaped.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d115296e143" headers="d115296e131 "><code class="codeph">p_quote</code></td>
+                              <td align="left" valign="top" width="69%" headers="d115296e143 d115296e133 ">If not NULL, this string is placed on the left and right of the result. The quotation character must be a single- or double-quotation mark. </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-680F2EA0-7923-4578-BFEF-7CE505DEB310__GUID-5722718A-DD9E-460E-8D2B-65285AEA4AD4">Example</p>
+                  <p>It describes how to use <code class="codeph">JS_LITERAL</code> to escape special characters in the <code class="codeph">l_string</code> variable.
+                  </p><pre class="pre codeblock"><code>DECLARE
+    l_string varchar2(4000) := 'O''Brien';
+BEGIN
+    sys.htp.p('&lt;script&gt;'||
+        'alert('||apex_escape.js_literal(l_string)||');'||'&lt;/script&gt;');
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_ESCAPE.html#GUID-889DE8EF-ED8C-4E52-A3CE-7DA9A9A79B88">APEX_ESCAPE</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

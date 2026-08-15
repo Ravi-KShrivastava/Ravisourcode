@@ -1,0 +1,924 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Configuring Security Attributes">
+      <meta name="abstract" content="Use the Security page to set application-wide security settings.">
+      <meta name="description" content="Use the Security page to set application-wide security settings.">
+      <meta name="DC.subject" content="Edit Security Attributes, security attributes, accessing, Security page, Authentication, authentication, security attributes, authentication, Authorization, Authorization attributes, Security Attributes, Authorization Scheme, authorization scheme, specifying, Session Management, Session Management, Session Management, Session State Protection, Browser Security, Advanced, Database Session">
+      <meta name="keywords" content="Edit Security Attributes, security attributes, accessing, Security page, Authentication, authentication, security attributes, authentication, Authorization, Authorization attributes, Security Attributes, Authorization Scheme, authorization scheme, specifying, Session Management, Session Management, Session Management, Session State Protection, Browser Security, Advanced, Database Session">
+      <meta name="DC.Relation" scheme="URI" content="managing-application-attributes.html#GUID-257F4773-0F0E-4E50-A00E-9D71D9319EAC">
+      <meta name="DC.Relation" scheme="URI" content="configuring-security-attributes.html#GUID-BBD573CB-68B6-4EC2-BCCC-DBB27D39BDC3">
+      <meta name="DC.Relation" scheme="URI" content="configuring-security-attributes.html#GUID-FDB41857-C144-4AB0-A85C-A33A26259A47">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-5AEB6EEF-A89B-41B6-B8D5-00A0FD926E8F">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Use the Security page to set application-wide security settings.">
+      <meta name="description" content="Use the Security page to set application-wide security settings.">
+      <title>Configuring Security Attributes</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Use the Security page to set application-wide security settings.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="editing-application-attributes.html" title="Previous" type="text/html">
+      <link rel="next" href="configuring-globalization-attributes.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Configuring Security Attributes","description":"Use the Security page to set application-wide security settings.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="editing-application-attributes.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="configuring-globalization-attributes.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-5AEB6EEF-A89B-41B6-B8D5-00A0FD926E8F" name="GUID-5AEB6EEF-A89B-41B6-B8D5-00A0FD926E8F"></a><a id="HTMDB28916"></a><a id="4000:509"></a>
+         
+         <h2 id="HTMDB-GUID-5AEB6EEF-A89B-41B6-B8D5-00A0FD926E8F" class="sect2"><span class="enumeration_section">5.14.2 </span>Configuring Security Attributes
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Use the Security page to set application-wide security settings. </p>
+               <div class="infobox-tip" id="GUID-5AEB6EEF-A89B-41B6-B8D5-00A0FD926E8F__GUID-4752D027-7519-467F-8BA5-DFF67E3AF40C">
+                  <p class="notep1">Tip:</p>Edit application
+                                                components directly to manage more granular
+                                                settings. To learn more about security best
+                                                practices, see <a href="managing-application-security.html#GUID-417EAE67-7A36-4AE0-816B-D28716829F96" title="Administrators are primarily responsible for ensuring the security of the Oracle APEX installation and developers are responsible for building secure applications. Learn about how to implement best practices for APEX application security.">Managing Application Security</a>.
+               </div>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="configuring-security-attributes.html#GUID-BBD573CB-68B6-4EC2-BCCC-DBB27D39BDC3">Accessing the Security Page</a><br>Access the Security page page from the Application home         page.
+                  </li>
+                  <li class="ulchildlink"><a href="configuring-security-attributes.html#GUID-FDB41857-C144-4AB0-A85C-A33A26259A47">Security Page</a><br>The Security page is divided into the following sections:         Authentication, Authorization, Session Management, Session State Protection, Browser         Security, Database Session,and Advanced.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-application-attributes.html#GUID-257F4773-0F0E-4E50-A00E-9D71D9319EAC" title="Application attributes control the behavior of an entire application and are divided into the categories: Definition, Security, Globalization, User Interface, Progressive Web App, and AI.">Managing Application Attributes</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB28918"></a><div class="props_rev_3"><a id="GUID-BBD573CB-68B6-4EC2-BCCC-DBB27D39BDC3" name="GUID-BBD573CB-68B6-4EC2-BCCC-DBB27D39BDC3"></a><h3 id="HTMDB-GUID-BBD573CB-68B6-4EC2-BCCC-DBB27D39BDC3" class="sect3"><span class="enumeration_section">5.14.2.1 </span>Accessing the Security Page
+               </h3>
+               <div>
+                  <p>Access the Security page page from the Application home
+        page.</p>
+                  <p>To access the Security page: </p>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                     <li class="stepexpand"><span>Select an application.</span><div>The Application home page appears.</div>
+                     </li>
+                     <li class="stepexpand"><span>From the Application home page, you can access the Security page in two
+                    ways:</span><ul>
+                           <li><span class="uicontrol bold">Edit Application Definition</span>
+                            button:
+                              <ol type="a" id="GUID-BBD573CB-68B6-4EC2-BCCC-DBB27D39BDC3__OL_XN4_4QX_MSB">
+                                 <li>
+                                    
+                                    <p>Click <span class="uicontrol bold">Edit Application
+                                        Definition</span> to the right of the application
+                                    name.
+                                    </p>
+                                    
+                                 </li>
+                                 <li>
+                                    
+                                    <p>Click the <span class="uicontrol bold">Security</span> tab.
+                                    </p>
+                                    
+                                 </li>
+                              </ol>
+                           </li>
+                           <li>From Shared Components:
+                              <ol type="a">
+                                 <li>
+                                    
+                                    <p>Click <span class="uicontrol bold">Shared Components</span>.
+                                    </p>
+                                    
+                                 </li>
+                                 <li>
+                                    
+                                    <p>Under Security, click <span class="uicontrol bold">Security
+                                        Attributes</span>.
+                                    </p>
+                                    
+                                 </li>
+                              </ol>
+                           </li>
+                        </ul>
+                        <div>
+                           
+                           <p>The Edit Security Attributes page appears.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Edit the appropriate attributes.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Apply Changes</span> to save your changes.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="configuring-security-attributes.html#GUID-5AEB6EEF-A89B-41B6-B8D5-00A0FD926E8F" title="Use the Security page to set application-wide security settings.">Configuring Security Attributes</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB28920"></a><div class="props_rev_3"><a id="GUID-FDB41857-C144-4AB0-A85C-A33A26259A47" name="GUID-FDB41857-C144-4AB0-A85C-A33A26259A47"></a><h3 id="HTMDB-GUID-FDB41857-C144-4AB0-A85C-A33A26259A47" class="sect3"><span class="enumeration_section">5.14.2.2 </span>Security Page
+               </h3>
+               <div>
+                  <p>The Security page is divided into the following sections:
+        Authentication, Authorization, Session Management, Session State Protection, Browser
+        Security, Database Session,and Advanced.</p>
+                  <p>Use the Security page to set application-wide security settings. Edit application
+            components directly to manage more granular settings.</p>
+                  <div class="infoboxnote" id="GUID-FDB41857-C144-4AB0-A85C-A33A26259A47__GUID-0C887D06-E5C7-492A-8ABD-BCBB04A0FB59">
+                     <p class="notep1">Note:</p>
+                     <p>Required values are marked with a red asterisk (*). </p>
+                  </div>
+               </div>
+               <div>
+                  <ul class="ullinks">
+                     <li class="ulchildlink"><a href="configuring-security-attributes.html#GUID-9DFB08E7-0CA4-4C00-B05F-A0678FAAD326">Authentication</a><br></li>
+                     <li class="ulchildlink"><a href="configuring-security-attributes.html#GUID-69485470-823B-4CC0-9E11-1CF144054F53">Authorization</a><br></li>
+                     <li class="ulchildlink"><a href="configuring-security-attributes.html#GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783">Session Management</a><br></li>
+                     <li class="ulchildlink"><a href="configuring-security-attributes.html#GUID-D3ECB171-681E-4452-BB33-5E74EC0EE13E">Session State Protection</a><br></li>
+                     <li class="ulchildlink"><a href="configuring-security-attributes.html#GUID-8DEEFEE2-0BB6-4882-BC84-8549A6497248">Browser Security</a><br></li>
+                     <li class="ulchildlink"><a href="configuring-security-attributes.html#GUID-F2324900-0AD3-4C0A-8B86-AE4B9C25F991">Database Session</a><br></li>
+                     <li class="ulchildlink"><a href="configuring-security-attributes.html#GUID-DCBD2EC6-C928-4711-98AE-E42A5782F1A3">Advanced</a><br></li>
+                  </ul>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="configuring-security-attributes.html#GUID-5AEB6EEF-A89B-41B6-B8D5-00A0FD926E8F" title="Use the Security page to set application-wide security settings.">Configuring Security Attributes</a></p>
+                     </div>
+                  </div>
+               </div>
+               <a id="HTMDB29918"></a><a id="HTMDB28922"></a><div class="props_rev_3"><a id="GUID-9DFB08E7-0CA4-4C00-B05F-A0678FAAD326" name="GUID-9DFB08E7-0CA4-4C00-B05F-A0678FAAD326"></a><h4 id="HTMDB-GUID-9DFB08E7-0CA4-4C00-B05F-A0678FAAD326" class="sect4"><span class="enumeration_section">5.14.2.2.1 </span>Authentication
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p><span class="bold">Authentication</span> is the process of establishing users' identities before they can access an application. Although you can define multiple authentication schemes for your application, only one scheme can be current at a time.
+                        </p>
+                     </div>
+                     <div class="tblformal" id="GUID-9DFB08E7-0CA4-4C00-B05F-A0678FAAD326__CHDCBCHD">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="Authentication attributes." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="19%" id="d66344e560">Attribute</th>
+                                 <th align="left" valign="bottom" width="41%" id="d66344e562">Descriptions</th>
+                                 <th align="left" valign="bottom" width="41%" id="d66344e564">To Learn More</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="19%" id="d66344e568" headers="d66344e560 ">Public User<a id="d66344e570" class="indexterm-anchor"></a><a id="d66344e574" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="41%" headers="d66344e568 d66344e562 ">
+                                    <p>Identifies the Oracle schema &nbsp;(or user)&nbsp;used to connect to the database through the Database Access Descriptor (DAD). Once a user has been identified, the <span>Oracle APEX</span> engine keeps track of each user by setting the value of the built-in substitution string&nbsp;<code class="codeph">APP_USER</code>.
+                                    </p>
+                                    <p>When <code class="codeph">APP_USER</code> equals this value, the <span>APEX</span> engine considers the current session to be a&nbsp;"public user" session. The <span>APEX</span> engine supports the following built-in display conditions: 
+                                    </p>
+                                    <ul style="list-style-type: disc;">
+                                       <li><code class="codeph">USER_IS_PUBLIC_USER</code></li>
+                                       <li><code class="codeph">USER_IS_NOT_PUBLIC_USER</code></li>
+                                    </ul>
+                                    <p>If the current application user (<code class="codeph">APP_USER</code>) equals the value of this attribute, then the user is logged on as a public user. Some applications have public (not logged in) and private (logged in) modes. By determining if the user is the public user, you can conditionally display or hide information.
+                                    </p>
+                                    <p>For example, you can show a login button if the user is the public user and a logout link if the user is not a public user. Reference this value using <code class="codeph">APEX_APPLICATION.G_PUBLIC_USER</code>.
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="41%" headers="d66344e568 d66344e564 ">See <a href="using-available-built-in-substitution-strings.html#GUID-12645D22-6C8F-43E2-898F-A80844EC905D">HOME_LINK</a> and <a href="how-does-page-processing-and-page-rendering-work.html#GUID-E7A469B8-2757-49E9-B5FB-052C9AEA92CD" title="Use conditions in an application to control how pages and page components display and when processes, computations, and validations execute.">Understanding Conditional Rendering and Processing</a></td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="19%" id="d66344e624" headers="d66344e560 ">Authentication Scheme<a id="d66344e626" class="indexterm-anchor"></a><a id="d66344e630" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="41%" headers="d66344e624 d66344e562 ">
+                                    <p>Identifies the current authentication method used by this application. The purpose of
+                                authentication is to determine the application users identity. To
+                                create an authentication scheme, click <span class="uicontrol bold">Define
+                                    Authentication Schemes</span>.
+                                    </p>
+                                 </td>
+                                 <td align="left" valign="top" width="41%" headers="d66344e624 d66344e564 ">See <a href="understanding-authentication.html#GUID-6DE1B6DC-6C44-4DC8-B7C5-62959E381D3D" title="Lean how authentication works.">How Authentication Works</a> and <a href="creating-an-authentication-scheme.html#GUID-093A9521-FDEB-432A-891D-791ED402C333" title="To associate an authentication scheme with an application, you create an authentication scheme on the Shared Components page.">Creating an Authentication Scheme</a></td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="19%" id="d66344e652" headers="d66344e560 ">Configuration Procedure<a id="d66344e654" class="indexterm-anchor"></a><a id="d66344e658" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="41%" headers="d66344e652 d66344e562 ">
+                                    
+                                    <p>Enter the name of a procedure which configures
+                                authentication at runtime. </p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="41%" headers="d66344e652 d66344e564 ">See <a href="using-procedure-to-configure-authentication-at-runtime.html#GUID-78D896E0-EC6A-4B1E-92B3-65BE9992BCC9" title="Configure authentication at runtime by specifying a procedure on the Security page.">Using a Procedure to Configure Authentication at Runtime</a> to view an example.
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="configuring-security-attributes.html#GUID-FDB41857-C144-4AB0-A85C-A33A26259A47" title="The Security page is divided into the following sections: Authentication, Authorization, Session Management, Session State Protection, Browser Security, Database Session,and Advanced.">Security Page</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB29919"></a><a id="HTMDB28924"></a><div class="props_rev_3"><a id="GUID-69485470-823B-4CC0-9E11-1CF144054F53" name="GUID-69485470-823B-4CC0-9E11-1CF144054F53"></a><h4 id="HTMDB-GUID-69485470-823B-4CC0-9E11-1CF144054F53" class="sect4"><span class="enumeration_section">5.14.2.2.2 </span>Authorization
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Application authorization schemes control access to all pages within an application. Unauthorized access to the application, regardless of which page is requested, causes an error page to display. </p>
+                     </div>
+                     <div class="tblformal" id="GUID-69485470-823B-4CC0-9E11-1CF144054F53__CHDDHGCH">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="Authorization attributes." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="26%" id="d66344e794">Attribute</th>
+                                 <th align="left" valign="bottom" width="74%" id="d66344e796">Descriptions</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="26%" id="d66344e800" headers="d66344e794 ">Define Authorization Schemes<a id="d66344e802" class="indexterm-anchor"></a><a id="d66344e806" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="74%" headers="d66344e800 d66344e796 ">Click the <span class="uicontrol bold">Define Authorization Schemes</span>button to create an authorization scheme.
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="26%" id="d66344e814" headers="d66344e794 ">Authorization Scheme<a id="d66344e816" class="indexterm-anchor"></a><a id="d66344e820" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="74%" headers="d66344e814 d66344e796 ">Specify an authorization scheme for your application. Application authorization schemes are defined for an application for the purpose of controlling access. Setting a required authorization scheme here at the application level will require all pages of the application to pass the defined authorization check.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="26%" id="d66344e825" headers="d66344e794 ">Run on Public Pages<a id="d66344e827" class="indexterm-anchor"></a><a id="d66344e831" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="74%" headers="d66344e825 d66344e796 ">
+                                    
+                                    <p>Controls whether the application-level authorization
+                                scheme is checked on public pages (that is, pages that do not
+                                require authorization).&nbsp;Options include:</p>
+                                    
+                                    <ul style="list-style-type: disc;" id="GUID-69485470-823B-4CC0-9E11-1CF144054F53__UL_O5P_PQR_XGB">
+                                       <li><span class="uicontrol bold">On</span> - If you select <span class="uicontrol bold">On</span> and the page is public, the application authorization is checked.
+                                       </li>
+                                       <li><span class="uicontrol bold">Off</span> - If you select <span class="uicontrol bold">Off</span> and the page is public, the application authorization is ignored.
+                                       </li>
+                                    </ul>
+                                    
+                                    <p>Note: This attribute is ignored if you
+                                    select&nbsp;<span class="uicontrol bold">Must Not Be Public User</span>&nbsp;as
+                                Authorization Scheme.
+                                    </p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="26%" id="d66344e861" headers="d66344e794 ">Source for Role or Group Schemes<a id="d66344e863" class="indexterm-anchor"></a><a id="d66344e867" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="74%" headers="d66344e861 d66344e796 ">
+                                    
+                                    <p>Define what <span>APEX</span> should use as the source for authorization schemes of type <span class="italic">Is In Role or Group</span>. The available values are:
+                                    </p>
+                                    
+                                    <ul style="list-style-type: disc;">
+                                       <li><span class="uicontrol bold">Access Control User Role Assignments</span> - Enable the user's assigned roles (under Shared Components / Application Access Control).
+                                       </li>
+                                       <li><span class="uicontrol bold">Authentication Scheme</span> - If the application's authentication scheme is <span>APEX</span> Accounts, enable the workspace user's assigned groups. If the application's authentication scheme is Database Accounts, database roles are checked when the authorization scheme is enabled. If the authentication scheme uses Real Application Security, enable RAS Dynamic Roles.
+                                       </li>
+                                       <li><span class="uicontrol bold">Custom Code</span> - Call the procedure apex_authentication.enable_dynamic_groups in a Post-Authentication process, to populate dynamic groups.
+                                       </li>
+                                    </ul>
+                                    
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     <div class="section"></div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-69485470-823B-4CC0-9E11-1CF144054F53__GUID-53F9DEC9-F92E-4723-A94E-B7168FD687A8">
+                        <p class="notep1">See Also:</p>
+                        <p><a href="attaching-an-authorization-scheme.html#GUID-84B6EB45-768F-4BA7-A20A-6A7EA3513A50" title="Learn how to attach an authorization scheme to an application.">Attaching an Authorization Scheme to an Application</a></p>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="configuring-security-attributes.html#GUID-FDB41857-C144-4AB0-A85C-A33A26259A47" title="The Security page is divided into the following sections: Authentication, Authorization, Session Management, Session State Protection, Browser Security, Database Session,and Advanced.">Security Page</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB29920"></a><a id="HTMDB28926"></a><div class="props_rev_3"><a id="GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783" name="GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783"></a><h4 id="HTMDB-GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783" class="sect4"><span class="enumeration_section">5.14.2.2.3 </span>Session Management
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Use Session Management attributes to reduce exposure at the application-level for
+                abandoned computers with an open web browser.</p>
+                     </div>
+                     <div class="tblformal" id="GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783__CHDGEIDD">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="Session Management attributes." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="31%" id="d66344e1023">Attribute</th>
+                                 <th align="left" valign="bottom" width="69%" id="d66344e1025">Descriptions</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1029" headers="d66344e1023 ">Rejoin Sessions<a id="d66344e1031" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1029 d66344e1025 ">
+                                    <p>Control at the application-level whether URLs in this application contain session
+                                IDs. When Rejoin Sessions is enabled, <span>APEX</span> attempts to use the session cookie to join an existing session,
+                                when a URL does not contain a session ID.
+                                    </p>
+                                    <p>To use Rejoin Sessions at the applicaion-level, administrators must enable
+                                    <span class="uicontrol bold">Rejoin Sessions</span> at the instance-level. A
+                                more restrictive instance-level setting overrides application and
+                                page settings.
+                                    </p>
+                                    <p>Rejoin Sessions options include:</p>
+                                    <ul style="list-style-type: disc;">
+                                       <li><span class="bold">Application Default</span> - The application-level setting applies.
+                                       </li>
+                                       <li><span class="bold">Disabled</span> - If the URL does not contain a session ID <span>APEX</span> creates a new session.
+                                       </li>
+                                       <li><span class="bold">Enabled for Public Sessions</span> - If the URL goes to a public page and does not contain a session ID, <span>APEX</span> attempts to utilize the existing session cookie established for that application. <span>APEX</span> only joins using the cookie when the session is not yet authenticated.
+                                       </li>
+                                       <li><span class="bold">Enabled for All Sessions</span> - If the URL does not contain a session ID, <span>APEX</span> attempts to utilize the existing session cookie established for that application, providing the following conditions are met:
+                                          <ul style="list-style-type: disc;" id="GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783__UL_BVR_DWD_SKB">
+                                             <li>Session State Protection is enabled for the application and the URL includes a valid checksum. For public bookmarks, the most restrictive item level protection must be either <span class="bold">Unrestricted</span> or <span class="bold">Checksum Required - Application Level</span>.
+                                             </li>
+                                             <li>OR, the URL does not contain payload (a request parameter, clear cache or data value pairs).</li>
+                                          </ul>This option requires you set Embed In Frames to <span class="bold">Allow from same origin</span> or <span class="bold">Deny</span>. This is not tied to a condition about the URL payload, but also applies to session state protected URLs.
+                                       </li>
+                                    </ul>
+                                    
+                                    <p><span class="bold">Warning</span>: Enabling rejoin sessions may expose your application to possible security breaches, as it can enable attackers to take over existing end user sessions. To learn more, see <a href="manging-instance-security.html#GUID-C676EF2F-2939-4EC3-9385-8FAEA99C8971" title="Use the Rejoin Sessions attribute to control if APEX supports application URLs that do not contain session IDs.">About Rejoin Sessions</a>.
+                                    </p>
+                                    
+                                    <p><span class="bold">See Also</span>:
+                                    </p>
+                                    
+                                    <ul style="list-style-type: disc;" id="GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783__UL_MYP_QVD_SKB">
+                                       <li><a href="configuring-security-attributes.html#GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783">Session Management</a> to configure Rejoin Sessions at the application-level.
+                                       </li>
+                                       <li><a href="../aeadm/configuring-service-level-security-settings.html#AEADM-GUID-6AB636A0-7DDE-4D7E-99AA-244C77D72776" target="_blank">Configuring Rejoin Sessions for an Instance</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></li>
+                                    </ul>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1129" headers="d66344e1023 ">Deep Linking<a id="d66344e1131" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1129 d66344e1025 ">
+                                    <p>Enables or prevents deep linking to an application. Options include:</p>
+                                    <ul style="list-style-type: disc;">
+                                       <li><span class="uicontrol bold">Enabled</span> - The URL to a specific page ultimately redirects
+                                    there, possibly after the user has logged in.
+                                       </li>
+                                       <li><span class="uicontrol bold">Disabled</span> - If the URL does not contain a valid session ID,
+                                        <span>APEX</span> starts a new session and redirects to the application's home
+                                    page.
+                                       </li>
+                                    </ul>
+                                    <p>For example, browsers often save the URLs of opened tabs and try to restore the
+                                sessions after a restart, causing a deep link. This behavior may be
+                                undesirable (for example if a URL points to a page in the middle of
+                                a multi-step wizard). Selecting <span class="uicontrol bold">Disabled</span>,
+                                starts a new session and redirects to the application's home
+                                page.
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1156" headers="d66344e1023 ">Session State Commits<a id="d66344e1158" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1156 d66344e1025 ">
+                                    
+                                    <p><span>Oracle APEX</span> maintains session state both in PL/SQL global variables for quick
+                                access and in database tables. Use this attribute to configure when
+                                session state gets written and committed to the database. Options
+                                include:
+                                    </p>
+                                    
+                                    <ul style="list-style-type: disc;" id="GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783__UL_GXG_PQH_XWB">
+                                       <li><span class="uicontrol bold">Immediate</span> - When state changes during
+                                    request processing, for example because a PL/SQL process
+                                    modified a bind variable, immediately write these changes and
+                                    commit. Note that this commits the main transaction, which may
+                                    contain changes to your application tables.
+                                       </li>
+                                       <li><span class="uicontrol bold">End Of Request</span> - <span>Oracle APEX</span> maintains a list of session state changes that occur during
+                                    request processing and applies them at the end of the request.
+                                    Use this value for better transaction control and Application
+                                    Continuity in case of unplanned outages.
+                                       </li>
+                                    </ul>
+                                    
+                                    <p>In this context, session state includes item values and attributes of
+                                the session itself (for example, the idle timeout). While
+                                collections are also part of session state, they are not affected by
+                                the Session State Commits attribute.</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1186" headers="d66344e1023 ">Maximum Session Length in Seconds<a id="d66344e1188" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1186 d66344e1025 ">Defines how long (in seconds) sessions can exist and be used by this application.
+                                    <ul style="list-style-type: disc;">
+                                       <li>Enter a positive integer to control how long a session can exist.</li>
+                                       <li>Enter 0 to have sessions exist indefinitely.</li>
+                                       <li>Leave the value empty in order to use the session duration defined at the workspace-level or the instance level.</li>
+                                    </ul>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1202" headers="d66344e1023 ">Session Timeout URL<a id="d66344e1204" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1202 d66344e1025 ">
+                                    <p>Enter an optional URL to redirect to when the maximum session lifetime has been exceeded. The target page in this URL, if implemented in <span>APEX</span>, should be a public page. 
+                                    </p>A common use for this page would be to inform the user of the session expiration and to present a login link or other options. If you do not enter a URL, users will see the message "Your session has timed out" and a link to the application home page. If you enter <code class="codeph">#LOGOUT_URL#</code>, <span>APEX</span> will execute a logout, just like when the user clicked on the application's logout link.
+                                    <p>Only three substitution items are supported:</p>
+                                    <ul style="list-style-type: disc;">
+                                       <li><code class="codeph">&amp;APP_SESSION.</code></li>
+                                       <li><code class="codeph">&amp;SESSION.</code></li>
+                                       <li><code class="codeph">&amp;APP_ID.</code></li>
+                                    </ul>
+                                    <p>Because of the particular purpose of this URL. it is not necessary to include either <code class="codeph">&amp;APP_SESSION.</code> or <code class="codeph">&amp;SESSION.</code> in the link.
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1242" headers="d66344e1023 ">Maximum Session Idle Time in Seconds<a id="d66344e1244" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1242 d66344e1025 ">The Session Idle Time is the time between the last page request and the next page request. Options include:
+                                    <ul style="list-style-type: disc;">
+                                       <li>Enter a positive integer to control the idle time for sessions used by this application.</li>
+                                       <li>Leave the value empty in order to use the idle time defined at the workspace level or the instance level.</li>
+                                    </ul>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1256" headers="d66344e1023 ">Session Idle Timeout URL<a id="d66344e1258" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1256 d66344e1025 ">
+                                    <p>Enter an optional URL to be redirected to when the maximum session idle time has been exceeded. The target page in this URL, if implemented in <span>APEX</span>, should be a public page. A common use for this page would be to inform the user of the session expiration and to present a login link or other options. If you do not enter a URL, users will see the message "Your session has timed out" and a link to the application home page. If you enter <code class="codeph">#LOGOUT_URL#</code>, <span>APEX</span> will execute a logout, just like when the user clicked on the application's logout link..
+                                    </p>
+                                    <p>Only three substitution items are supported in this URL:</p>
+                                    <ul style="list-style-type: disc;">
+                                       <li><code class="codeph">&amp;APP_SESSION.</code></li>
+                                       <li><code class="codeph">&amp;SESSION.</code></li>
+                                       <li><code class="codeph">&amp;APP_ID.</code></li>
+                                    </ul>
+                                    <p>Because of the particular purpose of this URL, it is not necessary to include either <code class="codeph">&amp;APP_SESSION.</code> or <code class="codeph">&amp;SESSION</code>. in the link.
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1295" headers="d66344e1023 ">Session Timeout Warning in Seconds<a id="d66344e1297" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1295 d66344e1025 ">
+                                    
+                                    <p>The session timeout warning time defines (in seconds) how long before
+                                a session times out (either maximum session length, or maximum
+                                session idle time), to warn the user. For the maximum session idle
+                                time warning, the user will have the opportunity to extend the
+                                session. For maximum session length warning, the user will be
+                                prompted to save any work, to avoid loss of data when the session
+                                maximum time is reached.</p>
+                                    
+                                    <ul style="list-style-type: disc;" id="GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783__UL_HXF_MXN_RKB">
+                                       <li>Enter a positive integer to control the session timeout warning time for sessions used by this application.</li>
+                                       <li>Enter <code class="codeph">0</code> to switch off session timeout warnings for sessions used by this application.
+                                       </li>
+                                       <li>Leave the value empty in order to use the warning time defined at the workspace-level or the instance-level.</li>
+                                    </ul>
+                                    
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     <div class="section"></div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783__GUID-5FAF95EF-52B0-4EBE-BE8D-CB6807A672D2">
+                        <p class="notep1">See Also:</p>
+                        
+                        <ul style="list-style-type: disc;" id="GUID-33A67D5E-1128-4D23-9C5C-15FC9BE1B783__UL_WSM_HQN_RKB">
+                           <li><a href="manging-instance-security.html#GUID-701E333D-0CFA-4FCD-869E-4678A4ABAF06" title="Configure Session Timeout attributes to reduce your application's exposure.">About Utilizing Session Timeout</a></li>
+                           <li><a href="../aeadm/configuring-workspace-preferences.html#AEADM-GUID-5908DB3B-9348-4195-AB8F-3B426166C94A" target="_blank">Configuring Session Timeout for a Workspace</a> and <a href="../aeadm/configuiring-session-timeout.html#AEADM-GUID-FCFC6DC3-FC8B-4053-BE69-033F7F51BFD0" target="_blank">Configuring Session Timeout for an Instance</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></li>
+                        </ul>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="configuring-security-attributes.html#GUID-FDB41857-C144-4AB0-A85C-A33A26259A47" title="The Security page is divided into the following sections: Authentication, Authorization, Session Management, Session State Protection, Browser Security, Database Session,and Advanced.">Security Page</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB29921"></a><a id="HTMDB28927"></a><div class="props_rev_3"><a id="GUID-D3ECB171-681E-4452-BB33-5E74EC0EE13E" name="GUID-D3ECB171-681E-4452-BB33-5E74EC0EE13E"></a><h4 id="HTMDB-GUID-D3ECB171-681E-4452-BB33-5E74EC0EE13E" class="sect4"><span class="enumeration_section">5.14.2.2.4 </span>Session State Protection
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Enabling Session State Protection can prevent hackers from tampering with URLs within your application. URL tampering can adversely affect program logic, session state contents, and information privacy. This table describes the attributes available under Session State Protection.</p>
+                     </div>
+                     <div class="tblformal" id="GUID-D3ECB171-681E-4452-BB33-5E74EC0EE13E__CHDJCIFE">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="Session State Protection." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="31%" id="d66344e1453">Attribute</th>
+                                 <th align="left" valign="bottom" width="69%" id="d66344e1455">Descriptions</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1459" headers="d66344e1453 ">Expire Bookmarks<a id="d66344e1461" class="indexterm-anchor"></a><a id="d66344e1465" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1459 d66344e1455 ">
+                                    
+                                    <p>Click <span class="uicontrol bold">Expire Bookmarks</span> to reset
+                                this hidden application attribute (a checksum salt) salt attribute
+                                at any time. Clicking this button causes any bookmarked URLs that
+                                contain previously generated checksums to fail when they are
+                                subsequently used to access the application. 
+                                    </p>
+                                    
+                                    <p><span class="bold">Tip</span>: You can also click <span class="uicontrol bold">Expire
+                                    Bookmarks</span> to change the Bookmark Hash Function to
+                                switch to a different algorithm for computing checksums.
+                                    </p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1484" headers="d66344e1453 ">
+                                    <p>Manage Session State
+                                Protection</p><a id="d66344e1487" class="indexterm-anchor"></a><a id="d66344e1491" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1484 d66344e1455 ">
+                                    
+                                    <p>Click <span class="uicontrol bold">Manage Session State
+                                    Protection</span> to configure Session State
+                                Protection.
+                                    </p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1502" headers="d66344e1453 ">Session State Protection<a id="d66344e1504" class="indexterm-anchor"></a><a id="d66344e1508" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1502 d66344e1455 ">Make a selection from the Session State Protection list, to enable or disable Session State Protection for your application. Selecting <span class="uicontrol bold">Enabled</span> turns on session state protection controls defined at the page and item-level. To learn more, see field-level Help.
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1516" headers="d66344e1453 ">Allows URLS Created After<a id="d66344e1518" class="indexterm-anchor"></a><a id="d66344e1522" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1516 d66344e1455 ">
+                                    <p>Lists the date and time after which bookmarked links are usable to access pages in this application if the bookmarked link contains a checksum and Session State Protection is enabled for the application.</p>
+                                    <p>Bookmarks created before this date and time are not usable to access this application if the bookmarked link contains a checksum and Session State Protection is enabled for the application. Bookmarks that do not contain checksums or bookmarks that contain checksums that are unnecessary are not affected by this attribute. Their usability is determined using other criteria. A hidden application attribute (a checksum salt) is used during the computation and later verification of checksums included in f?p= URLs generated during page rendering. Checksums are included when Session State Protection is enabled for the application. You can reset this checksum salt attribute at any time by clicking the <span class="uicontrol bold">Expire Bookmarks</span> button. 
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1533" headers="d66344e1453 ">Bookmark Hash Function<a id="d66344e1535" class="indexterm-anchor"></a><a id="d66344e1539" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1533 d66344e1455 ">Used to create checksums for application-level and user-level checksums in bookmarkable URLs.</td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     <div class="section"></div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-D3ECB171-681E-4452-BB33-5E74EC0EE13E__GUID-719C2FFB-9491-4B9A-BEFE-B5DDFBE81591">
+                        <p class="notep1">See Also:</p>
+                        <p><a href="preventing-url-tampering.html#GUID-C47B5B4C-FA49-47C7-BAAE-6D5A06DE029C" title="Session State Protection is a built-in functionality that prevents hackers from tampering with the URLs within your application. URL tampering can adversely affect program logic, session state contents, and information privacy.">Preventing URL Tampering</a></p>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="configuring-security-attributes.html#GUID-FDB41857-C144-4AB0-A85C-A33A26259A47" title="The Security page is divided into the following sections: Authentication, Authorization, Session Management, Session State Protection, Browser Security, Database Session,and Advanced.">Security Page</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB29922"></a><a id="HTMDB28928"></a><div class="props_rev_3"><a id="GUID-8DEEFEE2-0BB6-4882-BC84-8549A6497248" name="GUID-8DEEFEE2-0BB6-4882-BC84-8549A6497248"></a><h4 id="HTMDB-GUID-8DEEFEE2-0BB6-4882-BC84-8549A6497248" class="sect4"><span class="enumeration_section">5.14.2.2.5 </span>Browser Security 
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>This table describes the attributes available under Browser Security.</p>
+                     </div>
+                     <div class="tblformal" id="GUID-8DEEFEE2-0BB6-4882-BC84-8549A6497248__CHDFBIAE">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="Browser Security attributes." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="31%" id="d66344e1666">Attribute</th>
+                                 <th align="left" valign="bottom" width="69%" id="d66344e1668">Descriptions</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1672" headers="d66344e1666 ">Cache<a id="d66344e1674" class="indexterm-anchor"></a><a id="d66344e1678" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1672 d66344e1668 ">
+                                    <p>Use <span class="uicontrol bold">Cache</span> to enable or disable browser caching of application page contents. If enabled, the browser saves the contents of pages for this application in its cache, both in memory and on disk. Typically when caching is enabled and the browser back button is clicked, the page is loaded from the cache instead of from the server. If disabled, the browser is instructed not to save application page contents and requests the latest page content from the server whenever the URL changes. 
+                                    </p>
+                                    <p>To avoid the possibility of saving sensitive data, Oracle recommends that this attribute be disabled. Otherwise, it is possible to go back in the browser history after a logout and see cached content from a previous session. Disabling the browser cache also prevents issues with pages that use partial page refreshes, such as is the case with interactive reports.</p>
+                                    <p>If this attribute is set to <span class="uicontrol bold">Disabled</span>, <span>APEX</span> sends the HTTP header <code class="codeph">cache-control: no-store</code> which instructs the browser to not cache the page contents on disk or in memory. Note that this feature requires modern browsers that support the HTTP header response variable cache-control.
+                                    </p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1700" headers="d66344e1666 ">Embed in Frames<a id="d66344e1702" class="indexterm-anchor"></a><a id="d66344e1706" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1700 d66344e1668 ">
+                                    <p>Controls if a browser may display your application's pages within a frame. Available options include:</p>
+                                    <ul style="list-style-type: disc;">
+                                       <li><span class="uicontrol bold">Deny</span> - The page cannot be displayed in a frame, regardless of the site attempting to do so.
+                                       </li>
+                                       <li><span class="uicontrol bold">Allow from same origin</span> - The page can only be displayed in a frame on the same origin as the page itself.
+                                       </li>
+                                       <li><span class="uicontrol bold">Allow</span> - The page can be displayed in any frame.
+                                       </li>
+                                    </ul>
+                                    <p>Displaying pages within frames can be misused with "clickjacking" attacks. In a “clickjacking” attack, the attacker uses multiple layers to trick a user into clicking a button or link on another page when they were intending to click the top level page. Thus, the attacker is hijacking clicks (or keystrokes) meant for their page and routing them to another page.</p>
+                                    <p>To learn more, see field-level Help.</p>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1729" headers="d66344e1666 ">HTML Escaping Mode<a id="d66344e1731" class="indexterm-anchor"></a><a id="d66344e1735" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1729 d66344e1668 ">
+                                    <p>Defines how <span>APEX</span> escapes special characters. Options include:
+                                    </p>
+                                    <ul style="list-style-type: disc;">
+                                       <li><span class="uicontrol bold">Basic</span>: Escape <code class="codeph">&amp;</code>, <code class="codeph">"</code>, <code class="codeph">&lt;</code> and <code class="codeph">&gt;</code></li>
+                                       <li><span class="uicontrol bold">Extended</span>: Escape <code class="codeph">&amp;</code>, <code class="codeph">"</code>, <code class="codeph">&lt;</code>, <code class="codeph">&gt;</code>, <code class="codeph">'</code>, <code class="codeph">/</code> and non-ASCII characters if the database character set is not <code class="codeph">AL32UTF8</code></li>
+                                    </ul>
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="31%" id="d66344e1785" headers="d66344e1666 ">HTTP Response Headers<a id="d66344e1787" class="indexterm-anchor"></a><a id="d66344e1791" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="69%" headers="d66344e1785 d66344e1668 ">
+                                    <p>Enter additional application specific HTTP headers that <span>APEX</span> should send on each response and that it does not support in another way (for example, <code class="codeph">X-Frame-Options</code> using the Embed in Frames attribute).
+                                    </p>
+                                    <p>Example:</p>
+                                    <p> <code class="codeph">X-XSS-Protection: 1; mode=block</code></p>
+                                    <p> <code class="codeph">X-Content-Type-Options: nosniff</code></p>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     <div class="section">
+                        <div class="infobox-tip" id="GUID-8DEEFEE2-0BB6-4882-BC84-8549A6497248__GUID-1E92D1A9-3052-4AAB-BC32-F3DB0F9EE7F4">
+                           <p class="notep1">Tip:</p>
+                           <p>Both <span class="bold">Cache</span> and <span class="bold">Embed in Frames</span> require modern browsers that support the HTTP header response variable X-Frame-Options.
+                           </p>
+                        </div>
+                     </div>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="configuring-security-attributes.html#GUID-FDB41857-C144-4AB0-A85C-A33A26259A47" title="The Security page is divided into the following sections: Authentication, Authorization, Session Management, Session State Protection, Browser Security, Database Session,and Advanced.">Security Page</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB30042"></a><a id="HTMDB28929"></a><div class="props_rev_3"><a id="GUID-F2324900-0AD3-4C0A-8B86-AE4B9C25F991" name="GUID-F2324900-0AD3-4C0A-8B86-AE4B9C25F991"></a><h4 id="HTMDB-GUID-F2324900-0AD3-4C0A-8B86-AE4B9C25F991" class="sect4"><span class="enumeration_section">5.14.2.2.6 </span>Database Session
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>This table describes the attributes available under Database Session.</p>
+                     </div>
+                     <div class="tblformal" id="GUID-F2324900-0AD3-4C0A-8B86-AE4B9C25F991__BABIHFFF">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="Database Session attributes." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="34%" id="d66344e1936">Attribute</th>
+                                 <th align="left" valign="bottom" width="66%" id="d66344e1938">Descriptions</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="34%" id="d66344e1942" headers="d66344e1936 ">Parsing Schema <a id="d66344e1944" class="indexterm-anchor"></a><a id="d66344e1948" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="66%" headers="d66344e1942 d66344e1938 ">Specifies the schema that all SQL and PL/SQL in the application will be parsed as. You may use <code class="codeph">#OWNER#</code> to reference this value in SQL queries and PL/SQL (for example, in a region or a process).
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="34%" id="d66344e1956" headers="d66344e1936 ">Initialization PL/SQL Code<a id="d66344e1958" class="indexterm-anchor"></a><a id="d66344e1960" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="66%" headers="d66344e1956 d66344e1938 ">Use this attribute to enter a PL/SQL block that sets a context for the database session associated with the current "show page" or "accept page" request. The block you enter here is executed at a very early point during the page request, immediately after the <code class="codeph">APP_USER</code> value is established. The value of <code class="codeph">APP_USER</code> (using :<code class="codeph">APP_USER</code> or <code class="codeph">v</code>('<code class="codeph">APP_USER</code>')) may be used within the block. Values of other items in session state may be referenced as well, but any such items must have been established in session state before the initiation of the current page request. To view examples, see field-level Help.
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="34%" id="d66344e1982" headers="d66344e1936 ">Cleanup PL/SQL<a id="d66344e1984" class="indexterm-anchor"></a><a id="d66344e1986" class="indexterm-anchor"></a> Code
+                                 </td>
+                                 <td align="left" valign="top" width="66%" headers="d66344e1982 d66344e1938 ">Use this attribute to enter a PL/SQL block that runs at the end of page processing. It can be used to free or clean up resources that were used, like VPD contexts or database links. To view examples, see field-level Help.</td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="34%" id="d66344e1994" headers="d66344e1936 ">Runtime API Usage<a id="d66344e1996" class="indexterm-anchor"></a><a id="d66344e1998" class="indexterm-anchor"></a></td>
+                                 <td align="left" valign="top" width="66%" headers="d66344e1994 d66344e1938 ">Control how this application can access <span>APEX</span> APIs that modify applications and workspace data while it is running. Options include:
+                                    <ul style="list-style-type: disc;">
+                                       <li><span class="bold">Modify This Application</span>: The application can modify itself.
+                                       </li>
+                                       <li><span class="bold">Modify Other Applications</span>: The application can change other applications in the workspace.
+                                       </li>
+                                       <li><span class="bold">Modify Workspace Repository</span>: The application can change workspace users and groups.
+                                       </li>
+                                    </ul>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     <div class="section"></div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-F2324900-0AD3-4C0A-8B86-AE4B9C25F991__GUID-2FDAFECC-6214-484B-89A5-957A592B77A5">
+                        <p class="notep1">See Also:</p>
+                        <p><a href="providing-security-through-authorization.html#GUID-8FBF5F46-0541-4859-8470-D10E333DD271" title="Extend the security of your application by creating an authorization scheme.">Providing Security Through Authorization</a> and <a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmdb&id=OLSAG-GUID-B9DF2150-F995-45F7-B1E5-CD7C7B20E107" target="_blank"><span><cite>Oracle Label Security
+                                        Administrator’s Guide</cite></span></a></p>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="configuring-security-attributes.html#GUID-FDB41857-C144-4AB0-A85C-A33A26259A47" title="The Security page is divided into the following sections: Authentication, Authorization, Session Management, Session State Protection, Browser Security, Database Session,and Advanced.">Security Page</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div>
+               <div class="props_rev_3"><a id="GUID-DCBD2EC6-C928-4711-98AE-E42A5782F1A3" name="GUID-DCBD2EC6-C928-4711-98AE-E42A5782F1A3"></a><h4 id="HTMDB-GUID-DCBD2EC6-C928-4711-98AE-E42A5782F1A3" class="sect4"><span class="enumeration_section">5.14.2.2.7 </span>Advanced
+                  </h4>
+                  <div>
+                     <div class="section">
+                        
+                        <div class="tblformal" id="GUID-DCBD2EC6-C928-4711-98AE-E42A5782F1A3__TABLE_WPK_5VL_RWB">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="Advanced attributes." frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="0%" id="d66344e2144">Attribute</th>
+                                    <th align="left" valign="bottom" width="0%" id="d66344e2146">Descriptions</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="0%" id="d66344e2150" headers="d66344e2144 ">Runtime API Usage <a id="d66344e2152" class="indexterm-anchor"></a></td>
+                                    <td align="left" valign="top" width="0%" headers="d66344e2150 d66344e2146 ">
+                                       
+                                       <p>Control whether this application can access <span>Oracle APEX</span> PL/SQL APIs that modify applications and workspace data while
+                                    it is running.
+                                       </p>
+                                       
+                                       <p>Available Runtime API Usage options include:</p>
+                                       
+                                       <ul style="list-style-type: disc;" id="GUID-DCBD2EC6-C928-4711-98AE-E42A5782F1A3__UL_JQQ_DWL_RWB">
+                                          <li><span class="uicontrol bold">Modify This Application</span>
+                                        - The application can modify itself. For example, use the
+                                            <code class="codeph">APEX_APPLICATION_ADMIN</code> API to change
+                                        the status of a build option.
+                                          </li>
+                                          <li><span class="uicontrol bold">Modify Other Applications</span>
+                                        - The application can change other applications in the
+                                        workspace. For example, use the
+                                            <code class="codeph">APEX_APPLICATION_ADMIN</code> API to change
+                                        the status of a build option in another application.
+                                          </li>
+                                          <li><span class="uicontrol bold">Modify Workspace
+                                            Repository</span> - The application can change
+                                        workspace users and groups. For example, use the
+                                            <code class="codeph">APEX_UTIL.CREATE_USER</code> API to create a
+                                        new end user account in the native Oracle APEX user accounts
+                                        repository.
+                                          </li>
+                                       </ul>
+                                       
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="0%" id="d66344e2191" headers="d66344e2144 ">Pass ECID <a id="d66344e2193" class="indexterm-anchor"></a></td>
+                                    <td align="left" valign="top" width="0%" headers="d66344e2191 d66344e2146 ">
+                                       
+                                       <p>Enable the <span class="uicontrol bold">Pass ECID</span> attribute
+                                    to pass the Execution Context ID (with a request header named
+                                        <code class="codeph">ECID-Context</code>) to the external web services
+                                    for end-to-end tracing. This setting can be overwritten for
+                                    individual REST calls in a REST Data Source definition or by
+                                    using
+                                    <code class="codeph">APEX_WEB_SERVICE.SET_REQUEST_ECID_CONTEXT</code>.
+                                       </p>
+                                       
+                                       <p>When <span class="uicontrol bold">Pass ECID</span> is enabled:
+                                       </p>
+                                       
+                                       <ul style="list-style-type: disc;" id="GUID-DCBD2EC6-C928-4711-98AE-E42A5782F1A3__UL_RXX_NZP_RWB">
+                                          <li>The column <code class="codeph">ECID</code> in
+                                            <code class="codeph">APEX_WEBSERVICE_LOG</code> is populated with
+                                        the Execution Context ID.
+                                          </li>
+                                          <li>If you are in an APEX session and the
+                                        application setting for activity logging is enabled,
+                                            <code class="codeph">APEX_WEBSERVICE_LOG.ACTIVITY_LOG_ID</code> is
+                                        populated. This enables developers to relate external web
+                                        service calls to page calls in <span>APEX</span>.
+                                          </li>
+                                          <li>Both <code class="codeph">APEX_WEBSERVICE_LOG</code> and
+                                            <code class="codeph">APEX_WORKSPACE_ACTIVITY_LOG</code>  have a
+                                        column named <code class="codeph">ID</code>. Because of performance and
+                                        partition reasons, only <code class="codeph">APEX_WEBSERVICE_LOG</code>
+                                        has a primary key index on it.
+                                          </li>
+                                       </ul>
+                                       
+                                       <p><span class="bold">Tip</span>: You can overwrite the <span class="uicontrol bold">Pass
+                                        ECID</span> by either configuring a specific REST Data
+                                    Source in an application under Shared Components, REST Data
+                                    Sources, <span class="italic">YourDataSource</span>, Advanced, Pass ECID, or by
+                                    calling the
+                                        <code class="codeph">APEX_WEB_SERVICE.SET_REQUEST_ECID_CONTEXT</code>
+                                    API before making a REST call with
+                                        <code class="codeph">APEX_WEB_SERVICE.MAKE_REST_REQUEST</code>.
+                                       </p>
+                                       
+                                       <p><span class="bold">See Also</span>: 
+                                       </p>
+                                       
+                                       <ul style="list-style-type: disc;" id="GUID-DCBD2EC6-C928-4711-98AE-E42A5782F1A3__UL_L5Q_KBQ_RWB">
+                                          <li><a href="editing-or-deleting-a-REST-data-source.html#GUID-D1025361-CAC6-4A28-8EAE-CCBD9A14D413" title="Edit a REST Data Source from Shared Components.">Editing a REST Data Source</a></li>
+                                          <li><a href="../aeapi/APEX_WEB_SERVICE.html#AEAPI-GUID-B95EA4B6-950D-419D-A2B0-CDB254E1E9F0" target="_blank">APEX_WEB_SERVICE</a>
+                                        in <span><cite>Oracle APEX API
+                                        Reference</cite></span></li>
+                                       </ul>
+                                       
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                     </div>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="configuring-security-attributes.html#GUID-FDB41857-C144-4AB0-A85C-A33A26259A47" title="The Security page is divided into the following sections: Authentication, Authorization, Session Management, Session State Protection, Browser Security, Database Session,and Advanced.">Security Page</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

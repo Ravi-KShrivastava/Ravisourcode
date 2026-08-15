@@ -1,0 +1,353 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Managing SODA Collections">
+      <meta name="abstract" content="Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.">
+      <meta name="description" content="Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.">
+      <meta name="DC.subject" content="Object Browser, managing SODA collections, SODA collections, about, creating, SODA collections, viewing, dropping, editing">
+      <meta name="keywords" content="Object Browser, managing SODA collections, SODA collections, about, creating, SODA collections, viewing, dropping, editing">
+      <meta name="DC.Relation" scheme="URI" content="managing-db-objects-with-object-browser.html#GUID-04321951-FD96-4930-8F44-0D8441E8B731">
+      <meta name="DC.Relation" scheme="URI" content="managing-soda-collections.html#GUID-6294924B-59FA-4617-913F-316D68A81287">
+      <meta name="DC.Relation" scheme="URI" content="managing-soda-collections.html#GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F">
+      <meta name="DC.Relation" scheme="URI" content="managing-soda-collections.html#GUID-064A329F-29FA-4AFA-A5B2-16A97C99E0E9">
+      <meta name="DC.Relation" scheme="URI" content="managing-soda-collections.html#GUID-3EFACD57-A398-4F25-AE76-FDA615A2D1CA">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Neil Fernandez">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Synders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-8E1A6C7B-423C-4EE9-ABA2-D6B19A7362FE">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.">
+      <meta name="description" content="Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.">
+      <title>Managing SODA Collections</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="SQL Workshop Guide">
+      <meta property="og:description" content="Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="SQL Workshop Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-sql-workshop-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:10:49-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2008, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26653-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="managing-synonyms.html" title="Previous" type="text/html">
+      <link rel="next" href="using-sql-commands.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX SQL Workshop Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEUTL">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Managing SODA Collections","description":"Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="managing-synonyms.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="using-sql-commands.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-8E1A6C7B-423C-4EE9-ABA2-D6B19A7362FE" name="GUID-8E1A6C7B-423C-4EE9-ABA2-D6B19A7362FE"></a>
+         
+         <h2 id="AEUTL-GUID-8E1A6C7B-423C-4EE9-ABA2-D6B19A7362FE" class="sect2"><span class="enumeration_section">3.15 </span>Managing SODA Collections
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Use <span>Object Browser</span> to load data to a SODA collection as JSON, TXT, or ZIP files.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="managing-soda-collections.html#GUID-6294924B-59FA-4617-913F-316D68A81287">About SODA Collections</a><br>Learn about SODA collections.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-soda-collections.html#GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F">Creating a SODA Collection</a><br>Use <span>Object Browser</span> to load documents and create a new SODA collection.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-soda-collections.html#GUID-064A329F-29FA-4AFA-A5B2-16A97C99E0E9">Viewing a SODA Collection</a><br>View existing SODA collections in <span>Object Browser</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-soda-collections.html#GUID-3EFACD57-A398-4F25-AE76-FDA615A2D1CA">Editing or Dropping a SODA Collection</a><br>View a SODA collection in Object Browser, then use Load Data to upload a new version of the data or click the Drop button to remove the SODA collection from the workspace.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-db-objects-with-object-browser.html#GUID-04321951-FD96-4930-8F44-0D8441E8B731" title="Object Browser enables developers to browse, create, and edit objects in the Oracle Database.">Managing Database Objects with Object Browser</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="sect2"><a id="GUID-6294924B-59FA-4617-913F-316D68A81287" name="GUID-6294924B-59FA-4617-913F-316D68A81287"></a><h3 id="AEUTL-GUID-6294924B-59FA-4617-913F-316D68A81287" class="sect3"><span class="enumeration_section">3.15.1 </span>About SODA Collections
+               </h3>
+               <div>
+                  <p>Learn about SODA collections.</p>
+                  <p>Simple Oracle Document Access (SODA) is a set of NoSQL-style APIs that enable you to
+            create and store, retrieve, and query collections of documents in Oracle Database
+            without needing to know Structured Query Language (SQL) or how the documents are stored
+            in the database. </p>
+                  <p>SODA uses a SQL schema to store documents .Documents are generally JSON data but they can
+            be any type of data, including video, images, sounds, or other binary content. Documents
+            can be fetched from the database by key lookup or by using query-by-example (QBE)
+            pattern-matching.</p>
+                  <div>
+                     <div class="section">
+                        <p class="subhead2" id="GUID-6294924B-59FA-4617-913F-316D68A81287__GUID-CABC064F-419B-4C83-9587-BC05C44D6B86">Requirements</p>
+                        <ul style="list-style-type: disc;" id="GUID-6294924B-59FA-4617-913F-316D68A81287__UL_KCG_VQQ_ZKB">
+                           <li>Database 18.3 or higher.</li>
+                           <li>The workspace user must have the <span class="bold">SODA_APP</span> role.
+                           </li>
+                        </ul>
+                     </div>
+                  </div>
+                  <div>
+                     <div class="section">
+                        <p class="subhead2" id="GUID-6294924B-59FA-4617-913F-316D68A81287__GUID-4814BC17-77F1-4676-B52E-C98E2DF881E8">Supported Filetypes</p>
+                        <p>You can upload the following filetypes to a SODA collection:</p>
+                        <ul style="list-style-type: disc;" id="GUID-6294924B-59FA-4617-913F-316D68A81287__UL_EMZ_QQQ_ZKB">
+                           <li>
+                              <p><span class="bold">JSON files</span> - <span>APEX</span> supports JSON files containing an array with multiple JSON objects. <span>APEX</span> extracts each JSON object from the array and loads it as a single JSON document to the SODA collection. The array selector is auto-detected by default.
+                              </p>
+                           </li>
+                           <li>
+                              <p><span class="bold">JSON lists</span> - JSON lists are files containing multiple JSON documents, one per line, separated by line feeds.
+                              </p>
+                           </li>
+                           <li>
+                              <p><span class="bold">ZIP files</span> - ZIP files are automatically extracted and each file can be uploaded to a SODA collection. Depending on data load settings, non-JSON files within the ZIP archive are either skipped or also loaded to the collection. XML files can be converted to JSON before loading to the SODA collection.
+                              </p>
+                           </li>
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-soda-collections.html#GUID-8E1A6C7B-423C-4EE9-ABA2-D6B19A7362FE" title="Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.">Managing SODA Collections</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F" name="GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F"></a><h3 id="AEUTL-GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F" class="sect3"><span class="enumeration_section">3.15.2 </span>Creating a SODA Collection
+               </h3>
+               <div>
+                  <p>Use <span>Object Browser</span> to load documents and create a new SODA collection.
+                  </p>
+                  <div class="section">
+                     
+                     
+                     <p>To load documents to a new SODA collection:</p>
+                     
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>In <span>Object Browser</span>, click the <span class="uicontrol bold">Create Database Objects</span> menu and select
+                        <span class="uicontrol bold">SODA Collection</span>.</span><div>
+                           
+                           <div class="infobox-tip" id="GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F__GUID-4B61BEDB-E3C7-494C-8F9D-9B12327CEBB3">
+                              <p class="notep1">Tip:</p>To create new objects from the Object Tree,
+        right-click the object and select the <span class="uicontrol bold">Create</span> option.
+                           </div>
+                           
+                           <p>The Create SODA Collection Wizard appears.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On Load Data into SODA Collection:</span><ul id="GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F__CHOICES_QFJ_5Q1_1LB">
+                           <li>Drag and drop the desired JSON, TXT, or ZIP file into the
+                        dialog.</li>
+                           <li>Click <span class="uicontrol bold">Choose File</span> and browse your local system to the file location to upload it.
+                           </li>
+                        </ul>
+                        <div>The wizard prepares the next screen based on
+                    filetype.</div>
+                     </li>
+                     <li class="stepexpand"><span>JSON Selector Type - Specify how to extract JSON documents from the uploaded file. Options include:</span><ul id="GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F__CHOICES_NMY_2Y1_FXB">
+                           <li><span class="uicontrol bold">Auto-Detect</span> - <span>APEX</span> looks for the first JSON array within the uploaded file and uploads each JSON object within the array as a document to the SODA collection.
+                           </li>
+                           <li><span class="uicontrol bold">Custom</span> - Requires that the uploaded file is a valid JSON document. <span>APEX</span> uses the user-provided JSON selector to reference a JSON array within the uploaded file, and uploads each JSON object within the array as a document to the SODA collection.
+                           </li>
+                           <li><span class="uicontrol bold">Linefeed (JSON List)</span> - Requires a file containing multiple JSON documents with each document in one line, and separated by line feeds. This type of JSON upload supports individual JSON documents (line length) up to 32,767 bytes.
+                           </li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>Load To - Decide whether to load into a new or existing SODA collection.
+                    Options include:</span><ul id="GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F__CHOICES_NSS_DX1_1LB">
+                           <li><span class="uicontrol bold">New Collection</span> - Creates a new
+                        collection.
+                           </li>
+                           <li><span class="uicontrol bold">Existing Collection</span> - Upload to an existing collection. 
+                              <p>If this option is selected, Existing SODA Collection appears. Choose an existing SODA collection to load data into.</p>
+                              <p>If prompted, choose whether your Update Method appends the data to the collection or replaces the data in the collection.</p>
+                           </li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>SODA Collection Name - Provide a name for the new SODA collection. Only upper
+                    case names are supported.</span><div>
+                           
+                           <div class="infobox-tip" id="GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F__GUID-17367777-3EA3-4C79-9984-1FB60C4E7963">
+                              <p class="notep1">Tip:</p>If
+                            <span class="uicontrol bold">Create Relational View</span> is enabled, Relational
+                        View Name populates automatically based on SODA Collection Name. You can
+                        change the Relational View Name if desired.
+                           </div>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Skip invalid rows - If enabled, rows containing invalid JSON documents are skipped. If disabled, rows containing invalid JSON documents raise an error.</span></li>
+                     <li class="stepexpand"><span>Create Relational View - If enabled and a name for the relational view is
+                    provided, <span>APEX</span> uses the Data Guide feature in order to generate a relational view on top of
+                    the SODA collection. The relational view can then be used to create an
+                    application.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Load Data</span>.</span><div>When the data has loaded, a confirmation message appears. This may take
+                    some time.</div>
+                     </li>
+                     <li class="stepexpand"><span>When the upload completes, you can:</span><ul id="GUID-CBE5D57F-BBEA-4F9D-BB63-AC213A5BA74F__CHOICES_UJB_J1B_1LB">
+                           <li><span class="uicontrol bold">View Collection</span> - Click this option
+                        to view the SODA collection in <span>Object Browser</span>.
+                           </li>
+                           <li><span class="uicontrol bold">Create Application</span> - Click this
+                        option to jump to the Create Application Wizard in <span>App Builder</span>.
+                           </li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>To return to <span>Object Browser</span>, click the <span class="uicontrol bold">X</span> icon (top-right) or press
+                        <span class="uicontrol bold">Esc</span> to close the dialog.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-soda-collections.html#GUID-8E1A6C7B-423C-4EE9-ABA2-D6B19A7362FE" title="Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.">Managing SODA Collections</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-064A329F-29FA-4AFA-A5B2-16A97C99E0E9" name="GUID-064A329F-29FA-4AFA-A5B2-16A97C99E0E9"></a><h3 id="AEUTL-GUID-064A329F-29FA-4AFA-A5B2-16A97C99E0E9" class="sect3"><span class="enumeration_section">3.15.3 </span>Viewing a SODA Collection
+               </h3>
+               <div>
+                  <p>View existing SODA collections in <span>Object Browser</span>.
+                  </p>
+                  <div class="section">
+                     
+                     
+                     <p>To view an existing SODA collection:</p>
+                     
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>In <span>Object Browser</span>, Object Tree, expand <span class="uicontrol bold">SODA Collections</span> and select a collection.</span></li>
+                     <li class="stepexpand"><span>The Object Detail View appears and displays three
+                                                  tabs:</span><div>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-064A329F-29FA-4AFA-A5B2-16A97C99E0E9__UL_NVH_FZW_1LB">
+                              <li><span class="uicontrol bold">Collection Contents</span> - View the general contents of the collection. Available buttons include:
+                                 <ul style="list-style-type: disc;" id="GUID-064A329F-29FA-4AFA-A5B2-16A97C99E0E9__UL_XMK_FVC_FXB">
+                                    <li><span class="uicontrol bold">Load Data</span></li>
+                                    <li><span class="uicontrol bold">Drop</span></li>
+                                    <li><span class="uicontrol bold">Refresh</span></li>
+                                 </ul>
+                              </li>
+                              <li><span class="uicontrol bold">Data Guide</span> - View the Relational Views and full JSON Data Guide associated with the collection. Available buttons include:
+                                 <ul style="list-style-type: disc;" id="GUID-064A329F-29FA-4AFA-A5B2-16A97C99E0E9__UL_Z14_JVC_FXB">
+                                    <li><span class="uicontrol bold">Create Search Index</span></li>
+                                    <li><span class="uicontrol bold">Drop Search Index</span></li>
+                                    <li><span class="uicontrol bold">Create Relational View</span> (for the relational view)
+                                    </li>
+                                    <li><span class="uicontrol bold">Refresh</span></li>
+                                 </ul>
+                                 <div class="infobox-tip" id="GUID-064A329F-29FA-4AFA-A5B2-16A97C99E0E9__GUID-E0834D6D-B49B-4780-B6E0-7202637D0F72">
+                                    <p class="notep1">Tip:</p> Clicking a view name navigates you to the view in <span>Object Browser</span>.
+                                 </div>
+                              </li>
+                              <li><span class="uicontrol bold">Meta Data</span>
+                                                  - View the SODA REST Endpoint URL and full
+                                                  Collection Meta Data.
+                              </li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-soda-collections.html#GUID-8E1A6C7B-423C-4EE9-ABA2-D6B19A7362FE" title="Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.">Managing SODA Collections</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-3EFACD57-A398-4F25-AE76-FDA615A2D1CA" name="GUID-3EFACD57-A398-4F25-AE76-FDA615A2D1CA"></a><h3 id="AEUTL-GUID-3EFACD57-A398-4F25-AE76-FDA615A2D1CA" class="sect3"><span class="enumeration_section">3.15.4 </span>Editing or Dropping a SODA Collection
+               </h3>
+               <div>
+                  <p>View a SODA collection in Object Browser, then use Load Data to upload a new version of the data or click the Drop button to remove the SODA collection from the workspace.</p>
+                  <div class="section">
+                     
+                     
+                     <p>To edit or drop a SODA collection:</p>
+                     
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>In <span>Object Browser</span>, Object Tree, expand <span class="uicontrol bold">SODA Collections</span> and select a collection.</span><div>The Object Detail View appears.</div>
+                     </li>
+                     <li class="stepexpand"><span>To edit the collection and upload more data:</span><ol type="a" id="GUID-3EFACD57-A398-4F25-AE76-FDA615A2D1CA__SUBSTEPS_JB2_HSC_FXB">
+                           <li><span>On the <span class="uicontrol bold">Collection Contents</span> tab, click <span class="uicontrol bold">Load Data</span>.</span></li>
+                           <li><span>Drag and drop a file into the wizard, or choose a file from your computer.</span></li>
+                           <li><span>Proceed through the wizard. For <span class="uicontrol bold">Load To</span>, select
+                                <span class="uicontrol bold">Existing Collection</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To drop a SODA collection:</span><ol type="a" id="GUID-3EFACD57-A398-4F25-AE76-FDA615A2D1CA__SUBSTEPS_QFB_MXC_FXB">
+                           <li><span>On the <span class="uicontrol bold">Collection Contents</span> tab, click <span class="uicontrol bold">Drop</span>.</span></li>
+                           <li><span>Confirm your selection and click <span class="uicontrol bold">Drop</span>
+                            again.</span></li>
+                        </ol>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-soda-collections.html#GUID-8E1A6C7B-423C-4EE9-ABA2-D6B19A7362FE" title="Use Object Browser to load data to a SODA collection as JSON, TXT, or ZIP files.">Managing SODA Collections</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

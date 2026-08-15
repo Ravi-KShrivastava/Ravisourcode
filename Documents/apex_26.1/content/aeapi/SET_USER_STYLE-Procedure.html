@@ -1,0 +1,169 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="SET_USER_STYLE Procedure">
+      <meta name="DC.subject" content="SET_USER_STYLE procedure, APEX_THEME">
+      <meta name="keywords" content="SET_USER_STYLE procedure, APEX_THEME">
+      <meta name="DC.Relation" scheme="URI" content="APEX_THEME.html#GUID-D0E62CB5-22C1-42CE-A2C1-D1E22EE63555">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>SET_USER_STYLE Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="SET_SESSION_STYLE_CSS-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_UI_DEFAULT_UPDATE.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SET_USER_STYLE Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="SET_SESSION_STYLE_CSS-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_UI_DEFAULT_UPDATE.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A" name="GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A"></a>
+         
+         <h2 id="AEAPI-GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A" class="sect2"><span class="enumeration_section">59.9 </span>SET_USER_STYLE Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure sets a theme style user preference for the current user and application. Theme Style User Preferences are automatically picked up and precede any style set with <code class="codeph">SET_SESSION_STYLE</code>.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A__GUID-AB164994-80ED-4367-9E72-FA0EEF9EBE51">Syntax</p><pre class="pre codeblock"><code>APEX_THEME.SET_USER_STYLE (
+    p_application_id  IN NUMBER           DEFAULT {current application ID},
+    p_user            IN VARCHAR2         DEFAULT {current user},
+    p_theme_number    IN NUMBER           DEFAULT {current theme number},
+    p_id              IN NUMBER );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A__GUID-3E90F420-3C89-4C72-94C3-D9DF66B3DF5D">Parameters</p>
+                  <div class="tblformal" id="GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A__GUID-F21B4060-22D7-4A19-A780-39BB1EFE34F3">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" id="d272802e74">Parameter</th>
+                              <th align="left" valign="bottom" id="d272802e76">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d272802e80" headers="d272802e74 "><code class="codeph">p_application_id</code></td>
+                              <td align="left" valign="top" headers="d272802e80 d272802e76 ">The application ID. Default is the current application.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d272802e86" headers="d272802e74 "><code class="codeph">p_user</code></td>
+                              <td align="left" valign="top" headers="d272802e86 d272802e76 ">The user name to the user style preference.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d272802e92" headers="d272802e74 "><code class="codeph">p_theme_number</code></td>
+                              <td align="left" valign="top" headers="d272802e92 d272802e76 "> The theme number to set the user style. Default is the current theme of the application.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d272802e98" headers="d272802e74 "><code class="codeph">p_id</code></td>
+                              <td align="left" valign="top" headers="d272802e98 d272802e76 ">The ID of the theme style to set as a user preference.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A__GUID-4EE71E92-9C50-4FB3-8F3E-472EBF700929">Example</p>
+                  <p>The following example gets available theme styles from <span class="bold"><span>Oracle APEX</span> Dictionary View</span> for the <code class="codeph">DESKTOP</code> user interface.
+                  </p><pre class="pre codeblock"><code>select s.theme_style_id, t.theme_number
+  from apex_application_theme_styles s,
+apex_application_themes t
+          where s.application_id = t.application_id
+            and s.theme_number = t.theme_number
+            and s.application_id = :app_id
+            and t.ui_type_name = 'DESKTOP'
+            and s.is_current = 'Yes'</code></pre><p>The following example sets the current theme style IDs as user preference for <code class="codeph">ADMIN</code> in application ID <code class="codeph">100</code>.
+                  </p><pre class="pre codeblock"><code>apex_theme.set_user_style (
+     p_application_id =&gt; 100,
+     p_user           =&gt; 'ADMIN',
+     p_theme_number   =&gt; {query.theme_number},
+     p_id             =&gt; {query.theme_style_id} 
+);</code></pre></div>
+               <div class="section">
+                  <div class="infoboxnotealso" id="GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A__GUID-186B7357-0187-4A0A-A7CC-E02D290FC1D8">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;" id="GUID-5A24E1AB-E19F-4EB4-A604-2AEEEA2CF85A__UL_VRY_3LD_42C">
+                        <li><a href="GET_USER_STYLE-Function.html#GUID-69F4057C-66AD-486B-A8ED-8C74FD3EDC15">GET_USER_STYLE Function</a></li>
+                        <li><a href="CLEAR_USER_STYLE-Procedure.html#GUID-E3D0A1A9-FC0E-414F-93E3-310920E53596">CLEAR_USER_STYLE Procedure</a></li>
+                        <li><a href="CLEAR_ALL_USERS_STYLE-Procedure.html#GUID-E52E6FE7-E250-4BB3-BC13-48F3C6D2FE4D">CLEAR_ALL_USERS_STYLE Procedure</a></li>
+                        <li><a href="ENABLE_USER_STYLE-Procedure.html#GUID-F356976E-FFC2-4305-B1D9-5F2D30BF80B9">ENABLE_USER_STYLE Procedure</a></li>
+                        <li><a href="DISABLE_USER_STYLE-Procedure.html#GUID-385E5D9D-05DC-4327-AF7A-9E7E8A13064A">DISABLE_USER_STYLE Procedure</a></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_THEME.html#GUID-D0E62CB5-22C1-42CE-A2C1-D1E22EE63555">APEX_THEME</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

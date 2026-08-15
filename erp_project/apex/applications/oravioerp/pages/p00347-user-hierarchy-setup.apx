@@ -1,0 +1,351 @@
+page 347 (
+    name: User Hierarchy Setup
+    alias: USER-HIERARCHY-SETUP
+    title: User Hierarchy Setup
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region user-hierarchy (
+        name: User Hierarchy
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT h.HIERARCHY_ID,
+                       h.CLIENT_ID,
+                       h.USER_ID,
+                       (SELECT u.USERNAME FROM RIM_USER u
+                        WHERE  u.USER_ID = h.USER_ID AND u.CLIENT_ID = h.CLIENT_ID) AS USER_NAME,
+                       h.MANAGER_USER_ID,
+                       (SELECT m.USERNAME FROM RIM_USER m
+                        WHERE  m.USER_ID = h.MANAGER_USER_ID AND m.CLIENT_ID = h.CLIENT_ID) AS MANAGER_NAME,
+                       h.IS_PRIMARY,
+                       h.EFFECTIVE_FROM,
+                       h.EFFECTIVE_TO,
+                       h.IS_ACTIVE,
+                       h.CREATED_BY,
+                       h.CREATION_DATE,
+                       h.MODIFIED_BY,
+                       h.MODIFICATION_DATE
+                FROM   RIM_USER_HIERARCHY h
+                WHERE  h.CLIENT_ID = :SESSION_COMPANY_CODE
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        toolbar {
+            controls: [
+                searchCol
+                searchField
+                actionsMenu
+                resetButton
+                saveButton
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 73779163424710233
+        }
+
+        savedReport PRIMARY (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @USER_ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @MANAGER_USER_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @IS_PRIMARY
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @EFFECTIVE_FROM
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @EFFECTIVE_TO
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @IS_ACTIVE
+                layout {
+                    sequence: 6
+                }
+            )
+
+        )
+
+        column CLIENT_ID (
+            type: hidden
+            heading {
+                heading: Client Id
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                databaseColumn: CLIENT_ID
+                dataType: varchar2
+            }
+            default {
+                type: expression
+                plsqlExpression: :SESSION_COMPANY_CODE
+            }
+        )
+
+        column CREATED_BY (
+            type: hidden
+            heading {
+                heading: Created By
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                databaseColumn: CREATED_BY
+                dataType: varchar2
+            }
+            default {
+                type: expression
+                plsqlExpression: :SESSION_USER_CODE
+            }
+        )
+
+        column CREATION_DATE (
+            type: hidden
+            heading {
+                heading: Creation Date
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                databaseColumn: CREATION_DATE
+                dataType: date
+            }
+            default {
+                type: expression
+                plsqlExpression: SYSDATE
+            }
+        )
+
+        column EFFECTIVE_FROM (
+            type: datePicker
+            heading {
+                heading: Effective From
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                databaseColumn: EFFECTIVE_FROM
+                dataType: date
+            }
+        )
+
+        column EFFECTIVE_TO (
+            type: datePicker
+            heading {
+                heading: Effective To
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                databaseColumn: EFFECTIVE_TO
+                dataType: date
+            }
+        )
+
+        column HIERARCHY_ID (
+            type: hidden
+            heading {
+                heading: Hierarchy Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                databaseColumn: HIERARCHY_ID
+                dataType: number
+                primaryKey: true
+            }
+        )
+
+        column IS_ACTIVE (
+            type: checkbox
+            heading {
+                heading: Active
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                databaseColumn: IS_ACTIVE
+                dataType: varchar2
+            }
+        )
+
+        column IS_PRIMARY (
+            type: checkbox
+            heading {
+                heading: Primary
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                databaseColumn: IS_PRIMARY
+                dataType: varchar2
+            }
+        )
+
+        column MANAGER_NAME (
+            type: hidden
+            heading {
+                heading: Manager Name
+            }
+            layout {
+                sequence: 45
+            }
+            source {
+                databaseColumn: MANAGER_NAME
+                dataType: varchar2
+            }
+        )
+
+        column MANAGER_USER_ID (
+            type: textField
+            heading {
+                heading: Reports To (Manager)
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: MANAGER_USER_ID
+                dataType: varchar2
+            }
+        )
+
+        column MODIFICATION_DATE (
+            type: hidden
+            heading {
+                heading: Modification Date
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                databaseColumn: MODIFICATION_DATE
+                dataType: date
+            }
+        )
+
+        column MODIFIED_BY (
+            type: hidden
+            heading {
+                heading: Modified By
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                databaseColumn: MODIFIED_BY
+                dataType: varchar2
+            }
+        )
+
+        column USER_ID (
+            type: textField
+            heading {
+                heading: User
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: USER_ID
+                dataType: varchar2
+            }
+        )
+
+        column USER_NAME (
+            type: hidden
+            heading {
+                heading: User Name
+            }
+            layout {
+                sequence: 35
+            }
+            source {
+                databaseColumn: USER_NAME
+                dataType: varchar2
+            }
+        )
+
+    )
+
+    process user-hierarchy-save-interactive-grid-data (
+        name: User Hierarchy - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @user-hierarchy
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 41096458444139836
+        }
+    )
+
+)
+

@@ -1,0 +1,278 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Managing Types">
+      <meta name="abstract" content="A type is a user-specified object or collection definition. Use Object Browser to create, view, or drop a type.">
+      <meta name="description" content="A type is a user-specified object or collection definition. Use Object Browser to create, view, or drop a type.">
+      <meta name="DC.subject" content="Object Browser, managing types, type, creating, browsing, list of synonyms, grants associated with, dropping">
+      <meta name="keywords" content="Object Browser, managing types, type, creating, browsing, list of synonyms, grants associated with, dropping">
+      <meta name="DC.Relation" scheme="URI" content="managing-db-objects-with-object-browser.html#GUID-04321951-FD96-4930-8F44-0D8441E8B731">
+      <meta name="DC.Relation" scheme="URI" content="managing-types.html#GUID-70640B5F-3DCB-4278-89E6-46EF6C609792">
+      <meta name="DC.Relation" scheme="URI" content="managing-types.html#GUID-73CEF144-A407-44C2-BF76-0574106A448C">
+      <meta name="DC.Relation" scheme="URI" content="managing-types.html#GUID-CA939FF6-334C-4EDD-9CC2-D71C77B35886">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Neil Fernandez">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Synders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-D56F71C3-8E5B-4899-BEF7-FE2D1103F492">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="A type is a user-specified object or collection definition. Use Object Browser to create, view, or drop a type.">
+      <meta name="description" content="A type is a user-specified object or collection definition. Use Object Browser to create, view, or drop a type.">
+      <title>Managing Types</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="SQL Workshop Guide">
+      <meta property="og:description" content="A type is a user-specified object or collection definition. Use Object Browser to create, view, or drop a type.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="SQL Workshop Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-sql-workshop-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:10:49-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2008, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26653-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="managing-sequences.html" title="Previous" type="text/html">
+      <link rel="next" href="managing-packages.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX SQL Workshop Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEUTL">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Managing Types","description":"A type is a user-specified object or collection definition. Use Object Browser to create, view, or drop a type.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="managing-sequences.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="managing-packages.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-D56F71C3-8E5B-4899-BEF7-FE2D1103F492" name="GUID-D56F71C3-8E5B-4899-BEF7-FE2D1103F492"></a>
+         
+         <h2 id="AEUTL-GUID-D56F71C3-8E5B-4899-BEF7-FE2D1103F492" class="sect2"><span class="enumeration_section">3.7 </span>Managing Types
+         </h2>
+         <div class="ind">
+            <div>
+               <p>A type is a user-specified object or collection definition. Use <span>Object Browser</span> to create, view, or drop a type.
+               </p>
+               <p><span>Oracle APEX</span> currently only supports collection definitions. There are two
+                                    categories of Oracle collections (SQL collections):
+               </p>
+               <ul style="list-style-type: disc;">
+                  <li>
+                     <p>Variable-length arrays (<code class="codeph">VARRAY</code> types)
+                     </p>
+                  </li>
+                  <li>
+                     <p>Nested tables (<code class="codeph">TABLE</code> types)
+                     </p>
+                  </li>
+               </ul>
+               <p><code class="codeph">VARRAY</code> types are used for one-dimensional arrays, while nested table types are used for single-column tables within an outer table.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="managing-types.html#GUID-70640B5F-3DCB-4278-89E6-46EF6C609792">Creating a Type</a><br>Create a type using <span>Object Browser</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-types.html#GUID-73CEF144-A407-44C2-BF76-0574106A448C">Viewing a Type</a><br>Select a type from the Object Tree and access tabs in the Object Detail         View.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-types.html#GUID-CA939FF6-334C-4EDD-9CC2-D71C77B35886">Dropping a Type</a><br>Select a type from the Object Tree pane and click Drop on the Object Details         tab.
+                  </li>
+               </ul>
+               <div class="infoboxnotealso" id="GUID-D56F71C3-8E5B-4899-BEF7-FE2D1103F492__GUID-94980C85-3F25-4281-BE78-7C990CD6C995">
+                  <p class="notep1">See Also:</p>
+                  <ul style="list-style-type: disc;">
+                     <li>
+                        <p><a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/aeutl&id=CNCPT-GUID-A42A6EF0-20F8-4F4B-AFF7-09C100AE581E" target="_blank"><span><cite>Oracle AI Database
+                                        Concepts</cite></span></a></p>
+                     </li>
+                     <li>
+                        <p><a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/aeutl&id=LNPLS-GUID-2FBCFBBE-6B42-4DB8-83F3-55B63B75B1EB" target="_blank"><span><cite>Oracle AI Database PL/SQL
+                                        Language Reference</cite></span></a> and for information
+                                                  about collection types
+                        </p>
+                     </li>
+                  </ul>
+               </div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-db-objects-with-object-browser.html#GUID-04321951-FD96-4930-8F44-0D8441E8B731" title="Object Browser enables developers to browse, create, and edit objects in the Oracle Database.">Managing Database Objects with Object Browser</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="props_rev_3"><a id="GUID-70640B5F-3DCB-4278-89E6-46EF6C609792" name="GUID-70640B5F-3DCB-4278-89E6-46EF6C609792"></a><h3 id="AEUTL-GUID-70640B5F-3DCB-4278-89E6-46EF6C609792" class="sect3"><span class="enumeration_section">3.7.1 </span>Creating a Type
+               </h3>
+               <div>
+                  <p>Create a type using <span>Object Browser</span>.
+                  </p>
+                  <div class="section">
+                     
+                     <p>To create a collection type:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>In <span>Object Browser</span>, click the <span class="uicontrol bold">Create Database Objects</span> menu and select
+                        <span class="uicontrol bold">Type</span>.</span><div>
+                           
+                           <div class="infobox-tip" id="GUID-70640B5F-3DCB-4278-89E6-46EF6C609792__GUID-4B61BEDB-E3C7-494C-8F9D-9B12327CEBB3">
+                              <p class="notep1">Tip:</p>To create new objects from the Object Tree,
+        right-click the object and select the <span class="uicontrol bold">Create</span> option.
+                           </div>
+                           
+                           <p>The Create Type Wizard appears.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On Create Type:</span><ol type="a" id="GUID-70640B5F-3DCB-4278-89E6-46EF6C609792__SUBSTEPS_P4H_TQL_GXB">
+                           <li class="substepexpand"><span>Type Name - Enter the name of the type. </span></li>
+                           <li class="substepexpand"><span>Set the Collection Type:</span><div>
+                                 <ul style="list-style-type: disc;" id="GUID-70640B5F-3DCB-4278-89E6-46EF6C609792__UL_OH4_3FL_GXB">
+                                    <li><span class="uicontrol bold">VArray (variable-size array)</span> - Creates an ordered set of elements, each with the same data type.
+                                    </li>
+                                    <li><span class="uicontrol bold">Nested Table</span> - Creates a named nested table of selected data type.
+                                    </li>
+                                 </ul>
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Limit (VArray only) - Enter the number of elements in the VArray. This value must be a valid positive integer.</span></li>
+                           <li class="substepexpand"><span>Data Type - Specify the data type of the collection elements.</span></li>
+                           <li class="substepexpand"><span>Length - Enter the length of the selected data type. This value must be
+                            a valid positive integer.</span><div>This field changes to Object for the configuration <span class="q">"Nested Table, &lt; Nested Object &gt;."</span> 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Type</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-types.html#GUID-D56F71C3-8E5B-4899-BEF7-FE2D1103F492" title="A type is a user-specified object or collection definition. Use Object Browser to create, view, or drop a type.">Managing Types</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-73CEF144-A407-44C2-BF76-0574106A448C" name="GUID-73CEF144-A407-44C2-BF76-0574106A448C"></a><h3 id="AEUTL-GUID-73CEF144-A407-44C2-BF76-0574106A448C" class="sect3"><span class="enumeration_section">3.7.2 </span>Viewing a Type
+               </h3>
+               <div>
+                  <p>Select a type from the Object Tree and access tabs in the Object Detail
+        View.</p>
+                  <div class="section">
+                     <p>To browse a collection type:</p>
+                  </div>
+                  <ol>
+                     <li><span>In <span>Object Browser</span>, Object Tree, expand <span class="uicontrol bold">Types</span> and select a type to
+                    view.</span></li>
+                     <li><span>The Object Detail View appears and displays four tabs:</span><ul id="GUID-73CEF144-A407-44C2-BF76-0574106A448C__CHOICES_H5T_RQG_GXB">
+                           <li><span class="uicontrol bold">Object Details</span> - Displays details
+                        about the selected type. Available actions include:
+                              <ul style="list-style-type: disc;" id="GUID-73CEF144-A407-44C2-BF76-0574106A448C__UL_DCQ_SQG_GXB">
+                                 <li><span class="uicontrol bold">Drop</span>.
+                                 </li>
+                                 <li><span class="uicontrol bold">Refresh</span></li>
+                              </ul>
+                           </li>
+                           <li><span class="uicontrol bold">Synonyms</span> - Displays a list of
+                        synonyms for the current type. Available actions
+                            include:<span class="uicontrol bold">Refresh</span>.
+                           </li>
+                           <li><span class="uicontrol bold">Grants</span> - Displays a list of grants
+                        associated with the type. Grant details include grantee, privilege, and
+                        grant options. Available actions include:
+                              <ul style="list-style-type: disc;" id="GUID-73CEF144-A407-44C2-BF76-0574106A448C__UL_FJG_TQG_GXB">
+                                 <li><span class="uicontrol bold">Grant</span></li>
+                                 <li><span class="uicontrol bold">Revoke</span></li>
+                                 <li><span class="uicontrol bold">Refresh</span></li>
+                              </ul>
+                           </li>
+                           <li><span class="uicontrol bold">DDL</span> - Displays the DDL necessary to re-create this type. Available actions include:
+                              <ul style="list-style-type: disc;" id="GUID-73CEF144-A407-44C2-BF76-0574106A448C__UL_KDW_3HL_GXB">
+                                 <li><span class="uicontrol bold">Download</span>.
+                                 </li>
+                                 <li><span class="uicontrol bold">Refresh</span></li>
+                              </ul>
+                           </li>
+                        </ul>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-types.html#GUID-D56F71C3-8E5B-4899-BEF7-FE2D1103F492" title="A type is a user-specified object or collection definition. Use Object Browser to create, view, or drop a type.">Managing Types</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-CA939FF6-334C-4EDD-9CC2-D71C77B35886" name="GUID-CA939FF6-334C-4EDD-9CC2-D71C77B35886"></a><h3 id="AEUTL-GUID-CA939FF6-334C-4EDD-9CC2-D71C77B35886" class="sect3"><span class="enumeration_section">3.7.3 </span>Dropping a Type
+               </h3>
+               <div>
+                  <p>Select a type from the Object Tree pane and click Drop on the Object Details
+        tab.</p>
+                  <div class="section">
+                     
+                     <p>To drop a collection type:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>In <span>Object Browser</span>, Object Tree, expand <span class="uicontrol bold">Types</span> and select a collection type.</span><div>
+                           <p>The Object Detail View appears.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On the <span class="uicontrol bold">Object Details</span> tab, click <span class="uicontrol bold">Drop</span>.</span><ol type="a" id="GUID-CA939FF6-334C-4EDD-9CC2-D71C77B35886__SUBSTEPS_IYG_44L_GXB">
+                           <li><span>Drop - Review the details.</span></li>
+                           <li><span>SQL - Displays the SQL generated to drop the type. To copy the displayed SQL, click the <span class="uicontrol bold">Copy</span> icon.</span></li>
+                           <li><span>To confirm your selection, click <span class="uicontrol bold">Drop</span> again.</span></li>
+                        </ol>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-types.html#GUID-D56F71C3-8E5B-4899-BEF7-FE2D1103F492" title="A type is a user-specified object or collection definition. Use Object Browser to create, view, or drop a type.">Managing Types</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

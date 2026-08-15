@@ -1,0 +1,506 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Understanding Application Translation and Globalization Support">
+      <meta name="abstract" content="Learn about developing APEX applications that can run concurrently in different languages.">
+      <meta name="description" content="Learn about developing APEX applications that can run concurrently in different languages.">
+      <meta name="DC.subject" content="application, translating, globalization, understanding, translation, applications, globalization support, language preference, language, preference, language identification, rules, translation rendering, understanding application rendering, translatable components, shortcuts, supporting translatable messages, messages, shortcuts, dynamic text strings, dynamic translations, Page Designer, marking region titles as translatable, templates">
+      <meta name="keywords" content="application, translating, globalization, understanding, translation, applications, globalization support, language preference, language, preference, language identification, rules, translation rendering, understanding application rendering, translatable components, shortcuts, supporting translatable messages, messages, shortcuts, dynamic text strings, dynamic translations, Page Designer, marking region titles as translatable, templates">
+      <meta name="DC.Relation" scheme="URI" content="managing-application-globalization.html#GUID-19BD5CD3-596D-46A4-BEA7-3CB1411AC89A">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-translation-and-globalization-support.html#GUID-43F83854-07CD-4E7D-A17B-19D804D0F2F6">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-translation-and-globalization-support.html#GUID-80A1840E-A487-4597-8572-F1C25DD65BC4">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-translation-and-globalization-support.html#GUID-60B18A47-4B83-4A74-BEBA-D7EB478A6D13">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-translation-and-globalization-support.html#GUID-BE1D8ABF-D77C-4C70-BE8C-08E48A63961D">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-translation-and-globalization-support.html#GUID-B6A05901-9955-419C-A8B2-30D851A92A5A">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-C5CBC233-7557-49E2-8D4C-CCA952D47257">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Learn about developing APEX applications that can run concurrently in different languages.">
+      <meta name="description" content="Learn about developing APEX applications that can run concurrently in different languages.">
+      <title>Understanding Application Translation and Globalization Support</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Learn about developing APEX applications that can run concurrently in different languages.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="managing-application-globalization.html" title="Previous" type="text/html">
+      <link rel="next" href="applying-format-masks-to-items.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Understanding Application Translation and Globalization Support","description":"Learn about developing APEX applications that can run concurrently in different languages.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="managing-application-globalization.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="applying-format-masks-to-items.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-C5CBC233-7557-49E2-8D4C-CCA952D47257" name="GUID-C5CBC233-7557-49E2-8D4C-CCA952D47257"></a><a id="HTMDB14001"></a>
+         
+         <h2 id="HTMDB-GUID-C5CBC233-7557-49E2-8D4C-CCA952D47257" class="sect2"><span class="enumeration_section">22.1 </span>Understanding Application Translation and Globalization Support
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Learn about developing <span>APEX</span> applications that can run concurrently in different languages.
+               </p>
+               <p>A single <span>Oracle Database</span> instance and <span>Oracle APEX</span> can support multiple database sessions customized to support different languages.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-43F83854-07CD-4E7D-A17B-19D804D0F2F6">Overview of the Translation Process</a><br>Learn about translating an application built in App Builder.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-80A1840E-A487-4597-8572-F1C25DD65BC4">About Language Identification</a><br>Learn how the <span>APEX</span> engine determines the application language.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-60B18A47-4B83-4A74-BEBA-D7EB478A6D13">About the Rules for Translating Applications</a><br>Learn about rules for translating applications.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-BE1D8ABF-D77C-4C70-BE8C-08E48A63961D">How Translated Applications Are Rendered</a><br>Learn about how <span>APEX</span> renders translated applications.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-B6A05901-9955-419C-A8B2-30D851A92A5A">Making Application Attributes Translatable</a><br>Learn about best practices to make application attributes within your application translatable.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-application-globalization.html#GUID-19BD5CD3-596D-46A4-BEA7-3CB1411AC89A" title="You can run applications built in App Builder concurrently in different languages.">Managing Application Globalization</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB29470"></a><div class="props_rev_3"><a id="GUID-43F83854-07CD-4E7D-A17B-19D804D0F2F6" name="GUID-43F83854-07CD-4E7D-A17B-19D804D0F2F6"></a><h3 id="HTMDB-GUID-43F83854-07CD-4E7D-A17B-19D804D0F2F6" class="sect3"><span class="enumeration_section">22.1.1 </span>Overview of the Translation Process
+               </h3>
+               <div>
+                  <p>Learn about translating an application built in App Builder.</p>
+                  <p>In general, translating an application built in <span>App Builder</span> involves the following steps:
+                  </p>
+                  <ul style="list-style-type: disc;" id="GUID-43F83854-07CD-4E7D-A17B-19D804D0F2F6__UL_IPN_52K_CGC">
+                     <li><span class="bold">Before You Begin: Enable Application Translation and Configure
+                    Attributes</span> &#x2013; Configure Globalization attributes and enable application
+                translation. Key attributes include: Application Primary Language, Translate
+                Application switch, and Translate Method.
+                     </li>
+                     <li>If the Translate Method is <span class="bold">Application-Based</span>:
+                        <ul style="list-style-type: disc;" id="GUID-43F83854-07CD-4E7D-A17B-19D804D0F2F6__UL_UL3_3QM_SYB">
+                           <li>
+                              
+                              <p><span class="uicontrol bold">Step 1: Define Application Languages</span>
+                            - Create a mapping which identifies the target primary and target
+                            application language.
+                              </p>
+                              
+                           </li>
+                           <li>
+                              
+                              <p><span class="uicontrol bold">Step 2: Seed and Download to a Translation
+                                File</span> - Seed the translation table and then export the
+                            translation text to a translation file. Seeding the translation copies
+                            all translatable text into the Translation Text repository. After you
+                            specify the language and seed the Translation Text, you generate and
+                            export an XLIFF file for translation.
+                              </p>
+                              
+                           </li>
+                           <li>
+                              
+                              <p><span class="uicontrol bold">Step 3: Translate the XLIFF File</span> -
+                            Download the XLIFF files for translation or manually edit the
+                            translation repository. 
+                              </p>
+                              
+                           </li>
+                           <li>
+                              
+                              <p><span class="uicontrol bold">Step 4: Upload and Apply a Translated XLIFF
+                                Document</span> - Upload XLIFF files with translated text and
+                            apply translations to the Translation Text repository.
+                              </p>
+                              
+                           </li>
+                           <li>
+                              
+                              <p><span class="uicontrol bold">Step 5: Publish the Application</span> -
+                            Make the translated application available to users.
+                              </p>
+                              
+                           </li>
+                        </ul>
+                     </li>
+                     <li>If the Translate Method is <span class="uicontrol bold">Text-Message
+                    Based</span>:
+                        <ul style="list-style-type: disc;" id="GUID-43F83854-07CD-4E7D-A17B-19D804D0F2F6__UL_E5C_KFK_CGC">
+                           <li>
+                              
+                              <p><span class="uicontrol bold">Step 1 - Convert to Text Messages</span> &#x2013;
+                            Convert all translatable text in the application to text messages using
+                            Convert to Text Wizard.
+                              </p>
+                              
+                           </li>
+                           <li><span class="uicontrol bold">Step 2: Define Application Languages</span> -
+                        Choose a language to synchronize primary language text messages to the
+                        chosen language.
+                           </li>
+                           <li><span class="uicontrol bold">Step 3: Translate Text Messages</span> -
+                        Download text messages for a single language or all chosen languages in
+                        either XLIFF or CSV format for translation. Alternatively, manually edit
+                        text messages for translation languages.
+                           </li>
+                           <li><span class="uicontrol bold">Step 4: Upload Translated File</span> &#x2013; Update
+                        text messages with translated text from a single language file or multiple
+                        language ZIP file.
+                           </li>
+                        </ul>
+                     </li>
+                  </ul>
+                  <p>To learn more, see <a href="understanding-the-translation-process.html#GUID-50AFFADA-E439-4738-A072-F1ACB402AD85" title="To translate an APEX application, enable the Application Translation switch on the Edit Globalization page and choose a Translation Method (Application-Based or Text-Message Based).">Understanding the Translation Process</a>.
+                  </p>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-C5CBC233-7557-49E2-8D4C-CCA952D47257" title="Learn about developing APEX applications that can run concurrently in different languages.">Understanding Application Translation and Globalization Support</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB25912"></a><div class="props_rev_3"><a id="GUID-80A1840E-A487-4597-8572-F1C25DD65BC4" name="GUID-80A1840E-A487-4597-8572-F1C25DD65BC4"></a><h3 id="HTMDB-GUID-80A1840E-A487-4597-8572-F1C25DD65BC4" class="sect3"><span class="enumeration_section">22.1.2 </span>About Language Identification
+               </h3>
+               <div>
+                  <p>Learn how the <span>APEX</span> engine determines the application language.
+                  </p>
+                  <p>After you create an application, you specify a language preference by editing the
+                <span class="uicontrol bold">Application Primary Language</span> attribute. Globalization
+            attributes control how the how the <span>APEX</span> engine determines the application language. The application primary language can be
+            static, derived from the Web browser language, or determined from a user preference or
+            item.
+                  </p>
+                  <p>To learn more, see <a href="before-you-begin-configure-globalization-attributes.html#GUID-342FD509-66F7-4EED-99CA-26DD6C05FE2A" title="The first step in translating an application is to configure Globalization attributes and enable the Application Translation switch.">Before You Begin: Configure Globalization Attributes</a>.
+                  </p>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-C5CBC233-7557-49E2-8D4C-CCA952D47257" title="Learn about developing APEX applications that can run concurrently in different languages.">Understanding Application Translation and Globalization Support</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB25913"></a><div class="props_rev_3"><a id="GUID-60B18A47-4B83-4A74-BEBA-D7EB478A6D13" name="GUID-60B18A47-4B83-4A74-BEBA-D7EB478A6D13"></a><h3 id="HTMDB-GUID-60B18A47-4B83-4A74-BEBA-D7EB478A6D13" class="sect3"><span class="enumeration_section">22.1.3 </span>About the Rules for Translating
+        Applications
+               </h3>
+               <div>
+                  <p>Learn about rules for translating applications.</p>
+                  <p>Use the following rules to determine which translated version to use:</p>
+                  <ul style="list-style-type: disc;">
+                     <li>
+                        <p>Look for an exact match between the user language preference and the language code of the translated application.</p>
+                     </li>
+                     <li>
+                        <p>Look for a truncated match. That is, see if the language and locale exist. For example, if the user language preference is <code class="codeph">en-us</code> and the translated version of <code class="codeph">en-us</code> does not exist, look for a translated application that has the language code <code class="codeph">en</code>.
+                        </p>
+                     </li>
+                     <li>
+                        <p>Use the primary application language.</p>
+                     </li>
+                  </ul>
+                  <p>For example, suppose you create an application with the primary language of German, <code class="codeph">de</code>, and you create a translated version of the application with a language code of <code class="codeph">en-us</code>. Users accessing this application with a browser language of <code class="codeph">en-us</code> execute the English <code class="codeph">en-us</code> version of the application. Users accessing the application with a browser language of <code class="codeph">en-gb</code> view the application in the application's primary language, that is, in German. For this example, you should create the translated English version using language code <code class="codeph">en</code> to encompass all variations of <code class="codeph">en</code>.
+                  </p>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-C5CBC233-7557-49E2-8D4C-CCA952D47257" title="Learn about developing APEX applications that can run concurrently in different languages.">Understanding Application Translation and Globalization Support</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-BE1D8ABF-D77C-4C70-BE8C-08E48A63961D" name="GUID-BE1D8ABF-D77C-4C70-BE8C-08E48A63961D"></a><h3 id="HTMDB-GUID-BE1D8ABF-D77C-4C70-BE8C-08E48A63961D" class="sect3"><span class="enumeration_section">22.1.4 </span>How Translated Applications Are
+        Rendered
+               </h3>
+               <div>
+                  <p>Learn about how <span>APEX</span> renders translated applications.
+                  </p>
+                  <div class="section">
+                     
+                     <p>After <span>APEX</span> determines the language for an application, the <span>APEX</span> engine alters the database language for a specific page request. What happens
+                next depends upon the selected Translation Method.
+                     </p>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-BE1D8ABF-D77C-4C70-BE8C-08E48A63961D__GUID-C020BA73-F60B-4E5B-9B37-DCF580BA8FD5">For an Application-Based
+                Translation</p>
+                     
+                     
+                     <p><span>APEX</span> looks for a translated application in the appropriate language. If the <span>APEX</span> engine finds that language, it renders the application using that definition.
+                Otherwise, it renders the application in the base (or primary) application
+                language.
+                     </p>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-BE1D8ABF-D77C-4C70-BE8C-08E48A63961D__GUID-D86CB899-3C2A-4B06-9281-C6BD282CE800">For an Text-Message Based
+                Translation</p>
+                     
+                     
+                     <p>The <span>APEX</span> engine renders the same application for all languages using text messages in the
+                set language. If a text message does not exist for a language, <span>APEX</span> defaults to the text message defined in the primary language. 
+                     </p>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="understanding-application-translation-and-globalization-support.html#GUID-8A251BE0-6476-4B03-A015-7EACD466E9DB" title="Learn about dynamic translation text strings.">About Dynamic Translation Text Strings</a></li>
+                        <li><a href="translating-data-that-supports-list-of-values.html#GUID-E3D85D48-1F6F-4EC5-8330-48B8C8A48B6F" title="You create a dynamic translation to translate dynamic pieces of data. For example, you might use a dynamic translation on a list of values based on a database query.">Translating Data That Supports List of Values</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-C5CBC233-7557-49E2-8D4C-CCA952D47257" title="Learn about developing APEX applications that can run concurrently in different languages.">Understanding Application Translation and Globalization Support</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div><a id="HTMDB25915"></a><div class="props_rev_3"><a id="GUID-B6A05901-9955-419C-A8B2-30D851A92A5A" name="GUID-B6A05901-9955-419C-A8B2-30D851A92A5A"></a><h3 id="HTMDB-GUID-B6A05901-9955-419C-A8B2-30D851A92A5A" class="sect3"><span class="enumeration_section">22.1.5 </span>Making Application Attributes Translatable
+               </h3>
+               <div>
+                  <p>Learn about best practices to make application attributes within your application translatable.</p>
+                  <p>When you build an application in <span>App Builder</span>, you define a large number of declarative attributes such as field labels, region headings, page header text, and so on.
+                  </p>
+               </div>
+               <div>
+                  <ul class="ullinks">
+                     <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-4D640789-8A36-4CC8-8914-03CBFC3BB0B8">About Shortcuts that Support Translatable Messages</a><br>Learn about shortcuts that support translatable messages.
+                     </li>
+                     <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-BD9EE0CC-D8F0-4CEF-80BE-DB17F1A2FDB3">About Messages</a><br>Learn about messages.
+                     </li>
+                     <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-8A251BE0-6476-4B03-A015-7EACD466E9DB">About Dynamic Translation Text Strings</a><br>Learn about dynamic translation text strings.
+                     </li>
+                     <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-5D743CD9-33BB-4B0E-9506-BCE782BC1482">Marking a Region as Not Translatable</a><br>Learn about marking a region as not translatable.
+                     </li>
+                     <li class="ulchildlink"><a href="understanding-application-translation-and-globalization-support.html#GUID-5C6DC3CE-BA92-4D29-A182-396166A92EE4">Identifying a Template as Translatable</a><br>Learn how to identify a template as translatable.
+                     </li>
+                  </ul>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-C5CBC233-7557-49E2-8D4C-CCA952D47257" title="Learn about developing APEX applications that can run concurrently in different languages.">Understanding Application Translation and Globalization Support</a></p>
+                     </div>
+                  </div>
+               </div>
+               <a id="HTMDB29471"></a><div class="props_rev_3"><a id="GUID-4D640789-8A36-4CC8-8914-03CBFC3BB0B8" name="GUID-4D640789-8A36-4CC8-8914-03CBFC3BB0B8"></a><h4 id="HTMDB-GUID-4D640789-8A36-4CC8-8914-03CBFC3BB0B8" class="sect4"><span class="enumeration_section">22.1.5.1 </span>About Shortcuts that Support Translatable Messages
+                  </h4>
+                  <div>
+                     <p>Learn about shortcuts that support translatable messages.</p>
+                     <p><span>App Builder</span> includes two shortcut types that enable you to reference translatable messages:
+                     </p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p><span class="bold">Message</span>. Use this shortcut to reference a translatable message at runtime. Note that the name of the shortcut must match the corresponding message name. At runtime, the name of the shortcut expands to the text of the translatable message for the current language.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="bold">Message with JavaScript Escaped Single Quotes</span>. Use this shortcut to reference a shortcut inside of a JavaScript literal string and reference a translatable message at runtime. This shortcut defines a text string. When the shortcut is referenced, it escapes the single quotation marks required for JavaScript.
+                           </p>
+                        </li>
+                     </ul>
+                     <p>To learn more, see <a href="using-shortcuts.html#GUID-7CB0CF60-92AF-483C-BE0C-D8E975022742" title="Use shortcuts to avoid repetitive coding of HTML or PL/SQL functions.">Using Shortcuts</a>.
+                     </p>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-B6A05901-9955-419C-A8B2-30D851A92A5A" title="Learn about best practices to make application attributes within your application translatable.">Making Application Attributes Translatable</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB25917"></a><div class="props_rev_3"><a id="GUID-BD9EE0CC-D8F0-4CEF-80BE-DB17F1A2FDB3" name="GUID-BD9EE0CC-D8F0-4CEF-80BE-DB17F1A2FDB3"></a><h4 id="HTMDB-GUID-BD9EE0CC-D8F0-4CEF-80BE-DB17F1A2FDB3" class="sect4"><span class="enumeration_section">22.1.5.2 </span>About Messages
+                  </h4>
+                  <div>
+                     <p>Learn about messages.</p>
+                     <p>If your application includes PL/SQL regions or PL/SQL processes, you must translate any generated HTML or text. You may also need to translate messages used in reports if your application uses a language that is not one of the ten languages into which <span>APEX</span> is translated.
+                     </p>
+                     <p>To learn more, see <a href="translating-messages.html#GUID-3557FD3D-EC89-4F18-91B7-E8E304459266" title="Learn when and how to translate messages in an Oracle APEX application.">Translating Messages</a>.
+                     </p>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-B6A05901-9955-419C-A8B2-30D851A92A5A" title="Learn about best practices to make application attributes within your application translatable.">Making Application Attributes Translatable</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB25918"></a><div class="props_rev_3"><a id="GUID-8A251BE0-6476-4B03-A015-7EACD466E9DB" name="GUID-8A251BE0-6476-4B03-A015-7EACD466E9DB"></a><h4 id="HTMDB-GUID-8A251BE0-6476-4B03-A015-7EACD466E9DB" class="sect4"><span class="enumeration_section">22.1.5.3 </span>About Dynamic Translation Text Strings
+                  </h4>
+                  <div>
+                     <p>Learn about dynamic translation text strings.</p>
+                     <p>Dynamic translations are used for database data that must be translated at runtime.
+            For example, you might use a dynamic translation to translate a list of values based on
+            a database query. A dynamic translation consists of a translate-from language string, a
+            language code, and a translate-to string. You can also use the
+                <code class="codeph">APEX_LANG.LANG</code> API to retrieve dynamic translations
+            programmatically.
+                     </p>
+                     <p>To learn more, see <a href="translating-data-that-supports-list-of-values.html#GUID-E3D85D48-1F6F-4EC5-8330-48B8C8A48B6F" title="You create a dynamic translation to translate dynamic pieces of data. For example, you might use a dynamic translation on a list of values based on a database query.">Translating Data That Supports List of Values</a>.
+                     </p>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-B6A05901-9955-419C-A8B2-30D851A92A5A" title="Learn about best practices to make application attributes within your application translatable.">Making Application Attributes Translatable</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB30268"></a><div class="props_rev_3"><a id="GUID-5D743CD9-33BB-4B0E-9506-BCE782BC1482" name="GUID-5D743CD9-33BB-4B0E-9506-BCE782BC1482"></a><h4 id="HTMDB-GUID-5D743CD9-33BB-4B0E-9506-BCE782BC1482" class="sect4"><span class="enumeration_section">22.1.5.4 </span>Marking a Region as Not Translatable
+                  </h4>
+                  <div>
+                     <p>Learn about marking a region as not translatable.</p>
+                     <div class="p">
+                        
+                        <p>By default, page region titles are included in the generated translation file.
+                However, you can mark a region title as not translatable.</p>
+                        
+                     </div>
+                     <div class="section">
+                        <p>To mark a region title as not translatable:</p>
+                     </div>
+                     <ol>
+                        <li class="stepexpand"><span>View the page in Page Designer:</span><ol type="a">
+                              <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                              <li><span>Select an application.</span></li>
+                              <li><span>Select a page.</span></li>
+                           </ol>
+                           <div>Page Designer appears. </div>
+                        </li>
+                        <li class="stepexpand"><span>In the Rendering tab, select the region.</span><div>The Property Editor displays the region attributes. Attributes are
+                    organized in groups.</div>
+                        </li>
+                        <li class="stepexpand"><span>Find and expand the <span class="uicontrol bold">Advanced</span> group. </span></li>
+                        <li class="stepexpand"><span>For <span class="uicontrol bold">For Exclude Title from Translation</span>, select
+                        <span class="uicontrol bold">On</span> to exclude this title from translation. This
+                    attribute has no effect, except when translating the application into another
+                    language.</span></li>
+                        <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span>.</span></li>
+                     </ol>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-B6A05901-9955-419C-A8B2-30D851A92A5A" title="Learn about best practices to make application attributes within your application translatable.">Making Application Attributes Translatable</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div>
+               <div class="sect3"><a id="GUID-5C6DC3CE-BA92-4D29-A182-396166A92EE4" name="GUID-5C6DC3CE-BA92-4D29-A182-396166A92EE4"></a><h4 id="HTMDB-GUID-5C6DC3CE-BA92-4D29-A182-396166A92EE4" class="sect4"><span class="enumeration_section">22.1.5.5 </span>Identifying a Template as Translatable
+                  </h4>
+                  <div>
+                     <p>Learn how to identify a template as translatable.</p>
+                     <div class="section"> By default, templates are not translatable, and therefore are not included in
+            the generated translation file. Generally, templates do not and should not contain
+            translatable text. However, if you must mark a template as translatable, select the
+                <span class="uicontrol bold">Translatable</span> checkbox on the Edit Template page.
+                     </div>
+                     <p>To identify a template as translatable: </p>
+                     <ol>
+                        <li class="stepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                        <li class="stepexpand"><span>Select an application. </span></li>
+                        <li class="stepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared
+                    Components</span>.</span></li>
+                        <li class="stepexpand"><span>Under User Interface, select <span class="uicontrol bold">Templates</span>. </span><div>The Templates page appears.</div>
+                        </li>
+                        <li class="stepexpand"><span>Select a template.</span></li>
+                        <li class="stepexpand"><span>Under Name, select <span class="uicontrol bold">Translatable</span>.</span><div>You can include translatable text at the application level by defining the translatable text using static substitution strings. Because application-level attributes are translated, any text defined as a static substitution string is included in the generated translation file.</div>
+                        </li>
+                     </ol>
+                  </div>
+                  <div>
+                     <div class="relinfo">
+                        <p><strong>Related Topics</strong></p>
+                        <ul>
+                           <li><a href="creating-custom-themes.html#GUID-CB755CDA-67EA-4CF8-943D-80E2CDCC2E3E" title="Create a custom theme by modifying existing templates.">Creating Custom Themes</a></li>
+                           <li><a href="editing-application-attributes.html#GUID-87F799CC-3FE8-4026-ABBB-9F25786F4225">Substitutions</a></li>
+                        </ul>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="understanding-application-translation-and-globalization-support.html#GUID-B6A05901-9955-419C-A8B2-30D851A92A5A" title="Learn about best practices to make application attributes within your application translatable.">Making Application Attributes Translatable</a></p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

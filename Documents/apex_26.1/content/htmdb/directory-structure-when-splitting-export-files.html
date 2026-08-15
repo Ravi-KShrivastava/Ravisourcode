@@ -1,0 +1,721 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Directory Structure When Splitting Export Files into Separate Scripts">
+      <meta name="abstract" content="Exporting an application, page, or component as separate files creates a directory structure organized by component type.">
+      <meta name="description" content="Exporting an application, page, or component as separate files creates a directory structure organized by component type.">
+      <meta name="DC.subject" content="Export As Zip flag, directory structure, Split into Multiple Files flag, directory structure">
+      <meta name="keywords" content="Export As Zip flag, directory structure, Split into Multiple Files flag, directory structure">
+      <meta name="DC.Relation" scheme="URI" content="directory-structure-when-splitting-export-files.html#GUID-F39E084B-99A4-4E06-8C7B-C22D21856370">
+      <meta name="DC.Relation" scheme="URI" content="splitting-export-files-into-separate-sql-scripts.html#GUID-9DEE06EA-01C4-40FF-AE36-3C97A96C3DF4">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-DB991910-79AB-4EF6-94C9-B37F4DAD7438">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Exporting an application, page, or component as separate files creates a directory structure organized by component type.">
+      <meta name="description" content="Exporting an application, page, or component as separate files creates a directory structure organized by component type.">
+      <title>Directory Structure When Splitting Export Files into Separate Scripts</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Exporting an application, page, or component as separate files creates a directory structure organized by component type.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="oracle-apex-limits.html" title="Previous" type="text/html">
+      <link rel="next" href="correlating-apex-sessions-to-database-sessions.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Directory Structure When Splitting Export Files into Separate Scripts","description":"Exporting an application, page, or component as separate files creates a directory structure organized by component type.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="oracle-apex-limits.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="correlating-apex-sessions-to-database-sessions.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-DB991910-79AB-4EF6-94C9-B37F4DAD7438" name="GUID-DB991910-79AB-4EF6-94C9-B37F4DAD7438"></a>
+         
+         <h2 id="HTMDB-GUID-DB991910-79AB-4EF6-94C9-B37F4DAD7438" class="sect2"><span class="enumeration_chapter">C </span>Directory Structure When Splitting Export
+        Files into Separate Scripts
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Exporting an application, page, or component as separate files creates a
+        directory structure organized by component type.</p>
+               <p>This directory structure may extend multiple levels. This directory
+            structure is the same whether you are using the application-level flag, <strong class="term">Split into Multiple Files</strong>, or the page or component-level flag,
+                <strong class="term">Export as Zip</strong>.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="directory-structure-when-splitting-export-files.html#GUID-F39E084B-99A4-4E06-8C7B-C22D21856370">Export Directory Structure</a><br>Learn about the directory structure of applications, pages, or components exported as         separate files.
+                  </li>
+               </ul>
+               <div class="relinfo">
+                  <p><strong>Related Topics</strong></p>
+                  <ul>
+                     <li><a href="splitting-export-files-into-separate-sql-scripts.html#GUID-9DEE06EA-01C4-40FF-AE36-3C97A96C3DF4" title="Learn about splitting application, page, and component export files into separate SQL scripts.">Splitting Export Files into Separate SQL Scripts</a></li>
+                  </ul>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-F39E084B-99A4-4E06-8C7B-C22D21856370" name="GUID-F39E084B-99A4-4E06-8C7B-C22D21856370"></a><h3 id="HTMDB-GUID-F39E084B-99A4-4E06-8C7B-C22D21856370" class="sect3"><span class="enumeration_section">C.1 </span>Export Directory Structure
+               </h3>
+               <div>
+                  <p>Learn about the directory structure of applications, pages, or components exported as
+        separate files.</p>
+                  <div class="tblformalwide" id="GUID-F39E084B-99A4-4E06-8C7B-C22D21856370__GUID-2C246366-E468-41ED-BBB3-21D40ACE7F3B">
+                     <table cellpadding="4" cellspacing="0" class="FormalWide" title summary="Directory structure when exported as separate files." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="34%" id="d436719e204">
+                            Component
+                        </th>
+                              <th align="left" valign="bottom" width="66%" id="d436719e209">
+                            Directory Structure
+                        </th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e216" headers="d436719e204 ">
+                                 
+                                 <p>Supporting Objects</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e216 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/deployment</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e228" headers="d436719e204 ">
+                                 
+                                 <p>Page</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e228 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/pages</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e240" headers="d436719e204 ">
+                                 
+                                 <p>Page Group</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e240 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/pages/page_groups</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e252" headers="d436719e204 ">
+                                 
+                                 <p>Plug-in Settings</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e252 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/plugin_settings</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e264" headers="d436719e204 ">
+                                 
+                                 <p>Data Loading</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e264 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/data_loading/tables</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e276" headers="d436719e204 ">
+                                 
+                                 <p>Data Profile</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e276 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/data_profiles</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e288" headers="d436719e204 ">
+                                 
+                                 <p>Email Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e288 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/email/templates</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e300" headers="d436719e204 ">
+                                 
+                                 <p>Application Static File</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e300 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/files</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e312" headers="d436719e204 ">
+                                 
+                                 <p>Text Message</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e312 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/globalization/messages</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e324" headers="d436719e204 ">
+                                 
+                                 <p>Application Computation</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e324 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/logic/application_computations</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e336" headers="d436719e204 ">
+                                 
+                                 <p>Application Item</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e336 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/logic/application_items</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e349" headers="d436719e204 ">
+                                 
+                                 <p>Application Process</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e349 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/logic/application_processes</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e361" headers="d436719e204 ">
+                                 
+                                 <p>Application Setting</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e361 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/logic/application_settings</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e373" headers="d436719e204 ">
+                                 
+                                 <p>Build Option </p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e373 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/logic/build_options</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e385" headers="d436719e204 ">
+                                 
+                                 <p>Build Option Status</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e385 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/logic/build_options/status</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e397" headers="d436719e204 ">
+                                 
+                                 <p>Web Service</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e397 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/logic/webservices</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e409" headers="d436719e204 ">
+                                 
+                                 <p>Breadcrumb Entry</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e409 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/navigation/breadcrumbentry</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e421" headers="d436719e204 ">
+                                 
+                                 <p>Breadcrumb</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e421 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/navigation/breadcrumbs</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e433" headers="d436719e204 ">
+                                 
+                                 <p>List</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e433 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/navigation/lists</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e445" headers="d436719e204 ">
+                                 
+                                 <p>Navigation Bar Entry</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e445 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/navigation/navigation_bar</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e457" headers="d436719e204 ">
+                                 
+                                 <p>Parent Tab </p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e457 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/navigation/tabs/parent</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e469" headers="d436719e204 ">
+                                 
+                                 <p>Tab</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e469 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/navigation/tabs/standard</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e482" headers="d436719e204 ">
+                                 
+                                 <p>Tree</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e482 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/navigation/trees</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e494" headers="d436719e204 ">
+                                 
+                                 <p>Plug-in</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e494 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/plugins</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e506" headers="d436719e204 ">
+                                 
+                                 <p>Progressive Web App Screenshot</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e506 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/pwa/screenshots</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e518" headers="d436719e204 ">
+                                 
+                                 <p>Progressive Web App Shortcut</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e518 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/pwa/shortcuts</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e530" headers="d436719e204 ">
+                                 
+                                 <p>Report Layout</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e530 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/reports/report_layouts</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e542" headers="d436719e204 ">
+                                 
+                                 <p>Report Query</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e542 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/reports/report_queries</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e554" headers="d436719e204 ">
+                                 
+                                 <p>Application Access Control Role</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e554 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/security/app_access_control</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e566" headers="d436719e204 ">
+                                 
+                                 <p>Authentication Scheme</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e566 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/security/authentications</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e578" headers="d436719e204 ">
+                                 
+                                 <p>Authorization Scheme</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e578 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/security/authorizations</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e590" headers="d436719e204 ">
+                                 
+                                 <p>List of Values</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e590 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/lovs</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e602" headers="d436719e204 ">
+                                 
+                                 <p>Shortcut</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e602 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/shortcuts</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e615" headers="d436719e204 ">
+                                 
+                                 <p>Breadcrumb Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e615 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/templates/breadcrumb</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e627" headers="d436719e204 ">
+                                 
+                                 <p>Button Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e627 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/templates/button</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e639" headers="d436719e204 ">
+                                 
+                                 <p>Calendar Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e639 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/templates/calendar</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e651" headers="d436719e204 ">
+                                 
+                                 <p>Label Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e651 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/templates/label</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e663" headers="d436719e204 ">
+                                 
+                                 <p>List Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e663 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/templates/list</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e675" headers="d436719e204 ">
+                                 
+                                 <p>Page Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e675 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/templates/page</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e687" headers="d436719e204 ">
+                                 
+                                 <p>Popup List of Values Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e687 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/templates/popuplov</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e699" headers="d436719e204 ">
+                                 
+                                 <p>Region Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e699 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/templates/region</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e711" headers="d436719e204 ">
+                                 
+                                 <p>Report Template</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e711 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/user_interface/templates/report</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e723" headers="d436719e204 ">
+                                 
+                                 <p>REST Data Source (Web Source)</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e723 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/shared_components/web_sources</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e735" headers="d436719e204 ">
+                                 
+                                 <p>Concatenated File</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e735 d436719e209 ">
+                                 
+                                 <p><code class="codeph">application/user_interfaces/combined_files</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e748" headers="d436719e204 ">
+                                 
+                                 <p>Credential </p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e748 d436719e209 ">
+                                 
+                                 <p><code class="codeph">workspace/credentials</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e760" headers="d436719e204 ">
+                                 
+                                 <p>Workspace Static File</p>
+                                 
+                              </td>
+                              <td align="left" valign="top" width="66%" headers="d436719e760 d436719e209 ">
+                                 
+                                 <p><code class="codeph">workspace/files</code></p>
+                                 
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="34%" id="d436719e772" headers="d436719e204 ">Remote Server</td>
+                              <td align="left" valign="top" width="66%" headers="d436719e772 d436719e209 ">
+                                 
+                                 <p><code class="codeph">workspace/remote_servers</code></p>
+                                 
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="directory-structure-when-splitting-export-files.html#GUID-DB991910-79AB-4EF6-94C9-B37F4DAD7438" title="Exporting an application, page, or component as separate files creates a directory structure organized by component type.">Directory Structure When Splitting Export Files into Separate Scripts</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

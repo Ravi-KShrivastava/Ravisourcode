@@ -1,0 +1,686 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Using Template Directives">
+      <meta name="abstract" content="Use template directives to control how attributes that support substitution strings are processed.">
+      <meta name="description" content="Use template directives to control how attributes that support substitution strings are processed.">
+      <meta name="DC.subject" content="template directives, about, if directive, case directive, with and apply directives, loop directive, comment-text, built-in substitutions">
+      <meta name="keywords" content="template directives, about, if directive, case directive, with and apply directives, loop directive, comment-text, built-in substitutions">
+      <meta name="DC.Relation" scheme="URI" content="application-builder-concepts.html#GUID-6D22E307-6D48-49BC-9FDC-A7D8B037E46A">
+      <meta name="DC.Relation" scheme="URI" content="using-template-directives.html#GUID-33B9742E-6BA0-40B2-BC46-9E13E0BABCDF">
+      <meta name="DC.Relation" scheme="URI" content="using-template-directives.html#GUID-F2C2B1B4-06AE-40C2-96D6-A6EBFE55E464">
+      <meta name="DC.Relation" scheme="URI" content="using-template-directives.html#GUID-7BE3D13E-25D1-4275-9735-6AB16130B8A8">
+      <meta name="DC.Relation" scheme="URI" content="using-template-directives.html#GUID-6274A083-524F-4782-9944-7BE0EB9836ED">
+      <meta name="DC.Relation" scheme="URI" content="using-template-directives.html#GUID-7B407C82-7469-4C02-811C-E43380D1B73C">
+      <meta name="DC.Relation" scheme="URI" content="using-template-directives.html#GUID-316BE8F0-4D9B-414A-B875-9AB05F162D0D">
+      <meta name="DC.Relation" scheme="URI" content="using-template-directives.html#GUID-11EA1BF8-A198-4368-B956-38B0C96E8F06">
+      <meta name="DC.Relation" scheme="URI" content="using-template-directives.html#GUID-BB765499-B26D-41F7-8F6F-9465D95C9949">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-596537AB-1697-4704-9193-102658452399">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Use template directives to control how attributes that support substitution strings are processed.">
+      <meta name="description" content="Use template directives to control how attributes that support substitution strings are processed.">
+      <title>Using Template Directives</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Use template directives to control how attributes that support substitution strings are processed.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="using-available-built-in-substitution-strings.html" title="Previous" type="text/html">
+      <link rel="next" href="managing-team-development.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Using Template Directives","description":"Use template directives to control how attributes that support substitution strings are processed.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="using-available-built-in-substitution-strings.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="managing-team-development.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-596537AB-1697-4704-9193-102658452399" name="GUID-596537AB-1697-4704-9193-102658452399"></a><a id="CSH:pd-template-directives"></a>
+         
+         <h2 id="HTMDB-GUID-596537AB-1697-4704-9193-102658452399" class="sect2"><span class="enumeration_section">3.11 </span>Using Template Directives
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Use template directives to control how attributes that support substitution
+        strings are processed.</p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="using-template-directives.html#GUID-33B9742E-6BA0-40B2-BC46-9E13E0BABCDF">About Template Directives</a><br>Learn about template directives.
+                  </li>
+                  <li class="ulchildlink"><a href="using-template-directives.html#GUID-F2C2B1B4-06AE-40C2-96D6-A6EBFE55E464">If Condition Directives</a><br>Use the <code class="codeph">if</code> directive to conditionally show text based on if an item         or column has a value.
+                  </li>
+                  <li class="ulchildlink"><a href="using-template-directives.html#GUID-7BE3D13E-25D1-4275-9735-6AB16130B8A8">Case Condition Directives</a><br>Use the <code class="codeph">case</code> directive to show text based on the value of an         item or column. 
+                  </li>
+                  <li class="ulchildlink"><a href="using-template-directives.html#GUID-6274A083-524F-4782-9944-7BE0EB9836ED">With and Apply Directives</a><br>Use the <code class="codeph">with</code> directive to assign values to placeholders         for the Template Component that is specified in the <code class="codeph">apply</code>         directive.
+                  </li>
+                  <li class="ulchildlink"><a href="using-template-directives.html#GUID-7B407C82-7469-4C02-811C-E43380D1B73C">Loop Directives</a><br>Use the <code class="codeph">loop directive</code> to repeat text once for each item in a         multi-value (character delimited) item or column value. 
+                  </li>
+                  <li class="ulchildlink"><a href="using-template-directives.html#GUID-316BE8F0-4D9B-414A-B875-9AB05F162D0D">Escape Open Bracket "{"</a><br>Learn about an escape open bracket "<code class="codeph">{</code>".
+                  </li>
+                  <li class="ulchildlink"><a href="using-template-directives.html#GUID-11EA1BF8-A198-4368-B956-38B0C96E8F06">Comments</a><br>Add comments to templates.
+                  </li>
+                  <li class="ulchildlink"><a href="using-template-directives.html#GUID-BB765499-B26D-41F7-8F6F-9465D95C9949">Built-in Substitutions for Template Directives</a><br>Learn about built in substitution strings available for template         directives.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="application-builder-concepts.html#GUID-6D22E307-6D48-49BC-9FDC-A7D8B037E46A" title="To efficiently use App Builder, developers must understand some key concepts including managing user interface design, viewing rendered application pages, understanding page processing and rendering, managing session state, understanding URL syntax, managing session state values, and using built-in substitution strings.">App Builder Concepts</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="sect2"><a id="GUID-33B9742E-6BA0-40B2-BC46-9E13E0BABCDF" name="GUID-33B9742E-6BA0-40B2-BC46-9E13E0BABCDF"></a><h3 id="HTMDB-GUID-33B9742E-6BA0-40B2-BC46-9E13E0BABCDF" class="sect3"><span class="enumeration_section">3.11.1 </span>About Template Directives
+               </h3>
+               <div>
+                  <p>Learn about template directives.</p>
+                  <p><strong class="term">Template directives</strong> are only supported by Template
+            Component Plug-ins, specific attributes in email templates, and the following regions:
+            cards, interactive grid, classic report, application search, and interactive report
+            region. Directives can be nested which means any of the template texts can contain
+            another directive. These directives are processed as part of client or server-side
+            substitutions.
+                  </p>
+                  <ul style="list-style-type: disc;" id="GUID-33B9742E-6BA0-40B2-BC46-9E13E0BABCDF__UL_ESD_2S2_M3C">
+                     <li>Template Component Plug-ins</li>
+                     <li>Specific attributes in email templates</li>
+                     <li>Regions: cards, interactive grid, classic report, interactive reports regions</li>
+                     <li>Theme templates: button, label, list, region, and page templates</li>
+                  </ul>
+                  <p><strong class="term">Template directives</strong> are processed as part of client
+            or server-side substitutions.
+                  </p>
+                  <p>To determine if an attribute supports template directives, Page Designer Help
+            includes the text "Supports Client-side Template Directives" or "Supports Server-side
+            Template Directives." For more details on directive syntax, see <a href="https://docs.oracle.com/en/database/oracle/apex/24.1/aexjs/apex.util.html#.applyTemplate" target="_blank">apex.util.applyTemplate</a> in <span><cite>Oracle APEX JavaScript
+                                        API Reference</cite></span>. 
+                  </p>
+                  <div class="infoboxnote" id="GUID-33B9742E-6BA0-40B2-BC46-9E13E0BABCDF__GUID-AADE823F-113B-4A92-A821-045CC95E8B65">
+                     <p class="notep1">Note:</p>
+                     
+                     <p>Syntax description text in this topic is noted by the use of square
+                brackets and is optional. You do not actually type the square brackets. Upper case
+                text represents something as described in the description.</p>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-template-directives.html#GUID-596537AB-1697-4704-9193-102658452399" title="Use template directives to control how attributes that support substitution strings are processed.">Using Template Directives</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-F2C2B1B4-06AE-40C2-96D6-A6EBFE55E464" name="GUID-F2C2B1B4-06AE-40C2-96D6-A6EBFE55E464"></a><h3 id="HTMDB-GUID-F2C2B1B4-06AE-40C2-96D6-A6EBFE55E464" class="sect3"><span class="enumeration_section">3.11.2 </span>If Condition Directives
+               </h3>
+               <div>
+                  <p>Use the <code class="codeph">if</code> directive to conditionally show text based on if an item
+        or column has a value.
+                  </p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-F2C2B1B4-06AE-40C2-96D6-A6EBFE55E464__GUID-A63BE02F-6A3D-4EC2-82E1-85B38AA85651">Syntax</p>
+                     
+                     <pre class="pre codeblock"><code>{if <span class="italic">[!]</span>[?|=]<span class="italic">NAME</span>/}
+<span class="italic">TRUE_TEMPLATE_TEXT</span>
+{elseif <span class="italic">[!]</span>[?|=]<span class="italic">NAME2</span>/}
+ELSE_<span class="italic">TRUE_TEMPLATE_TEXT</span>
+{else/}
+FALSE_<span class="italic">TEMPLATE_TEXT</span>
+{endif/}</code></pre>
+                     <p>Where:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-F2C2B1B4-06AE-40C2-96D6-A6EBFE55E464__UL_YNZ_BKC_KXB">
+                        <li>The <code class="codeph"><span class="codeinlineitalic">NAME</span></code> is an item, column name, or template component
+                    attribute. 
+                        </li>
+                        <li>If the value is true then the text that follows is output.</li>
+                        <li>The value is false if it is an empty string or ‘<code class="codeph">F</code>’,
+                        ‘<code class="codeph">N</code>’, or ‘<code class="codeph">0</code>’.
+                        </li>
+                        <li>Any value that is not false is true.</li>
+                        <li>If the <code class="codeph"><span class="codeinlineitalic">NAME</span></code> is proceeded by an exclamation mark (!) then
+                    the logic is negated and the following template text is processed if the value
+                    is false. 
+                        </li>
+                        <li>A value is false if after trimming leading and trailing spaces it is an empty
+                    string.</li>
+                     </ul>
+                     
+                     <p>The <code class="codeph">if</code> condition directive handles both empty (or not
+                empty) tests and Boolean true/false tests (using the convention of character
+                true/false values such as '<code class="codeph">Y'/'N'</code>) at the same time. This results
+                in confusion for rare case where the intention is to test for not empty but the
+                actual value is 'N', which is not empty but still considered false. The optional
+                    <code class="codeph">'?'</code> prefix operator can be used to explicitly test if the value
+                is empty. The optional <code class="codeph">'='</code> prefix operator can be used to
+                explicitly test if the value is true or false.
+                     </p>
+                     
+                     <p>The following table summarizes the available condition directives.</p>
+                     
+                     <div class="tblformalwide" id="GUID-F2C2B1B4-06AE-40C2-96D6-A6EBFE55E464__TABLE_L53_DB2_KXB">
+                        <table cellpadding="4" cellspacing="0" class="FormalWide" title summary="Available condition directives." width="100%" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="0%" id="d40951e561">Condition Directive</th>
+                                 <th align="left" valign="bottom" width="0%" id="d40951e563">Description</th>
+                                 <th align="left" valign="bottom" width="0%" id="d40951e565">PL/SQL Expression</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e569" headers="d40951e561 "><code class="codeph">{if MYITEM/}</code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e569 d40951e563 ">
+                                    
+                                    <p><code class="codeph">MYITEM</code> has to contain a value and
+                                    the value can not be<code class="codeph"> ‘F’</code>, <code class="codeph">‘N’</code>,
+                                    or <code class="codeph">‘0’</code>.
+                                    </p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e569 d40951e565 ">
+                                    
+                                    <p><code class="codeph">:MYITEM is not null and upper( :MYITEM ) not in ( 'F',
+                                        'N', '0' )</code></p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e595" headers="d40951e561 "><code class="codeph">{if ?MYITEM/}</code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e595 d40951e563 ">
+                                    
+                                    <p><code class="codeph">MYITEM</code> has to contain a value.
+                                    </p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e595 d40951e565 ">
+                                    
+                                    <p><code class="codeph">:MYITEM is not null</code></p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e612" headers="d40951e561 "><code class="codeph">{if !MYITEM/}</code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e612 d40951e563 ">
+                                    
+                                    <p><code class="codeph">MYITEM</code> can be empty or contain
+                                        <code class="codeph">‘F’</code>, <code class="codeph">‘N’</code>, or<code class="codeph">
+                                        ‘0’</code>.
+                                    </p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e612 d40951e565 ">
+                                    
+                                    <p><code class="codeph">:MYITEM is null or upper( :MYITEM ) in ( 'F', 'N', '0'
+                                        )</code></p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e638" headers="d40951e561 "><code class="codeph">{if !?MYITEM/} </code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e638 d40951e563 ">
+                                    
+                                    <p><code class="codeph">MYITEM</code> is empty.
+                                    </p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e638 d40951e565 ">
+                                    
+                                    <p><code class="codeph">:MYITEM is null</code></p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e655" headers="d40951e561 "><code class="codeph">{if =MYITEM/}</code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e655 d40951e563 ">
+                                    
+                                    <p><code class="codeph">MYITEM</code> is empty or does NOT contain
+                                        <code class="codeph">‘F’</code>, <code class="codeph">‘N’</code>, or<code class="codeph">
+                                        ‘0’</code>. 
+                                    </p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e655 d40951e565 ">
+                                    
+                                    <p><code class="codeph">:MYITEM is null or upper( :MYITEM ) not in ( 'F', 'N',
+                                        '0' )</code></p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e681" headers="d40951e561 "><code class="codeph">{if !=MYITEM/}</code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e681 d40951e563 ">
+                                    
+                                    <p><code class="codeph">MYITEM</code> contains a value which
+                                    equals to <code class="codeph">‘F’</code>, <code class="codeph">‘N’</code>, or
+                                        <code class="codeph">‘0’</code>.
+                                    </p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e681 d40951e565 ">
+                                    
+                                    <p><code class="codeph">upper( :MYITEM ) in ( 'F', 'N', '0' )</code></p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e707" headers="d40951e561 "><code class="codeph">{if MYITEM%assigned/}</code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e707 d40951e563 ">
+                                    
+                                    <p>Useful when consistent output is required for multiple rows of
+                                    data. When a value like <code class="codeph"> &amp;COLUMN_NAME.</code> is
+                                    assigned to <code class="codeph">MYITEM</code>, it might be empty for some
+                                    rows after applying substitutions. The
+                                        <code class="codeph">%assigned</code> condition evaluates to true for
+                                    all rows in this case.
+                                    </p>
+                                    
+                                 </td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e707 d40951e565 ">n/a</td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                     
+                     <p>There can be zero or more <code class="codeph">elseif</code> directives. The
+                    <code class="codeph">elseif</code> and <code class="codeph">else</code> directive are optional. The
+                directives must go in the order shown.
+                     </p>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-F2C2B1B4-06AE-40C2-96D6-A6EBFE55E464__GUID-03567251-DF24-4FA7-A618-52D1F27BCC30">Example</p>
+                     
+                     
+                     <p>A cards report contains a column named <code class="codeph">DESCRIPTION</code>. The
+                following HTML Expression attribute will display the description if it is not null
+                (empty string) and “No description.” otherwise.
+                     </p>
+                     <pre class="pre codeblock"><code>{if DESCRIPTION/}&amp;DESCRIPTION.{else/}No description.{endif/}</code></pre>
+                     </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-template-directives.html#GUID-596537AB-1697-4704-9193-102658452399" title="Use template directives to control how attributes that support substitution strings are processed.">Using Template Directives</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-7BE3D13E-25D1-4275-9735-6AB16130B8A8" name="GUID-7BE3D13E-25D1-4275-9735-6AB16130B8A8"></a><h3 id="HTMDB-GUID-7BE3D13E-25D1-4275-9735-6AB16130B8A8" class="sect3"><span class="enumeration_section">3.11.3 </span>Case Condition Directives
+               </h3>
+               <div>
+                  <p>Use the <code class="codeph">case</code> directive to show text based on the value of an
+        item or column. 
+                  </p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-7BE3D13E-25D1-4275-9735-6AB16130B8A8__GUID-09800796-FC4E-48B2-B80C-1FD98FA3E21E">Syntax</p>
+                     <pre class="pre codeblock"><code>{case <span class="italic">NAME</span>/}
+{when <span class="italic">STRING1</span>/}
+<span class="italic">TEMPLATE_TEXT1</span>
+{when <span class="italic">STRING2</span>/}
+<span class="italic">TEMPLATE_TEXT2</span>
+{otherwise/}
+<span class="italic">TEMPLATE_TEXT</span>
+{endcase/}
+</code></pre>
+                     <p>The <code class="codeph"><span class="codeinlineitalic">NAME</span></code> is an item, column name, or template
+                component attribute. The value is compared with the strings after each
+                    <code class="codeph">when</code> directive and if they are equal then the following text is
+                output. If no <code class="codeph">when</code> directive matches then the text after the
+                    <code class="codeph">otherwise</code> directive, if there is one, is output. The value and
+                each string is trimmed of leading and trailing spaces before comparison. The
+                comparison is case sensitive.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-7BE3D13E-25D1-4275-9735-6AB16130B8A8__GUID-C0E5F78A-35FE-49A4-8A40-E8004591336A">Example</p>
+                     
+                     
+                     <p>This example using the sample <code class="codeph">EMP</code> table displays the compensation
+                differently depending on the <code class="codeph">JOB</code>. For sales people it shows both
+                the salary and commission. For the president it shows “--” rather than salary and
+                for all other jobs it shows just the salary.
+                     </p>
+                     <pre class="pre codeblock"><code>
+{case JOB/}
+{when SALESMAN/}
+&amp;SAL. (&amp;COMM.)
+{when PRESIDENT/}
+--
+{otherwise/}
+&amp;SAL.
+{endcase/}</code></pre>
+                     </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-template-directives.html#GUID-596537AB-1697-4704-9193-102658452399" title="Use template directives to control how attributes that support substitution strings are processed.">Using Template Directives</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-6274A083-524F-4782-9944-7BE0EB9836ED" name="GUID-6274A083-524F-4782-9944-7BE0EB9836ED"></a><h3 id="HTMDB-GUID-6274A083-524F-4782-9944-7BE0EB9836ED" class="sect3"><span class="enumeration_section">3.11.4 </span>With and Apply Directives
+               </h3>
+               <div>
+                  <p>Use the <code class="codeph">with</code> directive to assign values to placeholders
+        for the Template Component that is specified in the <code class="codeph">apply</code>
+        directive.
+                  </p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-6274A083-524F-4782-9944-7BE0EB9836ED__GUID-28957999-0982-4B12-9B65-D315D9FE495A">Syntax</p>
+                     
+                     <pre class="pre codeblock"><code>{with/}
+FORMAL_ARG1:=ARGUMENT_TEXT
+FORMAL_ARG2:=ARGUMENT_TEXT
+...
+FORMAL_ARGn:=ARGUMENT_TEXT
+{apply TEMPLATE_NAME/}</code></pre>
+                     <p>Requirements when using this directive include:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-6274A083-524F-4782-9944-7BE0EB9836ED__UL_ZJM_5BP_1XB">
+                        <li>Use the <code class="codeph">with</code> directive to assign values to placeholders for the
+                    Template Component plug-in that is specified in the <code class="codeph">apply</code>
+                    directive.
+                        </li>
+                        <li>Template Component plug-ins use Server-side rendering.</li>
+                        <li>The use of Template Directives within value expressions is supported.</li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-6274A083-524F-4782-9944-7BE0EB9836ED__GUID-A63BE02F-6A3D-4EC2-82E1-85B38AA85651">Example</p>
+                     
+                     <pre class="pre codeblock"><code>{with/}
+TYPE:=IMAGE
+IMAGE:=&amp;IMAGE_URL.
+ALT:={if DESCRIPTION/}&amp;DESCRIPTION.{else/}No description.{endif/}
+{apply <span class="italic">THEME$AVATAR</span>/}</code></pre>
+                     <p>In this example, <code class="codeph">THEME$AVATAR</code> is the internal name of a Template
+                Component plug-in installed in the application. This template has three
+                placeholders, <code class="codeph">TYPE</code>, <code class="codeph">IMAGE</code> and <code class="codeph">ALT</code>
+                to which values are assigned.
+                     </p>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-template-directives.html#GUID-596537AB-1697-4704-9193-102658452399" title="Use template directives to control how attributes that support substitution strings are processed.">Using Template Directives</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-7B407C82-7469-4C02-811C-E43380D1B73C" name="GUID-7B407C82-7469-4C02-811C-E43380D1B73C"></a><h3 id="HTMDB-GUID-7B407C82-7469-4C02-811C-E43380D1B73C" class="sect3"><span class="enumeration_section">3.11.5 </span>Loop Directives
+               </h3>
+               <div>
+                  <p>Use the <code class="codeph">loop directive</code> to repeat text once for each item in a
+        multi-value (character delimited) item or column value. 
+                  </p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-7B407C82-7469-4C02-811C-E43380D1B73C__GUID-A63BE02F-6A3D-4EC2-82E1-85B38AA85651">Syntax</p>
+                     <pre class="pre codeblock"><code>{loop ["SEP"] <span class="italic">NAME</span>/}
+<span class="italic">TEMPLATE_TEXT</span>
+{endloop/}
+</code></pre><p>The <code class="codeph"><span class="codeinlineitalic">NAME</span></code> is an item or column name that has multiple values
+                separated by the character given by <code class="codeph">SEP</code>. The default separator is
+                    "<code class="codeph">:</code>". If <code class="codeph">SEP</code> is more than one character it is
+                treated as a regular expression.
+                     </p>
+                     
+                     <p>The template text within the loop can use these substitutions:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-7B407C82-7469-4C02-811C-E43380D1B73C__UL_XHN_5ND_GNB">
+                        <li>
+                           
+                           <p><code class="codeph">APEX$ITEM</code> - This is the value of the current item in the
+                        list. 
+                           </p>
+                           
+                        </li>
+                        <li>
+                           
+                           <p><code class="codeph">APEX$I</code> - This is 1 based index of the current item in the
+                        list. 
+                           </p>
+                           
+                        </li>
+                     </ul>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-7B407C82-7469-4C02-811C-E43380D1B73C__GUID-8312AB55-0B0C-485B-BC86-0BE976AC1517">Example</p>
+                     
+                     
+                     <p>The following example takes a column called <code class="codeph">TAGS</code> that contains a
+                comma (,) separated list of tags such as "apples,cherries,pears" and turns it into
+                an HTML list that can be nicely styled with CSS.
+                     </p>
+                     <pre class="pre codeblock"><code>&lt;ul class="tags"&gt;{loop "," TAGS/}
+  &lt;li class="tag-item"&gt;&amp;APEX$ITEM.&lt;/li&gt;
+{endloop/}&lt;/ul&gt;</code></pre>
+                     </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-template-directives.html#GUID-596537AB-1697-4704-9193-102658452399" title="Use template directives to control how attributes that support substitution strings are processed.">Using Template Directives</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-316BE8F0-4D9B-414A-B875-9AB05F162D0D" name="GUID-316BE8F0-4D9B-414A-B875-9AB05F162D0D"></a><h3 id="HTMDB-GUID-316BE8F0-4D9B-414A-B875-9AB05F162D0D" class="sect3"><span class="enumeration_section">3.11.6 </span>Escape Open Bracket "{"
+               </h3>
+               <div>
+                  <p>Learn about an escape open bracket "<code class="codeph">{</code>".
+                  </p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-316BE8F0-4D9B-414A-B875-9AB05F162D0D__GUID-A63BE02F-6A3D-4EC2-82E1-85B38AA85651">Syntax</p>
+                     
+                     <pre class="pre codeblock"><code>{{/}</code></pre>
+                     <p>In rare cases, a lone open bracket "<code class="codeph">{</code>" can be confused for the start
+                of a directive if another directive follows it on the same line.
+                     </p>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-316BE8F0-4D9B-414A-B875-9AB05F162D0D__GUID-03567251-DF24-4FA7-A618-52D1F27BCC30">Example</p>
+                     
+                     
+                     <p>This is an example where the open bracket "<code class="codeph">{</code>" has to be
+                escaped.
+                     </p>
+                     <pre class="pre codeblock"><code>&lt;span&gt;The coordinates {{/}c, d} = {if VAL/}&amp;VAL.{else/}unknown{endif/}&lt;/span&gt;</code></pre>
+                     <p>Here are similar cases that do not require an escape.</p>
+                     <pre class="pre codeblock"><code>&lt;span&gt;The coordinates { c, d } = {if VAL/}&amp;VAL.{else/}unknown{endif/}&lt;/span&gt;</code></pre>
+                     <pre class="pre codeblock"><code>&lt;span&gt;The coordinates {c, d} =
+{if VAL/}&amp;VAL.{else/}unknown{endif/}&lt;/span&gt;</code></pre>
+                     </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-template-directives.html#GUID-596537AB-1697-4704-9193-102658452399" title="Use template directives to control how attributes that support substitution strings are processed.">Using Template Directives</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-11EA1BF8-A198-4368-B956-38B0C96E8F06" name="GUID-11EA1BF8-A198-4368-B956-38B0C96E8F06"></a><h3 id="HTMDB-GUID-11EA1BF8-A198-4368-B956-38B0C96E8F06" class="sect3"><span class="enumeration_section">3.11.7 </span>Comments
+               </h3>
+               <div>
+                  <p>Add comments to templates.</p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-11EA1BF8-A198-4368-B956-38B0C96E8F06__GUID-A63BE02F-6A3D-4EC2-82E1-85B38AA85651">Syntax</p>
+                     
+                     <pre class="pre codeblock"><code>{!&lt;comment-text&gt;/}</code></pre>
+                     <p>This directive is substituted with nothing and enables you to add
+                comments to templates. The <code class="codeph">comment-text</code> can be any characters
+                except new line and the "/}" sequence.
+                     </p>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-11EA1BF8-A198-4368-B956-38B0C96E8F06__GUID-03567251-DF24-4FA7-A618-52D1F27BCC30">Example</p>
+                     
+                     
+                     <p>This example includes a comment reminding the developer to complete
+                something. In this case, replace a hard coded English string with a localizable text
+                message.</p>
+                     <pre class="pre codeblock"><code>&lt;span&gt;Name: &amp;P1_NAME.&lt;/span&gt; {!to do replace Name: with text message/}</code></pre>
+                     </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-template-directives.html#GUID-596537AB-1697-4704-9193-102658452399" title="Use template directives to control how attributes that support substitution strings are processed.">Using Template Directives</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-BB765499-B26D-41F7-8F6F-9465D95C9949" name="GUID-BB765499-B26D-41F7-8F6F-9465D95C9949"></a><h3 id="HTMDB-GUID-BB765499-B26D-41F7-8F6F-9465D95C9949" class="sect3"><span class="enumeration_section">3.11.8 </span>Built-in Substitutions for Template
+        Directives
+               </h3>
+               <div>
+                  <p>Learn about built in substitution strings available for template
+        directives.</p>
+                  <div class="section">
+                     
+                     <div class="infoboxnote" id="GUID-BB765499-B26D-41F7-8F6F-9465D95C9949__GUID-5A185833-2D93-467A-8911-EFF28E5E00C5">
+                        <p class="notep1">Note:</p>Template Directives in Template Component plug-ins also support a number of
+                additional built-in substitutions. To learn more, see item help.
+                     </div>
+                     
+                     <div class="tblformal" id="GUID-BB765499-B26D-41F7-8F6F-9465D95C9949__TABLE_AZM_2SG_SBC">
+                        <table cellpadding="4" cellspacing="0" class="Formal" title summary="Template directive substitution strings" frame="hsides" border="1" rules="rows">
+                           <thead>
+                              <tr align="left" valign="top">
+                                 <th align="left" valign="bottom" width="0%" id="d40951e1604">Substitution String</th>
+                                 <th align="left" valign="bottom" width="0%" id="d40951e1606">Description</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e1610" headers="d40951e1604 "><code class="codeph">APEX$ITEM</code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e1610 d40951e1606 ">
+                                    
+                                    <p>Available within a loop directive. Specifies the
+                                    value of the current item in the list.</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e1619" headers="d40951e1604 "><code class="codeph">APEX$I</code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e1619 d40951e1606 ">
+                                    
+                                    <p>Available within a loop directive. Specifies the 1 based index of
+                                    the current item in the list.</p>
+                                    
+                                 </td>
+                              </tr>
+                              <tr align="left" valign="top">
+                                 <td align="left" valign="top" width="0%" id="d40951e1628" headers="d40951e1604 "><code class="codeph">APEX$DOM_ID</code></td>
+                                 <td align="left" valign="top" width="0%" headers="d40951e1628 d40951e1606 ">
+                                    
+                                    <p>Generates a unique random <code class="codeph">DOM ID</code> for the current
+                                    execution of the Template Directive snippet. Example usage:
+                                    </p>
+                                    <pre class="pre codeblock"><code>&lt;h1 id="#APEX$DOM_ID#_heading"&gt;#HEADING#&lt;/h1&gt;&lt;someelement aria-labelledby="#APEX$DOM_ID#_heading"&gt;</code></pre>
+                                    </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-template-directives.html#GUID-596537AB-1697-4704-9193-102658452399" title="Use template directives to control how attributes that support substitution strings are processed.">Using Template Directives</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

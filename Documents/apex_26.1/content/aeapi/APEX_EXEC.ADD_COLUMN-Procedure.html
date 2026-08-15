@@ -1,0 +1,203 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="ADD_COLUMN Procedure">
+      <meta name="DC.subject" content="ADD_COLUMN procedure, APEX_EXEC">
+      <meta name="keywords" content="ADD_COLUMN procedure, APEX_EXEC">
+      <meta name="DC.Relation" scheme="URI" content="APEX_EXEC.html#GUID-3CF1D2DD-AEA4-4982-9857-548567AB7169">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-2AD6B830-7815-4554-9076-C05709CC8D42">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>ADD_COLUMN Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_EXEC.Data-Types.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_EXEC.ADD_DML_ARRAY_ROW-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ADD_COLUMN Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_EXEC.Data-Types.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_EXEC.ADD_DML_ARRAY_ROW-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-2AD6B830-7815-4554-9076-C05709CC8D42" name="GUID-2AD6B830-7815-4554-9076-C05709CC8D42"></a>
+         
+         <h2 id="AEAPI-GUID-2AD6B830-7815-4554-9076-C05709CC8D42" class="sect2"><span class="enumeration_section">28.4 </span>ADD_COLUMN Procedure 
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure adds a column to the columns collection.</p>
+                  <p>Columns collections can be passed to the <code class="codeph">OPEN_*_CONTEXT</code> calls in order to request only a subset of columns. This is particularly useful for REST Data Sources without a SQL statement. If no or an empty column array is passed, all columns defined in the web source are fetched.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2AD6B830-7815-4554-9076-C05709CC8D42__TITLE-1321-F94BDADF">Syntax</p><pre class="pre codeblock"><code>APEX_EXEC.ADD_COLUMN (
+    p_columns               IN OUT NOCOPY   t_columns,
+    p_column_name           IN              VARCHAR2,
+    p_data_type             IN              t_data_type DEFAULT NULL,
+    p_sql_expression        IN              VARCHAR2    DEFAULT NULL,
+    p_format_mask           IN              VARCHAR2    DEFAULT NULL,
+    p_is_primary_key        IN              BOOLEAN     DEFAULT FALSE,
+    p_is_query_only         IN              BOOLEAN     DEFAULT FALSE,
+    p_is_returning          IN              BOOLEAN     DEFAULT FALSE,
+    p_is_checksum           IN              BOOLEAN     DEFAULT FALSE,
+    p_parent_column_path    IN              VARCHAR2    DEFAULT NULL );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2AD6B830-7815-4554-9076-C05709CC8D42__TITLE-1341-F94C107A">Parameters</p>
+                  <div class="tblformal" id="GUID-2AD6B830-7815-4554-9076-C05709CC8D42__GUID-03FC9DCD-E585-4DAB-BAFF-FF2B288A4492">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" id="d119864e76">Parameter</th>
+                              <th align="left" valign="bottom" id="d119864e78">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e82" headers="d119864e76 "><code class="codeph">p_columns</code></td>
+                              <td align="left" valign="top" headers="d119864e82 d119864e78 ">Columns array.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e88" headers="d119864e76 "><code class="codeph">p_column_name</code></td>
+                              <td align="left" valign="top" headers="d119864e88 d119864e78 ">Column name.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e94" headers="d119864e76 "><code class="codeph">p_data_type </code></td>
+                              <td align="left" valign="top" headers="d119864e94 d119864e78 ">Column data type.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e100" headers="d119864e76 "><code class="codeph">p_sql_expression</code></td>
+                              <td align="left" valign="top" headers="d119864e100 d119864e78 ">SQL expression used to derive a column from other columns.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e106" headers="d119864e76 "><code class="codeph">p_format_mask</code></td>
+                              <td align="left" valign="top" headers="d119864e106 d119864e78 ">Format mask to use for this column.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e112" headers="d119864e76 "><code class="codeph">p_is_primary_key</code></td>
+                              <td align="left" valign="top" headers="d119864e112 d119864e78 ">Whether this is a primary key column (default <code class="codeph">FALSE</code>).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e121" headers="d119864e76 "><code class="codeph">p_is_query_only</code></td>
+                              <td align="left" valign="top" headers="d119864e121 d119864e78 ">Query only columns are not written in a DML context (default <code class="codeph">FALSE</code>).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e130" headers="d119864e76 "><code class="codeph">p_is_returning</code></td>
+                              <td align="left" valign="top" headers="d119864e130 d119864e78 ">Whether to retrieve the <code class="codeph">RETURNING</code> column after DML has been executed (default <code class="codeph">FALSE</code>).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e142" headers="d119864e76 "><code class="codeph">p_is_checksum</code></td>
+                              <td align="left" valign="top" headers="d119864e142 d119864e78 ">Whether this is a checksum (row version) column (default <code class="codeph">FALSE</code>).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d119864e151" headers="d119864e76 "><code class="codeph">p_parent_column_path</code></td>
+                              <td align="left" valign="top" headers="d119864e151 d119864e78 ">Path to the parent column to look the index up within.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2AD6B830-7815-4554-9076-C05709CC8D42__TITLE-1361-F94C98D8">Example</p><pre class="pre codeblock"><code>DECLARE
+    l_columns     apex_exec.t_columns;
+    l_context     apex_exec.t_context;
+BEGIN
+    apex_exec.add_column(
+        p_columns     =&gt; l_columns,
+        p_column_name =&gt; 'ENAME' );
+
+    apex_exec.add_column(
+        p_columns     =&gt; l_columns,
+        p_column_name =&gt; 'SAL' );
+
+    l_context := apex_exec.open_rest_source_query(
+        p_module_static_id =&gt; '{REST Data Source static ID}', 
+        p_columns          =&gt; l_columns
+        p_max_rows         =&gt; 1000 );
+
+        while apex_exec.next_row( l_context ) LOOP
+           -- process rows here ...
+        END LOOP;
+
+    apex_exec.close( l_context );
+EXCEPTION
+    when others then
+         apex_exec.close( l_context );
+         raise;
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_EXEC.html#GUID-3CF1D2DD-AEA4-4982-9857-548567AB7169">APEX_EXEC</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

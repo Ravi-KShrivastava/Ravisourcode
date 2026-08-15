@@ -1,0 +1,377 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Accessing Session Page Reports">
+      <meta name="abstract" content="A session is the connection of a user to an Oracle database instance.">
+      <meta name="description" content="A session is the connection of a user to an Oracle database instance.">
+      <meta name="DC.subject" content="Database Monitor, Sessions, Session report, session, killing, Locks, Locks report, Waits, Waits report, I/O, I/O report, SQL, SQL report, Open Cursors, Open Cursors report">
+      <meta name="keywords" content="Database Monitor, Sessions, Session report, session, killing, Locks, Locks report, Waits, Waits report, I/O, I/O report, SQL, SQL report, Open Cursors, Open Cursors report">
+      <meta name="DC.Relation" scheme="URI" content="monitoring-db.html#GUID-4894E6E8-F2BA-4675-AEE5-E200EB1E154F">
+      <meta name="DC.Relation" scheme="URI" content="accessing-session-page-reports.html#GUID-4A2DD256-A504-4B0E-B1CB-A5F28E9BC821">
+      <meta name="DC.Relation" scheme="URI" content="accessing-session-page-reports.html#GUID-4D12F990-3F83-4D99-B798-D3F5097D32C2">
+      <meta name="DC.Relation" scheme="URI" content="accessing-session-page-reports.html#GUID-34791249-9B65-49F8-BD76-C71EBC2745FC">
+      <meta name="DC.Relation" scheme="URI" content="accessing-session-page-reports.html#GUID-4D4A7E2D-58E4-4800-A0D3-0DE1F56BBD08">
+      <meta name="DC.Relation" scheme="URI" content="accessing-session-page-reports.html#GUID-AF43E71B-0564-4714-8A63-F5C6F8BEC490">
+      <meta name="DC.Relation" scheme="URI" content="accessing-session-page-reports.html#GUID-25FD5906-F811-44F3-B4D0-3A57471FE1A4">
+      <meta name="DC.Relation" scheme="URI" content="accessing-session-page-reports.html#GUID-C16A144D-5BA3-4DDD-B52A-897E72DD54B2">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Neil Fernandez">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Synders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="A session is the connection of a user to an Oracle database instance.">
+      <meta name="description" content="A session is the connection of a user to an Oracle database instance.">
+      <title>Accessing Session Page Reports</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="SQL Workshop Guide">
+      <meta property="og:description" content="A session is the connection of a user to an Oracle database instance.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="SQL Workshop Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-sql-workshop-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:10:49-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2008, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26653-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="about-database-monitor-access-requirements.html" title="Previous" type="text/html">
+      <link rel="next" href="system-statistics.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX SQL Workshop Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEUTL">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Accessing Session Page Reports","description":"A session is the connection of a user to an Oracle database instance.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="about-database-monitor-access-requirements.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="system-statistics.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E" name="GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E"></a>
+         
+         <h2 id="AEUTL-GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E" class="sect2"><span class="enumeration_section">5.15.2 </span>Accessing Session Page Reports
+         </h2>
+         <div class="ind">
+            <div>
+               <p>A session is the connection of a user to an Oracle database instance. </p>
+               <p>A session lasts from the time the user connects until the time the user disconnects or exits the database application.</p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="accessing-session-page-reports.html#GUID-4A2DD256-A504-4B0E-B1CB-A5F28E9BC821">Accessing Reports on the Session Page</a><br>You must have database administrator privileges to access the Sessions page.
+                  </li>
+                  <li class="ulchildlink"><a href="accessing-session-page-reports.html#GUID-4D12F990-3F83-4D99-B798-D3F5097D32C2">Creating Sessions Reports</a><br>The Sessions Report displays information about the current sessions in the database. 
+                  </li>
+                  <li class="ulchildlink"><a href="accessing-session-page-reports.html#GUID-34791249-9B65-49F8-BD76-C71EBC2745FC">Controlling the Number of Rows for Locks Reports</a><br>The Locks report displays a report of sessions which have locks that are blocking other session(s).
+                  </li>
+                  <li class="ulchildlink"><a href="accessing-session-page-reports.html#GUID-4D4A7E2D-58E4-4800-A0D3-0DE1F56BBD08">Creating Waits Reports</a><br>The Waits report displays the wait events for each session.
+                  </li>
+                  <li class="ulchildlink"><a href="accessing-session-page-reports.html#GUID-AF43E71B-0564-4714-8A63-F5C6F8BEC490">Creating I/O Reports</a><br>The I/0 report displays details about the I/O for each session. 
+                  </li>
+                  <li class="ulchildlink"><a href="accessing-session-page-reports.html#GUID-25FD5906-F811-44F3-B4D0-3A57471FE1A4">Creating SQL Reports</a><br>The SQL report displays details about the current or last SQL statement executed for each session. 
+                  </li>
+                  <li class="ulchildlink"><a href="accessing-session-page-reports.html#GUID-C16A144D-5BA3-4DDD-B52A-897E72DD54B2">Creating Open Cursors Report</a><br>The Open Cursors report displays details about the number of open cursors for each session. 
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="monitoring-db.html#GUID-4894E6E8-F2BA-4675-AEE5-E200EB1E154F" title="The reports available on the Database Monitor page provide a database-wide view of the database sessions, system statistics, SQL statements, and longer operations.">Monitoring the Database</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="props_rev_3"><a id="GUID-4A2DD256-A504-4B0E-B1CB-A5F28E9BC821" name="GUID-4A2DD256-A504-4B0E-B1CB-A5F28E9BC821"></a><h3 id="AEUTL-GUID-4A2DD256-A504-4B0E-B1CB-A5F28E9BC821" class="sect3"><span class="enumeration_section">5.15.2.1 </span>Accessing Reports on the Session Page
+               </h3>
+               <div>
+                  <p>You must have database administrator privileges to access the Sessions page.</p>
+                  <div class="section">
+                     <p>A session is the connection of a user to an Oracle database instance. A session lasts from the time the user connects until the time the user disconnects or exits the database application.</p>
+                     <p></p>
+                     <p>To access reports on the Sessions page:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click <span class="uicontrol bold">SQL Workshop</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Utilities</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Database Monitor</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Sessions</span>.</span></li>
+                     <li class="stepexpand"><span>If prompted, enter the appropriate database administrator user name and password and click <span class="uicontrol bold">Login</span>.</span><div>
+                           <p>The Sessions page appears.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>To view a report, select one of the following tabs at the top of the page:</span><div>
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><strong class="term">Sessions</strong></p>
+                              </li>
+                              <li>
+                                 <p><strong class="term">Locks</strong></p>
+                              </li>
+                              <li>
+                                 <p><strong class="term">Waits</strong></p>
+                              </li>
+                              <li>
+                                 <p><strong class="term">I/O</strong></p>
+                              </li>
+                              <li>
+                                 <p><strong class="term">SQL</strong></p>
+                              </li>
+                              <li>
+                                 <p><strong class="term">Open Cursors</strong></p>
+                              </li>
+                           </ul>
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-session-page-reports.html#GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E" title="A session is the connection of a user to an Oracle database instance.">Accessing Session Page Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-4D12F990-3F83-4D99-B798-D3F5097D32C2" name="GUID-4D12F990-3F83-4D99-B798-D3F5097D32C2"></a><h3 id="AEUTL-GUID-4D12F990-3F83-4D99-B798-D3F5097D32C2" class="sect3"><span class="enumeration_section">5.15.2.2 </span>Creating Sessions Reports
+               </h3>
+               <div>
+                  <p>The Sessions Report displays information about the current sessions in the database. </p>
+                  <div class="section">
+                     <p>Use the controls at the top of page to narrow the view:</p>
+                  </div>
+                  <div class="section">
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p><span class="uicontrol bold">Search</span>. Enter search criteria and click <span class="uicontrol bold">Go</span>. For search details, click the Search label.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Status</span>. Select a status and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Show</span>. Select how many columns to display and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Rows</span>. Select the number of rows to appear in the report and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                     </ul>
+                     <p>To view session details, click the Session ID (SID). The Session Details page appears. To remove the current session, navigate to the Session Details page and click <span class="uicontrol bold">Kill Session</span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-session-page-reports.html#GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E" title="A session is the connection of a user to an Oracle database instance.">Accessing Session Page Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-34791249-9B65-49F8-BD76-C71EBC2745FC" name="GUID-34791249-9B65-49F8-BD76-C71EBC2745FC"></a><h3 id="AEUTL-GUID-34791249-9B65-49F8-BD76-C71EBC2745FC" class="sect3"><span class="enumeration_section">5.15.2.3 </span>Controlling the Number of Rows for Locks Reports
+               </h3>
+               <div>
+                  <p>The Locks report displays a report of sessions which have locks that are blocking other session(s).</p>
+                  <div class="section">
+                     <p>To control the number of rows that appear, make a selection from the Rows list and click <span class="uicontrol bold">Go</span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-session-page-reports.html#GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E" title="A session is the connection of a user to an Oracle database instance.">Accessing Session Page Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-4D4A7E2D-58E4-4800-A0D3-0DE1F56BBD08" name="GUID-4D4A7E2D-58E4-4800-A0D3-0DE1F56BBD08"></a><h3 id="AEUTL-GUID-4D4A7E2D-58E4-4800-A0D3-0DE1F56BBD08" class="sect3"><span class="enumeration_section">5.15.2.4 </span>Creating Waits Reports
+               </h3>
+               <div>
+                  <p>The Waits report displays the wait events for each session.</p>
+                  <div class="section">
+                     <p>Use the controls at the top of page to narrow the view:</p>
+                  </div>
+                  <div class="section">
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p><span class="uicontrol bold">Search</span>. Enter search criteria and click <span class="uicontrol bold">Go</span>. For search details, click the Search label.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Status</span>. Select a status and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Show</span>. Select how many columns to display and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Rows</span>. Select the number of rows to appear in the report and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                     </ul>
+                     <p>To view session details, click the Session ID (SID). The Session Details page appears. To remove the current session, click <span class="uicontrol bold">Kill Session</span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-session-page-reports.html#GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E" title="A session is the connection of a user to an Oracle database instance.">Accessing Session Page Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-AF43E71B-0564-4714-8A63-F5C6F8BEC490" name="GUID-AF43E71B-0564-4714-8A63-F5C6F8BEC490"></a><h3 id="AEUTL-GUID-AF43E71B-0564-4714-8A63-F5C6F8BEC490" class="sect3"><span class="enumeration_section">5.15.2.5 </span>Creating I/O Reports
+               </h3>
+               <div>
+                  <p>The I/0 report displays details about the I/O for each session. </p>
+                  <div class="section">
+                     <p>Use the controls at the top of page to narrow the view:</p>
+                  </div>
+                  <div class="section">
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p><span class="uicontrol bold">Search</span>. Enter search criteria and click <span class="uicontrol bold">Go</span>. For search details, click the Search label.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Rows</span>. Select the number of rows to appear in the report and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                     </ul>
+                     <p>To view session details, click the Session ID (SID). The Session Details page appears. To remove the current session, click <span class="uicontrol bold">Kill Session</span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-session-page-reports.html#GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E" title="A session is the connection of a user to an Oracle database instance.">Accessing Session Page Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-25FD5906-F811-44F3-B4D0-3A57471FE1A4" name="GUID-25FD5906-F811-44F3-B4D0-3A57471FE1A4"></a><h3 id="AEUTL-GUID-25FD5906-F811-44F3-B4D0-3A57471FE1A4" class="sect3"><span class="enumeration_section">5.15.2.6 </span>Creating SQL Reports
+               </h3>
+               <div>
+                  <p>The SQL report displays details about the current or last SQL statement executed for each session. </p>
+                  <div class="section">
+                     <p>Use the controls at the top of page to narrow the view:</p>
+                  </div>
+                  <div class="section">
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p><span class="uicontrol bold">Search</span>. Enter search criteria and click <span class="uicontrol bold">Go</span>. For search details, click the Search label.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Status</span>. Select a status and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Show</span>. Select how many columns to display and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Rows</span>. Select the number of rows to appear in the report and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                     </ul>
+                     <p>To view session details, click the Session ID (SID). The Session Details page appears. To remove the current session, click <span class="uicontrol bold">Kill Session</span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-session-page-reports.html#GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E" title="A session is the connection of a user to an Oracle database instance.">Accessing Session Page Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-C16A144D-5BA3-4DDD-B52A-897E72DD54B2" name="GUID-C16A144D-5BA3-4DDD-B52A-897E72DD54B2"></a><h3 id="AEUTL-GUID-C16A144D-5BA3-4DDD-B52A-897E72DD54B2" class="sect3"><span class="enumeration_section">5.15.2.7 </span>Creating Open Cursors Report
+               </h3>
+               <div>
+                  <p>The Open Cursors report displays details about the number of open cursors for each session. </p>
+                  <div class="section">
+                     <p>Use the controls at the top of page to narrow the view:</p>
+                  </div>
+                  <div class="section">
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p><span class="uicontrol bold">Search</span>. Enter search criteria and click <span class="uicontrol bold">Go</span>. For search details, click the Search label.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Status</span>. Select a status and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="uicontrol bold">Rows</span>. Select the number of rows to appear in the report and click <span class="uicontrol bold">Go</span>.
+                           </p>
+                        </li>
+                     </ul>
+                     <p>To view details about a specific open cursor count, click the numeric link under the Open Cursor Count column.</p>
+                     <p>To view session details, click the Session ID (SID). The Session Details page appears. To remove the current session, click <span class="uicontrol bold">Kill Session</span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="accessing-session-page-reports.html#GUID-F88A5ABD-BDAB-40AB-B473-CD76BB9A997E" title="A session is the connection of a user to an Oracle database instance.">Accessing Session Page Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

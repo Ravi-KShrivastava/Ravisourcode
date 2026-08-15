@@ -1,0 +1,386 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Managing Application Backups">
+      <meta name="abstract" content="Review backup history, perform manual backups, or restore an application from a backup.">
+      <meta name="description" content="Review backup history, perform manual backups, or restore an application from a backup.">
+      <meta name="DC.subject" content="application backups, about, backups, viewing all, viewing for app, viewing for app, managing">
+      <meta name="keywords" content="application backups, about, backups, viewing all, viewing for app, viewing for app, managing">
+      <meta name="DC.Relation" scheme="URI" content="using-application-utilities.html#GUID-4837875D-F077-47C5-A4B3-BB60BC7DD140">
+      <meta name="DC.Relation" scheme="URI" content="managing-application-backups.html#GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27">
+      <meta name="DC.Relation" scheme="URI" content="managing-application-backups.html#GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74">
+      <meta name="DC.Relation" scheme="URI" content="managing-application-backups.html#GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-764CE12A-6EE1-457C-88A7-FDC0ED9FA827">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Review backup history, perform manual backups, or restore an application from a backup.">
+      <meta name="description" content="Review backup history, perform manual backups, or restore an application from a backup.">
+      <title>Managing Application Backups</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Review backup history, perform manual backups, or restore an application from a backup.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="accessing-apex-views.html" title="Previous" type="text/html">
+      <link rel="next" href="using-the-embedded-code-utility.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Managing Application Backups","description":"Review backup history, perform manual backups, or restore an application from a backup.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="accessing-apex-views.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="using-the-embedded-code-utility.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-764CE12A-6EE1-457C-88A7-FDC0ED9FA827" name="GUID-764CE12A-6EE1-457C-88A7-FDC0ED9FA827"></a><a id="4000:971"></a><a id="4000:970"></a>
+         
+         <h2 id="HTMDB-GUID-764CE12A-6EE1-457C-88A7-FDC0ED9FA827" class="sect2"><span class="enumeration_section">5.22.8 </span>Managing Application Backups
+         </h2>
+         <div class="ind">
+            <p>Review backup history, perform manual backups, or restore an application from a backup.</p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="managing-application-backups.html#GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27">About Application Backups</a><br>Backups provide a simple way for developers to automatically recover         applications that may have been unexpectedly modified or deleted.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-application-backups.html#GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74">Viewing All Application Backups</a><br>View a summary of all application backups on the Manage Backups     page.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-application-backups.html#GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6">Managing Backups for a Specific Application</a><br>Manage Backups for a specific application on the Manage Backup page in     application Utilities. 
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="using-application-utilities.html#GUID-4837875D-F077-47C5-A4B3-BB60BC7DD140" title="Learn about the application summaries and reports available from Utilities page.">Using Application Utilities</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="sect2"><a id="GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27" name="GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27"></a><h3 id="HTMDB-GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27" class="sect3"><span class="enumeration_section">5.22.8.1 </span>About Application Backups
+               </h3>
+               <div>
+                  <p>Backups provide a simple way for developers to automatically recover
+        applications that may have been unexpectedly modified or deleted.</p>
+                  <p> <span>Oracle APEX</span> backs up modified applications as a part of daily maintenance. Backups are automatic and do not require an administrator or developer involvement. However, applications are not backed up if they meet the following criteria:
+                  </p>
+                  <ul style="list-style-type: disc;" id="GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27__UL_AR1_VKV_PKB">
+                     <li>If no changes have been made to the application since the last backup, then the application is not backed up again. </li>
+                     <li>Run-time only applications are not be backed up.</li>
+                     <li>Applications that are installed into runtime-only instances are not backed up.</li>
+                  </ul>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27__GUID-AED1B739-19E0-43D7-ABB2-0D751BCF28CC">About Configuring the Number of
+                Backups</p>
+                     
+                     <p>By default, <span>APEX</span> only retains the 25 most recent backups. Older backups are deleted to make room for new ones.
+                     </p>
+                     <p>Instance administrators can configure the number of backups per application, or
+                disable automatic backups all together. To configure the number of backups for each
+                application, sign in to the Administration Services application and navigate to
+                    <span class="uicontrol bold">Manage Instance</span>, <span class="uicontrol bold">Feature
+                    Configuration</span>, <span class="uicontrol bold">Application Development</span>, and
+                update the <span class="uicontrol bold">Number of backups per application</span> attribute. Valid
+                values are between 0 and 30. A value of zero (0) disables the backup feature.
+                     </p>
+                     
+                     <div class="infoboxnotealso" id="GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27__GUID-8A648A84-FF06-499F-B63E-F807CB9C878B">
+                        <p class="notep1">See Also:</p><a href="../aeadm/configuring-features.html#AEADM-GUID-A61AAF17-D142-4F5E-8845-9811A8B88589" target="_blank">Configuring the Number of Application Backups</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></div>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27__GUID-0061F972-B3BE-40B3-9A41-97F1DFA6E2E8">Viewing the Backup Log</p>
+                     
+                     
+                     <p>Instance administrators monitor the performance of the backup job in the
+                Backup Log. To view the Backup Log, sign in to the Administration Services
+                application and navigate to <span class="uicontrol bold">Monitor Activity</span>,
+                    <span class="uicontrol bold">Backup Log</span>. The Backup Log reports when a backup job ran,
+                the number of applications backed up by the job, and the elapsed time required to
+                backup the applications.
+                     </p>
+                     
+                     <div class="infoboxnotealso" id="GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27__GUID-CD4A6520-7088-41FF-8BFB-6992EA507C43">
+                        <p class="notep1">See Also:</p><a href="../aeadm/monitoring-activity-across-an-instance.html#AEADM-GUID-444D823B-81DA-4D5E-8342-DE76F1DEC70A" target="_blank">Viewing the Backup Log</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></div>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-C5461C3D-9A98-40F2-8AD2-4BD985639E27__GUID-1495B16A-50F7-4C13-A922-BBD5F8B34B41">Managing Backups</p>
+                     
+                     
+                     <p>Developers can view all backups in <span>App Builder</span> in <span class="uicontrol bold">Workspace Utilities</span>, <span class="uicontrol bold">Manage
+                    Backups</span>. To view backups for a specific application, click the
+                application name.
+                     </p>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-application-backups.html#GUID-764CE12A-6EE1-457C-88A7-FDC0ED9FA827" title="Review backup history, perform manual backups, or restore an application from a backup.">Managing Application Backups</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74" name="GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74"></a><h3 id="HTMDB-GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74" class="sect3"><span class="enumeration_section">5.22.8.2 </span>Viewing All Application Backups
+               </h3>
+               <div>
+                  <p>View a summary of all application backups on the Manage Backups
+    page.</p>
+                  <div class="section">
+                     
+                     <p><span>App Builder</span> automatically backs up modified applications on a daily basis.
+                     </p>
+                     
+                  </div>
+                  <p>To view the Manage Backups page:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Workspace Utilities page:</span><ol type="a" id="GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74__SUBSTEPS_ODH_53P_PKB">
+                           <li><span>Sign in to <span>Oracle APEX</span>.</span></li>
+                           <li><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon. </span></li>
+                           <li><span>Click the <span class="uicontrol bold">Workspace
+                                                  Utilities</span> icon.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Manage
+          Backups</span>.</span><div>
+                           
+                           <p>The Manage Backups page appears displaying the following columns: </p>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74__UL_KKW_W2P_PKB">
+                              <li>Application - Displays the Application ID</li>
+                              <li>Application Name - Displays the application name when the backup occurred. If the name has changed, both names display in the report.</li>
+                              <li>Last Size</li>
+                              <li>Last Updated</li>
+                              <li>Application Exists</li>
+                              <li># Backup - Displays the number of backups.</li>
+                           </ul>
+                           
+                           <div class="figure" id="GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74__FIG_TYC_13J_WKB"><img id="GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74__IMAGE_UYC_13J_WKB" height="390" width="812" src="img/view_all_backups.png" alt="Description of view_all_backups.png follows" title="Description of view_all_backups.png follows" longdesc="img_text/view_all_backups.html"><br><a href="img_text/view_all_backups.html">Description of the illustration view_all_backups.png</a></div>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>To view backup details for a specific application, click the Application Name.</span><div>The Manage Backups page for the application appears.</div>
+                     </li>
+                  </ol>
+                  <div class="section">
+                     
+                     <div class="infobox-tip" id="GUID-7DB530A8-02F8-4FDC-AAEE-B5DB05B4EF74__GUID-9B0FC0AC-9B3C-425D-AE87-62D9E8014709">
+                        <p class="notep1">Tip:</p>You can also access the Manage
+        Backups page from the <span>App Builder</span> home page. Select <span class="uicontrol bold">Manage Backups</span> from the Tasks region.
+                     </div>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-application-backups.html#GUID-764CE12A-6EE1-457C-88A7-FDC0ED9FA827" title="Review backup history, perform manual backups, or restore an application from a backup.">Managing Application Backups</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6" name="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6"></a><h3 id="HTMDB-GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6" class="sect3"><span class="enumeration_section">5.22.8.3 </span>Managing Backups for a Specific
+    Application
+               </h3>
+               <div>
+                  <p>Manage Backups for a specific application on the Manage Backup page in
+    application Utilities. </p>
+                  <div class="section">
+                     
+                     <div class="infoboxnote" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__GUID-B02CC511-6078-41D5-8D05-4F5E0BD377DB">
+                        <p class="notep1">Note:</p>You can also access the backups for a
+        specific application from the Application home page. Navigate to the application and select
+          <span class="uicontrol bold">Manage Backups</span> from the Tasks list.
+                     </div>
+                     
+                  </div>
+                  <p>To manage backups for a specific application:</p>
+                  <ol id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__STEPS_ZYD_YXQ_PKB">
+                     <li class="stepexpand"><span>Navigate to the Manage Backups page:</span><ol type="a" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__SUBSTEPS_ODH_53P_PKB">
+                           <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon. </span></li>
+                           <li class="substepexpand"><span>Click the <span class="uicontrol bold">Workspace Utilities</span> icon.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Manage Backups</span>.</span><div>The Manage Backups page appears.</div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To view backups for a specific application, click the Application Name. </span><div>
+                           
+                           <p>The Manage Backups page appears displaying the following columns:</p>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__UL_V1Z_JGP_PKB">
+                              <li>Name - Application name at the time of backup.</li>
+                              <li>Revision - Revision number.</li>
+                              <li>Date - Backup date.</li>
+                              <li>Change Summary - Indicates the number of new, modified, or deleted
+              pages and components since the last backup.</li>
+                              <li>Created By - Indicates whether the back up was automated or manual. If
+              manual, the user who created the backup displays.</li>
+                              <li>Size - Backup size.</li>
+                              <li>Status - Generally displays a Lock or Unlock status icon. Locking a
+              backup prevents it from being removed if the backup limit is reached. If a developer
+              restores an application, then a Restore icon appears. </li>
+                              <li>Action - Menu options include: Restore, Download, View Details, Manage
+              Lock, or Delete. These options are discussed in detail in the steps that follow.</li>
+                           </ul>
+                           
+                           <div class="figure" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__FIG_EJQ_V3J_WKB"><img id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__IMAGE_FJQ_V3J_WKB" height="384" width="812" src="img/backups_app.png" alt="Description of backups_app.png follows" title="Description of backups_app.png follows" longdesc="img_text/backups_app.html"><br><a href="img_text/backups_app.html">Description of the illustration backups_app.png</a></div>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>To restore a backup:</span><ol type="a" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__SUBSTEPS_R53_YFV_PKB">
+                           <li class="substepexpand"><span>Locate the application and click the <span class="uicontrol bold">Actions</span> menu.</span></li>
+                           <li class="substepexpand"><span>From the Actions menu, select <span class="uicontrol bold">Restore</span>.</span></li>
+                           <li class="substepexpand"><span>In the Restore Application dialog:</span><div>
+                                 
+                                 <ol type="i" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__OL_K3D_GGV_PKB">
+                                    <li>Install As Application - Select one of the following:
+                                       <ul style="list-style-type: disc;" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__UL_L3D_GGV_PKB">
+                                          <li><span class="uicontrol bold">Restore Application ID</span> - The existing application ID will be used. This option overwrites the existing application without changing the ID.
+                                          </li>
+                                          <li><span class="uicontrol bold">Auto Assign New Application ID</span> - A new application ID will be created for you.
+                                          </li>
+                                          <li><span class="uicontrol bold">Change Application ID</span> - You specify a new application ID.
+                                          </li>
+                                       </ul>
+                                    </li>
+                                    <li>Click <span class="uicontrol bold">Restore Application</span>.
+                                    </li>
+                                 </ol>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To download a backup:</span><ol type="a" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__SUBSTEPS_HTH_HGV_PKB">
+                           <li><span>Locate the application and click the <span class="uicontrol bold">Actions</span> menu.</span></li>
+                           <li><span>From the Actions menu, select <span class="uicontrol bold">Download</span>.</span></li>
+                           <li><span>Import the Export Files.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To view backup details:</span><ol type="a" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__SUBSTEPS_IKH_BHV_PKB">
+                           <li><span>Locate the application and click the <span class="uicontrol bold">Actions</span> menu.</span></li>
+                           <li><span>From the Actions menu, select <span class="uicontrol bold">View Details</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To manage backup locks:</span><ol type="a" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__SUBSTEPS_K2M_2HV_PKB">
+                           <li class="substepexpand"><span>Locate the application and click the <span class="uicontrol bold">Actions</span> menu.</span></li>
+                           <li class="substepexpand"><span>From the Actions menu, select <span class="uicontrol bold">Manage Lock</span>.</span><div>Locking a backup prevents it from being deleted during daily
+              maintenance.</div>
+                           </li>
+                           <li class="substepexpand"><span>In the Manage Backup Lock dialog, select <span class="uicontrol bold">Unlock Backup</span> or
+                <span class="uicontrol bold">Lock Backup</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To delete a backup:</span><ol type="a" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__SUBSTEPS_GB4_T2V_PKB">
+                           <li><span>Locate the application and click the <span class="uicontrol bold">Actions</span> menu.</span></li>
+                           <li><span>From the Actions menu, select <span class="uicontrol bold">Delete</span>.</span></li>
+                           <li><span>In the Delete Backup dialog, select <span class="uicontrol bold">Delete Backup</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To backup an application manually:</span><ol type="a" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__SUBSTEPS_UHB_T2V_PKB">
+                           <li><span>Click <span class="uicontrol bold">Create Backup</span>.</span></li>
+                           <li><span>In the Create a Backup dialog, enter comments and click
+                <span class="uicontrol bold">Backup</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To remove all backups for an application:</span><ol type="a" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__SUBSTEPS_L1G_X2V_PKB">
+                           <li><span>Click <span class="uicontrol bold">Remove All</span>.</span></li>
+                           <li><span>In the Remove All Backups dialog, confirm your selection by clicking
+                <span class="uicontrol bold">Remove All Backups</span>.</span></li>
+                        </ol>
+                     </li>
+                  </ol>
+                  <div class="section">
+                     
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-9BA01FDE-64C3-49DC-8235-EE1AB7F95EA6__GUID-0EFE4A53-B10A-4E1A-901E-D7B35C3063F8">
+                     <p class="notep1">See Also:</p>
+                     
+                     <p><a href="importing-export-files.html#GUID-D01CF7A6-A593-4ACD-A92C-C94CAC100D61" title="Import a SQL or APEXlang application export on the Import page.">Importing an Application Export</a></p>
+                     
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-application-backups.html#GUID-764CE12A-6EE1-457C-88A7-FDC0ED9FA827" title="Review backup history, perform manual backups, or restore an application from a backup.">Managing Application Backups</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

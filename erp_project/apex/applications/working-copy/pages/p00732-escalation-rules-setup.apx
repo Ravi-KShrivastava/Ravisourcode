@@ -1,0 +1,321 @@
+page 732 (
+    name: Escalation Rules Setup
+    alias: ESCALATION-RULES-SETUP
+    title: Task Escalation Rules
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region escalation-rules (
+        name: Escalation Rules
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT RULE_ID,
+                       CLIENT_ID,
+                       PRIORITY,
+                       DAYS_BEFORE_ESCALATION,
+                       ESCALATION_LEVELS,
+                       REMINDER_DAYS_BEFORE,
+                       IS_ACTIVE,
+                       CREATED_BY,
+                       CREATION_DATE,
+                       MODIFIED_BY,
+                       MODIFICATION_DATE
+                FROM   RIM_TASK_ESCALATION_RULES
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                ORDER BY DECODE(PRIORITY, 'Critical', 1, 'High', 2, 'Medium', 3, 'Low', 4, 5)
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        toolbar {
+            controls: [
+                searchCol
+                searchField
+                actionsMenu
+                resetButton
+                saveButton
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 32693024411570479
+        }
+
+        savedReport PRIMARY (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @PRIORITY
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @DAYS_BEFORE_ESCALATION
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @ESCALATION_LEVELS
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @REMINDER_DAYS_BEFORE
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @IS_ACTIVE
+                layout {
+                    sequence: 5
+                }
+            )
+
+        )
+
+        column CLIENT_ID (
+            type: hidden
+            heading {
+                heading: Client Id
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                databaseColumn: CLIENT_ID
+                dataType: varchar2
+            }
+            default {
+                type: expression
+                plsqlExpression: :SESSION_COMPANY_CODE
+            }
+        )
+
+        column CREATED_BY (
+            type: hidden
+            heading {
+                heading: Created By
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                databaseColumn: CREATED_BY
+                dataType: varchar2
+            }
+            default {
+                type: expression
+                plsqlExpression: :SESSION_USER_CODE
+            }
+        )
+
+        column CREATION_DATE (
+            type: hidden
+            heading {
+                heading: Creation Date
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                databaseColumn: CREATION_DATE
+                dataType: date
+            }
+            default {
+                type: expression
+                plsqlExpression: SYSDATE
+            }
+        )
+
+        column DAYS_BEFORE_ESCALATION (
+            type: numberField
+            heading {
+                heading: Days Before Escalation
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: DAYS_BEFORE_ESCALATION
+                dataType: number
+            }
+        )
+
+        column ESCALATION_LEVELS (
+            type: numberField
+            heading {
+                heading: Escalation Levels
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                databaseColumn: ESCALATION_LEVELS
+                dataType: number
+            }
+        )
+
+        column IS_ACTIVE (
+            type: checkbox
+            heading {
+                heading: Active
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                databaseColumn: IS_ACTIVE
+                dataType: varchar2
+            }
+        )
+
+        column MODIFICATION_DATE (
+            type: hidden
+            heading {
+                heading: Modification Date
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                databaseColumn: MODIFICATION_DATE
+                dataType: date
+            }
+        )
+
+        column MODIFIED_BY (
+            type: hidden
+            heading {
+                heading: Modified By
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                databaseColumn: MODIFIED_BY
+                dataType: varchar2
+            }
+        )
+
+        column PRIORITY (
+            type: textField
+            heading {
+                heading: Priority
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: PRIORITY
+                dataType: varchar2
+            }
+        )
+
+        column REMINDER_DAYS_BEFORE (
+            type: numberField
+            heading {
+                heading: Reminder Days Before
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                databaseColumn: REMINDER_DAYS_BEFORE
+                dataType: number
+            }
+        )
+
+        column RULE_ID (
+            type: hidden
+            heading {
+                heading: Rule Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                databaseColumn: RULE_ID
+                dataType: number
+                primaryKey: true
+            }
+        )
+
+    )
+
+    process escalation-rules-save-interactive-grid-data (
+        name: Escalation Rules - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @escalation-rules
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 32694921066570480
+        }
+    )
+
+)
+

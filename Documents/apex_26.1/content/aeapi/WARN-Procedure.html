@@ -1,0 +1,163 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="WARN Procedure">
+      <meta name="DC.subject" content="WARN procedure, APEX_DEBUG">
+      <meta name="keywords" content="WARN procedure, APEX_DEBUG">
+      <meta name="DC.Relation" scheme="URI" content="APEX_DEBUG.html#GUID-8E80E46E-CCEF-4CCC-8D00-8EC3A5C36FDE">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>WARN Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="TRACE-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_DG_DATA_GEN.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"WARN Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="TRACE-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_DG_DATA_GEN.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA" name="GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA"></a><a id="AEAPI29264"></a><a id="AEAPI29265"></a><a id="AEAPI29266"></a><a id="AEAPI29267"></a><a id="AEAPI29263"></a>
+         
+         <h2 id="AEAPI-GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA" class="sect2"><span class="enumeration_section">24.22 </span>WARN Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure logs messages at level <code class="codeph">c_log_level_warn</code>.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA__GUID-51EF3526-C072-4200-8E06-49928C33C9B2">Syntax</p><pre class="pre codeblock"><code>APEX_DEBUG.WARN (
+    p_message       IN VARCHAR2,
+    p0              IN VARCHAR2     DEFAULT NULL,
+    p1              IN VARCHAR2     DEFAULT NULL,
+    p2              IN VARCHAR2     DEFAULT NULL,
+    p3              IN VARCHAR2     DEFAULT NULL,
+    p4              IN VARCHAR2     DEFAULT NULL,
+    p5              IN VARCHAR2     DEFAULT NULL,
+    p6              IN VARCHAR2     DEFAULT NULL,
+    p7              IN VARCHAR2     DEFAULT NULL,
+    p8              IN VARCHAR2     DEFAULT NULL,
+    p9              IN VARCHAR2     DEFAULT NULL,
+    p_max_length    IN PLS_INTEGER  DEFAULT 1000 )</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA__GUID-CD44F6A0-54B6-463C-BE94-AD02F9B37F35">Parameters</p>
+                  <div class="tblformal" id="GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA__BCGDCEHE">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d96936e80">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d96936e82">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d96936e86" headers="d96936e80 "><code class="codeph">p_message</code></td>
+                              <td align="left" valign="top" width="69%" headers="d96936e86 d96936e82 ">The debug message. Occurrences of <code class="codeph">%</code> are replaced by <code class="codeph">p0</code> to <code class="codeph">p19</code>, as in <code class="codeph">utl_lms.format_message</code> and C's sprintf. Occurrences of <code class="codeph">%%</code> represent the special character <code class="codeph">%</code>. Occurrences of <code class="codeph">%&lt;n&gt;</code> are replaced by <code class="codeph">p&lt;n&gt;</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d96936e117" headers="d96936e80 "><code class="codeph">p0</code> through <code class="codeph">p9</code></td>
+                              <td align="left" valign="top" width="69%" headers="d96936e117 d96936e82 ">Substitution strings for <code class="codeph">%</code> placeholders.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d96936e129" headers="d96936e80 "><code class="codeph">p_max_length</code></td>
+                              <td align="left" valign="top" width="69%" headers="d96936e129 d96936e82 ">The <code class="codeph">p&lt;n&gt;</code> values are truncated to this length. The tilde (<code class="codeph">~</code>) character is appended to indicate that the original value exceeded this length.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA__GUID-B0D61763-3F82-4B69-898D-310707FD6523">Example</p>
+                  <p>This example shows how to use <code class="codeph">APEX_DEBUG.WARN</code> to log highly important data in the debug log.
+                  </p><pre class="pre codeblock"><code>apex_debug.warn('Soft constraint %s violated: %s', 4711, sqlerrm);</code></pre></div>
+               <div class="section">
+                  <div class="infoboxnotealso" id="GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA__GUID-D048E10B-ED36-4808-9629-F6EC041D3157">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;" id="GUID-97BA4A04-A342-45DE-8524-893AF3AD49AA__UL_UM3_SB3_LCC">
+                        <li><a href="MESSAGE-Procedure.html#GUID-2503CA63-2C6F-429C-A767-611CFEE6FE73">MESSAGE Procedure</a></li>
+                        <li><a href="ERROR-Procedure.html#GUID-9CAFF9DD-A2FB-46DC-A4CB-EEB6D61CE0D5">ERROR Procedure</a></li>
+                        <li><a href="ENTER-Procedure.html#GUID-56D49575-92E8-4BD9-8469-30E3F66D7682">ENTER Procedure</a></li>
+                        <li><a href="TRACE-Procedure.html#GUID-B2EC13C4-C3EF-4941-AD75-EBBB202190B5">TRACE Procedure</a></li>
+                        <li><a href="INFO-Procedure.html#GUID-C8E6E25E-8211-49F8-9110-33F074E68927">INFO Procedure</a></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_DEBUG.html#GUID-8E80E46E-CCEF-4CCC-8D00-8EC3A5C36FDE">APEX_DEBUG</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

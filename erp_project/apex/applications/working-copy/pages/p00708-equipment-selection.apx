@@ -1,0 +1,255 @@
+page 708 (
+    name: Equipment Selection
+    alias: EQUIPMENT-SELECTION
+    title: Select Equipment
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            "use strict";
+            
+            var equipmentUrlById = {};
+            
+            var GROUP_COLORS = ["#2563eb", "#0d9488", "#c2410c", "#7c3aed", "#be123c", "#0891b2"];
+            
+            function loadEquipment() {
+                apex.server.process(
+                    "MFG_GET_ACCESSIBLE_EQUIPMENT",
+                    {},
+                    {
+                        dataType: "json",
+                        success: function(data){ renderEquipment(data.equipment || []); },
+                        error: function(xhr){
+                            document.getElementById("mfgEquipmentGrid").innerHTML =
+                                '<div class="mfg-msg mfg-msg-error">Could not load equipment: ' +
+                                (xhr.responseText || xhr.statusText) + '</div>';
+                        }
+                    }
+                );
+            }
+            
+            function renderEquipment(list) {
+                var wrap = document.getElementById("mfgEquipmentGrid");
+            
+                if (!list.length) {
+                    wrap.innerHTML = '<div class="mfg-empty-state">You don\'t have any equipment assigned yet. Contact your administrator.</div>';
+                    return;
+                }
+            
+                equipmentUrlById = {};
+            
+                var groups = [];
+                var byGroup = {};
+                list.forEach(function(item){
+                    equipmentUrlById[item.equipment_id] = item.target_url;
+                    if (!byGroup[item.group_name]) {
+                        byGroup[item.group_name] = [];
+                        groups.push(item.group_name);
+                    }
+                    byGroup[item.group_name].push(item);
+                });
+            
+                var html = "";
+                groups.forEach(function(groupName, groupIdx){
+                    var color = GROUP_COLORS[groupIdx % GROUP_COLORS.length];
+                    html += '<div class="mfg-group-section">';
+                    html += '<div class="mfg-group-title" style="color:' + color + '">'
+                          + '<span class="mfg-group-dot" style="background:' + color + '"></span>' + groupName
+                          + '</div>';
+                    html += '<div class="mfg-card-grid">';
+                    byGroup[groupName].forEach(function(item){
+                        html += '<button type="button" class="mfg-equip-card" style="border-top-color:' + color + '" data-equipment-id="' + item.equipment_id + '">'
+                              + '<div class="mfg-equip-icon" style="background:' + color + '"><span class="fa fa-tachometer" aria-hidden="true"></span></div>'
+                              + '<div class="mfg-equip-name">' + item.equipment_name + '</div>'
+                              + '<div class="mfg-equip-type">' + item.equipment_type + '</div>'
+                              + '<span class="mfg-equip-arrow fa fa-chevron-right" aria-hidden="true"></span>'
+                              + '</button>';
+                    });
+                    html += '</div></div>';
+                });
+                wrap.innerHTML = html;
+            
+                wrap.querySelectorAll(".mfg-equip-card").forEach(function(card){
+                    card.addEventListener("click", function(){
+                        var equipmentId = this.getAttribute("data-equipment-id");
+                        var url = equipmentUrlById[equipmentId];
+                        if (url) { window.location.href = url; }
+                    });
+                });
+            }
+            
+            function initEquipmentSelection() {
+                loadEquipment();
+            }
+            ```
+        executeWhenPageLoads: initEquipmentSelection();
+    }
+    css {
+        inline:
+            ```css
+            .mfg-group-section{margin-bottom:28px;}
+            .mfg-group-title{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; margin-bottom:12px;}
+            .mfg-group-dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+            .mfg-card-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:14px;}
+            
+            .mfg-equip-card{
+                position:relative;
+                display:block; text-align:left; background:#fff;
+                border:1px solid #e1e6eb; border-top:3px solid #e1e6eb; border-radius:12px;
+                padding:18px 16px; cursor:pointer; font-family:inherit;
+                transition:box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+            }
+            .mfg-equip-card:hover, .mfg-equip-card:focus{
+                box-shadow:0 6px 18px rgba(0,0,0,.10); transform:translateY(-2px); outline:none;
+            }
+            .mfg-equip-card:active{transform:translateY(0); box-shadow:none;}
+            
+            .mfg-equip-icon{
+                width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center;
+                color:#fff; font-size:15px; margin-bottom:12px; opacity:.9;
+            }
+            .mfg-equip-name{font-size:15px; font-weight:700; margin-bottom:3px; padding-right:20px;}
+            .mfg-equip-type{font-size:11.5px; color:#5b6b7c; text-transform:uppercase; letter-spacing:.02em;}
+            .mfg-equip-arrow{
+                position:absolute; top:18px; right:14px; font-size:12px; color:#c7d0d9;
+                transition:transform .15s ease, color .15s ease;
+            }
+            .mfg-equip-card:hover .mfg-equip-arrow{transform:translateX(3px); color:#5b6b7c;}
+            
+            .mfg-empty-state{padding:40px 20px; text-align:center; color:#5b6b7c; font-size:14px;}
+            .mfg-msg{border-radius:8px; padding:10px 14px; font-size:13px;}
+            .mfg-msg.mfg-msg-error{background:#fdecec; color:#b3261e; border:1px solid #f3c7c4;}
+            
+            @media (max-width:768px){
+                .mfg-card-grid{grid-template-columns:repeat(auto-fill, minmax(145px, 1fr));}
+                .mfg-equip-card{padding:15px 14px;}
+            }
+            ```
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region equipment-selection (
+        name: Equipment Selection
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                <div id="mfgEquipmentGrid">
+                  <div class="mfg-empty-state">Loading&hellip;</div>
+                </div>
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    process mfg-get-accessible-equipment (
+        name: MFG_GET_ACCESSIBLE_EQUIPMENT
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                -- =====================================================================
+                -- Ajax Identifier: MFG_GET_ACCESSIBLE_EQUIPMENT
+                -- No inputs -- filtered entirely by session state (current user/plant).
+                -- IS_ADMIN users see every active equipment row; everyone else only
+                -- what's explicitly granted via RIM_USER_GROUP_ACCESS.
+                -- =====================================================================
+                DECLARE
+                  CURSOR c_equipment IS
+                    SELECT e.EQUIPMENT_ID, e.EQUIPMENT_NAME, e.EQUIPMENT_TYPE, g.GROUP_NAME
+                      FROM RIM_EQUIPMENT e
+                      JOIN RIM_EQUIPMENT_GROUP g
+                        ON g.CLIENT_ID = e.CLIENT_ID
+                       AND g.PLANT_ID  = e.PLANT_ID
+                       AND g.GROUP_ID  = e.GROUP_ID
+                     WHERE e.CLIENT_ID = :SESSION_COMPANY_CODE
+                       AND e.PLANT_ID  = :SESSION_PLANT_CODE
+                       AND e.IS_ACTIVE = 'Y'
+                       AND (
+                             :SESSION_ISADMIN = 'Y'
+                             OR EXISTS (
+                                 SELECT 1
+                                   FROM RIM_USER_GROUP_ACCESS uga
+                                  WHERE uga.CLIENT_ID         = e.CLIENT_ID
+                                    AND uga.USER_ID           = :SESSION_USER_CODE
+                                    AND uga.GROUP_ID          = e.GROUP_ID
+                                    AND uga.IS_ACCESS_ALLOWED = 'Y'
+                             )
+                           )
+                     ORDER BY g.GROUP_NAME, e.EQUIPMENT_NAME;
+                BEGIN
+                  APEX_JSON.open_object;
+                  APEX_JSON.open_array('equipment');
+                  FOR r IN c_equipment LOOP
+                    APEX_JSON.open_object;
+                    APEX_JSON.write('equipment_id',   r.EQUIPMENT_ID);
+                    APEX_JSON.write('equipment_name', r.EQUIPMENT_NAME);
+                    APEX_JSON.write('equipment_type', r.EQUIPMENT_TYPE);
+                    APEX_JSON.write('group_name',     r.GROUP_NAME);
+                    -- P709_EQUIPMENT_ID carries session-state protection and page 709
+                    -- requires a checksum on every argument, so the URL can only be
+                    -- built here (server-side) via APEX_PAGE.GET_URL -- a hand-built
+                    -- "f?p=" string from client JS can never produce a valid checksum.
+                    APEX_JSON.write('target_url', APEX_PAGE.GET_URL(
+                                                     p_page        => 709,
+                                                     p_items       => 'P709_EQUIPMENT_ID',
+                                                     p_values      => r.EQUIPMENT_ID,
+                                                     p_clear_cache => '709'
+                                                   ));
+                    APEX_JSON.close_object;
+                  END LOOP;
+                  APEX_JSON.close_array;
+                  APEX_JSON.close_object;
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 27559828915186420
+        }
+    )
+
+)
+

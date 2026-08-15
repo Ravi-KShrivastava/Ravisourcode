@@ -1,0 +1,503 @@
+page 702 (
+    name: Equipment Master
+    alias: EQUIPMENT-MASTER
+    title: Equipment Master
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region list (
+        name: List
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT e.CLIENT_ID,
+                       e.PLANT_ID,
+                       e.EQUIPMENT_ID,
+                       e.GROUP_ID,
+                       g.GROUP_NAME,
+                       e.EQUIPMENT_TYPE,
+                       e.EQUIPMENT_NAME,
+                       e.CAPACITY,
+                       e.CAPACITY_UNIT_ID,
+                       e.IS_ACTIVE,
+                       e.CREATED_BY,
+                       e.MODIFIED_BY,
+                       e.CREATION_DATE,
+                       e.MODIFICATION_DATE,
+                       e.TIMESTAMP
+                  FROM RIM_EQUIPMENT e
+                  JOIN RIM_EQUIPMENT_GROUP g
+                    ON g.CLIENT_ID = e.CLIENT_ID
+                   AND g.PLANT_ID  = e.PLANT_ID
+                   AND g.GROUP_ID  = e.GROUP_ID
+                 WHERE e.CLIENT_ID = :SESSION_COMPANY_CODE
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: [
+                #DEFAULT#
+                t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 703
+                items: {
+                    P703_EQUIPMENT_ID: #EQUIPMENT_ID#
+                }
+                clearCache: 703
+            }
+            linkIcon: <span role="img" aria-label="Edit" class="fa fa-edit" title="Edit"></span>
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        advanced {
+            savedReportMappingIdentifier: 27537091947832952
+        }
+
+        column CAPACITY (
+            type: plainText
+            heading {
+                heading: Capacity
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column CAPACITY_UNIT_ID (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Capacity Unit Id
+            }
+            lov {
+                lov: @lov-unit
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column CLIENT_ID (
+            type: hidden
+            heading {
+                heading: Client Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                primaryKey: true
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column CREATED_BY (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Created By
+            }
+            lov {
+                lov: @lov-username
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column CREATION_DATE (
+            type: plainText
+            heading {
+                heading: Creation Date
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column EQUIPMENT_ID (
+            type: hidden
+            heading {
+                heading: Equipment Id
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                primaryKey: true
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column EQUIPMENT_NAME (
+            type: plainText
+            heading {
+                heading: Equipment Name
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column EQUIPMENT_TYPE (
+            type: plainText
+            heading {
+                heading: Equipment Type
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column GROUP_ID (
+            type: hidden
+            heading {
+                heading: Group Id
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column GROUP_NAME (
+            type: plainText
+            heading {
+                heading: Group Name
+            }
+            layout {
+                sequence: 45
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column IS_ACTIVE (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Is Active
+            }
+            lov {
+                lov: @yes-no
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column MODIFICATION_DATE (
+            type: plainText
+            heading {
+                heading: Modification Date
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column MODIFIED_BY (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Modified By
+            }
+            lov {
+                lov: @lov-username
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column PLANT_ID (
+            type: hidden
+            heading {
+                heading: Plant Id
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                primaryKey: true
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column TIMESTAMP (
+            type: plainText
+            heading {
+                heading: Timestamp
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Equipment Master
+        }
+
+        savedReport 70201 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn CAPACITY (
+                sequence: 6
+            )
+
+            displayColumn CAPACITY_UNIT_ID (
+                sequence: 7
+            )
+
+            displayColumn CLIENT_ID (
+                sequence: 1
+            )
+
+            displayColumn CREATED_BY (
+                sequence: 9
+            )
+
+            displayColumn CREATION_DATE (
+                sequence: 11
+            )
+
+            displayColumn EQUIPMENT_ID (
+                sequence: 3
+            )
+
+            displayColumn EQUIPMENT_NAME (
+                sequence: 5
+            )
+
+            displayColumn EQUIPMENT_TYPE (
+                sequence: 4
+            )
+
+            displayColumn GROUP_NAME (
+                sequence: 2
+            )
+
+            displayColumn IS_ACTIVE (
+                sequence: 8
+            )
+
+            displayColumn MODIFICATION_DATE (
+                sequence: 12
+            )
+
+            displayColumn MODIFIED_BY (
+                sequence: 10
+            )
+
+            displayColumn TIMESTAMP (
+                sequence: 13
+            )
+
+            sort (
+                column: GROUP_NAME
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: EQUIPMENT_TYPE
+                sort {
+                    sequence: 2
+                }
+            )
+
+            sort (
+                column: EQUIPMENT_ID
+                sort {
+                    sequence: 3
+                }
+            )
+
+        )
+
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Create
+        layout {
+            sequence: 10
+            region: @list
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--primary
+                t-Button--iconLeft
+            ]
+            icon: fa-plus-square-o
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 703
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction list-dialog-closed (
+        name: List - Dialog Closed
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @list
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @list
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

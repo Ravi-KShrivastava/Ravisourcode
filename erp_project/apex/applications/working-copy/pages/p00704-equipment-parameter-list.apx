@@ -1,0 +1,510 @@
+page 704 (
+    name: Equipment Parameter List
+    alias: EQUIPMENT-PARAMETER-LIST
+    title: Equipment Parameter List
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region equipment-parameter-list (
+        name: Equipment Parameter List
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select ROWIDTOCHAR(A.rowid) PROWID,
+                       A.CLIENT_ID,
+                       A.GROUP_ID,
+                       (SELECT MIN(G.GROUP_NAME)
+                          FROM RIM_EQUIPMENT_GROUP G
+                         WHERE G.CLIENT_ID = A.CLIENT_ID
+                           AND G.GROUP_ID  = A.GROUP_ID) GROUP_NAME,
+                       A.EQUIPMENT_TYPE,
+                       A.PARAMETER_ID,
+                       B.DESCRIPTION,
+                       A.DISPLAY_SEQ,
+                       A.MIN_RANGE,
+                       A.MAX_RANGE,
+                       A.IS_ACTIVE,
+                       A.CREATED_BY,
+                       A.MODIFIED_BY,
+                       A.CREATION_DATE,
+                       A.MODIFICATION_DATE,
+                       A.TIMESTAMP
+                  from  RIM_EQUIPMENT_TYPE_PARAMETER A,
+                        rim_qa_parameter B
+                  where A.client_id    = :SESSION_COMPANY_CODE
+                  AND   A.CLIENT_ID    = B.CLIENT_ID
+                  AND   A.PARAMETER_ID = B.DESCRIPTION_ID
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: [
+                #DEFAULT#
+                t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 705
+                items: {
+                    P705_ROWID: #PROWID#
+                }
+                clearCache: 705
+                action: resetPagination
+            }
+            linkIcon: <span role="img" aria-label="Edit" class="fa fa-edit" title="Edit"></span>
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        advanced {
+            savedReportMappingIdentifier: 27542713284833007
+        }
+
+        column CLIENT_ID (
+            type: hidden
+            heading {
+                heading: Client ID
+            }
+            layout {
+                sequence: 0
+            }
+            source {
+                primaryKey: true
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column CREATED_BY (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Created By
+            }
+            lov {
+                lov: @lov-username
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column CREATION_DATE (
+            type: plainText
+            heading {
+                heading: Creation Date
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column DESCRIPTION (
+            type: plainText
+            heading {
+                heading: Description
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column DISPLAY_SEQ (
+            type: plainText
+            heading {
+                heading: Display Seq
+                alignment: end
+            }
+            layout {
+                sequence: 60
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column EQUIPMENT_TYPE (
+            type: plainText
+            heading {
+                heading: Equipment Type
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                primaryKey: true
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column GROUP_ID (
+            type: hidden
+            heading {
+                heading: Group Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                primaryKey: true
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column GROUP_NAME (
+            type: plainText
+            heading {
+                heading: Group Name
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column IS_ACTIVE (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Is Active
+            }
+            lov {
+                lov: @yes-no
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column MAX_RANGE (
+            type: plainText
+            heading {
+                heading: Max Range
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column MIN_RANGE (
+            type: plainText
+            heading {
+                heading: Min Range
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column MODIFICATION_DATE (
+            type: plainText
+            heading {
+                heading: Modification Date
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column MODIFIED_BY (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Modified By
+            }
+            lov {
+                lov: @lov-username
+            }
+            layout {
+                sequence: 105
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column PARAMETER_ID (
+            type: hidden
+            heading {
+                heading: Parameter ID
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column PROWID (
+            type: hidden
+            heading {
+                heading: Prowid
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column TIMESTAMP (
+            type: plainText
+            heading {
+                heading: Timestamp
+            }
+            layout {
+                sequence: 115
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Equipment Parameter List
+        }
+
+        savedReport 70401 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn CREATED_BY (
+                sequence: 8
+            )
+
+            displayColumn CREATION_DATE (
+                sequence: 9
+            )
+
+            displayColumn DESCRIPTION (
+                sequence: 4
+            )
+
+            displayColumn DISPLAY_SEQ (
+                sequence: 5
+            )
+
+            displayColumn EQUIPMENT_TYPE (
+                sequence: 2
+            )
+
+            displayColumn GROUP_NAME (
+                sequence: 1
+            )
+
+            displayColumn IS_ACTIVE (
+                sequence: 3
+            )
+
+            displayColumn MAX_RANGE (
+                sequence: 7
+            )
+
+            displayColumn MIN_RANGE (
+                sequence: 6
+            )
+
+            displayColumn MODIFICATION_DATE (
+                sequence: 10
+            )
+
+            sort (
+                column: GROUP_NAME
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: EQUIPMENT_TYPE
+                sort {
+                    sequence: 2
+                }
+            )
+
+            sort (
+                column: DISPLAY_SEQ
+                sort {
+                    sequence: 3
+                }
+            )
+
+        )
+
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Create
+        layout {
+            sequence: 10
+            region: @equipment-parameter-list
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 705
+                clearCache: 705
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction edit-report-dialog-closed (
+        name: Edit Report - Dialog Closed
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @equipment-parameter-list
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @equipment-parameter-list
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

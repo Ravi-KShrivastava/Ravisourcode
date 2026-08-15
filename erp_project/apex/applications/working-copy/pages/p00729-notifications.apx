@@ -1,0 +1,340 @@
+page 729 (
+    name: Task Notifications
+    alias: NOTIFICATIONS
+    title: My Notifications & Reminders
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region notifications-list (
+        name: In-App Notifications
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT n.NOTIFICATION_ID,
+                       n.TASK_ID,
+                       t.TASK_CODE,
+                       n.NOTIFICATION_TYPE,
+                       n.NOTIFICATION_DATE,
+                       n.MESSAGE,
+                       n.IS_READ,
+                       snd.USERNAME AS SENDER_NAME,
+                       CASE
+                           WHEN n.NOTIFICATION_TYPE IN ('COMPLETED','ACCEPTED','CLOSED')                THEN 'success'
+                           WHEN n.NOTIFICATION_TYPE = 'DEADLINE_WARNING'                                 THEN 'warning'
+                           WHEN n.NOTIFICATION_TYPE IN ('OVERDUE','ESCALATION','REJECTED','NEED_CLARIFICATION') THEN 'danger'
+                           ELSE 'info'
+                       END AS NOTIFICATION_STATE
+                FROM   RIL_TASK_NOTIFICATION n
+                JOIN   RIH_TASK t ON t.TASK_ID = n.TASK_ID AND t.CLIENT_ID = n.CLIENT_ID
+                LEFT JOIN RIM_USER snd ON snd.USER_ID = n.SENDER_USER_ID AND snd.CLIENT_ID = n.CLIENT_ID
+                WHERE  n.CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  n.RECIPIENT_USER_ID = :SESSION_USER_CODE
+                ORDER BY n.NOTIFICATION_DATE DESC
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            savedReportMappingIdentifier: 32687266392570408
+        }
+
+        column IS_READ (
+            type: plainText
+            heading {
+                heading: Read?
+                alignment: center
+            }
+            layout {
+                sequence: 80
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    {if IS_READ/}
+                      <span aria-hidden="true" class="fa fa-envelope-open-o u-opacity-50" title="Read"></span>
+                    {else /}
+                      <span aria-hidden="true" class="fa fa-envelope u-warning-text" title="Unread"></span>
+                    {endif /}
+                    ```
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column MESSAGE (
+            type: plainText
+            heading {
+                heading: Notification Message
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column NOTIFICATION_DATE (
+            type: plainText
+            heading {
+                heading: Date & Time
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column NOTIFICATION_ID (
+            type: hidden
+            heading {
+                heading: Notification Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                primaryKey: true
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column NOTIFICATION_STATE (
+            type: hidden
+            heading {
+                heading: Notification State
+            }
+            layout {
+                sequence: 45
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column NOTIFICATION_TYPE (
+            type: themeTemplateComponent/badge
+            heading {
+                heading: Type
+            }
+            settings {
+                label: Type
+                value: NOTIFICATION_TYPE
+                state: NOTIFICATION_STATE
+                style: subtle
+                shape: rounded
+                size: medium
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column SENDER_NAME (
+            type: plainText
+            heading {
+                heading: From
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column TASK_CODE (
+            type: plainText
+            heading {
+                heading: Task #
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column TASK_ID (
+            type: hidden
+            heading {
+                heading: Task Id
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn IS_READ (
+                sequence: 8
+            )
+
+            displayColumn MESSAGE (
+                sequence: 7
+            )
+
+            displayColumn NOTIFICATION_DATE (
+                sequence: 5
+            )
+
+            displayColumn NOTIFICATION_ID (
+                sequence: 1
+            )
+
+            displayColumn NOTIFICATION_TYPE (
+                sequence: 4
+            )
+
+            displayColumn SENDER_NAME (
+                sequence: 6
+            )
+
+            displayColumn TASK_CODE (
+                sequence: 3
+            )
+
+            displayColumn TASK_ID (
+                sequence: 2
+            )
+
+        )
+
+    )
+
+    button mark-all-read (
+        buttonName: MARK_ALL_READ
+        label: Mark All as Read
+        layout {
+            sequence: 10
+            region: @breadcrumb
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: #DEFAULT#
+            icon: fa-check-square
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    process process-mark-all-read (
+        name: Mark All Notifications Read
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                UPDATE RIL_TASK_NOTIFICATION
+                SET    IS_READ = 'Y',
+                       READ_DATE = SYSDATE
+                WHERE  CLIENT_ID = :SESSION_COMPANY_CODE
+                  AND  RECIPIENT_USER_ID = :SESSION_USER_CODE
+                  AND  IS_READ = 'N';
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 32688261094570408
+        }
+        serverSideCondition {
+            type: request=Value
+            value: MARK_ALL_READ
+        }
+    )
+
+)
+

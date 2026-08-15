@@ -1,0 +1,829 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Changed Behavior">
+      <meta name="DC.subject" content="installation, enabling network services, network services, enabling, granting connect privileges, Oracle Database 12c, invalid ACL error">
+      <meta name="keywords" content="installation, enabling network services, network services, enabling, granting connect privileges, Oracle Database 12c, invalid ACL error">
+      <meta name="DC.Contributor" content="John Godfrey">
+      <meta name="DC.Contributor" content="Terri Jennings">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-0F34A43F-A2B7-4D06-AA39-839396676C26">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>Changed Behavior</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Release Notes">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Release Notes">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-release-notes.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:23:45-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26650-02">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="new-features.html" title="Previous" type="text/html">
+      <link rel="next" href="ideas-app.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Release Notes">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMRN">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Changed Behavior","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="new-features.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="ideas-app.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-0F34A43F-A2B7-4D06-AA39-839396676C26" name="GUID-0F34A43F-A2B7-4D06-AA39-839396676C26"></a>
+         
+         <h2 id="HTMRN-GUID-0F34A43F-A2B7-4D06-AA39-839396676C26" class="sect2"><span class="enumeration_chapter">3 </span>Changed Behavior
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Some existing behavior changes in this release.</p>
+            </div>
+            <div class="sect2"><a id="GUID-962A3002-23F5-41A0-84E0-794BAEEA9D09" name="GUID-962A3002-23F5-41A0-84E0-794BAEEA9D09"></a><h3 id="HTMRN-GUID-962A3002-23F5-41A0-84E0-794BAEEA9D09" class="sect3"><span class="enumeration_section">3.1 </span><span>Oracle APEX</span> <span>26.1</span> Requirements
+               </h3>
+               <div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-962A3002-23F5-41A0-84E0-794BAEEA9D09__GUID-0EEBA661-F252-4D28-88AA-133822DA043A"><span>Oracle Database</span> 19c Requirements
+                     </p>
+                     <p><span>APEX</span> <span>26.1</span> requires <span>Oracle Database</span> 19c, patch set 19.18 or later.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-962A3002-23F5-41A0-84E0-794BAEEA9D09__GUID-147313D3-BBDE-4328-8DE3-39D8D0C88E28"><span>Oracle REST Data Services</span> (ORDS) Requirements
+                     </p>
+                     <div class="p"><span>APEX</span> <span>26.1</span> requires <span>Oracle REST Data Services</span> (ORDS) 26.1.1 or later.
+                        <div class="infoboxnote" id="GUID-962A3002-23F5-41A0-84E0-794BAEEA9D09__GUID-EF59091F-3D15-4230-AD40-584C7F8F41ED">
+                           <p class="notep1">Note:</p>For new installations, <span>Oracle</span> recommends installing ORDS before <span>APEX</span>.
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-47B73CAA-5CB7-446E-A07C-AC2D2FE1B3A4" name="GUID-47B73CAA-5CB7-446E-A07C-AC2D2FE1B3A4"></a><h3 id="HTMRN-GUID-47B73CAA-5CB7-446E-A07C-AC2D2FE1B3A4" class="sect3"><span class="enumeration_section">3.2 </span>App Builder UI Changes
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>Changes to the application builder user interface for this release include:</p>
+                     <ul style="list-style-type: disc;" id="GUID-47B73CAA-5CB7-446E-A07C-AC2D2FE1B3A4__UL_GWQ_KKY_HRB">
+                        <li><span class="uicontrol bold">Install Application</span> is renamed to <span class="uicontrol bold">Import Application</span>.
+                        </li>
+                        <li>Updated Oracle APEX Builder to default the <span class="uicontrol bold">Appearance</span> setting to <span class="uicontrol bold">Auto</span> (following the user's OS/browser light/dark preference) instead of the previous default of <span class="uicontrol bold">Dark</span> mode.
+                        </li>
+                        <li>The App Builder home default view is now <strong class="term">Report</strong> instead of <strong class="term">Icon</strong>.
+                        </li>
+                        <li>For users with access to more than five workspaces, the <span>App Builder</span> workspace selection screen now contains a <strong class="term">Search</strong> field and <strong class="term">Sort By</strong> item to simplify the process of finding a desired workspace.
+                        </li>
+                        <li>The existing <strong class="term">Static ID</strong> property for Regions, Buttons, Interactive Grid, and Interactive Report Columns is renamed to <strong class="term">HTML DOM ID</strong> to better reflect its purpose in the DOM and to avoid overlapping with the newly-introduced <strong class="term">Static ID</strong> used in <span>APEXlang</span> application exports.
+                        </li>
+                        <li>The <strong class="term">Alias</strong> for saved reports in Interactive Grid and Interactive Report is now known as the <strong class="term">Static ID</strong>.
+                        </li>
+                        <li>When choosing a page template, there is no more <span class="q">"Default Template"</span> option. All pages that used the default template now use the specific template set in the theme-level <span class="q">"Default Page Template"</span> or <span class="q">"Default Modal Page Template"</span>. <span class="uicontrol bold">Page Template</span> is now a required property in Page Designer.
+                        </li>
+                        <li>The Shared Components, Templates interface now displays the <strong class="term">Report Template Type</strong> for each report template
+                        </li>
+                        <li>You can now hide or show global page (P0) components in the <strong class="term">Rendering Tree View</strong> and <strong class="term">Grid Layout View</strong> using the <span class="uicontrol bold">Show, Global Page Components</span> option in the <span class="uicontrol bold">Utilities</span> menu.
+                        </li>
+                        <li><span class="uicontrol bold">Fire on page initialization</span> is now hidden for Page Load Dynamic Actions
+                        </li>
+                        <li>Page Designer's <span class="uicontrol bold">Save</span> button is disabled when no changes have been made to the page. The button activates when Page Designer has unsaved changes.
+                        </li>
+                        <li>The columns available in the interactive report on the App Builder home page have changed:
+                           <ul style="list-style-type: disc;" id="GUID-47B73CAA-5CB7-446E-A07C-AC2D2FE1B3A4__UL_HRP_VVS_HGC">
+                              <li><strong class="term">App Alias</strong> is visible by default
+                              </li>
+                              <li><strong class="term">Theme</strong> and <strong class="term">Version</strong> can be displayed from the Actions menu
+                              </li>
+                           </ul>
+                        </li>
+                        <li>Property Editor group headers now remain visible at the top as you scroll</li>
+                        <li>LOV-related properties are now closer to the top of the property list in Page Designer</li>
+                        <li>Badge styles are now distinct from button styles in the App Builder</li>
+                        <li><strong class="term">Locked</strong> user accounts are now more visually prominent in <span class="uicontrol bold">Manage Users and Groups</span></li>
+                        <li>The <strong class="term">View Differences</strong> modal for working copies now displays the Component Name, Type, and ID for each detected change.
+                        </li>
+                        <li>When creating shortcuts, the <strong class="term">Shortcut Name</strong> is now the <strong class="term">Shortcut Static ID</strong>. Shortcut Static ID is case insensitive.
+                        </li>
+                        <li><span class="uicontrol bold">Developer Comments</span> is now called <span class="uicontrol bold">Comments</span>.
+                           <ul style="list-style-type: disc;" id="GUID-47B73CAA-5CB7-446E-A07C-AC2D2FE1B3A4__UL_A4Q_XT2_1JC">
+                              <li>When exporting, <span>APEX</span> either exports all comments, including application comments and component-level comments, or no comments.
+                              </li>
+                           </ul>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-7F672099-B42B-4A51-A2E1-539EB937969A" name="GUID-7F672099-B42B-4A51-A2E1-539EB937969A"></a><h3 id="HTMRN-GUID-7F672099-B42B-4A51-A2E1-539EB937969A" class="sect3"><span class="enumeration_section">3.3 </span>Export and Import Changes
+               </h3>
+               <div>
+                  <div class="section">
+                     <p><span>Oracle APEX</span> <span>26.1</span> contains changes to existing import and export behaviors.
+                     </p>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-1E3A4BA6-A542-4F2D-80D5-1E8FA5F4A231" name="GUID-1E3A4BA6-A542-4F2D-80D5-1E8FA5F4A231"></a><h4 id="HTMRN-GUID-1E3A4BA6-A542-4F2D-80D5-1E8FA5F4A231" class="sect4"><span class="enumeration_section">3.3.1 </span>Exporting Data Profiles
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>As of <span>APEX</span> <span>26.1</span>, a <strong class="term">Data Profile</strong> can no longer be exported as a standalone component. It must be exported as part of the parent component that references it, such as a REST Source, Data Load Definition, or JSON Source.
+                        </p>
+                        <p>While existing PL/SQL scripts that export Data Profiles directly, such as the example below, are still maintained, they may be desupported in future releases. Oracle recommends updating these scripts to export the parent component instead. The associated Data Profiles are automatically included in exports of the parent component.</p>
+                     </div>
+                     <div class="example" id="GUID-1E3A4BA6-A542-4F2D-80D5-1E8FA5F4A231__GUID-16B03C3A-70B5-4F13-8456-2C1399C7CD7A"><pre class="language-sql"><code>DECLARE
+   l_files apex_t_export_files;
+BEGIN
+   l_files := apex_export.get_application(p_application_id=&gt;106, p_components=&gt;apex_t_varchar2('DATA_PROFILE:'));
+END;</code></pre></div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-9DCD0B06-AF8B-4355-8623-E32D60F7FEF2" name="GUID-9DCD0B06-AF8B-4355-8623-E32D60F7FEF2"></a><h4 id="HTMRN-GUID-9DCD0B06-AF8B-4355-8623-E32D60F7FEF2" class="sect4"><span class="enumeration_section">3.3.2 </span>Exporting and Importing Applications with Subscribed Components
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>When exporting applications that contain subscribed components, <span>APEX</span> now exports the master application ID, the master component Static ID, and the internal ID of the master component.
+                        </p>
+                        <p>During import, <span>APEX</span> verifies whether the master application and master components exist in the target workspace, and gives you the ability to change subscription mappings. If any required master components are missing, the installation fails with an error.
+                        </p>
+                        <p>This behavior is controlled using the <code class="codeph">apex_application_install.set_subscription_mode</code> API or by selecting the appropriate <strong class="term">Subscription Mode</strong> in the App Builder subscription mapping page during application import.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-F63AE9E8-3B38-4EBB-90E1-130D28A0A9DE" name="GUID-F63AE9E8-3B38-4EBB-90E1-130D28A0A9DE"></a><h4 id="HTMRN-GUID-F63AE9E8-3B38-4EBB-90E1-130D28A0A9DE" class="sect4"><span class="enumeration_section">3.3.3 </span>Single Page and Component Imports from Previous Releases
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Previously, it was possible to import single page or component exports from previous releases of <span>APEX</span> into the current release. With <span>APEX</span> <span>26.1</span>, you cannot import single page exports or component exports from earlier releases. Single page imports and component imports from <span>APEX</span> <span>26.1</span> continue to be supported.
+                        </p>
+                        <p>You can still import full applications from <span>APEX</span> 24.2 and earlier.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-B4F41E58-2C82-4EE2-AB8F-6A5FDE44692C" name="GUID-B4F41E58-2C82-4EE2-AB8F-6A5FDE44692C"></a><h3 id="HTMRN-GUID-B4F41E58-2C82-4EE2-AB8F-6A5FDE44692C" class="sect3"><span class="enumeration_section">3.4 </span>Text Message Translation Changes
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>Text Messages now fall back to the primary language if the supplied language code text message is not found.</p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-9B2D7340-1CCB-48F5-826F-A1ED2CA41C2C" name="GUID-9B2D7340-1CCB-48F5-826F-A1ED2CA41C2C"></a><h3 id="HTMRN-GUID-9B2D7340-1CCB-48F5-826F-A1ED2CA41C2C" class="sect3"><span class="enumeration_section">3.5 </span>Matching Shared Components Across Applications
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>Previously, when copying a page with referenced shared components or when copying a component group or any shared component that may refer to other shared components, <span>APEX</span> employed an inconsistent approach for component identification and resolution of dependent shared components. In some cases, <span>APEX</span> matched components by name, and in others, <span>APEX</span> matched components by Static ID.
+                     </p>
+                     <p>In this release, <span>APEX</span> now uses <strong class="term">Static ID</strong> as the primary identifier for component matching. All referenceable components now include a <strong class="term">Static ID</strong> attribute. If there is no component with a matching Static ID in the target application, <span>APEX</span> falls back to matching by component name for components where the name is unique enough to serve as an identifier. For a few components where the name is not guaranteed to be unique, including Application Computation, Email Template, Search Configuration, and Plug-in, <span>APEX</span> only matches by Static ID. If <span>APEX</span> does not find a match, the component is copied into the destination application.
+                     </p>
+                     <p>This enhancement ensures consistent and predictable behavior for shared component reuse and dependency management.</p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-A13417C4-58A3-46FB-A638-808B78AF597D" name="GUID-A13417C4-58A3-46FB-A638-808B78AF597D"></a><h3 id="HTMRN-GUID-A13417C4-58A3-46FB-A638-808B78AF597D" class="sect3"><span class="enumeration_section">3.6 </span>Automatic Time Zone Behavior
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>Starting with <span>APEX</span> <span>26.1</span>, the Automatic Time Zone functionality for applications works with time zone names instead of time zone offsets. Based on browser settings, the <code class="codeph">SESSIONTIMEZONE</code> database function may return a time zone name like <code class="codeph">Europe/Paris</code> instead of <code class="codeph">+01:00</code>.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-C222299C-A387-4F41-A917-79D072C1175B" name="GUID-C222299C-A387-4F41-A917-79D072C1175B"></a><h3 id="HTMRN-GUID-C222299C-A387-4F41-A917-79D072C1175B" class="sect3"><span class="enumeration_section">3.7 </span>OData REST Service DML Support
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>The OData REST Data Source type provides built-in support for connecting to OData-compliant REST services. Previously, this was limited to read-only (fetch) operations. With this release, <span>APEX</span> now supports DML operations (insert, update, delete). You can now directly perform data modification against OData services using familiar <span>APEX</span> components such as interactive grids and forms or programmatically via the <code class="codeph">APEX_EXEC</code> API.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-1B4F9644-AE06-4EB8-B137-7FFA0C4A78BB" name="GUID-1B4F9644-AE06-4EB8-B137-7FFA0C4A78BB"></a><h3 id="HTMRN-GUID-1B4F9644-AE06-4EB8-B137-7FFA0C4A78BB" class="sect3"><span class="enumeration_section">3.8 </span>AI Integration and Tool Changes
+               </h3>
+               <div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-1B4F9644-AE06-4EB8-B137-7FFA0C4A78BB__GUID-A6DB805A-3A2D-4F71-8C9F-653311568536">AI Configurations Renamed to AI Agents</p>
+                     <p><strong class="term">AI Configurations</strong> are now renamed to <strong class="term">AI Agents</strong>. This includes all occurrences: in the UI, in API parameters, and in public dictionary views.
+                     </p>
+                     <p>The existing APIs <code class="codeph">APEX_AI.generate</code> and <code class="codeph">APEX_AI.chat</code>, accepting a <code class="codeph">p_config_static_id</code> parameter, are now deprecated. Use the new overloads accepting a <code class="codeph">p_agent_static_id</code> parameter instead.
+                     </p>
+                     <p>Existing views and columns (for example, <code class="codeph">apex_appl_ai_configs</code>) remain functional for <span>APEX</span> 26.1, but will be removed in a future release.
+                     </p>
+                     <div class="p">The <code class="codeph">ai_agent_id</code> and <code class="codeph">ai_agent_name</code> columns are now available in the following views:
+                        <ul style="list-style-type: disc;" id="GUID-1B4F9644-AE06-4EB8-B137-7FFA0C4A78BB__UL_VFG_QFJ_S3C">
+                           <li><code class="codeph">apex_application_page_proc</code></li>
+                           <li><code class="codeph">apex_appl_workflow_activities</code></li>
+                           <li><code class="codeph">apex_appl_page_comp_da_acts</code></li>
+                        </ul>
+                     </div> 
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-1B4F9644-AE06-4EB8-B137-7FFA0C4A78BB__GUID-CEBE898F-4EC7-4AD1-94F9-51156F90B53B">RAG Sources Renamed to Augment System Prompts</p>
+                     <p><strong class="term">RAG Sources</strong> are renamed to <strong class="term">Augment System Prompts</strong>. Any existing RAG Sources automatically become Augment System Prompt tools in <span>APEX</span> 26.1.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-1B4F9644-AE06-4EB8-B137-7FFA0C4A78BB__GUID-52BCF120-BD66-4921-ABA8-02E870B433A9">Cohere Changes</p>
+                     <p><span>APEX</span> now uses the Cohere v2 REST endpoint rather than the v1 API. Existing Cohere configurations inside <span>APEX</span> are automatically migrated from v1 to v2 on instance upgrade or application import.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-1B4F9644-AE06-4EB8-B137-7FFA0C4A78BB__GUID-EC67BF42-10EE-49D9-9B87-778E69898A3B">APEX Assistant and SQL Views</p>
+                     <p>The Query Builder AI Assistant now considers views as well as tables.</p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-36A01EF5-53F2-48BA-91D7-68B9485311A2" name="GUID-36A01EF5-53F2-48BA-91D7-68B9485311A2"></a><h3 id="HTMRN-GUID-36A01EF5-53F2-48BA-91D7-68B9485311A2" class="sect3"><span class="enumeration_section">3.9 </span>Component Changes
+               </h3>
+               <div>
+                  <div class="section">
+                     <p><span>Oracle APEX</span> <span>26.1</span> contains changes to component behavior.
+                     </p>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-F39EB502-776A-4EF1-B2F5-A1C5FA488C0A" name="GUID-F39EB502-776A-4EF1-B2F5-A1C5FA488C0A"></a><h4 id="HTMRN-GUID-F39EB502-776A-4EF1-B2F5-A1C5FA488C0A" class="sect4"><span class="enumeration_section">3.9.1 </span>Static ID Changes
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <div class="p">Changes to Static ID have impacted several components:
+                           <ul style="list-style-type: disc;" id="GUID-F39EB502-776A-4EF1-B2F5-A1C5FA488C0A__UL_DVZ_12M_MFC">
+                              <li>Refresh/Publish - When Static ID changes in the master component, it is updated in the subscribing component after refreshing or publishing.</li>
+                              <li>When copying a component without subscription to another component, <span>APEX</span> generates a new Static ID based on the new Component Name.
+                              </li>
+                              <li>When copying a component with subscription to another application, <span>APEX</span> re-uses the source/master component Static ID
+                              </li>
+                           </ul>These Static ID changes are applicable to the below components:
+                           <ul style="list-style-type: disc;" id="GUID-F39EB502-776A-4EF1-B2F5-A1C5FA488C0A__UL_DGM_LXP_2JC">
+                              <li>REST Data Sources</li>
+                              <li>Email Templates</li>
+                              <li>Search Configurations</li>
+                              <li>Data Load Definitions</li>
+                              <li>JSON Sources</li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-34ADAA97-17ED-4DC6-B152-181810713040" name="GUID-34ADAA97-17ED-4DC6-B152-181810713040"></a><h4 id="HTMRN-GUID-34ADAA97-17ED-4DC6-B152-181810713040" class="sect4"><span class="enumeration_section">3.9.2 </span>Subscription Status Changes
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <div class="p">The new Static ID column has an impact on Subscription Status for existing components. If these components are subscribed, upon upgrade (or import of applications from prior <span>APEX</span> versions), Subscription Status is reset to <span class="q">"Could not determine, needs refresh"</span>:
+                           <ul style="list-style-type: disc;" id="GUID-34ADAA97-17ED-4DC6-B152-181810713040__UL_CXP_CZQ_2JC">
+                              <li>Authentication Scheme</li>
+                              <li>Authorization Scheme</li>
+                              <li>Component Groups</li>
+                              <li>Computations</li>
+                              <li>List of Values</li>
+                              <li>Map Background</li>
+                              <li>Build Options</li>
+                              <li>Application Process</li>
+                              <li>Lists</li>
+                              <li>Plug-ins (if they contain any Action Templates or Attribute Groups)</li>
+                              <li>REST Data Sources</li>
+                              <li>JSON Sources</li>
+                              <li>Data Load Definitions</li>
+                           </ul>
+                        </div>
+                        <p>Select <span class="uicontrol bold">Refresh</span> or go to the master component and select <span class="uicontrol bold">Publish</span> to update the subscription status.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-23E56BA6-74BE-41DA-90B8-FEAD29BE7094" name="GUID-23E56BA6-74BE-41DA-90B8-FEAD29BE7094"></a><h4 id="HTMRN-GUID-23E56BA6-74BE-41DA-90B8-FEAD29BE7094" class="sect4"><span class="enumeration_section">3.9.3 </span>Changes to Static ID for JET Chart Axis and JET Chart Series Components
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p><span class="uicontrol bold">Static ID</span> is now unique, and serves as the standard external identifier for <span>APEXlang</span> support. In prior versions of <span>APEX</span>, if you had duplicate Static IDs, upon upgrade, these duplicated Static ID values are modified to be unique Static IDs. This impacts your JavaScript code if the code referred to the Static ID values.
+                        </p>
+                        <p>For existing applications, a new <span class="uicontrol bold">JavaScript Static ID</span> property is available for JET Chart Series components and JET Chart Axis components to maintain backward compatibility with older applications that previously used a non-unique static ID for JavaScript customization. <span class="uicontrol bold">JavaScript Static ID</span> is deprecated, and displays in Page Designer only if it already has a value. <span class="uicontrol bold">Static ID</span> is the fallback JavaScript identifier if <span class="uicontrol bold">JavaScript Static ID</span> is not set.
+                        </p>
+                        <p>New applications should use the unique <span class="uicontrol bold">Static ID</span> property.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-A79F17C8-B32E-4800-A1BD-7D9BECF4A2D3" name="GUID-A79F17C8-B32E-4800-A1BD-7D9BECF4A2D3"></a><h4 id="HTMRN-GUID-A79F17C8-B32E-4800-A1BD-7D9BECF4A2D3" class="sect4"><span class="enumeration_section">3.9.4 </span>Report Layout Changes
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <div class="p">Changes to Static ID have impacted Report Layouts:
+                           <ul style="list-style-type: disc;" id="GUID-A79F17C8-B32E-4800-A1BD-7D9BECF4A2D3__UL_DVZ_12M_MFC">
+                              <li>When copying a Report Layout to another application, <span>APEX</span> generates a new Static ID based on the new Report Layout Name.
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-933BD8BA-36D8-4ACC-94F7-301C6759BEBF" name="GUID-933BD8BA-36D8-4ACC-94F7-301C6759BEBF"></a><h4 id="HTMRN-GUID-933BD8BA-36D8-4ACC-94F7-301C6759BEBF" class="sect4"><span class="enumeration_section">3.9.5 </span>Template Component-based Columns in Interactive Reports
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>It is now possible to sort and filter Template Component-based columns by value in Interactive Reports. Note that aggregations, control breaks, highlighting, computations, charting, group by, and pivot are still disabled.</p>
+                        <p>For more information, see <a href="../htmdb/understanding-plug-ins.html#HTMDB-GUID-CC88AA04-FB4D-44EB-AC4C-384188A5086B" target="_blank">About Template Component Type Plug-ins</a> in <span><cite>Oracle APEX App Builder
+                                        User’s Guide</cite></span>.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-75E06D7E-EB87-41E7-820B-B715C79CD0AA" name="GUID-75E06D7E-EB87-41E7-820B-B715C79CD0AA"></a><h4 id="HTMRN-GUID-75E06D7E-EB87-41E7-820B-B715C79CD0AA" class="sect4"><span class="enumeration_section">3.9.6 </span>Template Directive False Values
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <div class="p">The template directive syntax uses a list of <strong class="term">False Values</strong> to evaluate expressions. What isn't in the list is evaluated to be <code class="codeph">TRUE</code>. In both the PL/SQL and JavaScript implementations, this list is extended to include “FALSE”. It is now: <pre class="pre codeblock"><code>["F", "f", "N", "n", "0", "FALSE"]</code></pre></div>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-A996182A-39A0-43E8-A9A3-3BAD289D5673" name="GUID-A996182A-39A0-43E8-A9A3-3BAD289D5673"></a><h4 id="HTMRN-GUID-A996182A-39A0-43E8-A9A3-3BAD289D5673" class="sect4"><span class="enumeration_section">3.9.7 </span>Interactive Report Output Limit Removed
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Previously, Interactive Report had an output limit of 32K per row. With this release, Interactive Report output generation is refactored, and the output limit is no longer necessary.</p>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-C214B96E-FBF8-487C-8E07-238EFE849C27" name="GUID-C214B96E-FBF8-487C-8E07-238EFE849C27"></a><h4 id="HTMRN-GUID-C214B96E-FBF8-487C-8E07-238EFE849C27" class="sect4"><span class="enumeration_section">3.9.8 </span>Interactive Grid View Changes
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <div class="p">There are minor changes in behavior for the grid view of an interactive grid:
+                           <ul style="list-style-type: disc;" id="GUID-C214B96E-FBF8-487C-8E07-238EFE849C27__UL_RBB_SR2_1JC">
+                              <li>The row header sequence (enabled with the <code class="codeph">rowHeader</code> grid widget option) now has a value for inserted records. The value updates for inserts and deletes, and is based on the model <code class="codeph">recSequence</code> record property.
+                              </li>
+                              <li>The row element attribute <code class="codeph">data-rownum</code> may be updated when records are inserted or deleted. The value is based on the model record <code class="codeph">index</code> property.
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-72E21BCA-B1E4-449D-9253-448C850B6A3A" name="GUID-72E21BCA-B1E4-449D-9253-448C850B6A3A"></a><h4 id="HTMRN-GUID-72E21BCA-B1E4-449D-9253-448C850B6A3A" class="sect4"><span class="enumeration_section">3.9.9 </span>Clipboard and Selection Feature Changes for Interactive Grid
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <div class="p">Clipboard features for editable interactive grids are changed:
+                           <ul style="list-style-type: disc;" id="GUID-72E21BCA-B1E4-449D-9253-448C850B6A3A__UL_H5M_4GD_HGC">
+                              <li>any empty virtual column, including the <strong class="term">Actions</strong> button, is no longer copied to the clipboard
+                              </li>
+                              <li>the selection row header is not copied unless it contains text</li>
+                              <li><strong class="term">Copy</strong> now copies links as links if:
+                                 <ul style="list-style-type: disc;" id="GUID-72E21BCA-B1E4-449D-9253-448C850B6A3A__UL_FPS_SGD_HGC">
+                                    <li>the column metadata contains a URL property, or</li>
+                                    <li>the column metadata includes <code class="codeph">linkTargetColumn</code></li>
+                                 </ul>
+                              </li>
+                              <li><strong class="term">Paste</strong> now pastes links as links if the column value is the URL and the column is configured using <code class="codeph">linkTargetColumn</code></li>
+                              <li>the <strong class="term">Selection Actions</strong> button is now always a tab stop and focusing the button by click or tab key does not make the header cell the current cell
+                              </li>
+                              <li><span>APEX</span> now shows a progress spinner if bulk update operations (copy down, fill, clear, paste) take a long time
+                              </li>
+                              <li>inserting a record in <strong class="term">Cell Selection</strong> mode inserts the record after the current row
+                              </li>
+                              <li><strong class="term">Insert</strong> and <strong class="term">Delete</strong> keyboard key handling goes through the IG actions <code class="codeph">selection-add-row</code> and <code class="codeph">selection-delete</code>, making advanced customization of those actions more robust
+                              </li>
+                              <li>row header sequence (enabled with JavaScript option <code class="codeph">rowHeader</code>) has a value for inserted records and is updated for inserts and deletes. The undocumented row attribute <code class="codeph">data-rownum</code> is also updated
+                              </li>
+                              <li>cell selection mode is enhanced
+                                 <ul style="list-style-type: disc;" id="GUID-72E21BCA-B1E4-449D-9253-448C850B6A3A__UL_YNG_TH5_PGC">
+                                    <li><code class="codeph">Ctrl+Space</code> selects all the cells in a column
+                                    </li>
+                                    <li><code class="codeph">Shift+Space</code> selects all the cells in a row
+                                    </li>
+                                    <li><code class="codeph">Ctrl+A</code> (<code class="codeph">Cmd+A</code> on Mac OS) selects all the cells
+                                    </li>
+                                    <li>row selection headers cannot be selected</li>
+                                    <li>cell range selection can include aggregate rows</li>
+                                    <li>with virtual scroll pagination, selection cells that are not yet loaded results in the <span class="uicontrol bold">Load All</span> link appearing in the footer, just as it does in row selection mode
+                                    </li>
+                                    <li>row and column headers have styles applied to them to indicate that a cell in that row or column is selected</li>
+                                 </ul>
+                              </li>
+                           </ul>In addition to these changes, more kinds of cells and rows can be copied to the clipboard, including:
+                           <ul style="list-style-type: disc;" id="GUID-72E21BCA-B1E4-449D-9253-448C850B6A3A__UL_QF1_43D_HGC">
+                              <li>read-only cell content</li>
+                              <li>header and group header rows/cells</li>
+                              <li>aggregate rows/cells</li>
+                              <li>control break rows/cells</li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="sect3"><a id="GUID-5F5CC420-11A4-40F0-83DB-C8CECEB075E8" name="GUID-5F5CC420-11A4-40F0-83DB-C8CECEB075E8"></a><h4 id="HTMRN-GUID-5F5CC420-11A4-40F0-83DB-C8CECEB075E8" class="sect4"><span class="enumeration_section">3.9.10 </span>Dynamic Action Changes
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p class="subhead3" id="GUID-5F5CC420-11A4-40F0-83DB-C8CECEB075E8__GUID-0CBFA6E2-D688-4698-83EB-9B28B132B548">Dynamic Action Functionality</p>
+                        <div class="p">The way dynamic actions work is changed in this release:
+                           <ul style="list-style-type: disc;" id="GUID-5F5CC420-11A4-40F0-83DB-C8CECEB075E8__UL_LXL_ZKH_NHC">
+                              <li>When right-clicking a button in the Page Designer tree, <span class="uicontrol bold">Create Dynamic Action</span> is replaced with <span class="uicontrol bold">Create Trigger Action</span>. To create a regular dynamic action, set the property <span class="uicontrol bold">Type</span> to <strong class="term">Defined by Dynamic Action</strong>, then create a dynamic action.
+                              </li>
+                              <li>In Template Components and Interactive Reports, LOV columns, you can now reference the RETURN value in <span class="uicontrol bold">HTML Expressions</span> using the following syntax: <code class="codeph">&amp;<span class="q">"COLUMN_ALIAS%RETURN"</span>.</code><div class="infobox-tip" id="GUID-5F5CC420-11A4-40F0-83DB-C8CECEB075E8__GUID-10D453DC-7A40-448B-AF3B-ABEEB86ABE7E">
+                                    <p class="notep1">Tip:</p>Ensure the column reference is wrapped in double quotes as shown above. Failure to do so results in a NULL value.
+                                 </div>
+                              </li>
+                              <li>Card regions have an editable model now so that columns can be returned by <span class="uicontrol bold">Set Value</span> and <span class="uicontrol bold">Execute Server-side Code</span> actions.
+                                 <div class="infobox-tip" id="GUID-5F5CC420-11A4-40F0-83DB-C8CECEB075E8__GUID-5812E087-9A9A-4875-B00C-1D7661CCE5FD">
+                                    <p class="notep1">Tip:</p>If you have done any DOM manipulation of individual cards after the region renders, these changes are lost because the UI automatically updates when the model changes.
+                                 </div>
+                              </li>
+                              <li>Template Component regions have an editable model when one or more columns are <strong class="term">Available on Client</strong>. These columns can be returned by <span class="uicontrol bold">Set Value</span> and <span class="uicontrol bold">Execute Server-side Code</span> actions.
+                                 <div class="infobox-tip" id="GUID-5F5CC420-11A4-40F0-83DB-C8CECEB075E8__GUID-9020EF23-1EE4-409C-9355-5C727D7DF324">
+                                    <p class="notep1">Tip:</p>If you have done any DOM manipulation of individual template components after the region renders, these changes are lost because the UI automatically updates when the model changes.
+                                 </div>
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                     <div class="section">
+                        <p class="subhead3" id="GUID-5F5CC420-11A4-40F0-83DB-C8CECEB075E8__GUID-317CFD8D-C0D4-41F4-9180-0EA7CAD97FA6">Dynamic Action Page Unload uses "pagehide" event</p>
+                        <p>Major browsers are in the process of deprecating the "unload" event. When this happens, the browser will not call "unload" event handlers and this includes <span>APEX</span>  <span class="uicontrol bold">Page Unload</span> dynamic actions. For this reason, the Page Unload dynamic action event now listens on the "pagehide" event, which is the event with the closest semantic meaning to "unload".
+                        </p>
+                        <p>In most cases, your app should behave the same but you should review what your <span class="uicontrol bold">Page Unload</span> dynamic actions are actually doing. Keep in mind that in modern browsers, especially mobile browsers, the "pagehide" and "unload" events are not reliably triggered in all cases and soon the "unload" event may not ever be triggered.
+                        </p>
+                        <p>For more information, see <a href="https://developer.chrome.com/docs/web-platform/page-lifecycle-api" target="_blank">Page Lifecycle API</a>.
+                        </p>
+                        <div class="p">The following query helps identify any apps in the current workspace that contain dynamic actions using the "unload" event:<pre class="language-sql"><code>select application_id,
+         application_name,
+         page_id,
+         page_name,
+         dynamic_action_name,
+         when_event_name,
+         when_event_internal_name,
+         number_of_actions
+from apex_application_page_da
+where when_event_internal_name = 'unload'
+order by application_id, page_id, dynamic_action_name;</code></pre></div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-FEEE7221-4482-4F76-B6CE-91CCA2391C12" name="GUID-FEEE7221-4482-4F76-B6CE-91CCA2391C12"></a><h3 id="HTMRN-GUID-FEEE7221-4482-4F76-B6CE-91CCA2391C12" class="sect3"><span class="enumeration_section">3.10 </span>Object Browser Selection Improvements
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>Object Browser has improved selection support that makes it easier to copy data to the clipboard. In addition to the cell selection mode enhancements (see <a href="changed-behavior.html#GUID-72E21BCA-B1E4-449D-9253-448C850B6A3A">Clipboard and Selection Feature Changes for Interactive Grid</a>), the grids in Object Browser support multiple range selection. You can select additional ranges by holding down <code class="codeph">Ctrl</code> or <code class="codeph">Cmd</code> and clicking, or by using <code class="codeph">Shift</code> + <code class="codeph">F8</code>.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-E349CCC9-3011-4260-AA27-9CF739478DE4" name="GUID-E349CCC9-3011-4260-AA27-9CF739478DE4"></a><h3 id="HTMRN-GUID-E349CCC9-3011-4260-AA27-9CF739478DE4" class="sect3"><span class="enumeration_section">3.11 </span>Upgrade Application from Application Home Page
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>The existing <strong class="term">Upgrade Application</strong> functionality is now also available through the <strong class="term">New Features Available</strong> region on the Application Home Page. This notification is available after upgrading the <span>APEX</span> instance to <span>APEX</span> <span>26.1</span>, and for any <span>APEX</span> applications imported from a prior version of <span>APEX</span>.
+                     </p>
+                     <p>If you do not wish to upgrade the application, click <span class="uicontrol bold">Dismiss</span> to dismiss the New Features Available notification.
+                     </p>
+                     <p>For more information on upgrading your application, see <a href="../htmdb/understanding-application-home-page.html#HTMDB-GUID-53A0951D-8902-43DA-A70D-1620777CAE74" target="_blank">Application Home Side Bar</a> and <a href="../htmdb/upgrading-apex-applications.html#HTMDB-GUID-F8E4B8E4-687B-4493-B0F9-E9387C43604F" target="_blank">Running Application Upgrade</a> in <span><cite>Oracle APEX App Builder
+                                        User’s Guide</cite></span>.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-157ED079-68DE-4280-94F7-4C77DD5BE52E" name="GUID-157ED079-68DE-4280-94F7-4C77DD5BE52E"></a><h3 id="HTMRN-GUID-157ED079-68DE-4280-94F7-4C77DD5BE52E" class="sect3"><span class="enumeration_section">3.12 </span>Changes to Public Dictionary Views
+               </h3>
+               <div>
+                  <div class="section">
+                     <div class="p">In the following public dictionary views, the columns attribute_01...25 now return null:
+                        <ul style="list-style-type: disc;" id="GUID-157ED079-68DE-4280-94F7-4C77DD5BE52E__UL_OCS_QB2_FDC">
+                           <li><code class="codeph">apex_application_auth</code></li>
+                           <li><code class="codeph">apex_application_authorization</code></li>
+                           <li><code class="codeph">apex_application_page_da_acts</code></li>
+                           <li><code class="codeph">apex_application_page_proc</code></li>
+                           <li><code class="codeph">apex_application_processes</code></li>
+                           <li><code class="codeph">apex_appl_automation_actions</code></li>
+                           <li><code class="codeph">apex_appl_plugin_settings</code></li>
+                           <li><code class="codeph">apex_appl_taskdef_actions</code></li>
+                           <li><code class="codeph">apex_appl_web_src_modules</code></li>
+                           <li><code class="codeph">apex_appl_workflow_activities</code></li>
+                        </ul>
+                     </div>
+                     <p>Use the JSON attributes column instead.</p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-1D9FE6B8-BA93-493D-833B-EE4E8DCC273F" name="GUID-1D9FE6B8-BA93-493D-833B-EE4E8DCC273F"></a><h3 id="HTMRN-GUID-1D9FE6B8-BA93-493D-833B-EE4E8DCC273F" class="sect3"><span class="enumeration_section">3.13 </span>Changes to Faceted Search Charts
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>Previously, when displaying a chart from Faceted Search, the number of series was limited to ten (10) by default, and all other series from 11 onward were summarized in an <span class="q">"Others"</span> slice. With <span>APEX</span> <span>26.1</span>, you can now expand the <span class="q">"Others"</span> slice by clicking on it to display further series in detail. To undo the expansion of the <span class="q">"Others"</span> slice, click <span class="uicontrol bold">Reset</span>.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-B1B56583-B16A-4E96-83F4-7F0FAA4AEBF2" name="GUID-B1B56583-B16A-4E96-83F4-7F0FAA4AEBF2"></a><h3 id="HTMRN-GUID-B1B56583-B16A-4E96-83F4-7F0FAA4AEBF2" class="sect3"><span class="enumeration_section">3.14 </span>Changes to Undocumented JavaScript APIs
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>The <strong class="term">Static ID</strong> property is now renamed to <strong class="term">HTML DOM ID</strong> for page-level components (see <a href="changed-behavior.html#GUID-47B73CAA-5CB7-446E-A07C-AC2D2FE1B3A4">App Builder UI Changes</a>). Related undocumented properties in JavaScript APIs are also renamed. <span>APEX</span> cannot maintain backward compatibility for these changes. Any custom JavaScript code referencing these undocumented properties requires immediate updates to ensure existing functionality continues to work.
+                     </p>
+                     <div class="p">This change could impact your applications when:
+                        <ul style="list-style-type: disc;" id="GUID-B1B56583-B16A-4E96-83F4-7F0FAA4AEBF2__UL_YKZ_CSB_SFC">
+                           <li>Using <code class="codeph">regionStaticId</code> in the JavaScript initialization function to configure regions or <code class="codeph">staticId</code> to modify column options. Update these references to <code class="codeph">regionDomId</code> and <code class="codeph">domId</code>, respectively.
+                           </li>
+                           <li>Using <code class="codeph">regionStaticId</code> in error objects to link errors to specific regions. Replace it with <code class="codeph">regionDomId</code>.
+                           </li>
+                        </ul>An example of code that no longer works is this common technique: a shared JavaScript initialization function used to configure multiple regions (for example, Interactive Grids) dynamically based on CSS classes. Update the code to use <code class="codeph">regionDomId</code> instead of <code class="codeph">regionStaticId</code>.<pre class="language-javascript"><code>function commonIGConfig(config) {
+    config.defaultGridViewOptions = {
+        stickyFooter: false
+    };
+    if ($("#" + config.regionStaticId).hasClass("seqNo")) { // Use regionDomId instead
+        config.defaultGridViewOptions.rowHeader = "sequence";
+    }    return config;
+}</code></pre></div>
+                     <div class="p">The following code is another example that needs to be updated. If you use <code class="codeph">regionStaticId</code> in error objects to associate errors with specific regions, update it to <code class="codeph">regionDomId</code>.<pre class="language-javascript"><code>apex.message.showErrors([{  
+    type: "error",  
+    location: ["page","inline"],  
+    regionStaticId: "test-region",  // Use regionDomId instead
+    message: "Error message"  
+}]);</code></pre></div>
+                     <p>Ensure that all affected JavaScript code relying on <code class="codeph">regionStaticId</code> or <code class="codeph">staticId</code> for region or column identification is updated to use the new property names to avoid any disruptions after upgrading.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-4B3E862D-E008-4714-96B5-AF0C9D2ACBA9" name="GUID-4B3E862D-E008-4714-96B5-AF0C9D2ACBA9"></a><h3 id="HTMRN-GUID-4B3E862D-E008-4714-96B5-AF0C9D2ACBA9" class="sect3"><span class="enumeration_section">3.15 </span>Improved Keyboard Shortcut Display
+               </h3>
+               <div>
+                  <div class="section">
+                     <div class="p">Keyboard shortcut display is improved for Mac OS:
+                        <ul style="list-style-type: disc;" id="GUID-4B3E862D-E008-4714-96B5-AF0C9D2ACBA9__UL_ATF_KK5_PGC">
+                           <li>a space now shows between the modifier key and the key</li>
+                           <li><span>APEX</span> now shows symbols rather than words for common Mac modifier keys
+                           </li>
+                        </ul>This change applies wherever keyboard shortcut keys created with the API <code class="codeph">actions</code> interface are displayed.
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-3C8DC50D-82F5-45C5-99E9-9019C752C3E3" name="GUID-3C8DC50D-82F5-45C5-99E9-9019C752C3E3"></a><h3 id="HTMRN-GUID-3C8DC50D-82F5-45C5-99E9-9019C752C3E3" class="sect3"><span class="enumeration_section">3.16 </span><span>Team Development</span> Relocated
+               </h3>
+               <div>
+                  <div class="section">
+                     <p><span>Team Development</span> now displays from the <span>APEX</span> home page, and is no longer part of the menu bar.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-EB36FA9B-B03B-4523-B60F-711D3148D973" name="GUID-EB36FA9B-B03B-4523-B60F-711D3148D973"></a><h3 id="HTMRN-GUID-EB36FA9B-B03B-4523-B60F-711D3148D973" class="sect3"><span class="enumeration_section">3.17 </span>SQL Workshop Changes
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>Changes to SQL Workshop for this release include:</p>
+                     <ul style="list-style-type: disc;" id="GUID-EB36FA9B-B03B-4523-B60F-711D3148D973__UL_GWQ_KKY_HRB">
+                        <li>SQL blocks in SQL Commands can now be run based on the cursor location. If you select a query in the editor and then press Ctrl+Enter (Windows) or Cmd+Enter (Mac), that query runs. If you do not select a query, the query surrounding the current cursor position runs.</li>
+                        <li><strong class="term">SQL Developer Web</strong> now has a list entry on the SQL workshop home page task list.
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516" name="GUID-712BE54F-08CD-43A3-A645-87B9360ED516"></a><h3 id="HTMRN-GUID-712BE54F-08CD-43A3-A645-87B9360ED516" class="sect3"><span class="enumeration_section">3.18 </span>Compatibility Mode
+               </h3>
+               <div>
+                  <div class="section">
+                     <p>The application attribute <strong class="term">Compatibility Mode</strong> controls the compatibility mode of the <span>APEX</span> runtime engine. Certain runtime behaviors change from release to release. You can use the Compatibility Mode attribute to obtain specific application behavior. This section lists Compatibility Mode changes by release. Note that all mode changes are inclusive in that all changes in older releases are included in newer releases.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516__GUID-19E88D14-52A0-4BE4-88E8-4CC4E618CFAD">Compatibility Mode Changes in Mode 4.1</p>
+                     <p>In Oracle Application Express release 4.1, Automatic DML forms raised an error when rendering the page if the column name of the source of an item was invalid. Prior to Oracle Application Express release 4.1, an invalid column name of the source of an item would not raise an error when rendering the page but it would also not set session state of the item.</p>
+                     <p>Also, in Oracle Application Express release 4.1, there are two new application Security Attributes to control Browser Security:&nbsp;<strong class="term">Cache</strong>&nbsp;and&nbsp;<strong class="term">Embed in Frames</strong>. Enabling the Cache attribute enables the browser to save the contents of your application's pages in its cache, both in memory and on disk. The Embed in Frames attribute controls if the browser displays your application's pages within a frame. Applications running in a Pre-4.1 Compatibility Mode function as if the Cache is enabled and as if Embed in Frames is set to allowed. Applications running in Compatibility Mode&nbsp;<span class="bold">4.1</span>&nbsp;or later respect the specific Browser Security attributes.
+                     </p>
+                     <p>Also, in Oracle Application Express release 4.1, because of bug&nbsp;12990445, the following changes were implemented for Automatic Row Processing (DML) process types. The code which performs the&nbsp;INSERT&nbsp;was changed to determine if the columns should be included in the&nbsp;INSERT&nbsp;statement. Note that these are the same checks which occur before an&nbsp;UPDATE. These new checks include:</p>
+                     <ul style="list-style-type: disc;">
+                        <li>Is the source type a DB Column?</li>
+                        <li>Is the page item contained in the&nbsp;POST&nbsp;request? For example, if the page item is conditional it will not be contained in the&nbsp;POST&nbsp;request if the condition evaluates to&nbsp;FALSE&nbsp;during page rendering.</li>
+                        <li>Is the page item not of type Display Only where Save State is set to No?</li>
+                     </ul>
+                     <p>To enable these behaviors, set the Compatibility Mode to&nbsp;<span class="uicontrol bold">4.1</span>&nbsp;or later. For behavior that matches earlier releases, set the Compatibility Mode to&nbsp;<span class="uicontrol bold">Pre-4.1</span>.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516__GUID-765B1485-6D5F-43F1-8F6A-AD533C39D66C">Compatibility Mode Changes in Mode 4.2</p>
+                     <p>In Oracle Application Express release 4.2 due to changes for the new grid layout, when a page is rendered, all regions in a certain display point are evaluated before rendering that display point, to find out if they should be displayed or not (so that the grid layout knows how many columns to render). The regions where the evaluation returned true will be executed and displayed. However, this will not work if a PL/SQL based region sets session state which is then used in a subsequent region condition to determine if the region should be displayed. In that scenario, the condition has already been checked before the display point is rendered. Use computations or PL/SQL processes to set session state before any region is displayed. In previous versions, the condition was evaluated right before each region was displayed.</p>
+                     <p>In Oracle Application Express release 4.2, computations and processes with a processing point Before Region(s) do now fire before any region gets rendered. Computations and processes with a processing point After Region(s) fire after all regions have been rendered. In previous versions, the computations and processes fired just before and after the region display point Page Template Body (1-3).</p>
+                     <p>Oracle Application Express Patch Set 4.2.2 added two new Compatibility Mode changes for Compatibility Mode&nbsp;<span class="bold">4.2</span>:
+                     </p>
+                     <ul style="list-style-type: disc;">
+                        <li>Text areas were changed to always use the Maximum Width attribute to restrict text input.</li>
+                        <li>Enhanced security for report column links, where the link contains both JavaScript and references to other report column substitutions, for example:<pre class="pre codeblock"><code>javascript:alert( 'Delete #<span class="italic">NAME</span>#' );</code></pre><p>In the previous example,&nbsp;<code class="codeph"><span class="codeinlineitalic">NAME</span></code>&nbsp;is a column name in the report.
+                           </p>
+                        </li>
+                     </ul>
+                     <p>Prior to Oracle Application Express release 4.2.1, to protect against possible cross-site scripting vulnerabilities, you would have had to explicitly escape any column values in the report source, so that they could safely be used in JavaScript links. When running in Compatibility Mode&nbsp;<span class="bold">4.2</span>, Oracle Application Express automatically JavaScript escapes column name substitutions referenced in JavaScript links if the column is defined to escape special characters.
+                     </p>
+                     <p>To fix this, <span>Oracle</span> recommends that you remove the manual JavaScript escaping from your report source and use of the native escaping.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516__GUID-3FFB7886-3D3F-42F2-B5BC-1BC6A1E33A52">Compatibility Mode Changes in Mode 5.0</p>
+                     <p>In Oracle Application Express release 5.0, referencing a Static Application File with&nbsp;<code class="codeph">#WORKSPACE_IMAGES#</code>&nbsp;no longer returns the application file. Instead, use&nbsp;<code class="codeph">#APP_IMAGES#</code>.
+                     </p>The API calls to&nbsp;<code class="codeph">wwv_flow_custom_auth_std.logout</code>,&nbsp;<code class="codeph">wwv_flow_custom_auth_std.logout_then_go_to_page</code>,&nbsp;<code class="codeph">wwv_flow_custom_auth_std.logout_then_go_to_url</code>, and&nbsp;<code class="codeph">apex_custom_auth.logout</code>&nbsp;are desupported and will raise a runtime error instead of logging out from the Oracle Application Express session. Instead, use the&nbsp;<code class="codeph">apex_authentication.logout</code>&nbsp;entry point.
+                     <p>Prior to release 5.0, developers using data upload did not have the option to choose a date format. Instead, a parser checked for the best format to match the user's entry or an end user could enter their own format. Oracle Application Express release 5.0 includes a new item that enables the user to choose an application date format or user entered format. Because applications created before release 5.0 do not have an item, a Compatibility Mode of&nbsp;<span class="bold">5.0</span>&nbsp;checks if the user has entered some data. If no data has been entered, it picks the application date format.
+                     </p>
+                     <p>When a session timeout occurs and no timeout URL is specified, Oracle Application Express raises an error instead of redirecting to the application's home page. If the session setup for an Ajax requests fails, Oracle Application Express also raises an error. For Ajax requests that expect JSON, the response is a JSON string with members that describe the error. For other requests, the error appears on an error page.</p>
+                     <p>Page items based on a database column where the attribute Source Used is set to&nbsp;<span class="uicontrol bold">Only when current value in session state is null</span>&nbsp;will raise an error when the page item gets rendered. Using this setting for a database column is very dangerous and can result in accidentally overwriting data when viewing and saving multiple records. Always set the Source Used attribute to&nbsp;<span class="uicontrol bold">Always, replacing any existing value in session state</span>.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516__GUID-B45AD2EB-DA88-4275-8B14-B5A3583BE444">Compatibility Mode Changes in Mode 5.1 / 18.1 / 18.2</p>
+                     <p>In Oracle Application Express 18.1, buttons where the Execute Validations attribute is set to <span class="uicontrol bold">Yes</span> also perform some client-side validations (such as item required checks) and will not submit the page until all issues are fixed. In previous versions this flag was just used to determine if server-side validations should be executed.
+                     </p>
+                     <div class="infobox-tip" id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516__GUID-1C989AFD-F7B6-47AF-9707-366B366AA82D">
+                        <p class="notep1">Tip:</p>
+                        <p>Please pay attention when changing the Compatibility Mode to 5.1/18.1/18.2. Buttons, such as Cancel or Previous, where the Execute Validation flag has incorrectly been set to <span class="bold">Yes</span> and which use an After Submit branch, never execute validations when the user clicks the button. You can address this issue by using the new client-side validations, or by setting Execute Validations to <span class="uicontrol bold">No</span>.
+                        </p>
+                     </div>
+                     <p>In release 5.1, any Ajax-based Dynamic Actions where the <span class="q">"Wait for Result"</span> attribute is set to <code class="codeph">Yes</code> perform an asynchronous Ajax call. Prior to 5.1, such calls would be made synchronously.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516__GUID-6AA5FD26-F436-44A3-9965-F8C2B1CE763A">Compatibility Mode Changes in Mode 19.1</p>
+                     <p>In Oracle Application Express 19.1, the Rich Text editor now enforces validation of the <code class="codeph">Max Length</code> item attribute. When the length of the HTML markup exceeds the <code class="codeph">Max Length</code> value, the system produces an error message.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516__GUID-20DFDE69-78C7-4098-9ACA-F7D935FE5034">Compatibility Mode Changes in Mode 19.2 / 20.1 / 20.2 / 21.1</p>
+                     <p>In Oracle Application Express 19.2, Classic Reports render empty column values as an empty cell instead of using a <span class="q">"non-breaking white-space"</span> (<code class="codeph">&amp;nbsp;</code>).
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516__GUID-EFDFCA3E-D318-4FFF-98A7-5C60AADE433E">Compatibility Mode Changes in Mode 21.2 through 24.1</p>
+                     <p>Prior to Oracle Application Express 21.2, all processes of the current processing point have been executed regardless of the added errors.</p>
+                     <p>In Oracle Application Express 21.2, calling <code class="codeph">APEX_ERROR.ADD_ERROR</code> in a process stops further processes from executing and immediately displays the inline errors.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-712BE54F-08CD-43A3-A645-87B9360ED516__GUID-30188ACF-5E77-4F60-8D1B-16B955537885">Compatibility Mode Changes in Mode 24.2 / 26.1</p>
+                     <p>Starting with release 24.2, <span>APEX</span> supports an extended substitution syntax for text messages: <code class="codeph">&amp;{TEXT.MESSAGE}</code>.
+                     </p>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-8D125731-989A-4A51-AFFE-00181729F87F" name="GUID-8D125731-989A-4A51-AFFE-00181729F87F"></a><h3 id="HTMRN-GUID-8D125731-989A-4A51-AFFE-00181729F87F" class="sect3"><span class="enumeration_section">3.19 </span>Enabling Network Services in <span>Oracle Database</span></h3>
+               <div>
+                  <p>Database administrators must enable network services in <span>Oracle Database</span> to send outbound mail, invoke web services, or use template-based PDF report printing
+        with external print servers in <span>Oracle APEX</span>.
+                  </p>
+                  <div class="infoboxnote" id="GUID-8D125731-989A-4A51-AFFE-00181729F87F__GUID-77BAC68F-D6E2-430B-AD80-68CB2C9F3884">
+                     <p class="notep1">Note:</p>Enabling network services does not apply to <span>APEX</span> instances running on <span>Oracle</span>
+                     <span>Autonomous AI Database</span>. <span>APEX</span> can communicate with external endpoints over the internet without additional
+            configuration.
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681" name="GUID-DEA26C53-0220-40F1-86FB-482163CA5681"></a><h4 id="HTMRN-GUID-DEA26C53-0220-40F1-86FB-482163CA5681" class="sect4"><span class="enumeration_section">3.19.1 </span>When and Why Network Services Must be Enabled
+                  </h4>
+                  <div>
+                     <p>Enabling network services enables support for sending outbound mail in <span>Oracle APEX</span>, using REST Services, REST Enabled SQL, or other web services, and using a remote server for report printing.
+                     </p>
+                     <p>By default, the ability to interact with network services is disabled in <span>Oracle Database</span>. Therefore, you must use the <code class="codeph">DBMS_NETWORK_ACL_ADMIN</code> package to grant network connect privileges to the database user that owns the <span>APEX</span> schema (<span><code class="codeph">APEX_260100</code></span>). Failing to grant these privileges results in issues with:
+                     </p>
+                     <ul style="list-style-type: disc;" id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681__UL_AQL_N4Q_NNB">
+                        <li>
+                           <p>Sending outbound mail in <span>Oracle APEX</span>.
+                           </p>
+                           <p>Users can call methods from the <code class="codeph">APEX_MAIL</code> package, but issues arise when sending outbound email.
+                           </p>
+                        </li>
+                        <li>Consuming REST services and other web services from <span>APEX</span>.
+                        </li>
+                        <li>Making outbound LDAP calls from <span>APEX</span>.
+                        </li>
+                        <li>Using a remote print server for report printing.</li>
+                     </ul>
+                     <p>The granted network connect privileges apply to the entire <span>APEX</span> instance and enable all applications in all workspaces to perform outbound network calls. You do <span class="italic">not</span> need to grant network connect privileges to individual workspace schemas unless applications also use native database PL/SQL API such as <code class="codeph">UTL_HTTP</code> and <code class="codeph">UTL_SMTP</code>.
+                     </p>
+                     <div class="infoboxnote" id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681__GUID-040C12F5-33AB-4A6D-AC86-6FD39A132BD6">
+                        <p class="notep1">Note:</p>When upgrading <span>APEX</span>, the upgrade automatically configures Network Services based on the configuration of the previous <span>APEX</span> version.
+                     </div>
+                     <div class="infobox-tip" id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681__GUID-068BABE0-716A-4DD8-90D9-0D1D555E9335">
+                        <p class="notep1">Tip:</p>
+                        <p>To run the examples described in this section, the compatible initialization parameter of the database must be set to at least <code class="codeph">11.1.0.0.0</code>. By default, the parameter is set properly, but a database upgraded from a version prior to 11<span class="italic">g</span> may require an update. For information about changing database initialization parameters, see <a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmrn&id=MULTI-GUID-A94F7344-C772-4573-955C-4DDD0971183F" target="_blank">Specifying the Database Compatibility Level</a> in <span><cite>Oracle Multitenant
+                                        Administrator's Guide</cite></span>.
+                        </p>
+                     </div>
+                     <div class="infoboxnotealso" id="GUID-DEA26C53-0220-40F1-86FB-482163CA5681__GUID-D7F83F48-AA76-4676-B0D6-2008D85B1495">
+                        <p class="notep1">See Also:</p><a href="../htmdb/printing-report-regions.html#HTMDB-GUID-BBC0ECE1-2130-417E-AE33-4128588C5BA1" target="_blank">About Report Printing</a> in <span><cite>Oracle APEX App Builder
+                                        User’s Guide</cite></span>.
+                     </div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-CA19B8DF-B210-46FC-BC3A-F0DC76AE5625" name="GUID-CA19B8DF-B210-46FC-BC3A-F0DC76AE5625"></a><h4 id="HTMRN-GUID-CA19B8DF-B210-46FC-BC3A-F0DC76AE5625" class="sect4"><span class="enumeration_section">3.19.2 </span>Granting Connect Privileges
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p> The following example demonstrates how to grant connect privileges to any host for the the database user that owns the <span>APEX</span> schema (<span><code class="codeph">APEX_260100</code></span>). This example assumes you connected to the database where <span>Oracle APEX</span> is installed as <code class="codeph">SYS</code> specifying the <code class="codeph">SYSDBA</code> role.
+                        </p><pre class="pre codeblock"><code>BEGIN
+    DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE(
+        host =&gt; '*',
+        ace =&gt; xs$ace_type(privilege_list =&gt; xs$name_list('connect'),
+                           principal_name =&gt; APEX_APPLICATION.g_flow_schema_owner,
+                           principal_type =&gt; xs_acl.ptype_db));
+END;
+/</code></pre><p>The following example demonstrates how to provide less privileged access to local network resources. This example enables access only to servers running on the same database host (<code class="codeph">localhost</code>), such as email and report printing servers.
+                        </p><pre class="pre codeblock"><code>BEGIN
+    DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE(
+        host =&gt; 'localhost',
+        ace =&gt; xs$ace_type(privilege_list =&gt; xs$name_list('connect'),
+                           principal_name =&gt; APEX_APPLICATION.g_flow_schema_owner,
+                           principal_type =&gt; xs_acl.ptype_db));
+END;
+/</code></pre></div>
+                  </div>
+               </div>
+               <div class="props_rev_3"><a id="GUID-C795F54B-D05F-4463-8424-052FD4C1CE52" name="GUID-C795F54B-D05F-4463-8424-052FD4C1CE52"></a><h4 id="HTMRN-GUID-C795F54B-D05F-4463-8424-052FD4C1CE52" class="sect4"><span class="enumeration_section">3.19.3 </span>Troubleshooting an Invalid ACL Error
+                  </h4>
+                  <div>
+                     <p>Learn how to identify any invalid ACL error by running the query.</p>
+                     <div class="section">
+                        <p>If you receive an <code class="codeph">ORA-44416: Invalid ACL</code> error after running the previous script, use the following query to identify the invalid ACL:
+                        </p><pre class="pre codeblock"><code>REM Show the dangling references to dropped users in the ACL that is assigned
+REM to '*'.
+
+SELECT ACL, PRINCIPAL
+  FROM DBA_NETWORK_ACLS NACL, XDS_ACE ACE
+ WHERE HOST = '*' AND LOWER_PORT IS NULL AND UPPER_PORT IS NULL AND
+       NACL.ACLID = ACE.ACLID AND
+       NOT EXISTS (SELECT NULL FROM ALL_USERS WHERE USERNAME = PRINCIPAL);</code></pre><p>Next, run the following code to fix the ACL:</p><pre class="pre codeblock"><code>DECLARE
+  ACL_ID   RAW(16);
+  CNT      NUMBER;
+BEGIN
+  -- Look for the object ID of the ACL currently assigned to '*'
+  SELECT ACLID INTO ACL_ID FROM DBA_NETWORK_ACLS
+   WHERE HOST = '*' AND LOWER_PORT IS NULL AND UPPER_PORT IS NULL;
+
+  -- If just some users referenced in the ACL are invalid, remove just those
+  -- users in the ACL. Otherwise, drop the ACL completely.
+  SELECT COUNT(PRINCIPAL) INTO CNT FROM XDS_ACE
+   WHERE ACLID = ACL_ID AND
+         EXISTS (SELECT NULL FROM ALL_USERS WHERE USERNAME = PRINCIPAL);
+
+  IF (CNT &gt; 0) THEN
+
+    FOR R IN (SELECT PRINCIPAL FROM XDS_ACE
+               WHERE ACLID = ACL_ID AND
+                     NOT EXISTS (SELECT NULL FROM ALL_USERS
+                                  WHERE USERNAME = PRINCIPAL)) LOOP
+      UPDATE XDB.XDB$ACL
+         SET OBJECT_VALUE =
+               DELETEXML(OBJECT_VALUE,
+                         '/ACL/ACE[PRINCIPAL="'||R.PRINCIPAL||'"]')
+       WHERE OBJECT_ID = ACL_ID;
+    END LOOP;
+
+  ELSE
+    DELETE FROM XDB.XDB$ACL WHERE OBJECT_ID = ACL_ID;
+  END IF;
+
+END;
+/
+
+REM commit the changes.
+
+COMMIT;</code></pre><p>Once the ACL has been fixed, you must run the first script in this section to apply the ACL to the <span><code class="codeph">APEX_260100</code></span> user.
+                        </p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

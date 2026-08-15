@@ -1,0 +1,256 @@
+page 725 (
+    name: Update Progress
+    alias: UPDATE-PROGRESS
+    title: Update Task Progress
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region update-form (
+        name: Progress Update
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P725_ATTACHMENT_URL (
+        type: textField
+        label {
+            label: Cloudinary Attachment URL
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @update-form
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 60
+        }
+        help {
+            helpText: Paste your Cloudinary document/image URL here
+        }
+    )
+
+    pageItem P725_PROGRESS_PCT (
+        type: numberField
+        label {
+            label: Progress Percentage (0 - 100)
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @update-form
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+            width: 15
+        }
+        validation {
+            valueRequired: true
+        }
+    )
+
+    pageItem P725_STATUS (
+        type: selectList
+        label {
+            label: Task Status
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:Accepted;Accepted,In Progress;In Progress,Waiting Review;Waiting Review,Rejected;Rejected
+        }
+        layout {
+            sequence: 30
+            region: @update-form
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+    )
+
+    pageItem P725_TASK_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @update-form
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P725_UPDATE_NOTES (
+        type: textarea
+        label {
+            label: Update Notes / Remarks
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @update-form
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 60
+            height: 4
+        }
+        validation {
+            maxLength: 4000
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button submit-update (
+        buttonName: SUBMIT_UPDATE
+        label: Update Progress
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+            cssClasses: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 32683492167570406
+        }
+        serverSideCondition {
+            type: request=Value
+            value: SUBMIT_UPDATE
+        }
+    )
+
+    process submit-progress (
+        name: Submit Progress Update
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                PKG_TASK_MGMT.PROC_UPDATE_PROGRESS(
+                    p_task_id        => :P725_TASK_ID,
+                    p_client_id      => :SESSION_COMPANY_CODE,
+                    p_update_by      => :SESSION_USER_CODE,
+                    p_progress_pct   => :P725_PROGRESS_PCT,
+                    p_status_to      => :P725_STATUS,
+                    p_update_notes   => :P725_UPDATE_NOTES,
+                    p_attachment_url => :P725_ATTACHMENT_URL
+                );
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 32683309407570406
+        }
+        serverSideCondition {
+            type: request=Value
+            value: SUBMIT_UPDATE
+        }
+    )
+
+)
+

@@ -1,0 +1,521 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Creating Generative AI Service Objects">
+      <meta name="abstract" content="Learn how to create Generative AI Service objects.">
+      <meta name="description" content="Learn how to create Generative AI Service objects.">
+      <meta name="DC.subject" content="Generative AI service, creating, AI service, creating Cohere AI Service">
+      <meta name="keywords" content="Generative AI service, creating, AI service, creating Cohere AI Service">
+      <meta name="DC.Relation" scheme="URI" content="managing-generative-ai-services.html#GUID-56EEAE93-53A8-467A-B01F-BF1B76DBC5F4">
+      <meta name="DC.Relation" scheme="URI" content="creating-generative-ai-service-objects.html#GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A">
+      <meta name="DC.Relation" scheme="URI" content="creating-generative-ai-service-objects.html#GUID-4227B6BB-05F9-4C56-98C3-23EC92466389">
+      <meta name="DC.Relation" scheme="URI" content="creating-generative-ai-service-objects.html#GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Topic">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-DB2A0A96-0711-44BC-822F-989B7BC5595C">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Learn how to create Generative AI Service objects.">
+      <meta name="description" content="Learn how to create Generative AI Service objects.">
+      <title>Creating Generative AI Service Objects</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Learn how to create Generative AI Service objects.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="managing-generative-ai-services.html" title="Previous" type="text/html">
+      <link rel="next" href="editing-a-generative-as-service.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Creating Generative AI Service Objects","description":"Learn how to create Generative AI Service objects.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="managing-generative-ai-services.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="editing-a-generative-as-service.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-DB2A0A96-0711-44BC-822F-989B7BC5595C" name="GUID-DB2A0A96-0711-44BC-822F-989B7BC5595C"></a>
+         
+         <h2 id="HTMDB-GUID-DB2A0A96-0711-44BC-822F-989B7BC5595C" class="sect2"><span class="enumeration_section">18.9.2.1 </span>Creating Generative AI Service Objects
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Learn how to create Generative AI Service objects.</p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="creating-generative-ai-service-objects.html#GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A">About AI Providers</a><br>Learn about supported AI providers in  <span>APEX</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-generative-ai-service-objects.html#GUID-4227B6BB-05F9-4C56-98C3-23EC92466389">Overview of Creating a Generative AI Service</a><br>Learn about key steps in creating Generative AI Service in <span>APEX</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-generative-ai-service-objects.html#GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED">Creating a Generative AI Service</a><br>Learn about creating a Generative AI Service.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-generative-ai-services.html#GUID-56EEAE93-53A8-467A-B01F-BF1B76DBC5F4" title="Create Generative AI Services on the Generative AI Services page in Workspace Utilities.">Managing Generative AI Services</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="sect2"><a id="GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A" name="GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A"></a><h3 id="HTMDB-GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A" class="sect3"><span class="enumeration_section">18.9.2.1.1 </span>About AI Providers
+               </h3>
+               <div>
+                  <p>Learn about supported AI providers in  <span>APEX</span>.
+                  </p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A__GUID-6B29C19B-9406-4306-B44A-1D68CFEF0774">About Choosing an AI
+                Provider</p>
+                     
+                     
+                     <p>When choosing an AI provider, consider the following:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A__UL_N4P_J2Y_X3C">
+                        <li>
+                           <span class="bold">Pick the right model for the right job</span>. Different models excel at
+                    different tasks such as reasoning, speed, or quality. <span>APEX</span> lets you choose the model and provider that best fits your
+                    applications in terms of reasoning, performance and quality, and cost.
+                        </li>
+                        <li><span class="bold">Future-proof the platform</span>. New AI models appear frequently.
+                    The best option today may not be the right choice tomorrow. With <span>APEX</span>, changing to a new AI provider or model is just a
+                    configuration change. Your application keeps working. To make a change, just
+                    point to better services or models.
+                        </li>
+                        <li>
+                           <span class="bold">Local and hybrid deployment options</span>. Support for local LLM frameworks,
+                    such as Ollama, means models can run inside customer controlled infrastructure
+                    for sensitive workloads or offline scenarios, while retaining the same <span>APEX</span> “remote server + credential” model. This is a practical
+                    approach in high-security deployments.
+                        </li>
+                        <li><span class="bold">Enterprise ready, security and governance</span>. <span>APEX</span> executes AI calls server-side, stores secrets in the Web
+                    Credentials repository (so secrets are never exposed to client code), and works
+                    with network ACLs and enterprise governance.
+                        </li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A__GUID-805D52E8-46BA-4E79-A8E0-B1F48CE7B1A2">Supported AI Providers</p>
+                     
+                     
+                     <p><span>APEX</span> supports the following AI providers:
+                     </p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A__UL_X5S_WXX_X3C">
+                        <li><span class="uicontrol bold">OpenAI</span> - Uses
+                        <code class="codeph">/chat/completions</code> for chat and <code class="codeph">/embeddings</code>
+                    for vector generation. OpenAI expects JSON <code class="codeph">with messages[]</code> and
+                    model parameters, and authenticates using a Bearer token. <span>APEX</span> maps its internal format to the OpenAI schema, injects
+                    credentials, and normalizes responses so applications see a consistent structure
+                    across models and providers.
+                        </li>
+                        <li><span class="uicontrol bold">Cohere</span> - Uses /<code class="codeph">chat</code> for chat
+                    and <code class="codeph">/embed</code> for embeddings. Cohere expects JSON payloads with
+                    messages or input text and authenticates using a Bearer token. <span>APEX</span> maps its normalized request model to Cohere's format, supports
+                    common parameters, and parses responses into a consistent structure independent
+                    of provider-specific fields.
+                        </li>
+                        <li><span class="uicontrol bold">OCI Generative AI</span> - OCI Generative AI is a
+                    fully managed Oracle Cloud Infrastructure service for building, deploying, and
+                    operating generative AI applications at enterprise scale. OCI Generative AI
+                    supports these core generative AI use cases: 
+                           <ul style="list-style-type: disc;" id="GUID-BBCB5EEB-E445-43C4-A953-DD3ADB8A353A__UL_AZK_PKT_Y3C">
+                              <li><span class="bold">Chat</span> for conversational experiences such as question answering
+                            and virtual assistants
+                              </li>
+                              <li><span class="bold">Embeddings</span> for semantic search, recommendation, classification,
+                            and clustering
+                              </li>
+                           </ul>
+                           <p>To learn more, see <a href="https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm" target="_blank">Oracle Cloud Infrastructure
+                            Documentation</a></p>
+                        </li>
+                        <li><span class="uicontrol bold">Google Gemini</span> - Uses
+                        <code class="codeph">generateContent</code> for chat and <code class="codeph">embedContent</code>
+                    for embeddings. Gemini expects structured JSON (with <code class="codeph">contents[] /
+                        parts[]</code>) and an API key passed as a URL query parameter. <span>APEX</span> injects the API key and constructs the Gemini payload
+                    automatically. Developers only choose the model.
+                        </li>
+                        <li><span class="uicontrol bold">Anthropic Claude</span> - Exposes a messages-based API and
+                    authenticates using an <code class="codeph">x-api-key</code> header. <span>APEX</span> maps Claude’s message/role structure into its internal format,
+                    calls the messages endpoint, and normalizes the returned content[] so your app
+                    receives a consistent response shape regardless of Claude model version.
+                        </li>
+                        <li><span class="uicontrol bold">Mistral AI</span> - Follows an OpenAI-like API but
+                    exposes additional parameters and separate endpoints for chat and embeddings.
+                        <span>APEX</span> accepts those options and maps them into the normalized
+                    request model so applications behave the same whether they talk to Mistral or
+                    another supported provider.
+                        </li>
+                        <li><span class="uicontrol bold">Ollama</span> (local LLM execution) - Runs models locally and
+                    exposes <code class="codeph">/api/chat</code> for chat and <code class="codeph">/api/embed</code> for
+                    embeddings. <span>APEX</span> treats Ollama like any other provider, the service is
+                    registered the same way and the same normalization applies  which lets
+                    organizations run inference entirely inside their infrastructure without
+                    changing application code.
+                        </li>
+                        <li><span class="uicontrol bold">Generic OpenAI-compatible endpoints</span> - <span>APEX</span> supports a generic OpenAI-compatible path so any provider,
+                    proxy or self-hosted model that follows the OpenAI API spec (including
+                    fine-tuned or open-weight deployments) can be used with minimal or no custom
+                    work. If it speaks the OpenAI format, <span>APEX</span> can plug it into the same runtime surface. 
+                        </li>
+                     </ul>
+                     
+                     <p><span>APEX</span> models each provider as a metadata driven service, transforms <span>APEX</span>’s internal request format into the provider’s expected payload,
+                injects credentials safely on the server, executes the call, and parses the provider
+                response back into a normalized result for the application. This is implemented by
+                the provider normalization layer and the builder’s declarative pages.
+                     </p>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-generative-ai-service-objects.html#GUID-DB2A0A96-0711-44BC-822F-989B7BC5595C" title="Learn how to create Generative AI Service objects.">Creating Generative AI Service Objects</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-4227B6BB-05F9-4C56-98C3-23EC92466389" name="GUID-4227B6BB-05F9-4C56-98C3-23EC92466389"></a><h3 id="HTMDB-GUID-4227B6BB-05F9-4C56-98C3-23EC92466389" class="sect3"><span class="enumeration_section">18.9.2.1.2 </span>Overview of Creating a Generative AI Service
+               </h3>
+               <div>
+                  <p>Learn about key steps in creating Generative AI Service in <span>APEX</span>.
+                  </p>
+                  <div class="section">
+                     
+                     <p>Creating an AI Service in <span>APEX</span> involves the following steps:
+                     </p>
+                     
+                     <ol id="GUID-4227B6BB-05F9-4C56-98C3-23EC92466389__OL_UQJ_5FZ_X3C">
+                        <li>
+                           
+                           <p><span class="bold">Navigate to the Generative AI Services page</span></p>
+                           
+                           <p>In App Builder, select <span class="uicontrol bold">Workspace Utilties</span> and then
+                            <span class="uicontrol bold">Generative AI</span>. On the Generative AI Services
+                        page, create a new Generative AI Service.
+                           </p>
+                           
+                        </li>
+                        <li>
+                           
+                           <p><span class="bold">Specify an Identity and Define Routing</span></p>
+                           
+                           <p>Give the service a name, choose the provider type from the list,
+                        and enter the provider’s base URL (that is, the endpoint <span>APEX</span> will call). You can also give the service a static
+                        identifier that can be referenced programmatically.
+                           </p>
+                           
+                        </li>
+                        <li>
+                           
+                           <p><span class="bold">Specify Credentials</span></p>
+                           
+                           <p>Select or create a Web Credential to authenticate to the
+                        provider. Keys and secrets are stored securely in <span>APEX</span>’s credential repository so they are never exposed to
+                        application code or the browser.
+                           </p>
+                           
+                        </li>
+                        <li>
+                           
+                           <p><span class="bold">Select a Model</span></p>
+                           
+                           <p>Pick the model to use (for example, <code class="codeph">claude-sonnet-4-6</code> or
+                            <code class="codeph">gemini-3.1-pro-preview</code>). <span>APEX</span> uses the selected model name when it builds the provider
+                        specific API request.
+                           </p>
+                           
+                        </li>
+                        <li>
+                           
+                           <p><span class="bold">Specify App Builder Integration and Defaults</span></p>
+                           
+                           <p>Control whether the service is available to App Builder features
+                        (such as AI Assistant, Create Page from Natural Language and so on). You can
+                        optionally mark it as the default for new applications in the workspace.</p>
+                           
+                        </li>
+                        <li>
+                           
+                           <p><span class="bold">Configure Runtime Controls</span></p>
+                           
+                           <p>Configure operational settings such as Maximum AI Tokens and
+                        Server Timeout value so long-running calls are handled predictably.</p>
+                           
+                        </li>
+                        <li>
+                           
+                           <p><span class="bold">Save</span></p>
+                           
+                           <p>Once saved, every AI-powered component in the application routes
+                        through that service automatically. Swapping providers later is a single
+                        configuration update. Applications do not need code changes.</p>
+                           
+                        </li>
+                     </ol>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-4227B6BB-05F9-4C56-98C3-23EC92466389__GUID-048ADE16-2459-4BE9-979D-38350B8873F0">What Happens When an App Makes an AI Call </p>
+                     
+                     
+                     <p>Every AI request in an <span>APEX</span> application follows the same path at runtime. 
+                     </p>
+                     
+                     <ol id="GUID-4227B6BB-05F9-4C56-98C3-23EC92466389__OL_HHL_4CB_Y3C">
+                        <li>An <span>APEX</span> component or PL/SQL API initiates the request.
+                        </li>
+                        <li><span>APEX</span> looks up the configured provider, endpoint, and credential for
+                    the Generative AI Service. 
+                        </li>
+                        <li>A provider-specific REST payload is assembled automatically.</li>
+                        <li>The request is sent through <span>APEX</span>'s server-side REST infrastructure. 
+                        </li>
+                        <li>The provider's response is parsed and normalized into a consistent <span>APEX</span> format. 
+                        </li>
+                        <li>That normalized response is returned to the application. </li>
+                     </ol>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-generative-ai-service-objects.html#GUID-DB2A0A96-0711-44BC-822F-989B7BC5595C" title="Learn how to create Generative AI Service objects.">Creating Generative AI Service Objects</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED" name="GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED"></a><h3 id="HTMDB-GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED" class="sect3"><span class="enumeration_section">18.9.2.1.3 </span>Creating a Generative AI Service
+               </h3>
+               <div>
+                  <p>Learn about creating a Generative AI Service.</p>
+                  <div class="p">
+                     
+                     <div class="infoboxnote" id="GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED__GUID-C4C35DA0-9732-40C7-BB34-E176369A877E">
+                        <p class="notep1">Note:</p>Before creating a Generative AI
+                Service, you need an API key or credentials from your AI Provider. To learn more,
+                contact your AI Provider.
+                     </div>
+                     
+                  </div>
+                  <div class="section">
+                     
+                     <p>Each AI Service must have a unique Name and Static ID within the
+                workspace. To create a Generative AI Service, you select an AI Provider and then
+                confirgure the attributes. Note that the specific steps and available attributes
+                that display may differ depending upon AI Provider you select.</p>
+                     
+                  </div>
+                  <p>To create a  Generative AI Service object:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Generative AI Services page:</span><ol type="a" id="GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED__SUBSTEPS_QNP_B2Z_VGC">
+                           <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon. </span></li>
+                           <li class="substepexpand"><span>On the <span>App Builder</span> home page, click the <span class="uicontrol bold">Workspace Utilities</span>
+                            icon.</span><div>
+                                 
+                                 <p>The Workspace Utilities page appears.</p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>On the Workspace Utilities page, click <span class="uicontrol bold">Generative
+                                AI</span>.</span><div>
+                                 
+                                 <p>The Generative AI Services page appears.</p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To create a Generative AI Service object, click
+                    <span class="uicontrol bold">Create</span>.</span><div>
+                           
+                           <p>The Create/Edit page appears. </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Under Identification:</span><ol type="a" id="GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED__SUBSTEPS_Q4Y_H2Z_VGC">
+                           <li class="substepexpand"><span>Identification, AI Provider - Select the AI Provider to use for this
+                            Generative AI Service.</span></li>
+                           <li class="substepexpand"><span>Identification, Name - The name of the Generative AI Service. The name
+                            will display on the Generative AI Services page in Workspace
+                            Utilities.</span><div>Example: <code class="codeph">HCM Cohere AI Service</code></div>
+                           </li>
+                        </ol>
+                        <div>
+                           
+                           <p>After this step, the UI changes depending upon the <span class="uicontrol bold">AI
+                            Provider</span> you select. The steps that follow describe common
+                        attributes. To learn more about an attribute, see item Help.
+                           </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Settings:</span><ol type="a">
+                           <li class="substepexpand"><span>Settings, Used by <span>App Builder</span> - Controls whether built-in Generative AI Service capabilities are
+                            available in <span>App Builder</span>, <span>SQL Workshop</span>, and Data Reporter. See <a href="understanding-generative-ai-support-in-apex.html#GUID-E9C12DE3-BBC2-4D80-9CA7-A9D0E22EE795" title="Enable the Used by App Builder setting to include built-in Generative AI Service capabilities in APEX.">About the Used by App Builder Setting</a>.</span></li>
+                           <li class="substepexpand"><span>Settings, Default for New Apps - When enabled, this Generative AI
+                            Service is automatically selected as the default AI Service for all
+                            newly created applications.</span></li>
+                           <li class="substepexpand"><span>Settings, Base URL - The base URL of the Generative AI Service. </span><div>
+                                 
+                                 <p>The base URL is typically the REST API endpoint for the
+                                specified Generative AI Provider. Make sure the URL in the selected
+                                Web Credential is reflected in the base URL of the Generative AI
+                                Service.</p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Credentials:</span><ol type="a" id="GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED__SUBSTEPS_X3C_YGZ_VGC">
+                           <li class="substepexpand"><span>Credentials, Credential - Select the Web Credential to use for this
+                            Generative AI Service. Customers must sign-up for or use existing
+                            credentials of their respective AI provider.</span></li>
+                           <li class="substepexpand"><span>Credentials, API Key - Enter the <code class="codeph">API Key</code> to
+                            authenticate against the AI Provider. </span></li>
+                           <li class="substepexpand"><span>Credentials, Test Connection - Click <span class="uicontrol bold">Test
+                                Connection</span> to validate the information you enter prior
+                            to completing the setup.</span><div>
+                                 
+                                 <p>If the connection is valid, the following message
+                                displays:</p>
+                                 
+                                 <p><code class="codeph">Connection Succeeded!</code></p>
+                                 
+                                 <p>If the connection fails, resolve the errors that
+                                display.</p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Advanced:</span><ol type="a" id="GUID-DB03722F-56E7-4B5A-91E6-3A3D504D97ED__SUBSTEPS_TLX_DHZ_VGC">
+                           <li class="substepexpand"><span>Advanced, Additional Attributes - Click <span class="uicontrol bold">Additional
+                                Attributes</span> to include additional attributes that will be
+                            added to the JSON request payload as part of performing a Generative AI
+                            Service operation.</span></li>
+                           <li class="substepexpand"><span>Advanced, Static ID - The Static ID for the Generative AI Service. The
+                            static ID is used when using the service with the
+                                <code class="codeph">APEX_AI</code> package (<code class="codeph">APEX_AI.CHAT</code>).
+                        </span></li>
+                           <li class="substepexpand"><span>Advanced, AI Model - An optional model name or ID for the Generative AI
+                            Service. If no model information is given, the default model of the
+                            respective AI provider will be used.</span></li>
+                           <li class="substepexpand"><span>Advanced, Maximum AI Tokens - Enter the maximum number of AI Tokens per
+                            24 hour period that <span>Oracle APEX</span> can use for the Generative AI Service. Not every Generative
+                            AI Service provides token usage information, so <span>Oracle APEX</span> may not be able to enforce this limit.</span><div>
+                                 
+                                 <p>The <code class="codeph">APEX_AI.GET_AVAILABLE_TOKENS</code>
+                                function also returns the numbers of tokens available.
+                                 </p>
+                                 
+                                 <p>An administrator can also set the Maximum AI Tokens at
+                                the workspace or instance-level. See <a href="../aeadm/viewing-existing-workspace-information.html#AEADM-GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032" target="_blank">Viewing Existing
+                                    Workspace Information</a> and <a href="../aeadm/isolating-workspaces-in-an-instance.html#AEADM-GUID-F66B9B79-3A68-49A9-A0D8-8363BDB56474" target="_blank">Configuring
+                                    Instance-Level Workspace Isolation Attributes</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Advanced, HTTP Headers - Additional HTTP headers used in the Generative
+                            AI Service (REST) request. HTTP headers are specified in the following
+                            format:</span><div>
+                                 
+                                 <p><code class="codeph"><span class="codeinlineitalic">name_1</span>=<span class="codeinlineitalic">value_1</span></code></p>
+                                 
+                                 <p><code class="codeph"><span class="codeinlineitalic">name_2</span>=<span class="codeinlineitalic">value_2</span></code></p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Advanced, Comments - Enter any developer comments or notes.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-generative-ai-service-objects.html#GUID-DB2A0A96-0711-44BC-822F-989B7BC5595C" title="Learn how to create Generative AI Service objects.">Creating Generative AI Service Objects</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

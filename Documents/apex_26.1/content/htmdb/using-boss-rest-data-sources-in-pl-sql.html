@@ -1,0 +1,330 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="Using BOSS REST Data Sources in PL/SQL">
+      <meta name="abstract" content="Use BOSS REST Data Sources to show data in any APEX region">
+      <meta name="description" content="Use BOSS REST Data Sources to show data in any APEX region">
+      <meta name="DC.subject" content="BOSS REST Data Source, using in PL/SQL">
+      <meta name="keywords" content="BOSS REST Data Source, using in PL/SQL">
+      <meta name="DC.Relation" scheme="URI" content="working-with-oracle-cloud-applications-boss-rest-services.html#GUID-F93EB097-52C9-476F-9585-B45CA4429DC3">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Reference">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Use BOSS REST Data Sources to show data in any APEX region">
+      <meta name="description" content="Use BOSS REST Data Sources to show data in any APEX region">
+      <title>Using BOSS REST Data Sources in PL/SQL</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Use BOSS REST Data Sources to show data in any APEX region">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="working-with-parent-and-child-data-in-regions.html" title="Previous" type="text/html">
+      <link rel="next" href="performing-dml-operations-on-objects-with-etags.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Using BOSS REST Data Sources in PL/SQL","description":"Use BOSS REST Data Sources to show data in any APEX region","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="working-with-parent-and-child-data-in-regions.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="performing-dml-operations-on-objects-with-etags.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285" name="GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285"></a>
+         
+         <h2 id="HTMDB-GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285" class="sect2"><span class="enumeration_section">18.5.8.8 </span>Using BOSS REST Data Sources in PL/SQL
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Use BOSS REST Data Sources to show data in any <span>APEX</span> region
+               </p>
+               <div class="section">
+                  
+                  <p>When using BOSS REST Data Sources based on business object endpoints
+                with form and interactive grid regions, you can also insert, update, and delete
+                data. None of these capabilities requires writing any code to achieve, however
+                sometimes you may need to interact with a BOSS endpoint programmatically using the
+                    <code class="codeph">APEX_EXEC</code> package. Use cases include:
+                  </p>
+                  
+                  <ul style="list-style-type: disc;" id="GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285__UL_DPW_LC3_NDC">
+                     <li>Creating pipelined table functions that programmatically reshape BOSS data.</li>
+                     <li>Working programmatically with BOSS endpoints in <span>APEX</span> business logic, workflows, automations, or background execution chain
+                    processes.
+                     </li>
+                     <li>Arbitrary scripting tasks involving interacting with BOSS endpoints.</li>
+                  </ul>
+                  
+                  <p>Each BOSS REST data source has a unique identifier that <span>APEX</span> calls its static id. For example, an <span>APEX</span> developer creating a REST Data Source for a BOSS endpoint
+                    <code class="codeph">../v1/opportunities</code> might configure its static id to be
+                    <code class="codeph">opportunities</code>. This is the identifier you use when working with
+                the functions in the <code class="codeph">APEX_EXEC</code> package.
+                  </p>
+                  
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285__GUID-D5AAA36A-6E6B-45E0-946D-D356D15065CD">Retrieving Data from a BOSS
+                Endpoint</p>
+                  
+                  <p>To retrieve data from a BOSS endpoint, use the
+                    <code class="codeph">apex_exec.open_rest_source_query</code> function to create an
+                    <code class="codeph">apex_exec.t_context</code> object that works like a cursor, then use a
+                while <code class="codeph">apex_exec.next_row(ctx) loop</code> to iterate through the results.
+                For each iteration, use the <code class="codeph">apex_exec.get_xxx()</code> functions to access
+                the attribute values from the current query result row. When done, call
+                    <code class="codeph">apex_exec.close()</code> to close the context. For example:
+                  </p><pre class="pre codeblock"><code>declare
+  l_ctx apex_exec.t_context;
+  -- other declarations here
+begin
+  -- Process top five winnable opportunties for salesperson 12345 by amount
+  -- get_opportunities_columns() returns apex_exec.t_columns for columns
+  -- corresponding to fields: optyId,amount,customerName,closeDate
+  l_ctx := apex_exec.open_rest_source_query(
+             p_static_id              =&gt; 'opportunities',
+             p_columns                =&gt; get_opportunities_columns,
+             p_external_filter_expr   =&gt; 'resourceId = 12345 and winPct &gt; 0.80',
+             p_external_order_by_expr =&gt; 'amount:desc'
+             p_max_rows               =&gt; 5);
+  while apex_exec.next_row(l_ctx) loop
+     l_amount := apex_exec.get_number(l_ctx,'AMOUNT');
+     l_customer := apex_exec.get_varchar2(l_ctx,'CUSTOMERNAME');
+     l_closes := apex_exec.get_date(l_ctx,'CLOSEDATE');
+     -- Work with data here...
+  end loop;
+  apex_exec.close(l_ctx);
+exception
+  when others then
+     apex_exec.close(l_ctx);
+     raise;
+end;
+
+</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285__GUID-E705CD27-9C80-4593-8422-868D28B21C8F">Inserting Data Using a BOSS Endpoint</p>
+                  
+                  
+                  <p>To insert data using a BOSS endpoint, use the
+                    <code class="codeph">apex_exec.open_rest_source_dml_context</code> function to create an
+                    <code class="codeph">apex_exec.t_context</code> object that works like a temporary rowset.
+                Then for each new row you want to add, call <code class="codeph">apex_exec.add_dml_row()</code>
+                and then use <code class="codeph">apex_exec.set_value()</code> to set the value of each
+                attribute necessary. Finally, to process the pending changes call
+                    <code class="codeph">apex_exec.execute_dml()</code>. When done, call
+                    <code class="codeph">apex_exec.close()</code> to close the context. For example:
+                  </p>
+                  <pre class="pre codeblock"><code>declare
+  l_ctx apex_exec.t_context;
+  -- other declarations here
+begin
+  -- Insert two new opportunities
+  -- get_opportunities_columns() returns apex_exec.t_columns for columns
+  -- corresponding to fields: APEX$ResourceKey,optyId,amount,customerName,closeDate
+  l_ctx := apex_exec.open_rest_source_dml_context(
+             p_static_id             =&gt; 'opportunities',
+             p_columns               =&gt; get_opportunities_columns,
+             p_lost_update_detection =&gt; apex_exec.c_lost_update_none);
+  apex_exec.add_dml_row(l_ctx, apex_exec.c_dml_operation_insert);
+  apex_exec.set_value(l_ctx,'AMOUNT',45000);
+  apex_exec.set_value(l_ctx,'CUSTOMERNAME','Tesla');
+  apex_exec.set_value(l_ctx,'CLOSEDATE','2024-05-11');
+  apex_exec.add_dml_row(l_ctx, apex_exec.c_dml_operation_insert);
+  apex_exec.set_value(l_ctx,'AMOUNT',1500000);
+  apex_exec.set_value(l_ctx,'CUSTOMERNAME','Apple');
+  apex_exec.set_value(l_ctx,'CLOSEDATE','2024-06-30');
+  -- Save the changes
+  apex_exec.execute_dml(l_ctx);
+  apex_exec.close(l_ctx);
+exception
+  when others then
+     apex_exec.close(l_ctx);
+     raise;
+end;
+</code></pre>
+                  </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285__GUID-BCD3D508-6FB7-4DEC-B90F-E6522147FB0F">Updating Existing Row Using a BOSS Endpoint</p>
+                  
+                  
+                  <p>To update data using a BOSS endpoint, use the
+                    <code class="codeph">apex_exec.open_rest_source_dml_context</code> function to create an
+                    <code class="codeph">apex_exec.t_context</code> object that works like a temporary rowset.
+                Then for each row you want to update, call <code class="codeph">apex_exec.add_dml_row()</code>
+                with the update operation constant and then use
+                    <code class="codeph">apex_exec.set_value()</code> to set the value of each attribute
+                necessary. Finally, to process the pending changes call
+                    <code class="codeph">apex_exec.execute_dml()</code>. Often you will preface this with a
+                query to retrieve the row first to consider its existing values, before updating
+                some of them. In that case you can call <code class="codeph">apex_exec.set_values()</code> to
+                copy all the row values from the queried row into the row to be updated. For
+                example:
+                  </p>
+                  <pre class="pre codeblock"><code>declare
+  l_ctx apex_exec.t_context;
+  l_dml_ctx apex_exec.t_context;
+  -- other declarations here
+begin
+  -- Retrieve and update opportunity with resource key 98765
+  -- to increase its amount by 10% and close date by one week
+  -- get_opportunities_columns() returns apex_exec.t_columns for columns
+  -- corresponding to fields: optyId,amount,customerName,closeDate
+  l_ctx := apex_exec.open_rest_source_query(
+            p_static_id               =&gt; 'opportunities',
+            p_columns                 =&gt; get_opportunities_columns,
+            p_external_filter_expr    =&gt; 'optyId = 98765'
+            p_max_rows                =&gt; 1);
+  if not apex_exec.next_row(l_ctx) then
+    raise_application_error(-20001,'Opportunity 98765 not found');
+  end if;
+  l_dml_ctx := apex_exec.open_rest_source_dml_context(
+                 p_static_id             =&gt; 'opportunities',
+                 p_columns               =&gt; get_opportunities_columns,
+                 p_lost_update_detection =&gt; apex_exec.c_lost_update_implicit);
+  apex_exec.add_dml_row(l_ctx, apex_exec.c_dml_operation_update);
+  apex_exec.set_row_version_checksum(
+    p_context   =&gt; l_dml_context,
+    p_checksum  =&gt; apex_exec.get_row_version_checksum(l_ctx));
+  -- Copy the values of the fetched opportunity into the update row
+  apex_exec.set_values(
+      p_context         =&gt; l_dml_ctx,
+      p_source_context  =&gt; l_ctx );
+  -- Adjust the amount and closeDate appropriately
+  apex_exec.set_value(l_dml_ctx,'AMOUNT',
+                      apex_exec.get_number(l_dml_ctx,'AMOUNT') * 1.1);
+  apex_exec.set_value(l_dml_ctx,'CLOSEDATE',
+                      apex_exec.get_date(l_dml_ctx,'CLOSEDATE') + 7);
+  -- Save the changes
+  apex_exec.execute_dml(l_dml_ctx);
+  apex_exec.close(l_dml_ctx);
+  apex_exec.close(l_ctx);
+exception
+  when others then
+    apex_exec.close(l_dml_ctx);
+    apex_exec.close(l_ctx);
+      raise;
+end;</code></pre>
+                  </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285__GUID-8D091B78-D7B2-42F4-939B-253DA9C431AA">Deleting an Existing Row Using a BOSS Endpoint</p>
+                  
+                  
+                  <p>To delete data using a BOSS endpoint, use use the
+                    <code class="codeph">apex_exec.open_rest_source_dml_context</code> function to create an
+                    <code class="codeph">apex_exec.t_context</code> object that works like a temporary rowset.
+                Then for each row you want to delete, call <code class="codeph">apex_exec.add_dml_row()</code>
+                with the delete operation constant and then use
+                    <span class="uicontrol bold">apex_exec.set_value()</span> to set the value of the resource
+                key column <code class="codeph">APEX$RESOURCEKEY</code>. Finally, to process the pending
+                changes call<code class="codeph"> apex_exec.execute_dml()</code>. For example:
+                  </p>
+                  <pre class="pre codeblock"><code>declare
+  l_dml_ctx apex_exec.t_context;
+  -- other declarations here
+begin
+  -- Delete opportunity with resource key 98765
+  -- get_resource_key_columns returns apex_exec.t_columns for columns
+  -- corresponding to fields: APEX$ResourceKey
+  l_dml_ctx := apex_exec.open_rest_source_dml_context(
+                 p_static_id =&gt; 'opportunities',
+                 p_columns =&gt; get_resource_key_columns,
+                 p_lost_update_detection =&gt; apex_exec.c_lost_update_implicit);
+  apex_exec.add_dml_row(l_dml_ctx, apex_exec.c_dml_operation_delete);
+  -- Set the resource key of the row to be deleted
+  apex_exec.set_value(l_dml_ctx,'APEX$RESOURCEKEY', '98765');
+  -- Save the changes
+  apex_exec.execute_dml(l_dml_ctx);
+  apex_exec.close(l_dml_ctx);
+exception
+   when others then
+     apex_exec.close(l_dml_ctx);
+      raise;
+end;</code></pre>
+                  <div class="infoboxnote" id="GUID-FBEF66E2-8E90-4336-B2C4-94C6CA691285__GUID-B4E0A68F-8182-42F2-A649-06DB46D1AFCD">
+                     <p class="notep1">Note:</p>If you need to first fetch the row to reason over its attributes before deciding
+                to delete it, then follow the update example above but use the delete operation
+                instead of the update operation when adding the DML row. Finally, to process the
+                pending changes call <code class="codeph">apex_exec.execute_dml()</code>.
+                  </div>
+                  
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="working-with-oracle-cloud-applications-boss-rest-services.html#GUID-F93EB097-52C9-476F-9585-B45CA4429DC3" title="Learn about using APEX REST Data Sources for Oracle Cloud Applications (BOSS) REST Services.">Working with Oracle Cloud Applications BOSS REST Services</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

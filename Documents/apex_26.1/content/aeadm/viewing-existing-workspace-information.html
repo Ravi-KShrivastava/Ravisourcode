@@ -1,0 +1,348 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="task">
+      <meta name="DC.Title" content="Viewing Existing Workspace Information">
+      <meta name="abstract" content="View or edit existing workspace information and behavior including workspace details, support for AI Services, display name, login controls, component availability, session timeout, and component availability.">
+      <meta name="description" content="View or edit existing workspace information and behavior including workspace details, support for AI Services, display name, login controls, component availability, session timeout, and component availability.">
+      <meta name="DC.subject" content="Oracle APEX administrator, editing workspace information, workspace, editing Workspace Name, allowing automatic purge, editing login controls, logging Web Service requests, define Workspace Message, defining, AI Services, enabling for workspace, Maximum AI Tokens, defining Display Name, workspace, Login Control, Maximum Login Failures Allowed, Account Expiration and Locking, End User Account Lifetime, SQL Workshop, enabling for workspace, App Builder, PL/SQL editing, disabling, RESTful access, controlling for workspace, Session Timout, configuring email (workspace), SMTP Authentication Credential">
+      <meta name="keywords" content="Oracle APEX administrator, editing workspace information, workspace, editing Workspace Name, allowing automatic purge, editing login controls, logging Web Service requests, define Workspace Message, defining, AI Services, enabling for workspace, Maximum AI Tokens, defining Display Name, workspace, Login Control, Maximum Login Failures Allowed, Account Expiration and Locking, End User Account Lifetime, SQL Workshop, enabling for workspace, App Builder, PL/SQL editing, disabling, RESTful access, controlling for workspace, Session Timout, configuring email (workspace), SMTP Authentication Credential">
+      <meta name="DC.Relation" scheme="URI" content="managing-existing-workspaces.html#GUID-ACCB0B3A-C7DE-40F7-BD57-716417FD71A9">
+      <meta name="DC.Relation" scheme="URI" content="configuring-workspace-preferences.html#GUID-AD3BDF61-1F03-4481-B1BD-043D9F0B3E94">
+      <meta name="DC.Relation" scheme="URI" content="configuring-workspace-preferences.html#GUID-5908DB3B-9348-4195-AB8F-3B426166C94A">
+      <meta name="DC.Relation" scheme="URI" content="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/aeadm&amp;id=HTMDB-GUID-56EEAE93-53A8-467A-B01F-BF1B76DBC5F4">
+      <meta name="DC.Relation" scheme="URI" content="configuring-workspace-preferences.html#GUID-307689A9-0A73-4A6E-9A56-4439A2D89228">
+      <meta name="DC.Relation" scheme="URI" content="isolating-workspaces-in-an-instance.html#GUID-B3BD09CF-D003-4837-A7D2-91A6E756D72E">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Daniel Hochleitner">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="View or edit existing workspace information and behavior including workspace details, support for AI Services, display name, login controls, component availability, session timeout, and component availability.">
+      <meta name="description" content="View or edit existing workspace information and behavior including workspace details, support for AI Services, display name, login controls, component availability, session timeout, and component availability.">
+      <title>Viewing Existing Workspace Information</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Administration Guide ">
+      <meta property="og:description" content="View or edit existing workspace information and behavior including workspace details, support for AI Services, display name, login controls, component availability, session timeout, and component availability.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Administration Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-administration-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:12:43-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26655-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="performing-a-workspace-search.html" title="Previous" type="text/html">
+      <link rel="next" href="isolating-workspace-to-prevent-browser-attacks.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Administration Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEADM">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Viewing Existing Workspace Information","description":"View or edit existing workspace information and behavior including workspace details, support for AI Services, display name, login controls, component availability, session timeout, and component availability.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="performing-a-workspace-search.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="isolating-workspace-to-prevent-browser-attacks.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032" name="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032"></a><a id="AEADM272"></a><a id="4050:78"></a><a id="4050:1"></a>
+         
+         <h2 id="AEADM-GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032" class="sect2"><span class="enumeration_section">3.11.2 </span>Viewing Existing Workspace Information
+         </h2>
+         <div class="ind">
+            <div>
+               <p>View or edit existing workspace information and behavior including workspace
+        details, support for AI Services, display name, login controls, component availability,
+        session timeout, and component availability. </p>
+               <div class="p">
+                  
+                  <div class="infoboxnote" id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__GUID-67D94C4D-964D-4D8B-98FB-1614EE0964FA">
+                     <p class="notep1">Note:</p>To ensure the security and performance of your development
+        environment, some administration functionality is not available in Oracle APEX instances
+        running in Oracle Cloud.
+                  </div>
+                  
+               </div>
+               <p>To view and edit existing workspace information:</p>
+               <ol>
+                  <li class="stepexpand"><span>Sign in to <span>Oracle APEX</span> Administration Services.</span></li>
+                  <li class="stepexpand"><span>Click <span class="uicontrol bold">Manage Workspaces</span>.</span></li>
+                  <li class="stepexpand"><span>Under Workspace Reports, click <span class="uicontrol bold">Existing Workspaces</span>.</span><div>
+                        <p>The Existing Workspaces page appears</p>
+                     </div>
+                  </li>
+                  <li class="stepexpand"><span>To edit a workspace, click the workspace name. </span><div>
+                        
+                        <p>The Edit Workspace Information page appears.</p>
+                        
+                     </div>
+                  </li>
+                  <li class="stepexpand"><span>Under Edit Workspace Information:</span><ul id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__CHOICES_YG1_ZV4_TSB">
+                        <li>Workspace Name - View or update the workspace
+                        name.</li>
+                        <li>Feedback Synchronization Source Identifier - Identifies the
+                        source of application feedback. 
+                           <p>For example, if you are
+                            synchronizing feedback from a production system to your development
+                            system, you can identify the source of the feedback and prevent feature
+                            number collisions.</p>
+                        </li>
+                        <li>Allow workspace to be automatically purged - Determines if
+                        this workspace is a candidate for automatic purging of unused
+                        workspaces.</li>
+                        <li>Log Web Service Requests - Determines if web service
+                        requests are logged for this workspace. 
+                           <p>This setting is only
+                            relevant if <span class="uicontrol bold">Manage Instance</span>, <span class="uicontrol bold">Feature
+                                Configuration</span>, <span class="uicontrol bold">Monitoring</span>,
+                                <span class="uicontrol bold">Web Service Activity Logging</span> is set to
+                                <span class="uicontrol bold">Use Workspace Settings</span>.
+                           </p>
+                        </li>
+                        <li>Workspace Message - Enter a message to be displayed on the
+                        home page of this workspace and in the <span>App Builder</span>.
+                        </li>
+                     </ul>
+                  </li>
+                  <li class="stepexpand"><span>Under AI Services, </span><ul id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__CHOICES_T5G_YZ3_SHC">
+                        <li>AI Enabled - Determines if AI Services are supported for the current
+                        workspace. 
+                           <p>Options include:</p>
+                           <ul style="list-style-type: disc;" id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__UL_AMS_ZJX_JBC">
+                              <li><span class="uicontrol bold">Yes</span> - Enable the usage of AI
+                                Services for this workspace.
+                              </li>
+                              <li><span class="uicontrol bold">No</span> - Disable the usage of AI
+                                Services for this workspace.
+                              </li>
+                           </ul>
+                           <div class="infobox-tip" id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__GUID-924C8470-F479-4DFA-BB62-A462975CB924">
+                              <p class="notep1">Tip:</p>You can
+                            also enable AI Services for an entire <span>APEX</span> instance. See <a href="configuring-service-level-security-settings.html#GUID-4D5AAB41-953C-4B8B-8A2C-A8E4CEC2CC2F" title="Use the AI Enabled attribute in Instance Settings, Security to enable or disable AI Services in a APEX instance.">Managing Support for AI Services for an Instance</a>. 
+                           </div>
+                        </li>
+                        <li>Maximum AI Tokens - Enter the maximum number of AI Tokens per 24 hour
+                        period that <span>APEX</span> can use for Generative AI Services in this instance. You can configure a
+                        more specific value at the AI Service/Vector Provider level. 
+                        </li>
+                     </ul>
+                  </li>
+                  <li class="stepexpand"><span>Under Workspace Appearance:</span><ul id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__CHOICES_QSD_3Q4_TSB">
+                        <li>Display Name - Enter a message to be displayed on the home
+                        page of this workspace and in <span>App Builder</span>.
+                        </li>
+                     </ul>
+                  </li>
+                  <li class="stepexpand"><span>Under Login Control:</span><div>
+                        
+                        <div class="infoboxnote" id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__GUID-F57BD76D-CF50-4C01-B086-AA19BACF2C3C">
+                           <p class="notep1">Note:</p>To ensure the security and performance of your development
+        environment, this functionality is not available in Oracle APEX instances running in Oracle
+        Cloud.
+                        </div>
+                        
+                     </div>
+                     <ul id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__CHOICES_NXK_GW4_TSB">
+                        <li>Account Expiration and Locking - Make a selection to
+                        determine whether <span>Oracle APEX</span> end user accounts can be expired or locked. This feature applies only to
+                        end-user accounts created using the <span>Oracle APEX</span> user management interface.
+                        </li>
+                        <li>Maximum Login Failures Allowed - Enter a positive integer to
+                        be used as the maximum number of consecutive unsuccessful authentication
+                        attempts allowed before an end-user account is locked.
+                           <p>If you
+                            do not specify a value in this field, the site-level <span class="uicontrol bold">Maximum
+                                Login Failures Allowed Environment Setting</span> is
+                        used.
+                           </p>
+                        </li>
+                        <li>End User Account Lifetime (days) - Enter a positive integer
+                        to be used as the maximum number of days an end-user account password may be
+                        used before the account is expired.
+                           <p>If you do not specify a
+                            value in this field, the site-level <span class="uicontrol bold">Account Password Lifetime
+                                Environment Setting</span> will be used.
+                           </p>
+                        </li>
+                     </ul>
+                  </li>
+                  <li class="stepexpand"><span>Under Component Availability:</span><ul id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__CHOICES_XCD_5W4_TSB">
+                        <li>Allow App Builder - Enables App Builder for this
+                        workspace.</li>
+                        <li>Allow SQL Workshop - Enables SQL Workshop for this
+                        workspace.</li>
+                        <li>Allow PL/SQL Editing in SQL Workshop - Allows PL/SQL
+                        procedures, packages, functions, and triggers to be edited in the
+                        browser.</li>
+                        <li>Allow RESTful Services - Controls the ability to create and
+                        access RESTful Services in the current workspace. This </li>
+                        <li>RESTful Path Prefix - Specifies the unique URI path prefix
+                        to be used to access RESTful Services in the current workspace. The default
+                        path prefix value is the name of the workspace.</li>
+                        <li>Allow Team Development - Enables Team Development in this
+                        workspace.</li>
+                        <li>Allow Data Reporter - Enable Data Reporter in this
+                        workspace.</li>
+                        <li>Allow Hosting Extensions - Determines whether a workspace
+                        can host extensions and publish links to other workspaces. Options
+                            include:
+                           <ul style="list-style-type: disc;" id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__UL_SGT_1PK_FDC">
+                              <li><span class="uicontrol bold">No</span> (default) - Workspace cannot host and
+                                publish extensions.
+                              </li>
+                              <li><span class="uicontrol bold">Yes - Manual Subscription</span> - The workspace can
+                                host and publish extensions. Other workspaces have to subscribe and
+                                grant read access manually.
+                              </li>
+                              <li><span class="uicontrol bold">Yes - Automatic Subscription</span> - The workspace
+                                can host extensions and extension menu entries are automatically
+                                published to all other workspaces, without these having to subscribe
+                                and grant read access manually.
+                              </li>
+                           </ul>
+                        </li>
+                     </ul>
+                  </li>
+                  <li class="stepexpand"><span>Under Session Timeout:</span><div>
+                        
+                        <div class="infoboxnote" id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__GUID-1ABB7196-42E4-432F-9962-30B84A69FF75">
+                           <p class="notep1">Note:</p>To ensure the security and performance of your development
+        environment, this functionality is not available in Oracle APEX instances running in Oracle
+        Cloud.
+                        </div>
+                        
+                     </div>
+                     <ul id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__CHOICES_AJM_4X4_TSB">
+                        <li>Maximum Session Length in Seconds - Defines how long (in seconds) sessions can exist and be used by applications in this <span>APEX</span> instance. This setting is superseded by the corresponding workspace-level setting and application-level setting.
+                           <ul style="list-style-type: disc;" id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__UL_HQW_PX4_TSB">
+                              <li>
+                                 <p>Enter a positive integer to control how long a session can exist.</p>
+                              </li>
+                              <li>
+                                 <p>Enter <code class="codeph">0</code> to have the session exist indefinitely.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p>Leave the value empty in order to revert to the default value of 8 hours (28800 seconds).</p>
+                              </li>
+                           </ul>
+                        </li>
+                        <li>Maximum Session Idle Time in Seconds - Session Idle Time is
+                        the time between the last page request and the next page request. This
+                        setting is superseded by the corresponding workspace-level setting and
+                        application-level setting.
+                           <ul style="list-style-type: disc;" id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__UL_YMQ_SX4_TSB">
+                              <li>
+                                 
+                                 <p>Enter a positive integer to control the default idle time for sessions used by applications in this <span>APEX</span> instance.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Leave the value empty in order to revert to the
+                                    default value of 1 hour (3600 seconds).</p>
+                                 
+                              </li>
+                           </ul>
+                        </li>
+                        <li>Session Timeout Warning in Seconds - The session timeout
+                        warning time defines (in seconds) how long before a session times out
+                        (either maximum session length, or maximum session idle time), to warn the
+                        user. For the maximum session idle time warning, the user will have the
+                        opportunity to extend the session. For maximum session length warning, the
+                        user will be prompted to save any work, to avoid loss of data when the
+                        session maximum time is reached. This setting is superseded by the
+                        corresponding workspace-level setting and application-level setting.
+                           <ul style="list-style-type: disc;" id="GUID-F88900FF-A437-4B4D-B096-3D1E3F2D0032__UL_THP_5X4_TSB">
+                              <li>
+                                 
+                                 <p>Enter a positive integer to control the warning time for sessions used by applications in this <span>APEX</span> instance.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Enter 0 to switch off session timeout warnings.</p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p>Leave the value empty in order to revert to the
+                                    default value of 5 minutes (300 seconds).</p>
+                                 
+                              </li>
+                           </ul>
+                        </li>
+                     </ul>
+                  </li>
+                  <li class="stepexpand"><span>Under Workspace Isolation - Configure these attributes to prevent browser
+                    attacks by isolating a specific workspace. See <a href="isolating-workspace-to-prevent-browser-attacks.html#GUID-8BF9FF41-1CA7-44E7-A82E-42B927F42CF9" title="Workspace administrators can prevent browser attacks by isolating a specific workspace. Workspace-level settings override those configured for an entire instance.">Isolating a Workspace to Prevent Browser Attacks</a>.</span></li>
+                  <li class="stepexpand"><span>Email,  SMTP Authentication Credential - Pick a Web Credential to use for
+                    authentication with the SMTP server. The list shows Web Credentials defined in
+                    the workspace of the Basic Authentication type. If nothing is configured, the
+                    instance configuration will be used..</span></li>
+                  <li class="stepexpand"><span>To save your changes, click <span class="uicontrol bold">Apply Changes</span>.</span></li>
+               </ol>
+            </div>
+            <div>
+               <div class="relinfo">
+                  <p><strong>Related Topics</strong></p>
+                  <ul>
+                     <li><a href="configuring-workspace-preferences.html#GUID-AD3BDF61-1F03-4481-B1BD-043D9F0B3E94" title="Control whether developers can edit and compile PL/SQL program units from Object Browser.">Disabling PL/SQL Program Unit Editing for a Workspace</a></li>
+                     <li><a href="configuring-workspace-preferences.html#GUID-5908DB3B-9348-4195-AB8F-3B426166C94A" title="Use the Session Timeout attributes for a workspace to reduce exposure at the application-level for abandoned computers with an open web browser.">Configuring Session Timeout for a Workspace</a></li>
+                     <li><a href="../htmdb/managing-generative-ai-services.html#HTMDB-GUID-56EEAE93-53A8-467A-B01F-BF1B76DBC5F4" target="_blank">Managing Generative AI Services in <span><cite>Oracle APEX App Builder
+                                        User’s Guide</cite></span></a></li>
+                     <li><a href="configuring-workspace-preferences.html#GUID-307689A9-0A73-4A6E-9A56-4439A2D89228" title="Configure email credentials for a workspace.">Configuring Email Credentials for a Workspace</a></li>
+                     <li><a href="isolating-workspaces-in-an-instance.html#GUID-B3BD09CF-D003-4837-A7D2-91A6E756D72E" title="Instance administrators can configure limits to isolate all workspaces and prevent browser attacks. Workspace administrators can override these default values at the workspace-level.">Isolating All Workspaces in an Instance</a></li>
+                  </ul>
+               </div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-existing-workspaces.html#GUID-ACCB0B3A-C7DE-40F7-BD57-716417FD71A9" title="Instance administrators can manage existing workspaces within an Oracle APEX instance.">Managing Existing Workspaces</a></p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

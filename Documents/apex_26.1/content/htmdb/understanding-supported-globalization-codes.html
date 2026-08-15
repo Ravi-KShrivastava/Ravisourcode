@@ -1,0 +1,2006 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Understanding Supported Globalization Codes">
+      <meta name="abstract" content="If you are building a multilingual application, it is important to understand how globalization codes affect the way in which your application runs. These codes are set automatically based on the application-level Globalization attributes you select.">
+      <meta name="description" content="If you are building a multilingual application, it is important to understand how globalization codes affect the way in which your application runs. These codes are set automatically based on the application-level Globalization attributes you select.">
+      <meta name="DC.Relation" scheme="URI" content="managing-application-globalization.html#GUID-19BD5CD3-596D-46A4-BEA7-3CB1411AC89A">
+      <meta name="DC.Relation" scheme="URI" content="understanding-supported-globalization-codes.html#GUID-D812EB84-BBC1-45FB-A8AC-1458206EC193">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-2D48D242-A5CA-449A-B2EF-86EBBF2B37CD">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="If you are building a multilingual application, it is important to understand how globalization codes affect the way in which your application runs. These codes are set automatically based on the application-level Globalization attributes you select.">
+      <meta name="description" content="If you are building a multilingual application, it is important to understand how globalization codes affect the way in which your application runs. These codes are set automatically based on the application-level Globalization attributes you select.">
+      <title>Understanding Supported Globalization Codes</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="If you are building a multilingual application, it is important to understand how globalization codes affect the way in which your application runs. These codes are set automatically based on the application-level Globalization attributes you select.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="translating-data-that-supports-list-of-values.html" title="Previous" type="text/html">
+      <link rel="next" href="managing-application-performance.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Understanding Supported Globalization Codes","description":"If you are building a multilingual application, it is important to understand how globalization codes affect the way in which your application runs. These codes are set automatically based on the application-level Globalization attributes you select.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="translating-data-that-supports-list-of-values.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="managing-application-performance.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-2D48D242-A5CA-449A-B2EF-86EBBF2B37CD" name="GUID-2D48D242-A5CA-449A-B2EF-86EBBF2B37CD"></a><a id="HTMDB14006"></a>
+         
+         <h2 id="HTMDB-GUID-2D48D242-A5CA-449A-B2EF-86EBBF2B37CD" class="sect2"><span class="enumeration_section">22.8 </span>Understanding Supported Globalization Codes
+         </h2>
+         <div class="ind">
+            <div>
+               <p>If you are building a multilingual application, it is important to understand how globalization codes affect the way in which your application runs. These codes are set automatically based on the application-level Globalization attributes you select.</p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="understanding-supported-globalization-codes.html#GUID-D812EB84-BBC1-45FB-A8AC-1458206EC193">Oracle APEX Globalization Codes</a><br><code class="codeph">NLS_LANGUAGE</code> and <code class="codeph">NLS_TERRITORY</code> determine the default presentation of numbers, dates, and currencies. 
+                  </li>
+               </ul>
+               <div class="infoboxnotealso" id="GUID-2D48D242-A5CA-449A-B2EF-86EBBF2B37CD__GUID-968ED5F4-BC74-44E2-814C-A119D8336A6B">
+                  <p class="notep1">See Also:</p>
+                  <p><a href="before-you-begin-configure-globalization-attributes.html#GUID-342FD509-66F7-4EED-99CA-26DD6C05FE2A" title="The first step in translating an application is to configure Globalization attributes and enable the Application Translation switch.">Before You Begin: Configure Globalization Attributes</a></p>
+               </div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-application-globalization.html#GUID-19BD5CD3-596D-46A4-BEA7-3CB1411AC89A" title="You can run applications built in App Builder concurrently in different languages.">Managing Application Globalization</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB28624"></a><a id="HTMDB29478"></a><div class="props_rev_3"><a id="GUID-D812EB84-BBC1-45FB-A8AC-1458206EC193" name="GUID-D812EB84-BBC1-45FB-A8AC-1458206EC193"></a><h3 id="HTMDB-GUID-D812EB84-BBC1-45FB-A8AC-1458206EC193" class="sect3"><span class="enumeration_section">22.8.1 </span><span>Oracle APEX</span> Globalization Codes
+               </h3>
+               <div>
+                  <p><code class="codeph">NLS_LANGUAGE</code> and <code class="codeph">NLS_TERRITORY</code> determine the default presentation of numbers, dates, and currencies. 
+                  </p>
+                  <div class="section">
+                     <p>The following table describes the globalization codes in <span>Oracle APEX</span>. 
+                     </p>
+                  </div>
+                  <div class="tblformalwide" id="GUID-D812EB84-BBC1-45FB-A8AC-1458206EC193__BABEIJCD">
+                     <table cellpadding="4" cellspacing="0" class="FormalWide" title summary="Oracle APEX globalization codes." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="27%" id="d388905e224">Language Name</th>
+                              <th align="left" valign="bottom" width="12%" id="d388905e227">Language Code</th>
+                              <th align="left" valign="bottom" width="30%" id="d388905e230">NLS_LANGUAGE</th>
+                              <th align="left" valign="bottom" width="31%" id="d388905e233">NLS_TERRITORY</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e238" headers="d388905e224 ">
+                                 <p>Afrikaans</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e238 d388905e227 ">
+                                 <p><code class="codeph">af</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e238 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e238 d388905e233 ">
+                                 <p> SOUTH AFRICA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e252" headers="d388905e224 ">
+                                 <p>Arabic</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e252 d388905e227 ">
+                                 <p><code class="codeph">ar</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e252 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e252 d388905e233 ">
+                                 <p>UNITED ARAB EMIRATES</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e266" headers="d388905e224 ">
+                                 <p>Arabic (Algeria)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e266 d388905e227 ">
+                                 <p><code class="codeph">ar-dz</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e266 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e266 d388905e233 ">
+                                 <p>ALGERIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e280" headers="d388905e224 ">
+                                 <p>Arabic (Bahrain)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e280 d388905e227 ">
+                                 <p><code class="codeph">ar-bh</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e280 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e280 d388905e233 ">
+                                 <p>BAHRAIN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e294" headers="d388905e224 ">
+                                 <p>Arabic (Egypt)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e294 d388905e227 ">
+                                 <p><code class="codeph">ar-eg</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e294 d388905e230 ">
+                                 <p>EGYPTIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e294 d388905e233 ">
+                                 <p>EGYPT</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e308" headers="d388905e224 ">
+                                 <p>Arabic (Iraq)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e308 d388905e227 ">
+                                 <p><code class="codeph">ar-iq</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e308 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e308 d388905e233 ">
+                                 <p>IRAQ</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e322" headers="d388905e224 ">
+                                 <p>Arabic (Jordan)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e322 d388905e227 ">
+                                 <p><code class="codeph">ar-jo</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e322 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e322 d388905e233 ">
+                                 <p>JORDAN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e336" headers="d388905e224 ">
+                                 <p>Arabic (Kuwait)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e336 d388905e227 ">
+                                 <p><code class="codeph">ar-kw</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e336 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e336 d388905e233 ">
+                                 <p>KUWAIT</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e350" headers="d388905e224 ">
+                                 <p>Arabic (Lebanon</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e350 d388905e227 ">
+                                 <p><code class="codeph">ar-lb</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e350 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e350 d388905e233 ">
+                                 <p>LEBANNON</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e364" headers="d388905e224 ">
+                                 <p>Arabic (Libya)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e364 d388905e227 ">
+                                 <p><code class="codeph">ar-ly</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e364 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e364 d388905e233 ">
+                                 <p>LIBYA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e378" headers="d388905e224 ">
+                                 <p>Arabic (Morocco)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e378 d388905e227 ">
+                                 <p><code class="codeph">ar-ma</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e378 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e378 d388905e233 ">
+                                 <p>MOROCCO</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e393" headers="d388905e224 ">
+                                 <p>Arabic (Oman)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e393 d388905e227 ">
+                                 <p><code class="codeph">ar-om</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e393 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e393 d388905e233 ">
+                                 <p>OMAN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e407" headers="d388905e224 ">
+                                 <p>Arabic (Qatar)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e407 d388905e227 ">
+                                 <p><code class="codeph">ar-qa</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e407 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e407 d388905e233 ">
+                                 <p>QATAR</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e421" headers="d388905e224 ">
+                                 <p>Arabic (Saudi Arabia)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e421 d388905e227 ">
+                                 <p><code class="codeph">ar-sa</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e421 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e421 d388905e233 ">
+                                 <p>SAUDI ARABIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e435" headers="d388905e224 ">
+                                 <p>Arabic (Syria)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e435 d388905e227 ">
+                                 <p><code class="codeph">ar-sy</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e435 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e435 d388905e233 ">
+                                 <p>SYRIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e449" headers="d388905e224 ">
+                                 <p>Arabic (Tunisia)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e449 d388905e227 ">
+                                 <p><code class="codeph">ar-tn</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e449 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e449 d388905e233 ">
+                                 <p>TUNISIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e463" headers="d388905e224 ">
+                                 <p>Arabic (U.A.E.)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e463 d388905e227 ">
+                                 <p><code class="codeph">ar-ae</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e463 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e463 d388905e233 ">
+                                 <p>UNITED ARAB EMIRATES</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e477" headers="d388905e224 ">
+                                 <p>Arabic (YEMEN)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e477 d388905e227 ">
+                                 <p><code class="codeph">ar-ye</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e477 d388905e230 ">
+                                 <p>ARABIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e477 d388905e233 ">
+                                 <p>YEMEN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e491" headers="d388905e224 ">
+                                 <p>Assamese</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e491 d388905e227 ">
+                                 <p><code class="codeph">as</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e491 d388905e230 ">
+                                 <p>ASSAMESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e491 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e505" headers="d388905e224 ">
+                                 <p>Basque</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e505 d388905e227 ">
+                                 <p><code class="codeph">eu</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e505 d388905e230 ">
+                                 <p>FRENCH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e505 d388905e233 ">
+                                 <p>FRANCE</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e519" headers="d388905e224 ">
+                                 <p>Belarusian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e519 d388905e227 ">
+                                 <p><code class="codeph">be</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e519 d388905e230 ">
+                                 <p>RUSSIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e519 d388905e233 ">
+                                 <p>RUSSIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e533" headers="d388905e224 ">
+                                 <p>Bengali</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e533 d388905e227 ">
+                                 <p><code class="codeph">bn</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e533 d388905e230 ">
+                                 <p>BANGLA</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e533 d388905e233 ">
+                                 <p>BANGLADESH</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e548" headers="d388905e224 ">
+                                 <p>Bulgarian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e548 d388905e227 ">
+                                 <p><code class="codeph">bg</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e548 d388905e230 ">
+                                 <p>BULGARIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e548 d388905e233 ">
+                                 <p>BULGARIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e562" headers="d388905e224 ">
+                                 <p>Catalan</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e562 d388905e227 ">
+                                 <p><code class="codeph">ca</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e562 d388905e230 ">
+                                 <p>CATALAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e562 d388905e233 ">
+                                 <p>CATALONIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e576" headers="d388905e224 ">
+                                 <p>Chinese</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e576 d388905e227 ">
+                                 <p><code class="codeph">zh</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e576 d388905e230 ">
+                                 <p>SIMPLIFIED CHINESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e576 d388905e233 ">
+                                 <p>CHINA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e590" headers="d388905e224 ">
+                                 <p>Chinese (China)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e590 d388905e227 ">
+                                 <p><code class="codeph">zh-cn</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e590 d388905e230 ">
+                                 <p>SIMPLIFIED CHINESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e590 d388905e233 ">
+                                 <p>CHINA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e604" headers="d388905e224 ">
+                                 <p>Chinese (Hong Kong SAR)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e604 d388905e227 ">
+                                 <p><code class="codeph">zh-hk</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e604 d388905e230 ">
+                                 <p>TRADITIONAL CHINESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e604 d388905e233 ">
+                                 <p>HONG KONG</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e618" headers="d388905e224 ">
+                                 <p>Chinese (Macau SAR)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e618 d388905e227 ">
+                                 <p><code class="codeph">zh-mo</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e618 d388905e230 ">
+                                 <p>TRADITIONAL CHINESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e618 d388905e233 ">
+                                 <p>HONG KONG</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e632" headers="d388905e224 ">
+                                 <p>Chinese (Singapore)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e632 d388905e227 ">
+                                 <p><code class="codeph">zh-sg</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e632 d388905e230 ">
+                                 <p>SIMPLIFIED CHINESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e632 d388905e233 ">
+                                 <p>SINGAPORE</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e646" headers="d388905e224 ">
+                                 <p>Chinese (Taiwan)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e646 d388905e227 ">
+                                 <p><code class="codeph">zh-tw</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e646 d388905e230 ">
+                                 <p>TRADITIONAL CHINESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e646 d388905e233 ">
+                                 <p>TAIWAN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e660" headers="d388905e224 ">
+                                 <p>Croatian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e660 d388905e227 ">
+                                 <p><code class="codeph">hr</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e660 d388905e230 ">
+                                 <p>CROATIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e660 d388905e233 ">
+                                 <p>CROATIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e674" headers="d388905e224 ">
+                                 <p>Czech</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e674 d388905e227 ">
+                                 <p><code class="codeph">cs</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e674 d388905e230 ">
+                                 <p>CZECH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e674 d388905e233 ">
+                                 <p>CZECH REPUBLIC</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e688" headers="d388905e224 ">
+                                 <p>Danish</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e688 d388905e227 ">
+                                 <p><code class="codeph">da</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e688 d388905e230 ">
+                                 <p>DANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e688 d388905e233 ">
+                                 <p>DENMARK</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e703" headers="d388905e224 ">
+                                 <p>Dutch (Belgium)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e703 d388905e227 ">
+                                 <p><code class="codeph">nl-be</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e703 d388905e230 ">
+                                 <p>DUTCH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e703 d388905e233 ">
+                                 <p>BELGIUM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e717" headers="d388905e224 ">
+                                 <p>Dutch (Netherlands)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e717 d388905e227 ">
+                                 <p><code class="codeph">nl</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e717 d388905e230 ">
+                                 <p>DUTCH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e717 d388905e233 ">
+                                 <p>THE NETHERLANDS</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e731" headers="d388905e224 ">
+                                 <p>English</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e731 d388905e227 ">
+                                 <p><code class="codeph">en</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e731 d388905e230 ">
+                                 <p>AMERICAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e731 d388905e233 ">
+                                 <p>AMERICA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e745" headers="d388905e224 ">
+                                 <p>English (Australia)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e745 d388905e227 ">
+                                 <p><code class="codeph">en-au</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e745 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e745 d388905e233 ">
+                                 <p>AUSTRALIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e759" headers="d388905e224 ">
+                                 <p>English (Belize)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e759 d388905e227 ">
+                                 <p><code class="codeph">en-bz</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e759 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e759 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e773" headers="d388905e224 ">
+                                 <p>English (Canada)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e773 d388905e227 ">
+                                 <p><code class="codeph">en-ca</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e773 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e773 d388905e233 ">
+                                 <p>CANADA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e787" headers="d388905e224 ">
+                                 <p>English (Ireland)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e787 d388905e227 ">
+                                 <p><code class="codeph">en-ie</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e787 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e787 d388905e233 ">
+                                 <p>IRELAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e801" headers="d388905e224 ">
+                                 <p>English (Jamaica)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e801 d388905e227 ">
+                                 <p><code class="codeph">en-jm</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e801 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e801 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e815" headers="d388905e224 ">
+                                 <p>English (New Zealand)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e815 d388905e227 ">
+                                 <p><code class="codeph">en-nz</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e815 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e815 d388905e233 ">
+                                 <p>NEW ZEALAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e829" headers="d388905e224 ">
+                                 <p>English (Philippines) </p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e829 d388905e227 ">
+                                 <p><code class="codeph">en-ph</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e829 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e829 d388905e233 ">
+                                 <p>PHILIPPINES</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e843" headers="d388905e224 ">
+                                 <p>English (South Africa)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e843 d388905e227 ">
+                                 <p><code class="codeph">en-za</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e843 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e843 d388905e233 ">
+                                 <p>SOUTH AFRICA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e858" headers="d388905e224 ">
+                                 <p>English (Trinidad) </p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e858 d388905e227 ">
+                                 <p><code class="codeph">en-tt</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e858 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e858 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e872" headers="d388905e224 ">
+                                 <p>English (United Kingdom)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e872 d388905e227 ">
+                                 <p><code class="codeph">en-gb</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e872 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e872 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e886" headers="d388905e224 ">
+                                 <p>English (United States)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e886 d388905e227 ">
+                                 <p><code class="codeph">en-us</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e886 d388905e230 ">
+                                 <p>AMERICAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e886 d388905e233 ">
+                                 <p>AMERICA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e900" headers="d388905e224 ">
+                                 <p>English (Zimbabwe)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e900 d388905e227 ">
+                                 <p><code class="codeph">en-zw</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e900 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e900 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e914" headers="d388905e224 ">
+                                 <p>Estonian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e914 d388905e227 ">
+                                 <p><code class="codeph">et</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e914 d388905e230 ">
+                                 <p>ESTONIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e914 d388905e233 ">
+                                 <p>ESTONIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e928" headers="d388905e224 ">
+                                 <p>Faeroese</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e928 d388905e227 ">
+                                 <p><code class="codeph">fo</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e928 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e928 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e942" headers="d388905e224 ">
+                                 <p>Farsi</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e942 d388905e227 ">
+                                 <p><code class="codeph">fa</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e942 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e942 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e956" headers="d388905e224 ">
+                                 <p>Finnish</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e956 d388905e227 ">
+                                 <p><code class="codeph">fi</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e956 d388905e230 ">
+                                 <p>FINNISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e956 d388905e233 ">
+                                 <p>FINLAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e970" headers="d388905e224 ">
+                                 <p>French (Belgium)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e970 d388905e227 ">
+                                 <p><code class="codeph">fr-be</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e970 d388905e230 ">
+                                 <p>FRENCH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e970 d388905e233 ">
+                                 <p>BELGIUM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e984" headers="d388905e224 ">
+                                 <p>French (Canada)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e984 d388905e227 ">
+                                 <p><code class="codeph">fr-ca</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e984 d388905e230 ">
+                                 <p>CANADIAN FRENCH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e984 d388905e233 ">
+                                 <p>CANADA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e998" headers="d388905e224 ">
+                                 <p>French (France)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e998 d388905e227 ">
+                                 <p><code class="codeph">fr</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e998 d388905e230 ">
+                                 <p>FRENCH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e998 d388905e233 ">
+                                 <p>FRANCE</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1013" headers="d388905e224 ">
+                                 <p>French (Luxembourg)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1013 d388905e227 ">
+                                 <p><code class="codeph">fr-lu</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1013 d388905e230 ">
+                                 <p>FRENCH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1013 d388905e233 ">
+                                 <p>LUXEMBOURG</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1027" headers="d388905e224 ">
+                                 <p>French (Monaco)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1027 d388905e227 ">
+                                 <p><code class="codeph">fr-mc</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1027 d388905e230 ">
+                                 <p>FRENCH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1027 d388905e233 ">
+                                 <p>FRANCE</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1041" headers="d388905e224 ">
+                                 <p>French (Switzerland)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1041 d388905e227 ">
+                                 <p><code class="codeph">fr-ch</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1041 d388905e230 ">
+                                 <p>FRANCH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1041 d388905e233 ">
+                                 <p>SWITZERLAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1055" headers="d388905e224 ">
+                                 <p>FYRO Macedonian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1055 d388905e227 ">
+                                 <p><code class="codeph">mk</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1055 d388905e230 ">
+                                 <p>MACEDONIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1055 d388905e233 ">
+                                 <p>FYR MACEDONIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1069" headers="d388905e224 ">
+                                 <p>Gaelic</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1069 d388905e227 ">
+                                 <p><code class="codeph">gd</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1069 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1069 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1083" headers="d388905e224 ">
+                                 <p>Galician</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1083 d388905e227 ">
+                                 <p><code class="codeph">gl</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1083 d388905e230 ">
+                                 <p>SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1083 d388905e233 ">
+                                 <p>SPAIN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1097" headers="d388905e224 ">
+                                 <p>German (Austria)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1097 d388905e227 ">
+                                 <p><code class="codeph">de-at</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1097 d388905e230 ">
+                                 <p>GERMAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1097 d388905e233 ">
+                                 <p>AUSTRIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1111" headers="d388905e224 ">
+                                 <p>German (Germany)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1111 d388905e227 ">
+                                 <p><code class="codeph">de</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1111 d388905e230 ">
+                                 <p>GERMAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1111 d388905e233 ">
+                                 <p>GERMANY</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1125" headers="d388905e224 ">
+                                 <p>German (Liechtenstein)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1125 d388905e227 ">
+                                 <p><code class="codeph">de-li</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1125 d388905e230 ">
+                                 <p>GERMAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1125 d388905e233 ">
+                                 <p>GERMANY</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1139" headers="d388905e224 ">
+                                 <p>German (Luxemgourg)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1139 d388905e227 ">
+                                 <p><code class="codeph">de-lu</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1139 d388905e230 ">
+                                 <p>GERMAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1139 d388905e233 ">
+                                 <p>LUXEMBOURG</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1153" headers="d388905e224 ">
+                                 <p>German (Switzerland)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1153 d388905e227 ">
+                                 <p><code class="codeph">de-ch</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1153 d388905e230 ">
+                                 <p>GERMAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1153 d388905e233 ">
+                                 <p>SWITZERLAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1168" headers="d388905e224 ">
+                                 <p>Greek</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1168 d388905e227 ">
+                                 <p><code class="codeph">el</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1168 d388905e230 ">
+                                 <p>GREEK</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1168 d388905e233 ">
+                                 <p>GREECE</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1182" headers="d388905e224 ">
+                                 <p>Gujarati</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1182 d388905e227 ">
+                                 <p><code class="codeph">gu</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1182 d388905e230 ">
+                                 <p>GUJARATI</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1182 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1196" headers="d388905e224 ">
+                                 <p>Hebrew</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1196 d388905e227 ">
+                                 <p><code class="codeph">he</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1196 d388905e230 ">
+                                 <p>HEBREW</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1196 d388905e233 ">
+                                 <p>ISRAEL</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1210" headers="d388905e224 ">
+                                 <p>Hindi</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1210 d388905e227 ">
+                                 <p><code class="codeph">hi</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1210 d388905e230 ">
+                                 <p>HINDI</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1210 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1224" headers="d388905e224 ">
+                                 <p>Hungarian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1224 d388905e227 ">
+                                 <p><code class="codeph">hu</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1224 d388905e230 ">
+                                 <p>HUNGARIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1224 d388905e233 ">
+                                 <p>HUNGARY</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1238" headers="d388905e224 ">
+                                 <p>Icelandic</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1238 d388905e227 ">
+                                 <p><code class="codeph">is</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1238 d388905e230 ">
+                                 <p>ICELANDIC</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1238 d388905e233 ">
+                                 <p>ICELAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1252" headers="d388905e224 ">
+                                 <p>Indonesian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1252 d388905e227 ">
+                                 <p><code class="codeph">id</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1252 d388905e230 ">
+                                 <p>INDONESIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1252 d388905e233 ">
+                                 <p>INDONESIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1266" headers="d388905e224 ">
+                                 <p>Italian (Italy)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1266 d388905e227 ">
+                                 <p><code class="codeph">it</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1266 d388905e230 ">
+                                 <p>ITALIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1266 d388905e233 ">
+                                 <p>ITALY</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1280" headers="d388905e224 ">
+                                 <p>Italian (Switzerland)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1280 d388905e227 ">
+                                 <p><code class="codeph">it-ch</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1280 d388905e230 ">
+                                 <p>ITALIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1280 d388905e233 ">
+                                 <p>SWITZERLAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1294" headers="d388905e224 ">
+                                 <p>Japanese</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1294 d388905e227 ">
+                                 <p><code class="codeph">ja</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1294 d388905e230 ">
+                                 <p>JAPANESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1294 d388905e233 ">
+                                 <p>JAPAN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1308" headers="d388905e224 ">
+                                 <p>Kannada</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1308 d388905e227 ">
+                                 <p><code class="codeph">kn</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1308 d388905e230 ">
+                                 <p>KANNADA</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1308 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1323" headers="d388905e224 ">
+                                 <p>Kazakh</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1323 d388905e227 ">
+                                 <p><code class="codeph">kk</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1323 d388905e230 ">
+                                 <p>CYRILLIC KAZAKH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1323 d388905e233 ">
+                                 <p>KAZAKHSTAN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1337" headers="d388905e224 ">
+                                 <p>Konkani</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1337 d388905e227 ">
+                                 <p><code class="codeph">kok</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1337 d388905e230 ">
+                                 <p>KOREAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1337 d388905e233 ">
+                                 <p>KOREA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1351" headers="d388905e224 ">
+                                 <p>Korean</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1351 d388905e227 ">
+                                 <p><code class="codeph">ko</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1351 d388905e230 ">
+                                 <p>KOREAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1351 d388905e233 ">
+                                 <p>KOREA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1365" headers="d388905e224 ">
+                                 <p>Kyrgyz</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1365 d388905e227 ">
+                                 <p><code class="codeph">kz</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1365 d388905e230 ">
+                                 <p>RUSSIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1365 d388905e233 ">
+                                 <p>RUSSIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1379" headers="d388905e224 ">
+                                 <p>Latvian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1379 d388905e227 ">
+                                 <p><code class="codeph">lv</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1379 d388905e230 ">
+                                 <p>LATVIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1379 d388905e233 ">
+                                 <p>LATVIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1393" headers="d388905e224 ">
+                                 <p>Lithuanian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1393 d388905e227 ">
+                                 <p><code class="codeph">lt</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1393 d388905e230 ">
+                                 <p>LITHUANIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1393 d388905e233 ">
+                                 <p>LITHUANIANA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1407" headers="d388905e224 ">
+                                 <p>Malay (Malaysia)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1407 d388905e227 ">
+                                 <p><code class="codeph">ms</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1407 d388905e230 ">
+                                 <p>MALAY</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1407 d388905e233 ">
+                                 <p>MALAYSIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1421" headers="d388905e224 ">
+                                 <p>Malayalam</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1421 d388905e227 ">
+                                 <p><code class="codeph">ml</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1421 d388905e230 ">
+                                 <p>MALAYALAM</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1421 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1435" headers="d388905e224 ">
+                                 <p>Maltese</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1435 d388905e227 ">
+                                 <p><code class="codeph">mt</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1435 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1435 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1449" headers="d388905e224 ">
+                                 <p>Marathi</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1449 d388905e227 ">
+                                 <p><code class="codeph">mr</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1449 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1449 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1463" headers="d388905e224 ">
+                                 <p>Nepali (India)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1463 d388905e227 ">
+                                 <p><code class="codeph">ne</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1463 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1463 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1478" headers="d388905e224 ">
+                                 <p>Norwegian (Bokmal)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1478 d388905e227 ">
+                                 <p><code class="codeph">nb-no</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1478 d388905e230 ">
+                                 <p>NORWEGIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1478 d388905e233 ">
+                                 <p>NORWAY</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1492" headers="d388905e224 ">
+                                 <p>Norwegian (Bokmal)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1492 d388905e227 ">
+                                 <p><code class="codeph">no</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1492 d388905e230 ">
+                                 <p>NORWEGIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1492 d388905e233 ">
+                                 <p>NORWAY</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1506" headers="d388905e224 ">
+                                 <p>Norwegian (Nynorsk)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1506 d388905e227 ">
+                                 <p><code class="codeph">nn-no</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1506 d388905e230 ">
+                                 <p>NORWEGIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1506 d388905e233 ">
+                                 <p>NORWAY</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1520" headers="d388905e224 ">
+                                 <p>Oriya</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1520 d388905e227 ">
+                                 <p><code class="codeph">or</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1520 d388905e230 ">
+                                 <p>ORIYA</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1520 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1534" headers="d388905e224 ">
+                                 <p>Polish</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1534 d388905e227 ">
+                                 <p><code class="codeph">pl</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1534 d388905e230 ">
+                                 <p>POLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1534 d388905e233 ">
+                                 <p>POLAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1548" headers="d388905e224 ">
+                                 <p>Portuguese (Brazil)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1548 d388905e227 ">
+                                 <p><code class="codeph">pt-br</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1548 d388905e230 ">
+                                 <p>BRAZILIAN PORTUGUESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1548 d388905e233 ">
+                                 <p>BRAZIL</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1562" headers="d388905e224 ">
+                                 <p>Portuguese (Portugal)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1562 d388905e227 ">
+                                 <p><code class="codeph">pt</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1562 d388905e230 ">
+                                 <p>PORTUGUESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1562 d388905e233 ">
+                                 <p>PORTUGAL</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1576" headers="d388905e224 ">
+                                 <p>Punjabi</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1576 d388905e227 ">
+                                 <p><code class="codeph">pa</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1576 d388905e230 ">
+                                 <p>PUNJABI</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1576 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1590" headers="d388905e224 ">
+                                 <p>Romanian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1590 d388905e227 ">
+                                 <p><code class="codeph">ro</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1590 d388905e230 ">
+                                 <p>ROMANIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1590 d388905e233 ">
+                                 <p>ROMANIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1604" headers="d388905e224 ">
+                                 <p>Russian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1604 d388905e227 ">
+                                 <p><code class="codeph">ru</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1604 d388905e230 ">
+                                 <p>RUSSIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1604 d388905e233 ">
+                                 <p>RUSSIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1618" headers="d388905e224 ">
+                                 <p>Russian (Moldova)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1618 d388905e227 ">
+                                 <p><code class="codeph">ru-md</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1618 d388905e230 ">
+                                 <p>RUSSIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1618 d388905e233 ">
+                                 <p>RUSSIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1633" headers="d388905e224 ">
+                                 <p>Serbia</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1633 d388905e227 ">
+                                 <p><code class="codeph">sr</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1633 d388905e230 ">
+                                 <p>CYRILLIC SERBIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1633 d388905e233 ">
+                                 <p>SERBIA AND MONTENEGRO</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1647" headers="d388905e224 ">
+                                 <p>Slovak</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1647 d388905e227 ">
+                                 <p><code class="codeph">sk</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1647 d388905e230 ">
+                                 <p>SLOVAK</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1647 d388905e233 ">
+                                 <p>SLOVAKIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1661" headers="d388905e224 ">
+                                 <p>Slovenian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1661 d388905e227 ">
+                                 <p><code class="codeph">sl</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1661 d388905e230 ">
+                                 <p>SLOVENIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1661 d388905e233 ">
+                                 <p>SLOVENIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1675" headers="d388905e224 ">
+                                 <p>Spanish (Argentina)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1675 d388905e227 ">
+                                 <p><code class="codeph">es-ar</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1675 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1675 d388905e233 ">
+                                 <p>ARGENTINA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1689" headers="d388905e224 ">
+                                 <p>Spanish (Bolivia)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1689 d388905e227 ">
+                                 <p><code class="codeph">es-bo</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1689 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1689 d388905e233 ">
+                                 <p>ARGENTINA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1703" headers="d388905e224 ">
+                                 <p>Spanish (Chile)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1703 d388905e227 ">
+                                 <p><code class="codeph">es-cl</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1703 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1703 d388905e233 ">
+                                 <p>CHILE</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1717" headers="d388905e224 ">
+                                 <p>Spanish (Colombia)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1717 d388905e227 ">
+                                 <p><code class="codeph">ec-co</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1717 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1717 d388905e233 ">
+                                 <p>COLOMBIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1731" headers="d388905e224 ">
+                                 <p>Spanish (Costa Rica)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1731 d388905e227 ">
+                                 <p><code class="codeph">es-cr</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1731 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1731 d388905e233 ">
+                                 <p>COSTA RICA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1745" headers="d388905e224 ">
+                                 <p>Spanish (Dominican Republic)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1745 d388905e227 ">
+                                 <p><code class="codeph">es-do</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1745 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1745 d388905e233 ">
+                                 <p>PUERTO RICO</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1759" headers="d388905e224 ">
+                                 <p>Spanish (Ecuador)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1759 d388905e227 ">
+                                 <p><code class="codeph">es-ec</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1759 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1759 d388905e233 ">
+                                 <p>ECUDOR</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1773" headers="d388905e224 ">
+                                 <p>Spanish (El Salvador)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1773 d388905e227 ">
+                                 <p><code class="codeph">es-sv</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1773 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1773 d388905e233 ">
+                                 <p>EL SALVADOR</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1788" headers="d388905e224 ">
+                                 <p>Spanish (Guatemala)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1788 d388905e227 ">
+                                 <p><code class="codeph">es-gt</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1788 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1788 d388905e233 ">
+                                 <p>GUATEMALA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1802" headers="d388905e224 ">
+                                 <p>Spanish (Honduras)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1802 d388905e227 ">
+                                 <p><code class="codeph">es-hn</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1802 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1802 d388905e233 ">
+                                 <p>GUATEMALA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1816" headers="d388905e224 ">
+                                 <p>Spanish (Mexico)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1816 d388905e227 ">
+                                 <p><code class="codeph">es-mx</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1816 d388905e230 ">
+                                 <p>MEXICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1816 d388905e233 ">
+                                 <p>MEXICO</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1830" headers="d388905e224 ">
+                                 <p>Spanish (Nicaragua)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1830 d388905e227 ">
+                                 <p><code class="codeph">es-ni</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1830 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1830 d388905e233 ">
+                                 <p>Nicaragua</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1844" headers="d388905e224 ">
+                                 <p>Spanish (Panama)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1844 d388905e227 ">
+                                 <p><code class="codeph">es-pa</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1844 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1844 d388905e233 ">
+                                 <p>Panama</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1858" headers="d388905e224 ">
+                                 <p>Spanish (Paraguay)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1858 d388905e227 ">
+                                 <p><code class="codeph">es-py</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1858 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1858 d388905e233 ">
+                                 <p>ARGENTINA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1872" headers="d388905e224 ">
+                                 <p>Spanish (Peru)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1872 d388905e227 ">
+                                 <p><code class="codeph">es-pe</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1872 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1872 d388905e233 ">
+                                 <p>PERU</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1886" headers="d388905e224 ">
+                                 <p>Spanish (Puerto Rico)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1886 d388905e227 ">
+                                 <p><code class="codeph">es-pr</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1886 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1886 d388905e233 ">
+                                 <p>PUERTO RICO</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1900" headers="d388905e224 ">
+                                 <p>Spanish (Traditional Sort)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1900 d388905e227 ">
+                                 <p><code class="codeph">es</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1900 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1900 d388905e233 ">
+                                 <p>SPAIN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1914" headers="d388905e224 ">
+                                 <p>Spanish (United States)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1914 d388905e227 ">
+                                 <p><code class="codeph">es-us</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1914 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1914 d388905e233 ">
+                                 <p>AMERICAN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1928" headers="d388905e224 ">
+                                 <p>Spanish (Uruguay)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1928 d388905e227 ">
+                                 <p><code class="codeph">es-uy</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1928 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1928 d388905e233 ">
+                                 <p>ARGENTINA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1943" headers="d388905e224 ">
+                                 <p>Spanish (Venezuela)</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1943 d388905e227 ">
+                                 <p><code class="codeph">es-ve</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1943 d388905e230 ">
+                                 <p>LATIN AMERICAN SPANISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1943 d388905e233 ">
+                                 <p>VENEZUELA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1957" headers="d388905e224 ">
+                                 <p>Swedish</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1957 d388905e227 ">
+                                 <p><code class="codeph">sv</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1957 d388905e230 ">
+                                 <p>SWEDISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1957 d388905e233 ">
+                                 <p>SWEDEN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1971" headers="d388905e224 ">
+                                 <p>Swedish</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1971 d388905e227 ">
+                                 <p><code class="codeph">sv-fi</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1971 d388905e230 ">
+                                 <p>SWEDISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1971 d388905e233 ">
+                                 <p>FINLAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1985" headers="d388905e224 ">
+                                 <p>Tamil</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1985 d388905e227 ">
+                                 <p><code class="codeph">ta</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1985 d388905e230 ">
+                                 <p>TAMIL</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1985 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e1999" headers="d388905e224 ">
+                                 <p>Telugu</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e1999 d388905e227 ">
+                                 <p><code class="codeph">te</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e1999 d388905e230 ">
+                                 <p>TELUGU</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e1999 d388905e233 ">
+                                 <p>INDIA</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e2013" headers="d388905e224 ">
+                                 <p>Thai</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e2013 d388905e227 ">
+                                 <p><code class="codeph">th</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e2013 d388905e230 ">
+                                 <p>THAI</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e2013 d388905e233 ">
+                                 <p>THAILAND</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e2027" headers="d388905e224 ">
+                                 <p>Turkish</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e2027 d388905e227 ">
+                                 <p><code class="codeph">tr</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e2027 d388905e230 ">
+                                 <p>TURKISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e2027 d388905e233 ">
+                                 <p>TURKEY</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e2041" headers="d388905e224 ">
+                                 <p>Ukrainian</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e2041 d388905e227 ">
+                                 <p><code class="codeph">uk</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e2041 d388905e230 ">
+                                 <p>UKRAINIAN</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e2041 d388905e233 ">
+                                 <p>UKRAINE</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e2055" headers="d388905e224 ">
+                                 <p>Urdu</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e2055 d388905e227 ">
+                                 <p><code class="codeph">ur</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e2055 d388905e230 ">
+                                 <p>ENGLISH</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e2055 d388905e233 ">
+                                 <p>UNITED KINGDOM</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e2069" headers="d388905e224 ">
+                                 <p>Uzbek</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e2069 d388905e227 ">
+                                 <p><code class="codeph">uz</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e2069 d388905e230 ">
+                                 <p>LATIN UZBEK</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e2069 d388905e233 ">
+                                 <p>UZBEKISTAN</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d388905e2083" headers="d388905e224 ">
+                                 <p>Vietnamese</p>
+                              </td>
+                              <td align="left" valign="top" width="12%" headers="d388905e2083 d388905e227 ">
+                                 <p><code class="codeph">vi</code></p>
+                              </td>
+                              <td align="left" valign="top" width="30%" headers="d388905e2083 d388905e230 ">
+                                 <p>VIETNAMESE</p>
+                              </td>
+                              <td align="left" valign="top" width="31%" headers="d388905e2083 d388905e233 ">
+                                 <p>VIETNAM</p>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-supported-globalization-codes.html#GUID-2D48D242-A5CA-449A-B2EF-86EBBF2B37CD" title="If you are building a multilingual application, it is important to understand how globalization codes affect the way in which your application runs. These codes are set automatically based on the application-level Globalization attributes you select.">Understanding Supported Globalization Codes</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

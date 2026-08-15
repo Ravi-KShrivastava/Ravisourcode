@@ -1,0 +1,549 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Downloading and Installing Oracle APEX">
+      <meta name="abstract" content="Learn about downloading and installing APEX.">
+      <meta name="description" content="Learn about downloading and installing APEX.">
+      <meta name="DC.subject" content=", Oracle APEX, downloading, installing, installation, , installing, download and install in non-CDB, non-CDB, installing in, download and install locally, apexins.sql, running, full development environment, apxrtins.sql, runtime environment, Instance administrator account, creating, updating, about, running apxchpwd.sql, apxchpwd.sql, creating Instance Administrator account, updating Instance Administrator account, changing Instance Administrator account password, unlockin Instance Administrator account, Instance Administrator account, creating, creating password, changing password, unlocking, running, restart processes, APEX_PUBLIC_USER account, configuring, changing password, expiration in, Oracle AI Database, APEX_PUBLIC_ROUTER, friendly URL, ORDS, sessions per user, SESSIONS_PER_USER">
+      <meta name="keywords" content=", Oracle APEX, downloading, installing, installation, , installing, download and install in non-CDB, non-CDB, installing in, download and install locally, apexins.sql, running, full development environment, apxrtins.sql, runtime environment, Instance administrator account, creating, updating, about, running apxchpwd.sql, apxchpwd.sql, creating Instance Administrator account, updating Instance Administrator account, changing Instance Administrator account password, unlockin Instance Administrator account, Instance Administrator account, creating, creating password, changing password, unlocking, running, restart processes, APEX_PUBLIC_USER account, configuring, changing password, expiration in, Oracle AI Database, APEX_PUBLIC_ROUTER, friendly URL, ORDS, sessions per user, SESSIONS_PER_USER">
+      <meta name="DC.Relation" scheme="URI" content="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA">
+      <meta name="DC.Relation" scheme="URI" content="downloading-installing-apex.html#GUID-7E432C6D-CECC-4977-B183-3C654380F7BF">
+      <meta name="DC.Relation" scheme="URI" content="downloading-installing-apex.html#GUID-4062E1F0-2772-48FC-A4AA-436F326CF751">
+      <meta name="DC.Relation" scheme="URI" content="downloading-installing-apex.html#GUID-6F1E847B-B091-4832-9F87-739F19025AAC">
+      <meta name="DC.Relation" scheme="URI" content="downloading-installing-apex.html#GUID-0619448A-56FB-43E1-A479-C45EC5002E4B">
+      <meta name="DC.Relation" scheme="URI" content="downloading-installing-apex.html#GUID-51D88159-49A0-456F-952A-E1EA1D6BE159">
+      <meta name="DC.Relation" scheme="URI" content="multitenant-architecture.html#GUID-972D1EC3-84AD-4C36-A4B1-167C3610BE7F">
+      <meta name="DC.Relation" scheme="URI" content="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&amp;id=GSADD-GUID-11222AF1-3ABA-4181-9DAE-F6D4F61C5A90">
+      <meta name="DC.Relation" scheme="URI" content="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&amp;id=ADBSA-GUID-6B304741-9B26-4B8E-9D6D-193AFF6679DA">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="David Bliss">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Salim Hlayel">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vlad Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Learn about downloading and installing APEX.">
+      <meta name="description" content="Learn about downloading and installing APEX.">
+      <title>Downloading and Installing Oracle APEX</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Installation Guide">
+      <meta property="og:description" content="Learn about downloading and installing APEX.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Installation Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-installation-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:09:00-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26652-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="configuring-ords.html" title="Previous" type="text/html">
+      <link rel="next" href="enabling-network-services.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Installation Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMIG">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Downloading and Installing Oracle APEX","description":"Learn about downloading and installing APEX.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="configuring-ords.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="enabling-network-services.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE" name="GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE"></a><a id="HTMIG29331"></a>
+         
+         <h2 id="HTMIG-GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE" class="sect2"><span class="enumeration_section">6.5 </span>Downloading and Installing <span>Oracle APEX</span>
+            
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Learn about downloading and installing <span>APEX</span>.
+               </p>
+               <p>How you install <span>Oracle APEX</span> depends upon by the type of database into which you are installing. This chapter describes how to download and install <span>Oracle APEX</span> in self-managed databases, such as your laptop or your data center, or co-managed Cloud databases such as Database Cloud Service (DBaaS) and Exadata Cloud Service.
+               </p>
+               <div class="infobox-tip" id="GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE__GUID-462B56EA-C2AD-498C-80B8-047BD37DA6C5">
+                  <p class="notep1">Tip:</p>In fully managed Cloud databases, such as an Autonomous Database or <span>Oracle APEX AI Application Generator Service</span> (<span>APEX Service</span>), <span>APEX</span> is pre-installed and pre-configured, so you may skip the steps listed in this chapter. To learn more, refer to the documentation for your service.
+               </div>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-7E432C6D-CECC-4977-B183-3C654380F7BF">Installing APEX</a><br>Install <span>Oracle APEX</span> by downloading a ZIP file from the <span>APEX</span> download page.
+                  </li>
+                  <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-4062E1F0-2772-48FC-A4AA-436F326CF751">Creating or Updating Your Instance Administration Account</a><br>Learn how to create or update Instance Administrator account.
+                  </li>
+                  <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-6F1E847B-B091-4832-9F87-739F19025AAC">Restarting Processes</a><br>Restart the processes that you stopped before you began the installation.
+                  </li>
+                  <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-0619448A-56FB-43E1-A479-C45EC5002E4B">Configuring the APEX_PUBLIC_USER Account</a><br>It is important to correctly configure the <code class="codeph">APEX_PUBLIC_USER</code>         account to enable proper operation of <span>Oracle APEX</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-51D88159-49A0-456F-952A-E1EA1D6BE159">Configuring the APEX_PUBLIC_ROUTER Account</a><br>The APEX_PUBLIC_ROUTER account is a minimally privileged account used for an ORDS REST module to resolve friendly URLs.
+                  </li>
+               </ul>
+               <div class="relinfo">
+                  <p><strong>Related Topics</strong></p>
+                  <ul>
+                     <li><a href="multitenant-architecture.html#GUID-972D1EC3-84AD-4C36-A4B1-167C3610BE7F" title="Learn about installation choices and different scenarios associated with copying and moving pluggable databases introduced by the multitenant architecture with respect to Oracle APEX.">Utilizing Multitenant Architecture</a></li>
+                     <li><a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=GSADD-GUID-11222AF1-3ABA-4181-9DAE-F6D4F61C5A90" target="_blank">Welcome to Oracle APEX Application Development Service in <span><cite>Getting Started with
+                                        Oracle APEX AI Application Development</cite></span></a></li>
+                     <li><a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=ADBSA-GUID-6B304741-9B26-4B8E-9D6D-193AFF6679DA" target="_blank">Create Applications with Oracle APEX on Autonomous Database in <span id="ADBSA"><cite>Using Oracle Autonomous Database Serverless</cite></span></a></li>
+                  </ul>
+               </div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA" title="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">Installing and Configuring Oracle REST Data Services and Oracle APEX</a></p>
+                  </div>
+               </div>
+            </div><a id="HTMIG29147"></a><div class="props_rev_3"><a id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF" name="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF"></a><h3 id="HTMIG-GUID-7E432C6D-CECC-4977-B183-3C654380F7BF" class="sect3"><span class="enumeration_section">6.5.1 </span>Installing <span>APEX</span> 
+               </h3>
+               <div>
+                  <p>Install <span>Oracle APEX</span> by downloading a ZIP file from the <span>APEX</span> download page.
+                  </p>
+                  <div class="p">
+                     <div class="infobox-tip" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__GUID-AE98A78A-66D1-4EB7-B402-2C01F69CBA37">
+                        <p class="notep1">Tip:</p><span>APEX</span> must be installed from a writable directory on the file system. See <a href="reviewing-log-of-installation-session.html#GUID-E6FF6A64-5F6D-42AE-81CC-8BEB3F989551" title="The apexins.sql script creates a log file in the apex directory using the naming convention installYYYY-MM-DD_HH24-MI-SS.log.">Reviewing a Log of an Installation Session</a>.
+                     </div>
+                  </div>
+                  <div class="section">
+                     <p>To install <span>APEX</span>:
+                     </p>
+                  </div>
+                  <ol id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__STEPS_FDT_TWW_T5B">
+                     <li class="stepexpand"><span>For installations where the development will be in English only, download the file <code class="codeph">apex_<span>26.1</span>_en.zip</code> from the <span>APEX</span> download page. If the development will include languages other than English, download <code class="codeph">apex_<span>26.1</span>.zip</code> from the <span>APEX</span> download page. See:</span><div>
+                           <p><a href="https://www.oracle.com/tools/downloads/apex-downloads.html" target="_blank">https://www.oracle.com/tools/downloads/apex-downloads.html</a></p>
+                           <p>Note that the actual file name may differ if a more recent release has shipped since this document was published.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Unzip downloaded zip file:</span><div>
+                           <ul style="list-style-type: disc;" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__UL_GDT_TWW_T5B">
+                              <li>
+                                 <p>If English only, unzip <code class="codeph">apex_<span>26.1</span>_en.zip</code> as follows, preserving directory names:
+                                 </p>
+                                 <ul style="list-style-type: disc;" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__UL_HDT_TWW_T5B">
+                                    <li>UNIX and Linux: <code class="codeph">$ unzip apex_<span>26.1</span>_en.zip</code></li>
+                                    <li>Windows: Double click the file <code class="codeph">apex_<span>26.1</span>_en.zip</code> in Windows Explorer
+                                    </li>
+                                 </ul>
+                              </li>
+                           </ul>
+                           <ul style="list-style-type: disc;" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__UL_IDT_TWW_T5B">
+                              <li>
+                                 <p>If multiple languages, unzip <code class="codeph">apex_<span>26.1</span>.zip</code> as follows, preserving directory names:
+                                 </p>
+                                 <ul style="list-style-type: disc;" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__UL_JDT_TWW_T5B">
+                                    <li>UNIX and Linux: <code class="codeph">$ unzip</code> <code class="codeph">apex_<span>26.1</span>.zip</code></li>
+                                    <li>Windows: Double click the file <code class="codeph">apex_<span>26.1</span>.zip</code> in Windows Explorer
+                                    </li>
+                                 </ul>
+                              </li>
+                           </ul>
+                           <div class="infoboxnote" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__GUID-C71DF653-B08B-4940-A3E4-2454BD8817F1">
+                              <p class="notep1">Note:</p>You should keep the directory tree where you unzip the files short and not under directories that contain spaces. For example, within Windows unzip to <code class="codeph">C:\TEMP</code>.
+                           </div>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Change your working directory to <code class="codeph">apex</code>.</span></li>
+                     <li class="stepexpand"><span>Start <span>SQLcl</span> and connect to the database where <span>APEX</span> is installed as <code class="codeph">SYS</code> specifying the <code class="codeph">SYSDBA</code> role. For example:</span><ul id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__CHOICES_CN4_SMM_XWB">
+                           <li>
+                              <p>On Windows:</p><pre class="pre codeblock"><code><span class="italic">SYSTEM_DRIVE:\</span> sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                           <li>
+                              <p>On UNIX and Linux:</p><pre class="pre codeblock"><code>$ sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>Disable any existing password complexity rules for the default profile.</span></li>
+                     <li class="stepexpand"><span>Select the appropriate <a id="d10630e430" class="indexterm-anchor"></a><a id="d10630e434" class="indexterm-anchor"></a>installation option.</span><div>
+                           <p><span class="bold">Full development environment</span> provides complete access to the <span>App Builder</span> environment to develop applications. A <span class="bold">Runtime environment</span> enables users to run applications that cannot be modified.
+                           </p>
+                           <p>Available installation options include:</p>
+                           <ul style="list-style-type: disc;" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__UL_LDT_TWW_T5B">
+                              <li>
+                                 <p><span class="bold">Full development environment</span>. Run <code class="codeph">apexins.sql</code> passing the following four arguments in the order shown:
+                                 </p><pre class="pre codeblock"><code>@apexins.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre><p>Where:</p>
+                                 <ul style="list-style-type: disc;" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__UL_MDT_TWW_T5B">
+                                    <li><span class="bold"><span class="italic"><code class="codeph">tablespace_apex</code></span></span> is the name of the tablespace for the <span>APEX</span> application user.
+                                    </li>
+                                    <li><span class="bold"><span class="italic"><code class="codeph">tablespace_files</code></span></span> is the name of the tablespace for the <span>APEX</span> files user.
+                                    </li>
+                                    <li><span class="bold"><span class="italic"><code class="codeph">tablespace_temp</code></span></span> is the name of the temporary tablespace or tablespace group.
+                                    </li>
+                                    <li><span class="bold"><span class="italic"><code class="codeph">images</code></span></span> is the virtual directory for <span>APEX</span> images. To support future <span>APEX</span> upgrades, define the virtual image directory as <code class="codeph">/i/</code>.
+                                    </li>
+                                 </ul>
+                                 <p>Example:</p><pre class="pre codeblock"><code>@apexins.sql SYSAUX SYSAUX TEMP /i/</code></pre><div class="infoboxnote" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__GUID-1DE636C2-646A-401A-8D0A-58DA193648DF">
+                                    <p class="notep1">Note:</p>
+                                    <p>If you receive the following error, exit <span>SQLcl</span> and change your working directory to where you unzipped the installation file, for example <code class="codeph">C:\TEMP</code> in Windows, before starting <span>SQLcl</span>:
+                                    </p>
+                                    <p> <code class="codeph">SP2-0310: unable to open file "apexins.sql"</code></p>
+                                 </div>
+                              </li>
+                              <li>
+                                 <p><span class="bold">Runtime environment</span>. Run <code class="codeph">apxrtins.sql</code> passing the following arguments in the order shown:
+                                 </p><pre class="pre codeblock"><code>@apxrtins.sql <span class="italic">tablespace_apex</span> <span class="italic">tablespace_files</span> <span class="italic">tablespace_temp</span> <span class="italic">images</span></code></pre><p>Where:</p>
+                                 <ul style="list-style-type: disc;" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__UL_UDT_TWW_T5B">
+                                    <li><span class="bold"><span class="italic"><code class="codeph">tablespace_apex</code></span></span> is the name of the tablespace for the <span>APEX</span> application user.
+                                    </li>
+                                    <li><span class="bold"><span class="italic"><code class="codeph">tablespace_files</code></span></span> is the name of the tablespace for the <span>APEX</span> files user.
+                                    </li>
+                                    <li><span class="bold"><span class="italic"><code class="codeph">tablespace_temp</code></span></span> is the name of the temporary tablespace or tablespace group.
+                                    </li>
+                                    <li><span class="bold"><span class="italic"><code class="codeph">images</code></span></span> is the virtual directory for <span>APEX</span> images. To support future <span>APEX</span> upgrades, define the virtual image directory as <code class="codeph">/i/</code>.
+                                    </li>
+                                 </ul>
+                                 <p>Example:</p><pre class="pre codeblock"><code>@apxrtins.sql SYSAUX SYSAUX TEMP /i/</code></pre></li>
+                           </ul>
+                        </div>
+                     </li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__GUID-CF756789-0D53-45CA-BE69-03DCAF34520F">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;" id="GUID-7E432C6D-CECC-4977-B183-3C654380F7BF__UL_XDT_TWW_T5B">
+                        <li><a href="about-apex-runtime-environment.html#GUID-BEB2F250-40B7-4022-9B05-3B1199386020" title="Learn about the Oracle APEX runtime environment.">About the APEX Runtime Environment</a></li>
+                        <li><a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=DBSEG-GUID-CF1A8C33-5342-4257-AE8F-CF0BA437F65C" target="_blank">Configuring Password Protection</a> in <span><cite>Oracle AI Database
+                                        Security Guide</cite></span></li>
+                        <li><a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=SQCUG-GUID-1343FA2B-BDB4-4645-B4D4-CD7C3E200AC9" target="_blank">Working with SQLcl</a> in <span><cite>Oracle SQLcl User’s
+                                        Guide</cite></span></li>
+                        <li><a href="about-apex-database-accounts.html#GUID-665B41C6-1B8B-4876-9274-E6149B377822" title="Oracle APEX creates the following database accounts at installation.">About APEX Database Accounts</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE" title="Learn about downloading and installing APEX.">Downloading and Installing Oracle APEX</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMIG29149"></a><div class="props_rev_3"><a id="GUID-4062E1F0-2772-48FC-A4AA-436F326CF751" name="GUID-4062E1F0-2772-48FC-A4AA-436F326CF751"></a><h3 id="HTMIG-GUID-4062E1F0-2772-48FC-A4AA-436F326CF751" class="sect3"><span class="enumeration_section">6.5.2 </span>Creating or Updating Your Instance Administration Account
+               </h3>
+               <div>
+                  <p>Learn how to create or update Instance Administrator account.</p>
+                  <p>This section describes how to create or update your Instance Administrator account.</p>
+                  <div class="infobox-tip" id="GUID-4062E1F0-2772-48FC-A4AA-436F326CF751__GUID-642FA00C-E68B-4122-80A3-F7BC3B17E198">
+                     <p class="notep1">Tip:</p>
+                     <p>Skip this section if you are upgrading from a previous release of <span>Oracle APEX</span>. In an upgrade scenario, the Instance Administrator account and password is
+                preserved and carried over from the prior release. 
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <ul class="ullinks">
+                     <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-B8ACA78B-8483-4786-863C-912659880604">What Is an Instance Administrator?</a><br>Instance administrators are superusers that are responsible for managing an         entire <span>Oracle APEX</span> instance, including managing workspace provisioning, configuring features and instance         settings, and managing security.
+                     </li>
+                     <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-FF0C27D4-3719-46F1-9E4A-FC89212E0061">About apxchpwd.sql</a><br>Running the <code class="codeph">apxchpwd.sql</code> script enables you to create or update your Instance Administrator account. 
+                     </li>
+                     <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-2DA3D4C1-EFB0-4FAF-841B-E90D58EF11E0">Running apxchpwd.sql</a><br>Run the <code class="codeph">apxchpwd.sql</code> script to create and update your Instance Administrator account.
+                     </li>
+                  </ul>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE" title="Learn about downloading and installing APEX.">Downloading and Installing Oracle APEX</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+               <div class="props_rev_3"><a id="GUID-B8ACA78B-8483-4786-863C-912659880604" name="GUID-B8ACA78B-8483-4786-863C-912659880604"></a><h4 id="HTMIG-GUID-B8ACA78B-8483-4786-863C-912659880604" class="sect4"><span class="enumeration_section">6.5.2.1 </span>What Is an Instance Administrator?
+                  </h4>
+                  <div>
+                     <p>Instance administrators are superusers that are responsible for managing an
+        entire <span>Oracle APEX</span> instance, including managing workspace provisioning, configuring features and instance
+        settings, and managing security.
+                     </p>
+                     <p>To perform these tasks, an Instance administrator signs in to the <span>Oracle APEX</span> Administration Services application. 
+                     </p>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-B8ACA78B-8483-4786-863C-912659880604__GUID-AAFBB247-F9F0-4F23-9496-C22D5F39F6E7">
+                        <p class="notep1">See Also:</p>
+                        <p><a href="../aeadm/oracle-apex-administration-services.html#AEADM-GUID-3E40D63B-D9C4-42B9-87D7-88A015762392" target="_blank">Oracle APEX Administration Services</a>
+                                in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></p>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-4062E1F0-2772-48FC-A4AA-436F326CF751" title="Learn how to create or update Instance Administrator account.">Creating or Updating Your Instance Administration Account</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMIG29461"></a><div class="props_rev_3"><a id="GUID-FF0C27D4-3719-46F1-9E4A-FC89212E0061" name="GUID-FF0C27D4-3719-46F1-9E4A-FC89212E0061"></a><h4 id="HTMIG-GUID-FF0C27D4-3719-46F1-9E4A-FC89212E0061" class="sect4"><span class="enumeration_section">6.5.2.2 </span>About apxchpwd.sql
+                  </h4>
+                  <div>
+                     <p>Running the <code class="codeph">apxchpwd.sql</code> script enables you to create or update your Instance Administrator account. 
+                     </p>
+                     <div class="infoboxnote" id="GUID-FF0C27D4-3719-46F1-9E4A-FC89212E0061__GUID-BCB25369-A658-44A2-9575-B4B45E0F0234">
+                        <p class="notep1">Note:</p>The <code class="codeph">apxchpwd.sql</code> script is not supported on <span>Oracle Autonomous AI Database</span> and <span>Oracle APEX AI Application Generator Service</span> (<span>APEX Service</span>).
+                     </div>
+                     <p> You must run the <code class="codeph">apxchpwd.sql</code> script in the following
+      scenarios:
+                     </p>
+                     <ul style="list-style-type: disc;">
+                        <li><span class="bold">New <span>Oracle APEX</span> installations</span> - Run <code class="codeph">apxchpwd.sql</code> to create an Instance Administrator account and password.
+                        </li>
+                        <li><span class="bold">Converting of a runtime environment to a development environment</span> - Run <code class="codeph">apxchpwd.sql</code> to change the Instance Administrator account password.
+                        </li>
+                        <li><span class="bold">Changing Your Instance Administrator Password</span> -Run <code class="codeph">apxchpwd.sql</code> to change the password for an existing Instance Administrator account.
+                        </li>
+                        <li><span class="bold">Unlocking Your Instance Administrator Account</span> - Run <code class="codeph">apxchpwd.sql</code> to unlock an existing Instance Administrator account.
+                        </li>
+                     </ul>
+                     <div class="infobox-tip" id="GUID-FF0C27D4-3719-46F1-9E4A-FC89212E0061__GUID-637553C5-A531-401B-A780-CAEFDFBA3263">
+                        <p class="notep1">Tip:</p>
+                        
+                        <p>You do not need to run <code class="codeph">apxchpwd.sql</code> when upgrading from a
+        previous release of <span>Oracle APEX</span>. In an upgrade scenario, the Instance Administrator account password is preserved and
+        carried over from the prior release. 
+                        </p>
+                        
+                     </div>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-4062E1F0-2772-48FC-A4AA-436F326CF751" title="Learn how to create or update Instance Administrator account.">Creating or Updating Your Instance Administration Account</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMIG29462"></a><div class="props_rev_3"><a id="GUID-2DA3D4C1-EFB0-4FAF-841B-E90D58EF11E0" name="GUID-2DA3D4C1-EFB0-4FAF-841B-E90D58EF11E0"></a><h4 id="HTMIG-GUID-2DA3D4C1-EFB0-4FAF-841B-E90D58EF11E0" class="sect4"><span class="enumeration_section">6.5.2.3 </span>Running apxchpwd.sql
+                  </h4>
+                  <div>
+                     <p>Run the <code class="codeph">apxchpwd.sql</code> script to create and update your Instance Administrator account.
+                     </p>
+                     <div class="section">
+                        <p>To create or update your Instance Administrator account:</p>
+                     </div>
+                     <ol>
+                        <li class="stepexpand"><span>Change your working directory to the <code class="codeph">apex</code> directory where you unzipped the installation software.</span></li>
+                        <li class="stepexpand"><span>Start <span>SQLcl</span> and connect to the database where <span>Oracle APEX</span> is installed as <code class="codeph">SYS</code> specifying the <code class="codeph">SYSDBA</code> role. For example:</span><ul id="GUID-2DA3D4C1-EFB0-4FAF-841B-E90D58EF11E0__CHOICES_DZD_GNM_XWB">
+                              <li>
+                                 <p>On Windows:</p><pre class="pre codeblock"><code><span class="italic">SYSTEM_DRIVE:\</span> sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                              <li>
+                                 <p>On UNIX and Linux:</p><pre class="pre codeblock"><code>$ sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                           </ul>
+                        </li>
+                        <li class="stepexpand"><span>Run <a id="d10630e1086" class="indexterm-anchor"></a><a id="d10630e1088" class="indexterm-anchor"></a><code class="codeph">apxchpwd.sql</code>. For example:</span><div><pre class="oac_no_warn" dir="ltr">@apxchpwd.sql
+</pre><p>Follow the on-screen instructions. You will be prompted provide a username, password, and email address. If the account username does not exist, it will be created for you.</p>
+                           </div>
+                        </li>
+                     </ol>
+                     <div class="section"></div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-2DA3D4C1-EFB0-4FAF-841B-E90D58EF11E0__GUID-9437FAF4-E8F9-4A57-B535-BA0DF75AFF75">
+                        <p class="notep1">See Also:</p><a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=SQCUG-GUID-1343FA2B-BDB4-4645-B4D4-CD7C3E200AC9" target="_blank">Working with SQLcl</a> in <span><cite>Oracle SQLcl User’s
+                                        Guide</cite></span></div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-4062E1F0-2772-48FC-A4AA-436F326CF751" title="Learn how to create or update Instance Administrator account.">Creating or Updating Your Instance Administration Account</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div>
+            </div><a id="HTMIG29150"></a><div class="props_rev_3"><a id="GUID-6F1E847B-B091-4832-9F87-739F19025AAC" name="GUID-6F1E847B-B091-4832-9F87-739F19025AAC"></a><h3 id="HTMIG-GUID-6F1E847B-B091-4832-9F87-739F19025AAC" class="sect3"><span class="enumeration_section">6.5.3 </span>Restarting Processes
+               </h3>
+               <div>
+                  <p>Restart the processes that you stopped before you began the installation.</p>
+                  <div class="section">
+                     <p>After you install <span>Oracle APEX</span>, you must restart the processes that you stopped before you began the
+                installation.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE" title="Learn about downloading and installing APEX.">Downloading and Installing Oracle APEX</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMIG29151"></a><div class="props_rev_3"><a id="GUID-0619448A-56FB-43E1-A479-C45EC5002E4B" name="GUID-0619448A-56FB-43E1-A479-C45EC5002E4B"></a><h3 id="HTMIG-GUID-0619448A-56FB-43E1-A479-C45EC5002E4B" class="sect3"><span class="enumeration_section">6.5.4 </span>Configuring the APEX_PUBLIC_USER Account
+               </h3>
+               <p>It is important to correctly configure the <code class="codeph">APEX_PUBLIC_USER</code>
+        account to enable proper operation of <span>Oracle APEX</span>.
+               </p>
+               <div>
+                  <ul class="ullinks">
+                     <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-382AFED6-6542-4E6E-9EF7-6DB1DC588E98">About the APEX_PUBLIC_USER Account</a><br>The <code class="codeph">APEX_PUBLIC_USER</code> account is created with no                         authentication in a new installation of <span>Oracle APEX</span>.
+                     </li>
+                     <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-EE55AB65-51CC-450C-9675-C6010EE95630">Changing the Password for the APEX_PUBLIC_USER Account</a><br>Change the password for the <code class="codeph">APEX_PUBLIC_USER</code> account by running a SQL statement.
+                     </li>
+                     <li class="ulchildlink"><a href="downloading-installing-apex.html#GUID-FFD93D3E-7B9D-4786-B9EE-0F4575591B8F">About Password Expiration in Oracle Database</a><br>You can set <code class="codeph">PASSWORD_LIFE_TIME</code> parameter to unlimited by altering <code class="codeph">APEX_PUBLIC_USER</code> to prevent password expiration. To do this create another profile in which the <code class="codeph">PASSWORD_LIFE_TIME</code> parameter is set to unlimited and alter the <code class="codeph">APEX_PUBLIC_USER</code> account and assign it to the new profile. 
+                     </li>
+                  </ul>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE" title="Learn about downloading and installing APEX.">Downloading and Installing Oracle APEX</a></p>
+                     </div>
+                  </div>
+               </div>
+               <a id="HTMIG29152"></a><div class="props_rev_3"><a id="GUID-382AFED6-6542-4E6E-9EF7-6DB1DC588E98" name="GUID-382AFED6-6542-4E6E-9EF7-6DB1DC588E98"></a><h4 id="HTMIG-GUID-382AFED6-6542-4E6E-9EF7-6DB1DC588E98" class="sect4"><span class="enumeration_section">6.5.4.1 </span>About the APEX_PUBLIC_USER Account
+                  </h4>
+                  <div>
+                     <p>The <code class="codeph">APEX_PUBLIC_USER</code> account is created with no
+                        authentication in a new installation of <span>Oracle APEX</span>.
+                     </p>
+                     <p>You must change the password for this account before configuring the database
+                                    connection in ORDS if you change the configuration to use
+                                                <code class="codeph">APEX_PUBLIC_USER</code> instead of
+                                                <code class="codeph">ORDS_PUBLIC_USER</code>.
+                     </p>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-0619448A-56FB-43E1-A479-C45EC5002E4B" title="It is important to correctly configure the APEX_PUBLIC_USER account to enable proper operation of Oracle APEX.">Configuring the APEX_PUBLIC_USER Account</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMIG29154"></a><div class="props_rev_3"><a id="GUID-EE55AB65-51CC-450C-9675-C6010EE95630" name="GUID-EE55AB65-51CC-450C-9675-C6010EE95630"></a><h4 id="HTMIG-GUID-EE55AB65-51CC-450C-9675-C6010EE95630" class="sect4"><span class="enumeration_section">6.5.4.2 </span>Changing the Password for the APEX_PUBLIC_USER Account
+                  </h4>
+                  <div>
+                     <p>Change the password for the <code class="codeph">APEX_PUBLIC_USER</code> account by running a SQL statement.
+                     </p>
+                     <div class="section">
+                        <div class="infobox-tip" id="GUID-EE55AB65-51CC-450C-9675-C6010EE95630__GUID-7216B940-5761-472A-A799-619E3C9747DE">
+                           <p class="notep1">Tip:</p>This step is not necessary if you
+                are upgrading from a prior release of <span>Oracle APEX</span>, or you have not changed the ORDS configuration to connect as
+                    <code class="codeph">APEX_PUBLIC_USER</code> instead of
+                <code class="codeph">ORDS_PUBLIC_USER</code>.
+                        </div>
+                        <p>To change the password for the <code class="codeph">APEX_PUBLIC_USER</code> account:
+                        </p>
+                     </div>
+                     <ol>
+                        <li class="stepexpand"><span>Start <span>SQLcl</span> and connect to the database where <span>Oracle APEX</span> is installed as <code class="codeph">SYS</code> specifying the <code class="codeph">SYSDBA</code> role. If <span>Oracle APEX</span> is installed in the CDB, ensure you connect to <code class="codeph">CDB$ROOT</code>. For example:</span><ul id="GUID-EE55AB65-51CC-450C-9675-C6010EE95630__CHOICES_EYQ_3QM_XWB">
+                              <li>
+                                 <p>On Windows:</p><pre class="pre codeblock"><code><span class="italic">SYSTEM_DRIVE:\</span> sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                              <li>
+                                 <p>On UNIX and Linux:</p><pre class="pre codeblock"><code>$ sql /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span></code></pre></li>
+                           </ul>
+                        </li>
+                        <li class="stepexpand"><span>Run the following statement:</span><div><pre class="oac_no_warn" dir="ltr">ALTER USER APEX_PUBLIC_USER IDENTIFIED BY <span class="italic">new_password</span>
+</pre><p>Where <code class="codeph">new_password</code> is the new password you are setting for <code class="codeph">APEX_PUBLIC_USER</code>. You will use this password when creating the DAD in the sections that follow.
+                              </p>
+                           </div>
+                        </li>
+                     </ol>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-0619448A-56FB-43E1-A479-C45EC5002E4B" title="It is important to correctly configure the APEX_PUBLIC_USER account to enable proper operation of Oracle APEX.">Configuring the APEX_PUBLIC_USER Account</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMIG29155"></a><div class="props_rev_3"><a id="GUID-FFD93D3E-7B9D-4786-B9EE-0F4575591B8F" name="GUID-FFD93D3E-7B9D-4786-B9EE-0F4575591B8F"></a><h4 id="HTMIG-GUID-FFD93D3E-7B9D-4786-B9EE-0F4575591B8F" class="sect4"><span class="enumeration_section">6.5.4.3 </span>About Password Expiration in Oracle Database
+                  </h4>
+                  <div>
+                     <p>You can set <code class="codeph">PASSWORD_LIFE_TIME</code> parameter to unlimited by altering <code class="codeph">APEX_PUBLIC_USER</code> to prevent password expiration. To do this create another profile in which the <code class="codeph">PASSWORD_LIFE_TIME</code> parameter is set to unlimited and alter the <code class="codeph">APEX_PUBLIC_USER</code> account and assign it to the new profile. 
+                     </p>
+                     <p>In the default profile in <span>Oracle AI Database</span>, the parameter <code class="codeph">PASSWORD_LIFE_TIME</code> is set to 180. If you are using <span>Oracle AI Database</span> with <span>Oracle APEX</span>, this causes the password for <code class="codeph">APEX_PUBLIC_USER</code> to expire in 180 days. As a result, your <span>APEX</span> instance will become unusable until you change the password. 
+                     </p>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-FFD93D3E-7B9D-4786-B9EE-0F4575591B8F__GUID-6E5EA5A3-314F-4111-B091-A030D9094A0F">
+                        <p class="notep1">See Also:</p>
+                        <p><a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=DBSEG-GUID-41040F53-D7A6-48FA-A92A-0C23118BC8A0" target="_blank"><span><cite>Oracle AI Database
+                                        Security Guide</cite></span></a> for information on creating profiles and assigning them to database users
+                        </p>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-0619448A-56FB-43E1-A479-C45EC5002E4B" title="It is important to correctly configure the APEX_PUBLIC_USER account to enable proper operation of Oracle APEX.">Configuring the APEX_PUBLIC_USER Account</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div>
+            </div>
+            <div class="sect2"><a id="GUID-51D88159-49A0-456F-952A-E1EA1D6BE159" name="GUID-51D88159-49A0-456F-952A-E1EA1D6BE159"></a><h3 id="HTMIG-GUID-51D88159-49A0-456F-952A-E1EA1D6BE159" class="sect3"><span class="enumeration_section">6.5.5 </span>Configuring the APEX_PUBLIC_ROUTER Account
+               </h3>
+               <div>
+                  <p>The APEX_PUBLIC_ROUTER account is a minimally privileged account used for an ORDS REST module to resolve friendly URLs.</p>
+                  <p><span class="bold">About Sessions Per User in <span>Oracle AI Database</span></span></p>
+                  <p>On highly active systems, APEX_PUBLIC_ROUTER may reach the maximum number of sessions allowed in the database which results in a <span class="q">"Service Unavailable HTTP 503"</span> error. You can set the <code class="codeph">SESSIONS_PER_USER</code> parameter to <span class="q">"unlimited"</span> by modifying APEX_PUBLIC_ROUTER to remove limit on the maximum number of sessions.
+                  </p>
+                  <p>Create another profile in which the <code class="codeph">SESSIONS_PER_USER</code> parameter is set to <span class="q">"unlimited"</span> and modify the APEX_PUBLIC_ROUTER account and assign it to the new profile.
+                  </p>
+                  <p>This behavior differs depending on your version of <span>Oracle REST Data Services</span> (ORDS). For ORDS 24.x and later, all GET requests that reference the <code class="codeph">/r/</code> path use an ORDS REST module.
+                  </p>
+                  <p>If ORDS was updated after <span>Oracle APEX</span>, you must run <code class="codeph">sys.validate_apex</code>.
+                  </p>
+                  <p><span class="bold">After each ORDS upgrade</span> or if ORDS is installed <span class="bold">after</span> <span>APEX</span> is installed, you must run the following as <code class="codeph">sys</code>:
+                  </p><pre class="pre codeblock"><code>-- Run as SYS
+set serveroutput on
+begin
+    sys.validate_apex;
+end;
+/</code></pre></div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-51D88159-49A0-456F-952A-E1EA1D6BE159__GUID-0F489A87-A5D7-4A33-8E5F-469F993E3955">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;" id="GUID-51D88159-49A0-456F-952A-E1EA1D6BE159__UL_V4P_HTB_CCC">
+                        <li><a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=REFRN-GUID-5BCF3DB4-4E89-499B-B46C-7F153BD8643E" target="_blank">DBA_PROFILES</a> in <span><cite>Oracle AI Database
+                                        Reference</cite></span></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="downloading-installing-apex.html#GUID-B5A5B38D-586C-488A-AE27-A168FAA28FEE" title="Learn about downloading and installing APEX.">Downloading and Installing Oracle APEX</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

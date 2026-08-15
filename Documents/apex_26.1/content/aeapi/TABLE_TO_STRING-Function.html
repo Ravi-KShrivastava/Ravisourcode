@@ -1,0 +1,173 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="TABLE_TO_STRING Function (Deprecated)">
+      <meta name="DC.subject" content="TABLE_TO_STRING function (deprecated), APEX_UTIL">
+      <meta name="keywords" content="TABLE_TO_STRING function (deprecated), APEX_UTIL">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>TABLE_TO_STRING Function (Deprecated)</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="SUBMIT_FEEDBACK_FOLLOWUP-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="UNEXPIRE_END_USER_ACCOUNT-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TABLE_TO_STRING Function (Deprecated)","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="SUBMIT_FEEDBACK_FOLLOWUP-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="UNEXPIRE_END_USER_ACCOUNT-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0" name="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0"></a><a id="AEAPI1906"></a><a id="AEAPI1907"></a><a id="AEAPI1908"></a><a id="AEAPI1909"></a><a id="AEAPI186"></a>
+         
+         <h2 id="AEAPI-GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0" class="sect2"><span class="enumeration_section">61.151 </span>TABLE_TO_STRING Function (Deprecated)
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <div class="infoboxnote" id="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0__GUID-E5BACD44-84E7-4A76-ACAF-40439F702A4C">
+                     <p class="notep1">Note:</p>
+                     <p>This function is deprecated. Oracle recommends using the <code class="codeph">JOIN</code> and <code class="codeph">JOIN_CLOB</code> functions instead.
+                     </p>
+                  </div>
+                  <p>Given a a PL/SQL table of type <code class="codeph">APEX_APPLICATION_GLOBAL.VC_ARR2</code>, this function returns a delimited string separated by the supplied separator, or by the default separator, a colon (:). 
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0__GUID-A433925F-0580-452E-B975-A2C193134817">Syntax</p><pre class="pre codeblock"><code>APEX_UTIL.TABLE_TO_STRING (
+    p_table     IN      apex_application_global.vc_arr2,
+    p_string    IN      VARCHAR2 DEFAULT ':' )
+RETURN VARCHAR2;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0__GUID-647E1380-406F-4197-9759-857A7A0FE6CB">Parameters</p>
+                  <div class="tblformal" id="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0__GUID-58F84A5C-B178-4111-96DA-F818E00F4F82">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="41%" id="d314273e89">Parameter</th>
+                              <th align="left" valign="bottom" width="59%" id="d314273e91">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="41%" id="d314273e95" headers="d314273e89 "><code class="codeph">p_string</code></td>
+                              <td align="left" valign="top" width="59%" headers="d314273e95 d314273e91 ">String separator. Default separator is a colon (:).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="41%" id="d314273e101" headers="d314273e89 "><code class="codeph">p_table</code></td>
+                              <td align="left" valign="top" width="59%" headers="d314273e101 d314273e91 ">PL/SQL table that is to be converted into a delimited string.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0__GUID-12BD99F1-B305-4D14-991A-07DEDBA628DC">Example</p>
+                  <p>The following example returns a comma delimited string of contact names that are associated with the provided <code class="codeph">cust_id</code>.
+                  </p><pre class="pre codeblock"><code>create or replace function get_contacts (
+    p_cust_id  in  number )
+    return varchar2
+is
+    l_vc_arr2   apex_application_global.vc_arr2;
+    l_contacts  varchar2(32000);
+
+BEGIN
+
+    select contact_name
+        bulk collect
+        into l_vc_arr2
+        from contacts
+    where cust_id = p_cust_id
+        order by contact_name;
+
+    l_contacts :=  apex_util.table_to_string (
+                       p_table =&gt; l_vc_arr2,
+                       p_string =&gt; ', ');
+
+   return l_contacts;
+
+END get_contacts;</code></pre></div>
+               <div class="section">
+                  <div class="infoboxnotealso" id="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0__GUID-289E1BA2-9373-43A9-A85A-526CEBFFA083">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;" id="GUID-4F4C59D1-E8B7-4CC1-87C7-DCFD5AF4DCC0__UL_UWX_PH5_MCC">
+                        <li><a href="STRING_TO_TABLE-Function.html#GUID-67FBC2AB-5E0A-447D-8FF6-0512512210AC">STRING_TO_TABLE Function (Deprecated)</a></li>
+                        <li><a href="JOIN-Function-Signature-1.html#GUID-C7904CB2-C420-441D-9B5F-C7C33D7804CC">JOIN Function Signature 1</a></li>
+                        <li><a href="JOIN-Function-Signature-2.html#GUID-02F2D5BD-36C2-47CE-9FFF-54DFAA2129C8">JOIN Function Signature 2</a></li>
+                        <li><a href="JOIN_CLOB-Function.html#GUID-591EF535-0B50-4971-B419-A575145341C7">JOIN_CLOB Function</a></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">APEX_UTIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

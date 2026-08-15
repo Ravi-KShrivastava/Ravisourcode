@@ -1,0 +1,407 @@
+page 724 (
+    name: My Pending Tasks
+    alias: MY-PENDING-TASKS
+    title: My Pending Tasks
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region pending-tasks (
+        name: My Assigned & Pending Tasks
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT t.TASK_ID,
+                       t.TASK_CODE,
+                       t.TASK_TITLE,
+                       t.TASK_DESCRIPTION,
+                       t.ASSIGNED_BY_NAME,
+                       t.PRIORITY,
+                       t.STATUS,
+                       t.PERCENT_COMPLETE,
+                       t.DATE_ASSIGNED,
+                       t.DEADLINE,
+                       t.IS_OVERDUE,
+                       t.DAYS_REMAINING,
+                       t.ATTACHMENT_URL,
+                       CASE t.PRIORITY
+                           WHEN 'Critical' THEN 'danger'
+                           WHEN 'High'     THEN 'warning'
+                           WHEN 'Medium'   THEN 'info'
+                           ELSE 'success'
+                       END AS PRIORITY_STATE,
+                       CASE
+                           WHEN t.STATUS IN ('Completed','Closed')   THEN 'success'
+                           WHEN t.STATUS = 'Waiting Review'          THEN 'warning'
+                           WHEN t.STATUS IN ('Rejected','Escalated') THEN 'danger'
+                           ELSE 'info'
+                       END AS STATUS_STATE
+                FROM   VW_TASK_DASHBOARD t
+                WHERE  t.CLIENT_ID   = :SESSION_COMPANY_CODE
+                  AND  t.ASSIGNED_TO = :SESSION_USER_CODE
+                  AND  t.STATUS NOT IN ('Completed','Closed')
+                ORDER BY DECODE(t.PRIORITY, 'Critical', 1, 'High', 2, 'Medium', 3, 'Low', 4, 5),
+                         t.DEADLINE
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            savedReportMappingIdentifier: 32680776724570315
+        }
+
+        column ASSIGNED_BY_NAME (
+            type: plainText
+            heading {
+                heading: Assigned By
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column ATTACHMENT_URL (
+            type: hidden
+            heading {
+                heading: Attachment
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column DATE_ASSIGNED (
+            type: plainText
+            heading {
+                heading: Assigned Date
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column DAYS_REMAINING (
+            type: plainText
+            heading {
+                heading: Days Left
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column DEADLINE (
+            type: plainText
+            heading {
+                heading: Due Date
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column PERCENT_COMPLETE (
+            type: plainText
+            heading {
+                heading: Progress %
+            }
+            layout {
+                sequence: 80
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <div style="background:#e0e0e0; border-radius:4px; width:80px; height:16px; position:relative;">
+                        <div style="background:#4CAF50; border-radius:4px; height:100%; width:#PERCENT_COMPLETE#%;"></div>
+                        <span style="position:absolute; top:0; left:50%; transform:translateX(-50%); font-size:10px; font-weight:bold;">#PERCENT_COMPLETE#%</span>
+                    </div>
+                    ```
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column PRIORITY (
+            type: themeTemplateComponent/badge
+            heading {
+                heading: Priority
+            }
+            settings {
+                label: Priority
+                value: PRIORITY
+                state: PRIORITY_STATE
+                style: subtle
+                shape: circular
+                size: medium
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column PRIORITY_STATE (
+            type: hidden
+            heading {
+                heading: Priority State
+            }
+            layout {
+                sequence: 65
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column STATUS (
+            type: themeTemplateComponent/badge
+            heading {
+                heading: Status
+            }
+            settings {
+                label: Status
+                value: STATUS
+                state: STATUS_STATE
+                style: subtle
+                shape: rounded
+                size: medium
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column STATUS_STATE (
+            type: hidden
+            heading {
+                heading: Status State
+            }
+            layout {
+                sequence: 75
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column TASK_CODE (
+            type: plainText
+            heading {
+                heading: Task #
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column TASK_DESCRIPTION (
+            type: hidden
+            heading {
+                heading: Description
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column TASK_ID (
+            type: hidden
+            heading {
+                heading: Task Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                primaryKey: true
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column TASK_TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ASSIGNED_BY_NAME (
+                sequence: 5
+            )
+
+            displayColumn ATTACHMENT_URL (
+                sequence: 12
+            )
+
+            displayColumn DATE_ASSIGNED (
+                sequence: 9
+            )
+
+            displayColumn DAYS_REMAINING (
+                sequence: 11
+            )
+
+            displayColumn DEADLINE (
+                sequence: 10
+            )
+
+            displayColumn PERCENT_COMPLETE (
+                sequence: 8
+            )
+
+            displayColumn PRIORITY (
+                sequence: 6
+            )
+
+            displayColumn STATUS (
+                sequence: 7
+            )
+
+            displayColumn TASK_CODE (
+                sequence: 2
+            )
+
+            displayColumn TASK_DESCRIPTION (
+                sequence: 4
+            )
+
+            displayColumn TASK_ID (
+                sequence: 1
+            )
+
+            displayColumn TASK_TITLE (
+                sequence: 3
+            )
+
+        )
+
+    )
+
+)
+

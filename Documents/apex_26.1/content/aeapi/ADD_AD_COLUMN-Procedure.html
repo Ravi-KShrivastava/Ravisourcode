@@ -1,0 +1,206 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="ADD_AD_COLUMN Procedure">
+      <meta name="DC.subject" content="ADD_AD_COLUMN procedure, APEX_UI_DEFAULT_UPDATE">
+      <meta name="keywords" content="ADD_AD_COLUMN procedure, APEX_UI_DEFAULT_UPDATE">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UI_DEFAULT_UPDATE.html#GUID-90E0D15A-4EBB-4C12-B66E-8FA76A4F31F5">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-70CFF2C0-C894-4162-A380-5A41FAE64E8B">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>ADD_AD_COLUMN Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_UI_DEFAULT_UPDATE.html" title="Previous" type="text/html">
+      <link rel="next" href="ADD_AD_SYNONYM-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ADD_AD_COLUMN Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_UI_DEFAULT_UPDATE.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="ADD_AD_SYNONYM-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-70CFF2C0-C894-4162-A380-5A41FAE64E8B" name="GUID-70CFF2C0-C894-4162-A380-5A41FAE64E8B"></a>
+         
+         <h2 id="AEAPI-GUID-70CFF2C0-C894-4162-A380-5A41FAE64E8B" class="sect2"><span class="enumeration_section">60.1 </span>ADD_AD_COLUMN Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>Adds a User Interface Default Attribute Dictionary entry with the provided definition. Up to three synonyms can be provided during the creation. Additional synonyms can be added post-creation using apex_ui_default_update.add_ad_synonym. Synonyms share the column definition of their base column.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-70CFF2C0-C894-4162-A380-5A41FAE64E8B__GUID-59BC1D51-CE38-4C22-9967-BAE14295F861">Syntax</p><pre class="pre codeblock"><code>APEX_UI_DEFAULT_UPDATE.ADD_AD_COLUMN (
+    p_column_name           IN  VARCHAR2,
+    p_label                 IN  VARCHAR2  DEFAULT NULL,
+    p_help_text             IN  VARCHAR2  DEFAULT NULL,
+    p_format_mask           IN  VARCHAR2  DEFAULT NULL,
+    p_default_value         IN  VARCHAR2  DEFAULT NULL,
+    p_form_format_mask      IN  VARCHAR2  DEFAULT NULL,
+    p_form_display_width    IN  VARCHAR2  DEFAULT NULL,
+    p_form_display_height   IN  VARCHAR2  DEFAULT NULL,
+    p_form_data_type        IN  VARCHAR2  DEFAULT NULL,
+    p_report_format_mask    IN  VARCHAR2  DEFAULT NULL,
+    p_report_col_alignment  IN  VARCHAR2  DEFAULT NULL,
+    p_syn_name1             IN  VARCHAR2  DEFAULT NULL,
+    p_syn_name2             IN  VARCHAR2  DEFAULT NULL,
+    p_syn_name3             IN  VARCHAR2  DEFAULT NULL );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-70CFF2C0-C894-4162-A380-5A41FAE64E8B__GUID-CFC91A50-71A5-4770-A9DB-9E617BE1A56A">Parameters</p>
+                  <div class="tblformal" id="GUID-70CFF2C0-C894-4162-A380-5A41FAE64E8B__GUID-8108D44E-108C-4EE0-9EA1-49B816E02980">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="36%" id="d273331e71">Parameter</th>
+                              <th align="left" valign="bottom" width="64%" id="d273331e73">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e77" headers="d273331e71 "><code class="codeph">p_column_name</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e77 d273331e73 ">Name of column to be created.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e83" headers="d273331e71 "><code class="codeph">p_label</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e83 d273331e73 ">Used for item label and report column heading.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e89" headers="d273331e71 "><code class="codeph">p_help_text</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e89 d273331e73 ">Used for help text for items and interactive report columns</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e95" headers="d273331e71 "><code class="codeph">p_format_mask</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e95 d273331e73 ">Used as the format mask for items and report columns. Can be overwritten by report for form specific format masks.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e101" headers="d273331e71 "><code class="codeph">p_default_value</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e101 d273331e73 ">Used as the default value for items.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e107" headers="d273331e71 ">
+                                 <p><code class="codeph">p_form_format_mask</code></p>
+                              </td>
+                              <td align="left" valign="top" width="64%" headers="d273331e107 d273331e73 ">If provided, used as the format mask for items, overriding any value for the general format mask.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e114" headers="d273331e71 ">
+                                 <p><code class="codeph">p_form_display_width</code></p>
+                              </td>
+                              <td align="left" valign="top" width="64%" headers="d273331e114 d273331e73 ">Used as the width of any items using this Attribute Definition.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e121" headers="d273331e71 "><code class="codeph">p_form_display_height</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e121 d273331e73 ">Used as the height of any items using this Attribute Definition (only used by item types such as text areas and shuttles).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e127" headers="d273331e71 "><code class="codeph">p_form_data_type</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e127 d273331e73 ">Used as the data type for items (results in an automatic validation). Valid values are VARCHAR, NUMBER and DATE.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e133" headers="d273331e71 "><code class="codeph">p_report_format_mask</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e133 d273331e73 ">If provided, used as the format mask for report columns, overriding any value for the general format mask.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e139" headers="d273331e71 "><code class="codeph">p_report_col_alignment</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e139 d273331e73 ">Used as the alignment for report column data (for example, number are usually right justified). Valid values are <code class="codeph">LEFT</code>, <code class="codeph">CENTER</code>, and <code class="codeph">RIGHT</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e155" headers="d273331e71 "><code class="codeph">p_syn_name1</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e155 d273331e73 ">Name of synonym to be created along with this column. For more than 3, use APEX_UI_DEFAULT_UPDATE.ADD_AD_SYNONYM.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e161" headers="d273331e71 "><code class="codeph">p_syn_name2</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e161 d273331e73 ">Name of second synonym to be created along with this column. For more than 3, use APEX_UI_DEFAULT_UPDATE.ADD_AD_SYNONYM.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="36%" id="d273331e167" headers="d273331e71 "><code class="codeph">p_syn_name3</code></td>
+                              <td align="left" valign="top" width="64%" headers="d273331e167 d273331e73 ">Name of third synonym to be created along with this column. For more than 3, use APEX_UI_DEFAULT_UPDATE.ADD_AD_SYNONYM.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-70CFF2C0-C894-4162-A380-5A41FAE64E8B__GUID-071DC04F-4AB6-4928-8568-43094E58470A">Example</p>
+                  <p>The following example creates a new attribute to the UI Defaults Attribute Dictionary within the workspace associated with the current schema. It also creates a synonym for that attribute.</p><pre class="pre codeblock"><code>BEGIN
+    apex_ui_default_update.add_ad_column (
+       p_column_name          =&gt; 'CREATED_BY',
+       p_label                =&gt; 'Created By',
+       p_help_text            =&gt; 'User that created the record.',
+       p_form_display_width   =&gt; 30,
+       p_form_data_type       =&gt; 'VARCHAR',
+       p_report_col_alignment =&gt; 'LEFT',
+       p_syn_name1            =&gt; 'CREATED_BY_USER' );
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UI_DEFAULT_UPDATE.html#GUID-90E0D15A-4EBB-4C12-B66E-8FA76A4F31F5">APEX_UI_DEFAULT_UPDATE</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

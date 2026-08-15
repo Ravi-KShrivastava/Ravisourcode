@@ -1,0 +1,33 @@
+authentication oracle-apex-accounts (
+    name: Oracle APEX Accounts
+    type: oracleApexAccounts
+    postLogout {
+        redirectTo: url
+        url: f?p=&APP_ID.:9999:0:::::
+    }
+)
+
+authentication token-authentication (
+    name: Token Authentication
+    type: custom
+    settings {
+        sentryFunctionName: TOKEN_SECURITY_FUNCTION
+    }
+    source {
+        plsqlCode:
+            ```plsql
+            function TOKEN_SECURITY_FUNCTION  return boolean is
+            l_result   BOOLEAN;
+            begin 
+                PROC_TOKEN_SECURITY(P_RESULT  => l_result);
+               RETURN l_result;
+            end;
+               
+            ```
+    }
+    postLogout {
+        redirectTo: url
+        url: f?p=&APP_ID.:9999:0:::::
+    }
+)
+

@@ -1,0 +1,432 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Understanding Friendly URL Syntax">
+      <meta name="abstract" content="Friendly URL Syntax creates a URL structure that identifies the address of Oracle APEX, the application, the page, and uses standard web parameter syntax.">
+      <meta name="description" content="Friendly URL Syntax creates a URL structure that identifies the address of Oracle APEX, the application, the page, and uses standard web parameter syntax.">
+      <meta name="DC.subject" content="Friendly URL Syntax, understanding, URL syntax, friendly, URL, Friendly URL Syntax, application Definition page, enabling Friendly URLs, Friendly URLs, enabling, Friendly URL, customizing">
+      <meta name="keywords" content="Friendly URL Syntax, understanding, URL syntax, friendly, URL, Friendly URL Syntax, application Definition page, enabling Friendly URLs, Friendly URLs, enabling, Friendly URL, customizing">
+      <meta name="DC.Relation" scheme="URI" content="understanding-url-syntax.html#GUID-F9B81EAF-D33F-401D-8349-3952DEDA5460">
+      <meta name="DC.Relation" scheme="URI" content="understanding-friendly-url-syntax.html#GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8">
+      <meta name="DC.Relation" scheme="URI" content="understanding-friendly-url-syntax.html#GUID-6BABA5E4-4C2E-4460-ACC8-D0DB46A53760">
+      <meta name="DC.Relation" scheme="URI" content="understanding-friendly-url-syntax.html#GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-716B85EC-2D9B-49F7-BABE-2C4CA347F198">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Friendly URL Syntax creates a URL structure that identifies the address of Oracle APEX, the application, the page, and uses standard web parameter syntax.">
+      <meta name="description" content="Friendly URL Syntax creates a URL structure that identifies the address of Oracle APEX, the application, the page, and uses standard web parameter syntax.">
+      <title>Understanding Friendly URL Syntax</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Friendly URL Syntax creates a URL structure that identifies the address of Oracle APEX, the application, the page, and uses standard web parameter syntax.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="understanding-url-syntax.html" title="Previous" type="text/html">
+      <link rel="next" href="understanding-legacy-url-syntax.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Understanding Friendly URL Syntax","description":"Friendly URL Syntax creates a URL structure that identifies the address of Oracle APEX, the application, the page, and uses standard web parameter syntax.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="understanding-url-syntax.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="understanding-legacy-url-syntax.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-716B85EC-2D9B-49F7-BABE-2C4CA347F198" name="GUID-716B85EC-2D9B-49F7-BABE-2C4CA347F198"></a>
+         
+         <h2 id="HTMDB-GUID-716B85EC-2D9B-49F7-BABE-2C4CA347F198" class="sect2"><span class="enumeration_section">3.8.1 </span>Understanding Friendly URL Syntax
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Friendly URL Syntax creates a URL structure that identifies the address of <span>Oracle APEX</span>, the application, the page, and uses standard web parameter syntax.
+               </p>
+               <div class="infoboxnote" id="GUID-716B85EC-2D9B-49F7-BABE-2C4CA347F198__GUID-E39B4E7C-9BED-4742-8B21-16EBB666B803">
+                  <p class="notep1">Note:</p>
+                  
+                  <p>The Friendly URL Syntax described in this section is different from a vanity URL or custom domain name. Configuring a vanity URL (or custom domain name) for your <span>APEX</span> instance is typically done at the web server or load balancer-level and is not discussed in this publication.
+                  </p>
+                  
+               </div>
+               <div class="infobox-tip" id="GUID-716B85EC-2D9B-49F7-BABE-2C4CA347F198__GUID-A6301811-7DD5-4DE0-ACF6-86BAC0CE9E9E">
+                  <p class="notep1">Tip:</p>
+                  
+                  <p>Applications created using Application Express release 20.1 or later use Friendly URL Syntax. You can revert to f?p Syntax by disabling the Friendly URLs attribute.</p>
+                  
+               </div>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="understanding-friendly-url-syntax.html#GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8">About Friendly URL Syntax</a><br>Friendly URL Syntax uses a standard URL hierarchy and passes parameters in a                 similar fashion to other web applications.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-friendly-url-syntax.html#GUID-6BABA5E4-4C2E-4460-ACC8-D0DB46A53760">Enabling or Disabling Friendly URL Syntax</a><br>Determine if an application uses Friendly URL Syntax or f?p Syntax by         enabling or disabling the Friendly URLs attribute.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-friendly-url-syntax.html#GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033">Customizing a Friendly URL</a><br>Customize a Friendly URL by editing the Path Prefix, Application Alias,         or Page Alias.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="understanding-url-syntax.html#GUID-F9B81EAF-D33F-401D-8349-3952DEDA5460" title="Oracle APEX applications support two types of URL syntax: Friendly URL Syntax and f?p Syntax.">Understanding URL Syntax</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="props_rev_3"><a id="GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8" name="GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8"></a><h3 id="HTMDB-GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8" class="sect3"><span class="enumeration_section">3.8.1.1 </span>About Friendly URL Syntax
+               </h3>
+               <div>
+                  <p>Friendly URL Syntax uses a standard URL hierarchy and passes parameters in a
+                similar fashion to other web applications.</p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8__GUID-B3925224-86A5-4D2D-B84A-387995BB97B0">Friendly URL Hierarchy and Syntax</p>
+                     
+                     
+                     <p>Friendly URL Syntax creates a URL with the following
+                                directory hierarchy and syntax:</p>
+                     <pre class="pre codeblock"><code>https://<span class="italic">hostname</span>:<span class="italic">port</span>/ords/<span class="italic">r</span>/<span class="italic">path_prefix</span>/<span class="italic">app_alias</span>/<span class="italic">page_alias</span>?<span class="italic">parameters</span></code></pre>
+                     </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8__GUID-442D7CC4-09A8-4985-A40E-1B72A81F7998">Friendly URL
+                                Example</p>
+                     
+                     <pre class="pre codeblock"><code>https://<span class="italic">hostname</span>:<span class="italic">port</span>/ords/<span class="italic">r</span>/mycompany/hr-app/update-employees?session=13766599855150</code></pre>
+                     <p>Where:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8__UL_Z54_HLB_5KB">
+                        <li><code class="codeph">https:</code> stands for HyperText Transfer Protocol and operates at the application layer.
+                        </li>
+                        <li><code class="codeph"><span class="codeinlineitalic">hostname</span></code> is the domain name of the server. It can also include a port number or an IP address.
+                        </li>
+                        <li> <code class="codeph"><span class="codeinlineitalic">port</span></code> is the port number assigned when configuring Oracle REST Data Services.
+                        </li>
+                        <li><code class="codeph">ords</code> is the service name defined when configuring Oracle REST Data Services.
+                        </li>
+                        <li><code class="codeph"><span class="codeinlineitalic">r</span></code> is the router shortcut.
+                                        This value is a constant and should never be changed.
+                        </li>
+                        <li><code class="codeph">mycompany</code> is the <code class="codeph"><span class="codeinlineitalic">path_prefix</span></code> which is URI path prefix used to access RESTful Services. When you create a workspace, this value defaults to workspace name. You can customize the URI path prefix by editing the Path Prefix attribute in Administration, Manage Service, Workspace Preferences, SQL Workshop.
+                        </li>
+                        <li><code class="codeph">hr-app</code> is the <code class="codeph"><span class="codeinlineitalic">app_alias</span></code>. In a new application, the Application Alias defaults to the application Name. You can edit the Application Alias in the application Definition. The Application Alias must be unique within the workspace.
+                        </li>
+                        <li><code class="codeph">update-employees</code> is the <code class="codeph"><span class="codeinlineitalic">page_alias</span></code>. In a new application, the Page Alias defaults to the page Name. You can edit the Page Alias in Page Designer. Page aliases must be unique within the application. When creating a new page, if a Page Name is already used as a Page Alias, then a numeric value is appended to the new Page Alias to make it unique.
+                        </li>
+                        <li><code class="codeph">?session=13766599855150</code> identifies the session ID. When you run an application, the <span>Oracle APEX</span> engine generates a session number that serves as a key to the user's session state.
+                        </li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8__GUID-C5CCC05B-E9E5-41B6-9AE4-BC3E2F5A6056">About URL Parameters</p>
+                     
+                     
+                     <p>The part of the URL after <code class="codeph">/?</code> can list
+                                        <code class="codeph">parameters</code>.
+                     </p>
+                     <pre class="pre codeblock"><code>http://<span class="italic">hostname</span>:<span class="italic">port</span>/ords/<span class="italic">r</span>/<span class="italic">path_prefix</span>/<span class="italic">app_alias</span>/<span class="italic">page_alias</span>?<span class="italic">parameters</span> (Such as —
+        p7_customer_id=377&amp;clear=7&amp;session=1247058356345&amp;cs=3MdkfQa9NLmkyHAbwGPg3U-nmA7XIw5sWjU2rMzSvOy_wP1_z7BBI-Gbh2JgvffARgcYJy8id4VtL3d0l1tYm0w)</code></pre>
+                     <p>Supported parameters include:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8__UL_LSK_GPL_XKB">
+                        <li><code class="codeph">session</code></li>
+                        <li><code class="codeph">request</code></li>
+                        <li><code class="codeph">clear</code></li>
+                        <li><code class="codeph">debug</code></li>
+                        <li><code class="codeph">application/page items</code></li>
+                        <li><code class="codeph">printerFriendly</code></li>
+                        <li><code class="codeph">trace</code></li>
+                        <li><code class="codeph">timezone</code></li>
+                        <li><code class="codeph">lang</code></li>
+                        <li><code class="codeph">territory</code></li>
+                        <li><code class="codeph">cs</code></li>
+                        <li><code class="codeph">dialogCs</code></li>
+                        <li><code class="codeph">x01</code></li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8__GUID-5D440199-9B14-4C95-B469-E5A5AF8167AF">
+                     <p class="notep1">See Also:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-313EF6E9-3449-418B-8900-1A7DA200F6D8__UL_ZFG_DB5_TKB">
+                        <li><a href="understanding-session-state-management.html#GUID-CE2A38B5-75B7-4C43-ACB0-685E16C6ACF9" title="Oracle APEX transparently maintains session state and provides developers with the ability to get and set session state values from any page in the application.">Understanding Session State Management</a></li>
+                        <li><a href="about-publishing-an-application-url.html#GUID-AE39B235-A734-499C-97B5-FD042774A260" title="Once you deploy your application, load the data, and create users, you can publish your production URL.">About Publishing an Application URL</a></li>
+                     </ul>
+                     
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-friendly-url-syntax.html#GUID-716B85EC-2D9B-49F7-BABE-2C4CA347F198" title="Friendly URL Syntax creates a URL structure that identifies the address of Oracle APEX, the application, the page, and uses standard web parameter syntax.">Understanding Friendly URL Syntax</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-6BABA5E4-4C2E-4460-ACC8-D0DB46A53760" name="GUID-6BABA5E4-4C2E-4460-ACC8-D0DB46A53760"></a><h3 id="HTMDB-GUID-6BABA5E4-4C2E-4460-ACC8-D0DB46A53760" class="sect3"><span class="enumeration_section">3.8.1.2 </span>Enabling or Disabling Friendly URL
+        Syntax
+               </h3>
+               <div>
+                  <p>Determine if an application uses Friendly URL Syntax or f?p Syntax by
+        enabling or disabling the Friendly URLs attribute.</p>
+                  <div class="section">
+                     
+                     <p>Applications created using <span>Oracle APEX</span> release 20.1 or later use Friendly URL Syntax. You can revert to f?p Syntax by
+                disabling the Friendly URLs attribute.
+                     </p>
+                     
+                  </div>
+                  <p>To enable Friendly URL Syntax:</p>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                     <li class="stepexpand"><span>Select an application.</span><div>The Application home page appears.</div>
+                     </li>
+                     <li class="stepexpand"><span>Navigate to the Edit Application Definition page. Navigation options
+                    include:</span><ul>
+                           <li>Click the <span class="uicontrol bold">Edit Application Definition</span>
+                        button.
+                           </li>
+                           <li>From Shared Components:
+                              <ul style="list-style-type: disc;" id="GUID-6BABA5E4-4C2E-4460-ACC8-D0DB46A53760__UL_ARR_ZLC_QKB">
+                                 <li>
+                                    
+                                    <p>Click <span class="uicontrol bold">Shared Components</span>.
+                                    </p>
+                                    
+                                 </li>
+                                 <li>
+                                    
+                                    <p>Under Application Logic, click <span class="uicontrol bold">Application
+                                        Definition</span>.
+                                    </p>
+                                    
+                                 </li>
+                              </ul>
+                           </li>
+                        </ul>
+                        <div>
+                           
+                           <p>The Definition page appears.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Under Properties, configure the <span class="uicontrol bold">Friendly URLs</span>
+                    attribute:</span><ul id="GUID-6BABA5E4-4C2E-4460-ACC8-D0DB46A53760__CHOICES_I4K_XQT_TKB">
+                           <li><span class="uicontrol bold">On</span> - If set to <span class="uicontrol bold">On</span>,
+                        application uses Friendly URLs Syntax in which the URL consists of a
+                        directory structure based on the Application Alias, Page Alias, and standard
+                        web parameter syntax. 
+                           </li>
+                           <li><span class="uicontrol bold">Off</span> - If set to <span class="uicontrol bold">Off</span>, the
+                        application uses f?p= Syntax.
+                           </li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Apply Changes</span> to save your changes.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-friendly-url-syntax.html#GUID-716B85EC-2D9B-49F7-BABE-2C4CA347F198" title="Friendly URL Syntax creates a URL structure that identifies the address of Oracle APEX, the application, the page, and uses standard web parameter syntax.">Understanding Friendly URL Syntax</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033" name="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033"></a><h3 id="HTMDB-GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033" class="sect3"><span class="enumeration_section">3.8.1.3 </span>Customizing a Friendly URL
+               </h3>
+               <div>
+                  <p>Customize a Friendly URL by editing the Path Prefix, Application Alias,
+        or Page Alias.</p>
+                  <div class="section">
+                     
+                     <p>Friendly URL Syntax creates a URL with the following directory hierarchy
+                and syntax:</p>
+                     <pre class="pre codeblock"><code>https://<span class="italic">hostname</span>:<span class="italic">port</span>/ords/<span class="italic">r</span>/<span class="italic">path_prefix</span>/<span class="italic">app_alias</span>/<span class="italic">page_alias</span>?<span class="italic">parameters</span></code></pre>
+                     <p>You can customize the follow parts of Friendly URL:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033__UL_NSB_VL1_5KB">
+                        <li>Path Prefix - <code class="codeph"><span class="codeinlineitalic">path_prefix</span></code> is URI path prefix to be used to access RESTful Services. When you create a workspace, this value defaults to workspace name. You can customize the URI path prefix by editing Path Prefix attribute in Workspace Administration.
+                        </li>
+                        <li>Application Alias - <code class="codeph"><span class="codeinlineitalic">app_alias</span></code> is an alternate alphanumeric application identifier called the Application Alias. In a new application, the Application Alias defaults to the application Name. You can edit the Application Alias in the application Definition.
+                        </li>
+                        <li>Page Alias - <code class="codeph"><span class="codeinlineitalic">page_alias</span></code> is an alphanumeric alias for this page called the Page Alias. In a new application, the Page Alias defaults to the page Name. You can edit the Page Alias in Page Designer.
+                        </li>
+                     </ul>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033__GUID-9D78D6D4-AB46-4964-9028-93571CAC93D1">Friendly URL Customization Example</p>
+                     
+                     
+                     <p>Suppose you have an application with the following URL:</p>
+                     <pre class="pre codeblock"><code>http://<span class="italic">hostname</span>:<span class="italic">port</span>/ords/r/example/355/2?session=13766599855150</code></pre>
+                     <p>Suppose you want to make the following changes:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033__UL_INJ_JC1_5KB">
+                        <li><code class="codeph"><span class="codeinlineitalic">path_prefix</span></code> - Change <code class="codeph">example</code> to <code class="codeph">mycompany</code>.
+                        </li>
+                        <li><code class="codeph"><span class="codeinlineitalic">app_alias</span></code> - Change <code class="codeph">355</code> to <code class="codeph">myapp</code> . 
+                        </li>
+                        <li><code class="codeph"><span class="codeinlineitalic">page_alias</span></code> - Change <code class="codeph">2</code> to <code class="codeph">myinfo</code>. 
+                        </li>
+                     </ul>
+                     
+                     <p>The revised URL will display as:</p>
+                     <pre class="pre codeblock"><code>http://<span class="italic">hostname</span>:<span class="italic">port</span>/ords/r/mycompany/myapp/myinfo?session=13766599855150 </code></pre>
+                     </div>
+                  <p>To customize a Friendly URL by editing the Path Prefix,
+                Application Alias, or Page Alias:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Sign in to <span>Oracle APEX</span>.</span></li>
+                     <li class="stepexpand"><span>To change the Path Prefix:</span><ol type="a" id="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033__SUBSTEPS_A5Y_1H1_5KB">
+                           <li class="substepexpand"><span>Navigate to the Workspace Administration page. At the top of the
+                            Workspace home page, click the <span class="uicontrol bold">Administration</span>
+                            menu and select <span class="uicontrol bold">Administration</span>.</span></li>
+                           <li class="substepexpand"><span>On the Workspace Administration home page, click <span class="uicontrol bold">Manage
+                                Service</span> and then click <span class="uicontrol bold">Set Workspace
+                                Preferences</span>.</span></li>
+                           <li class="substepexpand"><span>Scroll down to SQL Workshop.</span></li>
+                           <li class="substepexpand"><span>In <span class="uicontrol bold">Path Prefix</span>, enter a new Path Prefix. In a
+                            new workspace, Path Prefix defaults to the workspace name. For example
+                            change the Path Prefix to <code class="codeph">mycompany</code>.</span><div>
+                                 
+                                 <div class="infobox-tip" id="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033__GUID-FF007357-02A9-47C2-806F-2F5275D92B4C">
+                                    <p class="notep1">Tip:</p>
+                                    
+                                    <p>Path Prefix only displays if <span class="uicontrol bold">Enabled RESTful
+                                        Services</span> is set to
+                                    <span class="uicontrol bold">Yes</span>.
+                                    </p>
+                                    
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Apply Changes</span> to save your changes.</span><div>Manage Service page appears.</div>
+                           </li>
+                           <li class="substepexpand"><span>Return to the Workspace home page. Click the APEX logo (Oracle APEX
+                            Home) in the upper left corner.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To change the Application Alias:</span><ol type="a" id="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033__SUBSTEPS_VSL_HG1_5KB">
+                           <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li class="substepexpand"><span>Select the application.</span></li>
+                           <li class="substepexpand"><span>On Application home page, click the <span class="uicontrol bold">Edit Application
+                                Definition</span> button.</span><div>The application Definition page
+                            appears.</div>
+                           </li>
+                           <li class="substepexpand"><span>Under Name, edit the <span class="uicontrol bold">Application Alias</span>
+                            attribute. For example, enter <code class="codeph">myapp</code>.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Apply Changes</span> to save your changes.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To change the Page Alias:</span><ol type="a" id="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033__SUBSTEPS_LBY_CH1_5KB">
+                           <li><span>View the page in Page Designer.</span></li>
+                           <li><span>In either the Rendering tab, select the page name.</span></li>
+                           <li><span>In the Property Editor, find the Identification group.</span></li>
+                           <li><span>Under Identification, Page Alias attribute - Enter an alphanumeric
+                            alias for this page. For example, enter <code class="codeph">myinfo</code>.</span></li>
+                           <li><span>To save your changes, click <span class="uicontrol bold">Save</span> or
+                                <span class="uicontrol bold">Save and Run Page</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Run the page. Click  or <span class="uicontrol bold">Save and Run Page</span>.</span><div>The revised URL displays
+                    as:<pre class="pre codeblock"><code>http://<span class="italic">hostname</span>:<span class="italic">port</span>/<span class="italic">ords</span>/<span class="italic">r</span>/mycompany/myapp/myinfo?session=13766599855150 </code></pre></div>
+                     </li>
+                  </ol>
+                  <div class="section">
+                     
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-FEADECFC-612D-406B-ADE5-67CAFE3F8033__GUID-0DEC2873-061C-4228-9239-0E93611144A0">
+                     <p class="notep1">See Also:</p>
+                     
+                     <p><a href="../aeadm/configuring-workspace-preferences.html#AEADM-GUID-140DE54B-E74A-47E0-AFFE-436F6FC329C0" target="_blank">Enabling RESTful Services and Defining a Path Prefix for a Workspace</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></p>
+                     
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-friendly-url-syntax.html#GUID-716B85EC-2D9B-49F7-BABE-2C4CA347F198" title="Friendly URL Syntax creates a URL structure that identifies the address of Oracle APEX, the application, the page, and uses standard web parameter syntax.">Understanding Friendly URL Syntax</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

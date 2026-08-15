@@ -1,0 +1,141 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Providing Security Through Authorization">
+      <meta name="abstract" content="Extend the security of your application by creating an authorization scheme.">
+      <meta name="description" content="Extend the security of your application by creating an authorization scheme.">
+      <meta name="DC.Relation" scheme="URI" content="managing-application-security.html#GUID-417EAE67-7A36-4AE0-816B-D28716829F96">
+      <meta name="DC.Relation" scheme="URI" content="how-authorization-schemes-work.html#GUID-A26B0225-29F8-424D-B546-4216393F705D">
+      <meta name="DC.Relation" scheme="URI" content="about-authorization-scheme-types.html#GUID-991AFE5A-48B7-4D75-9EEC-44152A2F52F6">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-authorization-scheme.html#GUID-141BE8F4-5949-4F42-8A9A-62A7657C2375">
+      <meta name="DC.Relation" scheme="URI" content="attaching-an-authorization-scheme.html#GUID-C4770AB1-D084-4C19-8080-0CFF7FADFB29">
+      <meta name="DC.Relation" scheme="URI" content="editing-authorization-scheme.html#GUID-439E713B-7238-48D6-BE5A-A6D38137F694">
+      <meta name="DC.Relation" scheme="URI" content="copying-or-subscribing-to-an-authorization-scheme.html#GUID-949FC35F-22E7-4DBC-BCD7-91CEF1DDDF46">
+      <meta name="DC.Relation" scheme="URI" content="viewing-authorization-reports.html#GUID-237E3304-C47B-45A5-9903-03A86BC972C5">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-8FBF5F46-0541-4859-8470-D10E333DD271">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Extend the security of your application by creating an authorization scheme.">
+      <meta name="description" content="Extend the security of your application by creating an authorization scheme.">
+      <title>Providing Security Through Authorization</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Extend the security of your application by creating an authorization scheme.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="viewing-authentication-scheme-reports.html" title="Previous" type="text/html">
+      <link rel="next" href="how-authorization-schemes-work.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Providing Security Through Authorization","description":"Extend the security of your application by creating an authorization scheme.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="viewing-authentication-scheme-reports.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="how-authorization-schemes-work.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-8FBF5F46-0541-4859-8470-D10E333DD271" name="GUID-8FBF5F46-0541-4859-8470-D10E333DD271"></a><a id="HTMDB12004"></a><a id="4000:4070"></a>
+         
+         <h2 id="HTMDB-GUID-8FBF5F46-0541-4859-8470-D10E333DD271" class="sect2"><span class="enumeration_section">21.5 </span>Providing Security Through Authorization
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Extend the security of your application by creating an authorization scheme.</p>
+               <p> Authorization is a broad term for controlling access to resources based on user privileges. While conditions control the rendering and processing of specific page controls or components, authorization schemes control user access to specific controls or components.</p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="how-authorization-schemes-work.html#GUID-A26B0225-29F8-424D-B546-4216393F705D">How Authorization Schemes Work</a><br>Learn about how an authorization scheme extends the security of your application's authentication scheme.
+                  </li>
+                  <li class="ulchildlink"><a href="about-authorization-scheme-types.html#GUID-991AFE5A-48B7-4D75-9EEC-44152A2F52F6">About Authorization Scheme Types</a><br>Select an authorization scheme type when you create an authorization         scheme.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-an-authorization-scheme.html#GUID-141BE8F4-5949-4F42-8A9A-62A7657C2375">Creating an Authorization Scheme</a><br>Create an authorization scheme on the Shared Components page.
+                  </li>
+                  <li class="ulchildlink"><a href="attaching-an-authorization-scheme.html#GUID-C4770AB1-D084-4C19-8080-0CFF7FADFB29">Attaching an Authorization Scheme to an Application, Page, or Components</a><br>Attach an authorization scheme to an entire application, page, control, or         component.
+                  </li>
+                  <li class="ulchildlink"><a href="editing-authorization-scheme.html#GUID-439E713B-7238-48D6-BE5A-A6D38137F694">Editing an Authorization Scheme</a><br>Learn how to edit an authorization scheme.
+                  </li>
+                  <li class="ulchildlink"><a href="copying-or-subscribing-to-an-authorization-scheme.html#GUID-949FC35F-22E7-4DBC-BCD7-91CEF1DDDF46">Copying or Subscribing to an Authorization Scheme</a><br>Copy an authorization scheme from the current application or from another         applications. When copying an authorization scheme from another app, you can also subscribe         to it.
+                  </li>
+                  <li class="ulchildlink"><a href="viewing-authorization-reports.html#GUID-237E3304-C47B-45A5-9903-03A86BC972C5">Viewing Authorization Reports</a><br>View the Authorization Scheme Subscription and Authorization Scheme Utilization reports to better manage authorization schemes within your application.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-application-security.html#GUID-417EAE67-7A36-4AE0-816B-D28716829F96" title="Administrators are primarily responsible for ensuring the security of the Oracle APEX installation and developers are responsible for building secure applications. Learn about how to implement best practices for APEX application security.">Managing Application Security</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

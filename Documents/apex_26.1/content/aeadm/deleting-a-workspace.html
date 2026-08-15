@@ -1,0 +1,440 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Deleting a Workspace">
+      <meta name="abstract" content="Deleting a workspace does not remove any of the associated database objects. To remove the associated schemas, a database administrator (DBA) must use a standard database administration tool, such as Oracle Enterprise Manager or SQLcl.">
+      <meta name="description" content="Deleting a workspace does not remove any of the associated database objects. To remove the associated schemas, a database administrator (DBA) must use a standard database administration tool, such as Oracle Enterprise Manager or SQLcl.">
+      <meta name="DC.subject" content="Oracle APEX administrator, deleting a workspace, workspace, deleting, purging, purging inactive workspaces, removing resources, deleting inactive, deleting from Workspace Actions, deleting from Existing Workspaces report">
+      <meta name="keywords" content="Oracle APEX administrator, deleting a workspace, workspace, deleting, purging, purging inactive workspaces, removing resources, deleting inactive, deleting from Workspace Actions, deleting from Existing Workspaces report">
+      <meta name="DC.Relation" scheme="URI" content="managing-existing-workspaces.html#GUID-ACCB0B3A-C7DE-40F7-BD57-716417FD71A9">
+      <meta name="DC.Relation" scheme="URI" content="deleting-a-workspace.html#GUID-C9A4B9CE-2453-44DD-A356-161BE8A1ACB3">
+      <meta name="DC.Relation" scheme="URI" content="deleting-a-workspace.html#GUID-B8FA430F-08AE-4F89-A2A6-1E20A06B87A7">
+      <meta name="DC.Relation" scheme="URI" content="deleting-a-workspace.html#GUID-6D6C1EB1-7751-4BCD-8F26-9959239C9FDD">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Daniel Hochleitner">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-51931BAC-F108-45D1-9DD1-31D0BA5FBBB3">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Deleting a workspace does not remove any of the associated database objects. To remove the associated schemas, a database administrator (DBA) must use a standard database administration tool, such as Oracle Enterprise Manager or SQLcl.">
+      <meta name="description" content="Deleting a workspace does not remove any of the associated database objects. To remove the associated schemas, a database administrator (DBA) must use a standard database administration tool, such as Oracle Enterprise Manager or SQLcl.">
+      <title>Deleting a Workspace</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Administration Guide ">
+      <meta property="og:description" content="Deleting a workspace does not remove any of the associated database objects. To remove the associated schemas, a database administrator (DBA) must use a standard database administration tool, such as Oracle Enterprise Manager or SQLcl.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Administration Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-administration-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:12:43-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26655-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="isolating-workspace-to-prevent-browser-attacks.html" title="Previous" type="text/html">
+      <link rel="next" href="locking-a-workspace.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Administration Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEADM">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Deleting a Workspace","description":"Deleting a workspace does not remove any of the associated database objects. To remove the associated schemas, a database administrator (DBA) must use a standard database administration tool, such as Oracle Enterprise Manager or SQLcl.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="isolating-workspace-to-prevent-browser-attacks.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="locking-a-workspace.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-51931BAC-F108-45D1-9DD1-31D0BA5FBBB3" name="GUID-51931BAC-F108-45D1-9DD1-31D0BA5FBBB3"></a><a id="AEADM280"></a><a id="4050:81"></a><a id="4050:82"></a><a id="4050:83"></a>
+         
+         <h2 id="AEADM-GUID-51931BAC-F108-45D1-9DD1-31D0BA5FBBB3" class="sect2"><span class="enumeration_section">3.11.4 </span>Deleting a Workspace
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Deleting a workspace does not remove any of the associated database objects.
+                To remove the associated schemas, a database administrator (DBA) must use a standard
+                database administration tool, such as Oracle Enterprise Manager or <span>SQLcl</span>. 
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="deleting-a-workspace.html#GUID-C9A4B9CE-2453-44DD-A356-161BE8A1ACB3">Identifying and Deleting Inactive Workspaces</a><br>Learn how to identify and delete inactive workspaces.
+                  </li>
+                  <li class="ulchildlink"><a href="deleting-a-workspace.html#GUID-B8FA430F-08AE-4F89-A2A6-1E20A06B87A7">Deleting Workspaces in a Full Development Environment</a><br>Delete workspaces in a full development environment.
+                  </li>
+                  <li class="ulchildlink"><a href="deleting-a-workspace.html#GUID-6D6C1EB1-7751-4BCD-8F26-9959239C9FDD">Deleting Workspaces in a Runtime Development Environment</a><br>Delete workspaces in a runtime development environment.
+                  </li>
+               </ul>
+               <div class="infoboxnotealso" id="GUID-51931BAC-F108-45D1-9DD1-31D0BA5FBBB3__GUID-ED3782F8-2C7D-4079-9400-CE4840D93EA3">
+                  <p class="notep1">See Also:</p>
+                  <p><a href="viewing-workspace-details-report.html#GUID-181EF0D0-EC9E-4E8B-9FFD-BCECAC91C524" title="View workspace information on the Workspace Details page.">Viewing the Workspace Details Report</a> and <a href="creating-workspaces.html#GUID-4C221D31-B584-40DB-A407-A4CABDECDAD8" title="Users access Oracle APEX by signing in to a shared work area called a workspace. An administrator can create workspaces manually in Administration Services or take advantage of an automated approach in which users click a link a login page.">Creating Workspaces in Administration Services</a></p>
+               </div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-existing-workspaces.html#GUID-ACCB0B3A-C7DE-40F7-BD57-716417FD71A9" title="Instance administrators can manage existing workspaces within an Oracle APEX instance.">Managing Existing Workspaces</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="AEADM29217"></a><div class="props_rev_3"><a id="GUID-C9A4B9CE-2453-44DD-A356-161BE8A1ACB3" name="GUID-C9A4B9CE-2453-44DD-A356-161BE8A1ACB3"></a><h3 id="AEADM-GUID-C9A4B9CE-2453-44DD-A356-161BE8A1ACB3" class="sect3"><span class="enumeration_section">3.11.4.1 </span>Identifying and Deleting Inactive Workspaces
+               </h3>
+               <p>Learn how to identify and delete inactive workspaces.</p>
+               <div>
+                  <ul class="ullinks">
+                     <li class="ulchildlink"><a href="deleting-a-workspace.html#GUID-55E52E3E-82C8-428C-BF7F-8A5839AF9799">How to Identify Inactive Workspaces</a><br></li>
+                     <li class="ulchildlink"><a href="deleting-a-workspace.html#GUID-5891A235-400C-45E7-A26B-1FBC73755327">Identifying Inactive Workspaces By Checking Recent Updates</a><br></li>
+                     <li class="ulchildlink"><a href="deleting-a-workspace.html#GUID-79FE79A6-481E-4BF3-824A-D1BED70FBCC8">Removing the Resources Associated with Inactive Workspaces</a><br></li>
+                     <li class="ulchildlink"><a href="deleting-a-workspace.html#GUID-F6625D64-2F06-4793-BD3E-D7201C70F088">Deleting Inactive Workspaces</a><br></li>
+                  </ul>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="deleting-a-workspace.html#GUID-51931BAC-F108-45D1-9DD1-31D0BA5FBBB3" title="Deleting a workspace does not remove any of the associated database objects. To remove the associated schemas, a database administrator (DBA) must use a standard database administration tool, such as Oracle Enterprise Manager or SQLcl.">Deleting a Workspace</a></p>
+                     </div>
+                  </div>
+               </div>
+               <a id="AEADM29218"></a><div class="props_rev_3"><a id="GUID-55E52E3E-82C8-428C-BF7F-8A5839AF9799" name="GUID-55E52E3E-82C8-428C-BF7F-8A5839AF9799"></a><h4 id="AEADM-GUID-55E52E3E-82C8-428C-BF7F-8A5839AF9799" class="sect4"><span class="enumeration_section">3.11.4.1.1 </span>How to Identify Inactive Workspaces
+                  </h4>
+                  <div>
+                     <p>If you are managing a large hosted <span>Oracle APEX</span> instance, manually deleting inactive workspaces can free up resources for other users. The process of manually deleting inactive workspaces consists of the following steps:
+                     </p>
+                     <ul style="list-style-type: disc;">
+                        <li>
+                           <p><span class="bold">Step 1:</span> Identify inactive workspaces. See <a href="deleting-a-workspace.html#GUID-5891A235-400C-45E7-A26B-1FBC73755327">Identifying Inactive Workspaces By Checking Recent Updates</a>.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="bold">Step 2:</span> Remove the resources (that is, the database schemas, tablespaces, and data files) associated with each inactive workspace. See <a href="deleting-a-workspace.html#GUID-79FE79A6-481E-4BF3-824A-D1BED70FBCC8">Removing the Resources Associated with Inactive Workspaces</a>.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="bold">Step 3:</span> Drop the inactive workspaces from <span>APEX</span>. See <a href="deleting-a-workspace.html#GUID-F6625D64-2F06-4793-BD3E-D7201C70F088">Deleting Inactive Workspaces</a>.
+                           </p>
+                        </li>
+                     </ul>
+                     <div class="infobox-tip" id="GUID-55E52E3E-82C8-428C-BF7F-8A5839AF9799__GUID-E6375C23-2DE5-4776-A1FB-707F373E1E2D">
+                        <p class="notep1">Tip:</p>
+                        <p>To systematically purge inactive workspaces, you must configure Workspace Purge settings. See <a href="purging-inactive-workspaces.html#GUID-31534DD1-50AF-4DFE-9FD7-409C73437D20" title="Inactive workspaces consume valuable storage space and degrade system performance. Instance administrator can configure an instance to periodically purge inactive workspaces.">Purging Inactive Workspaces</a>.
+                        </p>
+                     </div>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="deleting-a-workspace.html#GUID-C9A4B9CE-2453-44DD-A356-161BE8A1ACB3" title="Learn how to identify and delete inactive workspaces.">Identifying and Deleting Inactive Workspaces</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="AEADM29219"></a><div class="props_rev_3"><a id="GUID-5891A235-400C-45E7-A26B-1FBC73755327" name="GUID-5891A235-400C-45E7-A26B-1FBC73755327"></a><h4 id="AEADM-GUID-5891A235-400C-45E7-A26B-1FBC73755327" class="sect4"><span class="enumeration_section">3.11.4.1.2 </span>Identifying Inactive Workspaces By Checking Recent Updates
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>The first step in determining if a workspace is inactive is to establish some basic
+        rules. A common approach is to base the rules on the <span>Oracle APEX</span> activity records found in the current <span>APEX</span> engine schema. 
+                        </p>
+                        <p>The following DDL (data definition language) creates a table of all workspaces
+        requested before June 28, 2004 but that have been inactive since June 10, 2004. In this
+        example, inactivity is determined by checking a key within the <span>APEX</span> engine schema for the most recent updates by each workspace.
+                        </p><pre class="oac_no_warn" dir="ltr">ALTER SESSION SET CURRENT_SCHEMA = <span>APEX_260100</span>;
+CREATE TABLE ws_to_purge AS
+ SELECT c.security_group_id, c.company_name, c.admin_email, c.request_date,
+ SYSDATE last_updated_on, 'Y' ok_to_delete
+   FROM wwv_flow_provision_company c
+  WHERE
+c.request_date &lt;= to_date('20040628','YYYYMMDD') AND
+     (  not exists
+ (SELECT NULL /* Activity Log */
+        FROM wwv_flow_activity_log l
+       WHERE l.security_group_id = c.security_group_id
+         AND l.time_stamp &gt; to_date('20040610','YYYYMMDD'))
+ )
+    AND NOT EXISTS
+     (SELECT NULL /* workspace applications */
+        FROM wwv_flows f
+       WHERE f.security_group_id = c.security_group_id
+         AND f.last_updated_on &gt; to_date('20040610','YYYYMMDD'))
+    AND NOT EXISTS
+     (SELECT NULL /* Pages */
+        FROM wwv_flow_steps s
+       WHERE s.security_group_id = c.security_group_id
+         AND s.last_updated_on &gt; to_date('20040610','YYYYMMDD'))
+    AND NOT EXISTS
+     (SELECT NULL /* Regions */
+        FROM wwv_flow_page_plugs p
+       WHERE p.security_group_id = c.security_group_id
+         AND p.last_updated_on &gt; to_date('20040610','YYYYMMDD'))
+    AND NOT EXISTS
+     (SELECT NULL /* Items */
+        FROM wwv_flow_step_items i
+       WHERE i.security_group_id = c.security_group_id
+         AND i.last_updated_on &gt; to_date('20040610','YYYYMMDD'))
+    AND NOT EXISTS
+     (SELECT NULL /* Templates */
+        FROM wwv_flow_templates t
+       WHERE t.security_group_id = c.security_group_id
+         AND t.last_updated_on &gt; to_date('20040610','YYYYMMDD'))
+    AND NOT EXISTS
+     (SELECT NULL /* Files uploaded */
+        FROM wwv_flow_file_objects$ o
+       WHERE o.security_group_id = c.security_group_id
+         AND o.created_on &gt; to_date('20040610','YYYYMMDD'))
+    AND NOT EXISTS
+     (SELECT NULL /* SQL Workshop history */
+        FROM wwv_flow_sw_sql_cmds s
+       WHERE s.security_group_id = c.security_group_id
+         AND s.created_on &gt; to_date('20040610','YYYYMMDD'));
+</pre>
+                        </div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-5891A235-400C-45E7-A26B-1FBC73755327__GUID-CCDF8CE0-9010-41F8-8EB5-3DF63B164B2F">
+                        <p class="notep1">See Also:</p>
+                        
+                        <p><a href="managing-schemas.html#GUID-9490814F-6A63-473D-910C-F38E4EE8362A" title="Determine the current APEX engine schema for an instance.">Determining the Oracle APEX Engine Schema</a></p>
+                        
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="deleting-a-workspace.html#GUID-C9A4B9CE-2453-44DD-A356-161BE8A1ACB3" title="Learn how to identify and delete inactive workspaces.">Identifying and Deleting Inactive Workspaces</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="AEADM278"></a><div class="props_rev_3"><a id="GUID-79FE79A6-481E-4BF3-824A-D1BED70FBCC8" name="GUID-79FE79A6-481E-4BF3-824A-D1BED70FBCC8"></a><h4 id="AEADM-GUID-79FE79A6-481E-4BF3-824A-D1BED70FBCC8" class="sect4"><span class="enumeration_section">3.11.4.1.3 </span>Removing the Resources Associated with Inactive Workspaces
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>After you have identified inactive workspaces in a single table, the next step is to remove them. </p>
+                        <div class="infoboxnote" id="GUID-79FE79A6-481E-4BF3-824A-D1BED70FBCC8__GUID-B8903675-3966-4F11-865B-ED40260EE308">
+                           <p class="notep1">Note:</p>
+                           <p>Before removing the schemas, tablespaces, or data files associated with inactive workspaces, make sure these resources are not being used in any other workspace or application.</p>
+                        </div>
+                        <p>To remove the resources associated with inactive workspaces:</p>
+                     </div>
+                     <ol>
+                        <li class="stepexpand"><span>Identify the schemas used by the workspaces to be deleted by joining the table containing the identified inactive workspaces to <code class="codeph">wwv_flow_company_schemas.</code> </span></li>
+                        <li class="stepexpand"><span>Drop the schemas, tablespaces, and data files used exclusively by the inactive workspaces from the database. You can identify the schemas to drop by running a query similar to the following:</span><div><pre class="oac_no_warn" dir="ltr">SELECT s.schema
+  FROM ws_to_purge ws,
+       wwv_flow_company_schemas s
+WHERE s.security_group_id = ws.security_group_id
+   AND ws.ok_to_delete = 'Y';
+</pre></div>
+                        </li>
+                     </ol>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="deleting-a-workspace.html#GUID-C9A4B9CE-2453-44DD-A356-161BE8A1ACB3" title="Learn how to identify and delete inactive workspaces.">Identifying and Deleting Inactive Workspaces</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="AEADM279"></a><div class="props_rev_3"><a id="GUID-F6625D64-2F06-4793-BD3E-D7201C70F088" name="GUID-F6625D64-2F06-4793-BD3E-D7201C70F088"></a><h4 id="AEADM-GUID-F6625D64-2F06-4793-BD3E-D7201C70F088" class="sect4"><span class="enumeration_section">3.11.4.1.4 </span>Deleting Inactive Workspaces
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Once you remove the resources associated with an inactive workspace, you can delete the workspace. You can delete inactive workspaces manually using the Administration Services application. Or, you can delete them programmatically as shown in the following PL/SQL example.</p><pre class="oac_no_warn" dir="ltr">BEGIN 
+     FOR c1 IN (SELECT security_group_id  
+                 FROM ws_to_purge
+                 WHERE ok_to_delete = 'Y')
+     LOOP
+         WWV_FLOW_PROVISIONING.TERMINATE_SERVICE_BY_SGID(c1.security_group_id);
+     END LOOP;
+ END;
+</pre></div>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="deleting-a-workspace.html#GUID-C9A4B9CE-2453-44DD-A356-161BE8A1ACB3" title="Learn how to identify and delete inactive workspaces.">Identifying and Deleting Inactive Workspaces</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div>
+            </div><a id="AEADM281"></a><div class="props_rev_3"><a id="GUID-B8FA430F-08AE-4F89-A2A6-1E20A06B87A7" name="GUID-B8FA430F-08AE-4F89-A2A6-1E20A06B87A7"></a><h3 id="AEADM-GUID-B8FA430F-08AE-4F89-A2A6-1E20A06B87A7" class="sect3"><span class="enumeration_section">3.11.4.2 </span>Deleting Workspaces in a Full Development Environment
+               </h3>
+               <div>
+                  <p>Delete workspaces in a full development environment.</p>
+                  <div class="section">
+                     <p>To delete a workspace:</p>
+                  </div>
+                  <ol>
+                     <li><span>Sign in to <span>Oracle APEX</span> Administration Services.</span></li>
+                     <li><span>Click <span class="uicontrol bold">Manage Workspaces</span>.</span></li>
+                     <li><span>From Workspace Actions:</span><ol type="a" id="GUID-B8FA430F-08AE-4F89-A2A6-1E20A06B87A7__SUBSTEPS_PT3_QZ2_3CC">
+                           <li class="substepexpand"><span>Under Workspace Actions, click <span class="uicontrol bold">Remove
+                            Workspace</span>.</span><div>
+                                 
+                                 <p>The Remove Workspace page appears.</p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Workspace - Select the workspace to be removed and click
+                                <span class="uicontrol bold">Next</span>.</span></li>
+                           <li class="substepexpand"><span>On the Remove Workspace page:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-B8FA430F-08AE-4F89-A2A6-1E20A06B87A7__UL_FKH_S1F_3CC">
+                                    <li>Review the workspace name and the number of
+                                    applications and users.</li>
+                                    <li>Select <span class="uicontrol bold">Check to confirm that you wish to
+                                        proceed with the removal</span>.
+                                    </li>
+                                    <li>Click <span class="uicontrol bold">Next</span>.
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Confirm the displayed information and click <span class="uicontrol bold">Remove
+                                Workspace</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li><span>From the Existing Workspaces page:</span><ol type="a" id="GUID-B8FA430F-08AE-4F89-A2A6-1E20A06B87A7__SUBSTEPS_NLR_R42_3CC">
+                           <li class="substepexpand"><span>Under Workspace Reports, click <span class="uicontrol bold">Existing
+                                Workspaces</span>.</span><div>
+                                 
+                                 <p>The Existing Workspaces page appears.</p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Under the Action column, click <span class="uicontrol bold">Delete</span>.</span><div>
+                                 
+                                 <p>The Remove Workspace page appears.</p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>On the Remove Workspace page:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-B8FA430F-08AE-4F89-A2A6-1E20A06B87A7__UL_DS5_2P2_3CC">
+                                    <li>Review the workspace name and the number of applications and
+                                    users.</li>
+                                    <li>Select <span class="uicontrol bold">Check to confirm that you wish to proceed with
+                                        the removal</span>.
+                                    </li>
+                                    <li>Click <span class="uicontrol bold">Next</span>.
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Confirm the displayed information and click <span class="uicontrol bold">Remove
+                                Workspace</span>.</span></li>
+                        </ol>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="deleting-a-workspace.html#GUID-51931BAC-F108-45D1-9DD1-31D0BA5FBBB3" title="Deleting a workspace does not remove any of the associated database objects. To remove the associated schemas, a database administrator (DBA) must use a standard database administration tool, such as Oracle Enterprise Manager or SQLcl.">Deleting a Workspace</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="AEADM282"></a><div class="props_rev_3"><a id="GUID-6D6C1EB1-7751-4BCD-8F26-9959239C9FDD" name="GUID-6D6C1EB1-7751-4BCD-8F26-9959239C9FDD"></a><h3 id="AEADM-GUID-6D6C1EB1-7751-4BCD-8F26-9959239C9FDD" class="sect3"><span class="enumeration_section">3.11.4.3 </span>Deleting Workspaces in a Runtime Development Environment
+               </h3>
+               <div>
+                  <p>Delete workspaces in a runtime development environment.</p>
+                  <div class="section">
+                     <p>To delete a workspace in a runtime development environment:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>Start <span>SQLcl</span> and connect to the database where <span>Oracle APEX</span> is installed as <code class="codeph">SYS</code>, for example:</span><div>
+                           
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 
+                                 <p>On Windows:</p>
+                                 <pre class="oac_no_warn" dir="ltr"><span class="italic">SYSTEM_DRIVE:</span>\ <span>sql</span> /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span>
+</pre>
+                                 </li>
+                              <li>
+                                 
+                                 <p>On UNIX and Linux:</p>
+                                 <pre class="oac_no_warn" dir="ltr">$ <span>sql</span> /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span>
+</pre>
+                                 </li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Run the following statement:</span><div><pre class="oac_no_warn" dir="ltr">ALTER SESSION SET CURRENT_SCHEMA = <span>APEX_260100</span>
+</pre></div>
+                     </li>
+                     <li class="stepexpand"><span>Run the following statement:</span><div><pre class="oac_no_warn" dir="ltr">BEGIN
+APEX_INSTANCE_ADMIN.REMOVE_WORKSPACE(<span class="italic">WORKSPACE_NAME</span>, <span class="italic">DROP_USER</span>, <span class="italic">DROP_TABLESPACE</span>)
+END;
+</pre><p>Where:</p>
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><code class="codeph">WORKSPACE_NAME</code> is the name of the workspace.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">DROP_USER</code> is either Y or N. The default is N.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><code class="codeph">DROP_TABLESPACE</code> is either <code class="codeph">Y</code> or <code class="codeph">N</code>. The default is <code class="codeph">N</code>.
+                                 </p>
+                              </li>
+                           </ul>
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="deleting-a-workspace.html#GUID-51931BAC-F108-45D1-9DD1-31D0BA5FBBB3" title="Deleting a workspace does not remove any of the associated database objects. To remove the associated schemas, a database administrator (DBA) must use a standard database administration tool, such as Oracle Enterprise Manager or SQLcl.">Deleting a Workspace</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

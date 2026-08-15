@@ -1,0 +1,145 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="CACHE_PURGE_BY_PAGE Procedure">
+      <meta name="DC.subject" content="CACHE_PURGE_BY_PAGE procedure, APEX_UTIL">
+      <meta name="keywords" content="CACHE_PURGE_BY_PAGE procedure, APEX_UTIL">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-DA79E21A-64C8-4FDC-869C-546972B63188">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>CACHE_PURGE_BY_PAGE Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="CACHE_PURGE_BY_APPLICATION-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="CACHE_PURGE_STALE-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CACHE_PURGE_BY_PAGE Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="CACHE_PURGE_BY_APPLICATION-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="CACHE_PURGE_STALE-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-DA79E21A-64C8-4FDC-869C-546972B63188" name="GUID-DA79E21A-64C8-4FDC-869C-546972B63188"></a>
+         
+         <h2 id="AEAPI-GUID-DA79E21A-64C8-4FDC-869C-546972B63188" class="sect2"><span class="enumeration_section">61.5 </span>CACHE_PURGE_BY_PAGE Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure purges the cache for a given application and page. If the page itself is not cached but contains one or more cached regions, then the cache for these is also purged.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-DA79E21A-64C8-4FDC-869C-546972B63188__GUID-5F892057-8AA3-4D06-ACC2-05812C52427A">Syntax</p><pre class="pre codeblock"><code>APEX_UTIL.CACHE_PURGE_BY_PAGE (
+    p_application  IN NUMBER,
+    p_page         IN NUMBER,
+    p_user_name    IN VARCHAR2 DEFAULT NULL );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-DA79E21A-64C8-4FDC-869C-546972B63188__GUID-9E71AE09-8897-4F94-90F6-9AC78FFCA128">Parameters</p>
+                  <div class="tblformal" id="GUID-DA79E21A-64C8-4FDC-869C-546972B63188__GUID-461201F4-1AD9-4E66-AB03-A4130D2976A7">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d281140e71">Parameter</th>
+                              <th align="left" valign="bottom" width="69%" id="d281140e73">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d281140e77" headers="d281140e71 "><code class="codeph">p_application</code> 
+                              </td>
+                              <td align="left" valign="top" width="69%" headers="d281140e77 d281140e73 ">The identification number (ID) of the application. </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d281140e84" headers="d281140e71 "><code class="codeph">p_page</code> 
+                              </td>
+                              <td align="left" valign="top" width="69%" headers="d281140e84 d281140e73 ">The page number (ID). </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d281140e91" headers="d281140e71 "><code class="codeph">p_user_name</code> 
+                              </td>
+                              <td align="left" valign="top" width="69%" headers="d281140e91 d281140e73 ">The user associated with cached pages and regions.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-DA79E21A-64C8-4FDC-869C-546972B63188__GUID-6D4E2E2E-D69A-45AB-A398-27F19CD2DFC2">Example</p>
+                  <p>The following example demonstrates how to use the <code class="codeph">CACHE_PURGE_BY_PAGE</code> procedure to purge the cache for page 9 of the application currently executing. Additionally, if the <code class="codeph">p_user_name</code> parameter is supplied, this procedure would be further restricted by a specific users cache (only relevant if the cache is set to be by user).
+                  </p><pre class="pre codeblock"><code>BEGIN
+    APEX_UTIL.CACHE_PURGE_BY_PAGE(
+        p_application =&gt; :APP_ID,
+        p_page =&gt; 9);
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">APEX_UTIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

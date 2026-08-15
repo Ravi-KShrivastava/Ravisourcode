@@ -1,0 +1,680 @@
+page 23 (
+    name: Selected Candidates for Hiring
+    alias: SELECTED-CANDIDATES-FOR-HIRING
+    title: Selected Candidates for Hiring
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/drawer
+        templateOptions: [
+            #DEFAULT#
+            js-dialog-class-t-Drawer--pullOutEnd
+            js-dialog-class-t-Drawer--xl
+        ]
+    }
+    dialog {
+        chained: false
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    javaScript {
+        executeWhenPageLoads:
+            ```javascript-browser
+            //disable_item('P4_AUTH_FLAG');
+            disable_lov_item('P4_AUTH_BY');
+            disable_lov_item('P23_CREATED_BY');
+            disable_lov_item('P23_MODIFIED_BY');
+            disable_item('P23_STATUS');
+            disable_item('P23_CREATION_DATE');
+            disable_item('P23_MODIFICATION_DATE');
+            disable_item('P23_TIMESTAMP');
+            disable_lov_item('P23_DEPARTMENT_ID');
+            
+            ```
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region admin (
+        name: Admin
+        type: staticContent
+        layout {
+            sequence: 300
+            parentRegion: @selected-candidates-for-hiring
+            slot: regionBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: afterHeader
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region selected-candidates-for-hiring (
+        name: Selected Candidates for Hiring
+        type: form
+        source {
+            location: localDatabase
+            tableName: VW_RIM_OFFER_MANAGEMENT
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+    )
+
+    pageItem P23_CAR (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 80
+            region: @selected-candidates-for-hiring
+            slot: regionBody
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: CAR
+            dataType: varchar2
+        }
+    )
+
+    pageItem P23_CLIENT_ID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 20
+            region: @selected-candidates-for-hiring
+            slot: regionBody
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: CLIENT_ID
+            dataType: varchar2
+        }
+    )
+
+    pageItem P23_CREATED_BY (
+        type: selectList
+        label {
+            label: Created By
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-username
+        }
+        layout {
+            sequence: 10
+            region: @admin
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: CREATED_BY
+            dataType: varchar2
+        }
+    )
+
+    pageItem P23_CREATION_DATE (
+        type: datePicker
+        label {
+            label: Creation Date
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @admin
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: CREATION_DATE
+            dataType: date
+        }
+    )
+
+    pageItem P23_DEPARTMENT_ID (
+        type: selectList
+        label {
+            label: Department
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-departments
+        }
+        layout {
+            sequence: 230
+            region: @selected-candidates-for-hiring
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: DEPARTMENT_ID
+            dataType: varchar2
+        }
+    )
+
+    pageItem P23_MAR_NO (
+        type: popupLov
+        label {
+            label: Mar No
+            alignment: left
+        }
+        settings {
+            displayAs: modalDialog
+            fetchOnSearch: true
+            additionalOutputs: DEPT_ID:P23_DEPARTMENT_ID
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-manpower-req
+        }
+        layout {
+            sequence: 220
+            region: @selected-candidates-for-hiring
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: MAR_NO
+            dataType: varchar2
+        }
+    )
+
+    pageItem P23_MODIFICATION_DATE (
+        type: datePicker
+        label {
+            label: Modification Date
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @admin
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: MODIFICATION_DATE
+            dataType: date
+        }
+    )
+
+    pageItem P23_MODIFIED_BY (
+        type: selectList
+        label {
+            label: Modified By
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-username
+        }
+        layout {
+            sequence: 10
+            region: @admin
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: MODIFIED_BY
+            dataType: varchar2
+        }
+    )
+
+    pageItem P23_OFFER_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @selected-candidates-for-hiring
+            slot: regionBody
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: OFFER_ID
+            dataType: number
+            primaryKey: true
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P23_SHORTLIST_DATE (
+        type: datePicker
+        label {
+            label: Shortlist Date
+            alignment: left
+        }
+        layout {
+            sequence: 210
+            region: @selected-candidates-for-hiring
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: SHORTLIST_DATE
+            dataType: date
+        }
+    )
+
+    pageItem P23_SHORTLIST_NO (
+        type: textField
+        label {
+            label: Shortlist No
+            alignment: left
+        }
+        layout {
+            sequence: 200
+            region: @selected-candidates-for-hiring
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+            maxLength: 8
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: SHORTLIST_NO
+            dataType: varchar2
+        }
+    )
+
+    pageItem P23_STATUS (
+        type: textField
+        label {
+            label: Status
+            alignment: left
+        }
+        layout {
+            sequence: 240
+            region: @selected-candidates-for-hiring
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            maxLength: 6
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: STATUS
+            dataType: varchar2
+        }
+    )
+
+    pageItem P23_TIMESTAMP (
+        type: textField
+        label {
+            label: Timestamp
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @admin
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 19
+        }
+        source {
+            formRegion: @selected-candidates-for-hiring
+            column: TIMESTAMP
+            dataType: varchar2
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-circle-o
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Create
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+                t-Button--hoverIconSpin
+            ]
+            icon: fa-clipboard-plus
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P23_OFFER_ID
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-circle-arrow-out-west
+        }
+        behavior {
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
+            style: danger
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P23_OFFER_ID
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-save
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P23_OFFER_ID
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    computation p23-created-by (
+        itemName: P23_CREATED_BY
+        execution {
+            sequence: 10
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: :SESSION_USER_CODE
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P23_OFFER_ID
+        }
+    )
+
+    computation p23-creation-date (
+        itemName: P23_CREATION_DATE
+        execution {
+            sequence: 30
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: ESYSDATE
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P23_OFFER_ID
+        }
+    )
+
+    computation p23-modification-date (
+        itemName: P23_MODIFICATION_DATE
+        execution {
+            sequence: 40
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: ESYSDATE
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P23_OFFER_ID
+        }
+    )
+
+    computation p23-modified-by (
+        itemName: P23_MODIFIED_BY
+        execution {
+            sequence: 20
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: :SESSION_USER_CODE
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P23_OFFER_ID
+        }
+    )
+
+    computation p23-timestamp (
+        itemName: P23_TIMESTAMP
+        execution {
+            sequence: 50
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: TO_CHAR (SYSDATE, 'DD-MM-RRRR:HH:MI:SS')
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 160738671635050009
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+
+    process initialize-form-selected-candidates-for-hiring (
+        name: Initialize form Selected Candidates for Hiring
+        type: formInitialization
+        formRegion: @selected-candidates-for-hiring
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 160737868137050009
+        }
+    )
+
+    process process-form-selected-candidates-for-hiring (
+        name: Process form Selected Candidates for Hiring
+        type: formAutoRowProcessing
+        formRegion: @selected-candidates-for-hiring
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 160738228124050009
+        }
+    )
+
+)
+

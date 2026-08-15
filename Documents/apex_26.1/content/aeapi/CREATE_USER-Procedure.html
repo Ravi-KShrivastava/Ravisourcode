@@ -1,0 +1,322 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="CREATE_USER Procedure">
+      <meta name="DC.subject" content="CREATE_USER procedure, APEX_UTIL, user account, creating new">
+      <meta name="keywords" content="CREATE_USER procedure, APEX_UTIL, user account, creating new">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>CREATE_USER Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="COUNT_CLICK-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="CREATE_USER_GROUP-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CREATE_USER Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="COUNT_CLICK-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="CREATE_USER_GROUP-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66" name="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66"></a><a id="AEAPI1523"></a><a id="AEAPI1524"></a><a id="AEAPI1525"></a><a id="AEAPI1526"></a><a id="AEAPI1527"></a><a id="AEAPI114"></a>
+         
+         <h2 id="AEAPI-GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66" class="sect2"><span class="enumeration_section">61.15 </span>CREATE_USER Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure creates a new account record in the native <span>Oracle APEX</span> user accounts repository.
+                  </p>
+                  <div class="p">Use this procedure to programmatically create user accounts for applications that utilize the <span>APEX</span> Accounts authentication scheme. To execute this procedure within the context of an <span>APEX</span> application, the current user must be an <span>APEX</span> workspace administrator and the application must permit modification of the workspace repository.
+                     <div class="infoboxnote" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__GUID-E0C4BF58-7D6E-4432-983F-E7B4A4E8E1C9">
+                        <p class="notep1">Note:</p>This procedure operates on the native <span>APEX</span> user accounts repository, and is only applicable to applications configured with <span>Oracle APEX</span> Accounts authentication.
+                     </div>
+                  </div>
+                  <p>When creating workspace developer or workspace administrator users, you must also ensure that the user can authenticate to the development environment authentication scheme. The CREATE_USER procedure only creates the <span>APEX</span> repository user. For example, if using Database Accounts authentication, you must also run <code class="codeph">CREATE USER <span class="codeinlineitalic">nnn</span> IDENTIFIED BY <span class="codeinlineitalic">yyy</span></code>.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__GUID-6DBE249C-5BA7-49E8-A5E9-CB657E9FF4B6">Syntax</p><pre class="pre codeblock"><code>APEX_UTIL.CREATE_USER (
+    p_user_id                       IN NUMBER   DEFAULT NULL,
+    p_user_name                     IN VARCHAR2,
+    p_first_name                    IN VARCHAR2 DEFAULT NULL,
+    p_last_name                     IN VARCHAR2 DEFAULT NULL,
+    p_description                   IN VARCHAR2 DEFAULT NULL,
+    p_email_address                 IN VARCHAR2 DEFAULT NULL,
+    p_web_password                  IN VARCHAR2,
+    p_web_password_format           IN VARCHAR2 DEFAULT 'CLEAR_TEXT',
+    p_group_ids                     IN VARCHAR2 DEFAULT NULL,
+    p_developer_privs               IN VARCHAR2 DEFAULT NULL,
+    p_default_schema                IN VARCHAR2 DEFAULT NULL,
+    p_default_date_format           IN VARCHAR2 DEFAULT NULL,
+    p_allow_access_to_schemas       IN VARCHAR2 DEFAULT NULL,
+    p_account_expiry                IN DATE     DEFAULT TRUNC(SYSDATE),
+    p_account_locked                IN VARCHAR2 DEFAULT 'N',
+    p_failed_access_attempts        IN NUMBER   DEFAULT 0,
+    p_change_password_on_first_use  IN VARCHAR2 DEFAULT 'Y',
+    p_first_password_use_occurred   IN VARCHAR2 DEFAULT 'N',
+    p_attribute_01                  IN VARCHAR2 DEFAULT NULL,
+    p_attribute_02                  IN VARCHAR2 DEFAULT NULL,
+    p_attribute_03                  IN VARCHAR2 DEFAULT NULL,
+    p_attribute_04                  IN VARCHAR2 DEFAULT NULL,
+    p_attribute_05                  IN VARCHAR2 DEFAULT NULL,
+    p_attribute_06                  IN VARCHAR2 DEFAULT NULL,
+    p_attribute_07                  IN VARCHAR2 DEFAULT NULL,
+    p_attribute_08                  IN VARCHAR2 DEFAULT NULL,
+    p_attribute_09                  IN VARCHAR2 DEFAULT NULL,
+    p_attribute_10                  IN VARCHAR2 DEFAULT NULL,
+    p_allow_app_building_yn         IN VARCHAR2 DEFAULT NULL,
+    p_allow_sql_workshop_yn         IN VARCHAR2 DEFAULT NULL,
+    p_allow_websheet_dev_yn         IN VARCHAR2 DEFAULT NULL,
+    p_allow_team_development_yn     IN VARCHAR2 DEFAULT NULL );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__GUID-9394F43B-EA86-4CA2-B345-5757916932BA">Parameters</p>
+                  <div class="tblformal" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__GUID-3D86B500-165E-4AEE-AB10-11D7BB0100B8">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="43%" id="d282939e117">Parameter</th>
+                              <th align="left" valign="bottom" width="57%" id="d282939e119">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e123" headers="d282939e117 "><code class="codeph">p_user_id</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e123 d282939e119 ">Numeric primary key of user account.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e129" headers="d282939e117 "><code class="codeph">p_user_name</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e129 d282939e119 ">Alphanumeric name used for login.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e135" headers="d282939e117 "><code class="codeph">p_first_name</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e135 d282939e119 ">Informational.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e141" headers="d282939e117 "><code class="codeph">p_last_name</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e141 d282939e119 ">Informational.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e147" headers="d282939e117 "><code class="codeph">p_description</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e147 d282939e119 ">Informational.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e153" headers="d282939e117 "><code class="codeph">p_email_address</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e153 d282939e119 ">Email address.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e159" headers="d282939e117 ">
+                                 <p><code class="codeph">p_web_password</code></p>
+                              </td>
+                              <td align="left" valign="top" width="57%" headers="d282939e159 d282939e119 ">Password.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e166" headers="d282939e117 "><code class="codeph">p_web_password_format</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e166 d282939e119 ">If the value you are passing for the <code class="codeph">p_web_password</code> parameter is in clear text format then use <code class="codeph">CLEAR_TEXT</code>, otherwise use <code class="codeph">HEX_ENCODED_DIGEST_V2</code>.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e181" headers="d282939e117 "><code class="codeph">p_group_ids</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e181 d282939e119 ">Colon separated list of numeric group IDs.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e187" headers="d282939e117 "><code class="codeph">p_developer_privs</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e187 d282939e119 ">
+                                 <p>Colon separated list of developer privileges. If <code class="codeph">p_developer_privs</code> is not null, the user is given access to Team Development. If <code class="codeph">p_developer_privs</code> contains <code class="codeph">ADMIN</code>, the user is given <span>App Builder</span> and SQL Workshop access. If <code class="codeph">p_developer_privs</code> does not contain ADMIN but contains <code class="codeph">EDIT</code>, the user is given <span>App Builder</span> access. If <code class="codeph">p_developer_privs</code> does not contain ADMIN but contains <code class="codeph">SQL</code>, the user is given SQL Workshop access.
+                                 </p>
+                                 <p>The following are acceptable values for this parameter:</p>
+                                 <p><code class="codeph">NULL</code> - To create an end user (a user who can only authenticate to developed applications). 
+                                 </p>
+                                 <p><code class="codeph">CREATE:DATA_LOADER:EDIT:HELP:MONITOR:SQL</code> - To create a user with developer privileges with access to <span>App Builder</span> and SQL Workshop.
+                                 </p>
+                                 <p><code class="codeph">ADMIN:CREATE:DATA_LOADER:EDIT:HELP:MONITOR:SQL</code> - To create a user with full workspace administrator and developer privileges with access to <span>App Builder</span>, SQL Workshop and Team Development.
+                                 </p>
+                                 <div class="infoboxnote" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__GUID-E5689417-F1E0-4F98-B358-C77513E882BA">
+                                    <p class="notep1">Note:</p>Currently this parameter is named inconsistently between the <code class="codeph">CREATE_USER</code>, <code class="codeph">EDIT_USER</code>, and <code class="codeph">FETCH_USER</code> APIs, although they all relate to the <code class="codeph">DEVELOPER_ROLE</code> field stored in the named user account record. <code class="codeph">CREATE_USER</code> uses <code class="codeph">p_developer_privs</code>; <code class="codeph">EDIT_USER</code> uses <code class="codeph">p_developer_roles</code>; and <code class="codeph">FETCH_USER</code> uses <code class="codeph">p_developer_role</code>. 
+                                 </div>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e275" headers="d282939e117 "><code class="codeph">p_default_schema</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e275 d282939e119 ">A database schema assigned to the user's workspace, used by default for browsing.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e282" headers="d282939e117 "><code class="codeph">p_default_date_format</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e282 d282939e119 ">Oracle Date format for user. Currently only used in SQL Workshop.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e288" headers="d282939e117 "><code class="codeph">p_allow_access_to_schemas</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e288 d282939e119 ">Colon-separated list of schemas assigned to the user's workspace to which the user is restricted (leave NULL for all).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e294" headers="d282939e117 "><code class="codeph">p_account_expiry</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e294 d282939e119 ">The date the password was last updated, which defaults to today's date on creation.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e300" headers="d282939e117 "><code class="codeph">p_account_locked</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e300 d282939e119 "><code class="codeph">Y</code> or <code class="codeph">N</code> indicating if account is locked or unlocked.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e311" headers="d282939e117 "><code class="codeph">p_failed_access_attempts</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e311 d282939e119 ">Number of consecutive login failures that have occurred, defaults to <code class="codeph">0</code> on creation.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e320" headers="d282939e117 "><code class="codeph">p_change_password_on_first_use</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e320 d282939e119 "><code class="codeph">Y</code> or <code class="codeph">N</code> to indicate whether password must be changed on first use, defaults to <code class="codeph">Y</code> on creation.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e334" headers="d282939e117 "><code class="codeph">p_first_password_use_occurred</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e334 d282939e119 "><code class="codeph">Y</code> or <code class="codeph">N</code> to indicate whether login has occurred since password change, defaults to <code class="codeph">N</code> on creation.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e348" headers="d282939e117 "><code class="codeph">p_attribute_01</code> … <code class="codeph">p_attribute_10</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e348 d282939e119 ">Arbitrary text accessible with an API.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e357" headers="d282939e117 "><code class="codeph">p_allow_app_building_yn</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e357 d282939e119 "><code class="codeph">Y</code> or <code class="codeph">N</code> to indicate whether access to <span>App Builder</span> is enabled.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e371" headers="d282939e117 "><code class="codeph">p_allow_sql_workshop_yn</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e371 d282939e119 "><code class="codeph">Y</code> or <code class="codeph">N</code> to indicate whether access to SQL Workshop is enabled..
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e382" headers="d282939e117 ">
+                                 <p><code class="codeph">p_allow_websheet_dev_yn</code></p>
+                              </td>
+                              <td align="left" valign="top" width="57%" headers="d282939e382 d282939e119 "><code class="codeph">Y</code> or <code class="codeph">N</code> to indicate whether access to Websheet development is enabled.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="43%" id="d282939e395" headers="d282939e117 "><code class="codeph">p_allow_team_development_yn</code></td>
+                              <td align="left" valign="top" width="57%" headers="d282939e395 d282939e119 "><code class="codeph">Y</code> or <code class="codeph">N</code> to indicate whether access to Team Development is enabled.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__GUID-1AA151FD-B92F-4771-AA45-AD813A45C1C2">Example 1</p>
+                  <p>The following example creates an End User called <code class="codeph">NEWUSER1</code> with a password of <code class="codeph">secret99</code>. End Users can only authenticate to developed applications.
+                  </p><pre class="pre codeblock"><code>BEGIN
+    APEX_UTIL.CREATE_USER(
+        p_user_name    =&gt; 'NEWUSER1',
+        p_web_password =&gt; 'secret99');
+END;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__GUID-CD6810B6-4682-4316-B538-AD72F68386A0">Example 2</p>
+                  <p>The following example creates a Workspace Administrator called <code class="codeph">NEWUSER2</code> where the user NEWUSER2:
+                  </p>
+                  <ul style="list-style-type: disc;" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__UL_ZGL_HKM_MCC">
+                     <li>has full workspace administration and developer privilege (<code class="codeph">p_developer_privs</code> parameter set to <code class="codeph">ADMIN:CREATE:DATA_LOADER:EDIT:HELP:MONITOR:SQL</code>)
+                     </li>
+                     <li>has access to 2 schemas, both their browsing default <code class="codeph">MY_SCHEMA</code> (<code class="codeph">p_default_schema</code> parameter set to <code class="codeph">MY_SCHEMA</code>) and also <code class="codeph">MY_SCHEMA2</code> (<code class="codeph">p_allow_access_to_schemas</code> parameter set to <code class="codeph">MY_SCHEMA2</code>)
+                     </li>
+                     <li>does not have to change their password when they first login (<code class="codeph">p_change_password_on_first_use</code> parameter set to <code class="codeph">N</code>)
+                     </li>
+                     <li>and has their phone number stored in the first additional attribute (<code class="codeph">p_attribute_01</code> parameter set to <code class="codeph">123 456 7890</code>).
+                     </li>
+                  </ul><pre class="pre codeblock"><code>BEGIN
+    APEX_UTIL.CREATE_USER(
+        p_user_name                     =&gt; 'NEWUSER2',
+        p_first_name                    =&gt; 'FRANK',
+        p_last_name                     =&gt; 'SMITH',
+        p_description                   =&gt; 'Description...',
+        p_email_address                 =&gt; 'frank@example.com',
+        p_web_password                  =&gt; 'password',
+        p_developer_privs               =&gt; 'ADMIN:CREATE:DATA_LOADER:EDIT:HELP:MONITOR:SQL',
+        p_default_schema                =&gt; 'MY_SCHEMA',
+        p_allow_access_to_schemas       =&gt; 'MY_SCHEMA2',
+        p_change_password_on_first_use  =&gt; 'N',
+        p_attribute_01                  =&gt; '123 456 7890');
+END;</code></pre></div>
+               <div class="section">
+                  <div class="infoboxnotealso" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__GUID-3C02ADBF-89F0-4A62-9339-EA621FEAA09C">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;" id="GUID-95721E36-4DAB-4BCA-A6F3-AC2BACC52A66__UL_AHL_HKM_MCC">
+                        <li><a href="FETCH_USER-Procedure-Signature-3.html#GUID-C7483EF7-D7B7-4476-8DF4-FCEDFCE4CA9F">FETCH_USER Procedure Signature 3</a></li>
+                        <li><a href="EDIT_USER-Procedure.html#GUID-4AD804FC-F209-489F-9F46-A79327F3632E">EDIT_USER Procedure</a></li>
+                        <li><a href="GET_GROUP_ID-Function.html#GUID-656F9C2E-AA62-42DF-B253-884FD89B6C9B">GET_GROUP_ID Function</a></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">APEX_UTIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

@@ -1,0 +1,257 @@
+page 726 (
+    name: Task Verification
+    alias: TASK-VERIFICATION
+    title: Task Review & Verification
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region verification-form (
+        name: Manager Review & Closure
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P726_ACTION (
+        type: selectList
+        label {
+            label: Verification Action
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:Approve & Complete;Approve,Reject & Return;Reject,Reopen Task;Reopen,Need Clarification;Need Clarification
+        }
+        layout {
+            sequence: 20
+            region: @verification-form
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+    )
+
+    pageItem P726_EMPLOYEE_RATING (
+        type: selectList
+        label {
+            label: Employee Performance Rating
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:Outstanding - 5;5,Excellent - 4;4,Good - 3;3,Fair - 2;2,Poor - 1;1
+        }
+        layout {
+            sequence: 30
+            region: @verification-form
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P726_QUALITY_RATING (
+        type: selectList
+        label {
+            label: Quality Rating
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:Excellent - 5;5,Very Good - 4;4,Good - 3;3,Needs Improvement - 2;2,Unsatisfactory - 1;1
+        }
+        layout {
+            sequence: 40
+            region: @verification-form
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P726_REMARKS (
+        type: textarea
+        label {
+            label: Reviewer Remarks / Feedback
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @verification-form
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 60
+            height: 4
+        }
+        validation {
+            maxLength: 2000
+        }
+    )
+
+    pageItem P726_TASK_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @verification-form
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button submit-verification (
+        buttonName: SUBMIT_VERIFICATION
+        label: Update & Close Task
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+            cssClasses: fa-check-square-o
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 32684839361570406
+        }
+        serverSideCondition {
+            type: request=Value
+            value: SUBMIT_VERIFICATION
+        }
+    )
+
+    process submit-review (
+        name: Submit Manager Review
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                PKG_TASK_MGMT.PROC_VERIFY_TASK(
+                    p_task_id         => :P726_TASK_ID,
+                    p_client_id       => :SESSION_COMPANY_CODE,
+                    p_verified_by     => :SESSION_USER_CODE,
+                    p_action          => :P726_ACTION,
+                    p_employee_rating => TO_NUMBER(:P726_EMPLOYEE_RATING),
+                    p_quality_rating  => TO_NUMBER(:P726_QUALITY_RATING),
+                    p_remarks         => :P726_REMARKS
+                );
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 32684738819570406
+        }
+        serverSideCondition {
+            type: request=Value
+            value: SUBMIT_VERIFICATION
+        }
+    )
+
+)
+

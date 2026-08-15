@@ -1,0 +1,174 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="APEX_HUMAN_TASK">
+      <meta name="DC.subject" content="APEX_HUMAN_TASK">
+      <meta name="keywords" content="APEX_HUMAN_TASK">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.Constants-and-Data-Types.html#GUID-34AC2E11-1DB2-4596-AD96-8259E5E12901">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.ADD_TASK_COMMENT-Procedure.html#GUID-46A9A8B8-5824-4497-80F8-E8732625521A">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.ADD_TASK_POTENTIAL_OWNER-Procedure.html#GUID-B179FB8F-A627-4E75-A115-A4EC3FA473D0">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.ADD_TO_HISTORY-Procedure.html#GUID-B1723CE2-A145-48E4-B913-5290FCB021EC">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.APPROVE_TASK-Procedure.html#GUID-3B8537E7-55F1-4A37-B8EB-9CC6D613C89A">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.CANCEL_TASK-Procedure.html#GUID-BF09310B-5E41-40C3-B73B-471B3B5DDB50">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.CLAIM_TASK-Procedure.html#GUID-41076A60-12D6-47EC-8497-3761944CD0BD">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.COMPLETE_TASK-Procedure.html#GUID-8695ADE4-F7F1-4B2D-9EE7-60BF38712C40">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.CREATE_TASK-Function.html#GUID-F2CAD3DA-63E0-46EB-9793-5797C12EE5A4">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.DELEGATE_TASK-Procedure.html#GUID-596120EC-A092-46E8-AF71-EB31C264A1E0">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.DELETE_TASKS-Procedure.html#GUID-054137DB-3D2C-4FCC-BE38-F5E682E68C75">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.EXCLUDE_POTENTIAL_OWNER-Procedure.html#GUID-FCAD6B3A-6DA7-4FDE-9F5D-BF82A5BFFAC8">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_LOV_PRIORITY-Function.html#GUID-06052DD9-55DC-424C-8F6D-BE3165E11D5B">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_LOV_STATE-Function.html#GUID-48A375C4-6E1A-47AE-A004-0BF998C86CC0">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_LOV_TYPE-Function.html#GUID-B417B912-533E-4637-9BAC-B6A782EA5930">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_NEXT_PURGE_TIMESTAMP-Function.html#GUID-EE632ABE-B9A7-43E8-9E7D-1712E9BCB5E6">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_TASK_DELEGATES-Function.html#GUID-374EE381-582E-4B96-81CF-3D301A2A56FB">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_TASK_HISTORY-Function.html#GUID-2852B48C-84B3-4479-8BFC-4A26F922A5E1">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_TASK_PARAMETER_OLD_VALUE-Function.html#GUID-C412C715-3484-4F38-96FA-CA4AEFF129A6">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_TASK_PARAMETER_VALUE-Function.html#GUID-BC7F6DA8-EE6E-4010-953C-BC8E5DECD4A1">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_TASK_PRIORITIES-Function.html#GUID-DDCF08E6-7AA6-487C-AB5C-A92ABFC3AD67">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.GET_TASKS-Function.html#GUID-8E039EDF-AA8C-473C-8B67-ACAD503CF40B">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.HANDLE_TASK_DEADLINES-Procedure.html#GUID-C6F77F49-1577-458E-83AD-B9085232098B">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.HAS_TASK_PARAM_CHANGED-Function.html#GUID-9E6F3A71-87FC-4DDD-B02F-FD195DD0746F">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.IS_ALLOWED-Function.html#GUID-D1BC4D15-B46B-4CAA-93D7-7147E5FEAA1E">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.IS_BUSINESS_ADMIN-Function.html#GUID-E36B8682-F7BC-485F-BACF-2E78A080922C">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.IS_OF_PARTICIPANT_TYPE-Function.html#GUID-D69256B4-5B3E-496F-B0F5-B3FBC6F38D47">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.REFRESH_BUSINESS_ADMINS-Procedure.html#GUID-7669BDFA-B40C-4910-BF16-5814967A29F7">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.REJECT_TASK-Procedure.html#GUID-BECA2C83-2E57-457B-BF06-28B17694BB1A">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.RELEASE_TASK-Procedure.html#GUID-F6FD9D81-8415-4D8A-B786-AD90823688C9">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.REMOVE_POTENTIAL_OWNER-Procedure.html#GUID-AE9D8639-38FB-4333-B426-030297BF8F19">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.RENEW_TASK-Function.html#GUID-1B97BC63-0831-4707-B54B-B14C61A79D45">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.REQUEST_MORE_INFORMATION-Procedure.html#GUID-E3D88D24-F3E1-4022-B3F7-1A042E5741FF">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.SET_INITIATOR_CAN_COMPLETE-Procedure.html#GUID-A1BC6163-DD26-4411-A8DD-6C6FE60D9111">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.SET_TASK_DUE-Procedure.html#GUID-1CE0D732-F0DA-47EC-ABF9-37BFDAA9AE15">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.SET_TASK_PARAMETER_VALUES-Procedure.html#GUID-5FC5EDED-62DD-4F89-A7B9-4EEA64A1FA7E">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.SET_TASK_PRIORITY-Procedure.html#GUID-6AA5F9A8-1F2E-4CFC-A72B-1ACAC240213C">
+      <meta name="DC.Relation" scheme="URI" content="APEX_HUMAN_TASK.SUBMIT_INFORMATION-Procedure.html#GUID-A4178419-AC6C-467F-9E7E-498E89A07B93">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Orientation">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-8F8F6295-F45E-4801-A8A4-D4C298A178B4">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>APEX_HUMAN_TASK</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_HTTP.DOWNLOAD-Procedure-Signature-2.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_HUMAN_TASK.Constants-and-Data-Types.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"APEX_HUMAN_TASK","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_HTTP.DOWNLOAD-Procedure-Signature-2.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_HUMAN_TASK.Constants-and-Data-Types.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-8F8F6295-F45E-4801-A8A4-D4C298A178B4" name="GUID-8F8F6295-F45E-4801-A8A4-D4C298A178B4"></a>
+         
+         <h2 id="AEAPI-GUID-8F8F6295-F45E-4801-A8A4-D4C298A178B4" class="sect2"><span class="enumeration_chapter">32 </span>APEX_HUMAN_TASK
+         </h2>
+         <div class="ind">
+            <div>
+               <p>The <code class="codeph">APEX_HUMAN_TASK</code> package contains supporting APIs for the human tasks and approvals features. This package requires a valid <span>APEX</span> session.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.Constants-and-Data-Types.html#GUID-34AC2E11-1DB2-4596-AD96-8259E5E12901">Constants and Data Types</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.ADD_TASK_COMMENT-Procedure.html#GUID-46A9A8B8-5824-4497-80F8-E8732625521A">ADD_TASK_COMMENT Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.ADD_TASK_POTENTIAL_OWNER-Procedure.html#GUID-B179FB8F-A627-4E75-A115-A4EC3FA473D0">ADD_TASK_POTENTIAL_OWNER Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.ADD_TO_HISTORY-Procedure.html#GUID-B1723CE2-A145-48E4-B913-5290FCB021EC">ADD_TO_HISTORY Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.APPROVE_TASK-Procedure.html#GUID-3B8537E7-55F1-4A37-B8EB-9CC6D613C89A">APPROVE_TASK Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.CANCEL_TASK-Procedure.html#GUID-BF09310B-5E41-40C3-B73B-471B3B5DDB50">CANCEL_TASK Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.CLAIM_TASK-Procedure.html#GUID-41076A60-12D6-47EC-8497-3761944CD0BD">CLAIM_TASK Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.COMPLETE_TASK-Procedure.html#GUID-8695ADE4-F7F1-4B2D-9EE7-60BF38712C40">COMPLETE_TASK Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.CREATE_TASK-Function.html#GUID-F2CAD3DA-63E0-46EB-9793-5797C12EE5A4">CREATE_TASK Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.DELEGATE_TASK-Procedure.html#GUID-596120EC-A092-46E8-AF71-EB31C264A1E0">DELEGATE_TASK Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.DELETE_TASKS-Procedure.html#GUID-054137DB-3D2C-4FCC-BE38-F5E682E68C75">DELETE_TASKS Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.EXCLUDE_POTENTIAL_OWNER-Procedure.html#GUID-FCAD6B3A-6DA7-4FDE-9F5D-BF82A5BFFAC8">EXCLUDE_POTENTIAL_OWNER Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_LOV_PRIORITY-Function.html#GUID-06052DD9-55DC-424C-8F6D-BE3165E11D5B">GET_LOV_PRIORITY Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_LOV_STATE-Function.html#GUID-48A375C4-6E1A-47AE-A004-0BF998C86CC0">GET_LOV_STATE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_LOV_TYPE-Function.html#GUID-B417B912-533E-4637-9BAC-B6A782EA5930">GET_LOV_TYPE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_NEXT_PURGE_TIMESTAMP-Function.html#GUID-EE632ABE-B9A7-43E8-9E7D-1712E9BCB5E6">GET_NEXT_PURGE_TIMESTAMP Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_TASK_DELEGATES-Function.html#GUID-374EE381-582E-4B96-81CF-3D301A2A56FB">GET_TASK_DELEGATES Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_TASK_HISTORY-Function.html#GUID-2852B48C-84B3-4479-8BFC-4A26F922A5E1">GET_TASK_HISTORY Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_TASK_PARAMETER_OLD_VALUE-Function.html#GUID-C412C715-3484-4F38-96FA-CA4AEFF129A6">GET_TASK_PARAMETER_OLD_VALUE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_TASK_PARAMETER_VALUE-Function.html#GUID-BC7F6DA8-EE6E-4010-953C-BC8E5DECD4A1">GET_TASK_PARAMETER_VALUE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_TASK_PRIORITIES-Function.html#GUID-DDCF08E6-7AA6-487C-AB5C-A92ABFC3AD67">GET_TASK_PRIORITIES Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.GET_TASKS-Function.html#GUID-8E039EDF-AA8C-473C-8B67-ACAD503CF40B">GET_TASKS Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.HANDLE_TASK_DEADLINES-Procedure.html#GUID-C6F77F49-1577-458E-83AD-B9085232098B">HANDLE_TASK_DEADLINES Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.HAS_TASK_PARAM_CHANGED-Function.html#GUID-9E6F3A71-87FC-4DDD-B02F-FD195DD0746F">HAS_TASK_PARAM_CHANGED Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.IS_ALLOWED-Function.html#GUID-D1BC4D15-B46B-4CAA-93D7-7147E5FEAA1E">IS_ALLOWED Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.IS_BUSINESS_ADMIN-Function.html#GUID-E36B8682-F7BC-485F-BACF-2E78A080922C">IS_BUSINESS_ADMIN Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.IS_OF_PARTICIPANT_TYPE-Function.html#GUID-D69256B4-5B3E-496F-B0F5-B3FBC6F38D47">IS_OF_PARTICIPANT_TYPE Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.REFRESH_BUSINESS_ADMINS-Procedure.html#GUID-7669BDFA-B40C-4910-BF16-5814967A29F7">REFRESH_BUSINESS_ADMINS Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.REJECT_TASK-Procedure.html#GUID-BECA2C83-2E57-457B-BF06-28B17694BB1A">REJECT_TASK Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.RELEASE_TASK-Procedure.html#GUID-F6FD9D81-8415-4D8A-B786-AD90823688C9">RELEASE_TASK Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.REMOVE_POTENTIAL_OWNER-Procedure.html#GUID-AE9D8639-38FB-4333-B426-030297BF8F19">REMOVE_POTENTIAL_OWNER Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.RENEW_TASK-Function.html#GUID-1B97BC63-0831-4707-B54B-B14C61A79D45">RENEW_TASK Function</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.REQUEST_MORE_INFORMATION-Procedure.html#GUID-E3D88D24-F3E1-4022-B3F7-1A042E5741FF">REQUEST_MORE_INFORMATION Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.SET_INITIATOR_CAN_COMPLETE-Procedure.html#GUID-A1BC6163-DD26-4411-A8DD-6C6FE60D9111">SET_INITIATOR_CAN_COMPLETE Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.SET_TASK_DUE-Procedure.html#GUID-1CE0D732-F0DA-47EC-ABF9-37BFDAA9AE15">SET_TASK_DUE Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.SET_TASK_PARAMETER_VALUES-Procedure.html#GUID-5FC5EDED-62DD-4F89-A7B9-4EEA64A1FA7E">SET_TASK_PARAMETER_VALUES Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.SET_TASK_PRIORITY-Procedure.html#GUID-6AA5F9A8-1F2E-4CFC-A72B-1ACAC240213C">SET_TASK_PRIORITY Procedure</a><br></li>
+                  <li class="ulchildlink"><a href="APEX_HUMAN_TASK.SUBMIT_INFORMATION-Procedure.html#GUID-A4178419-AC6C-467F-9E7E-498E89A07B93">SUBMIT_INFORMATION Procedure</a><br></li>
+               </ul>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

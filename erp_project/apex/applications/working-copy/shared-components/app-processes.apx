@@ -1,0 +1,17 @@
+appProcess set-globals (
+    name: Set Globals
+    type: executeCode
+    source {
+        plsqlCode:
+            ```plsql
+            apex_util.set_session_state('SESSION_COMPANY_CODE','A1');
+            apex_util.set_session_state('SESSION_USER_CODE','01');
+            apex_util.set_session_state('SESSION_DATE_FORMAT','DD-MM-YYYY');
+            apex_util.set_session_state('SESSION_PLANT_CODE','000001');
+            ```
+    }
+    execution {
+        sequence: 1
+    }
+)
+

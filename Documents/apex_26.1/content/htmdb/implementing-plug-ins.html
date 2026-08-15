@@ -1,0 +1,147 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Implementing Plug-ins">
+      <meta name="abstract" content="Create plug-ins to declaratively extend, share, and reuse the built-in types available in APEX.">
+      <meta name="description" content="Create plug-ins to declaratively extend, share, and reuse the built-in types available in APEX.">
+      <meta name="DC.subject" content="plug-ins, implementing">
+      <meta name="keywords" content="plug-ins, implementing">
+      <meta name="DC.Relation" scheme="URI" content="extending-application-capabilities.html#GUID-1EDC0CA6-A063-406C-AE6E-12746C885E22">
+      <meta name="DC.Relation" scheme="URI" content="understanding-plug-ins.html#GUID-291C0F90-DE7A-43D5-AE30-26119CE5E490">
+      <meta name="DC.Relation" scheme="URI" content="creating-plug-ins.html#GUID-35DE391B-AE85-4688-9556-1CA2AD6A32A6">
+      <meta name="DC.Relation" scheme="URI" content="editing-plug-ins.html#GUID-421D9548-777C-4BB7-9FB5-A8B585629B45">
+      <meta name="DC.Relation" scheme="URI" content="copying-or-subscribing-to-a-plug-in.html#GUID-57DB1C7D-9040-4E4A-9265-F171A3A801C7">
+      <meta name="DC.Relation" scheme="URI" content="deleting-a-plug-in.html#GUID-7221383C-C9A2-45A2-A548-1880519FDA29">
+      <meta name="DC.Relation" scheme="URI" content="viewing-the-plug-in-repository.html#GUID-F5261C13-F001-4985-B5DB-C54F5E7AC45E">
+      <meta name="DC.Relation" scheme="URI" content="resetting-the-plug-in-interactive-report.html#GUID-8F70986B-FAC5-4182-ABE4-9CBC3A47AA24">
+      <meta name="DC.Relation" scheme="URI" content="viewing-plug-in-utilization-page.html#GUID-A3A94237-4E32-40C2-A74C-4045C879B160">
+      <meta name="DC.Relation" scheme="URI" content="viewing-plug-in-history.html#GUID-09C1CC30-E15F-4CF4-B3CC-A4A47161ED96">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-B158814B-C3FC-4030-AF25-D14208DB1E27">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Create plug-ins to declaratively extend, share, and reuse the built-in types available in APEX.">
+      <meta name="description" content="Create plug-ins to declaratively extend, share, and reuse the built-in types available in APEX.">
+      <title>Implementing Plug-ins</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Create plug-ins to declaratively extend, share, and reuse the built-in types available in APEX.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="sending-email-from-an-application.html" title="Previous" type="text/html">
+      <link rel="next" href="understanding-plug-ins.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Implementing Plug-ins","description":"Create plug-ins to declaratively extend, share, and reuse the built-in types available in APEX.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="sending-email-from-an-application.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="understanding-plug-ins.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-B158814B-C3FC-4030-AF25-D14208DB1E27" name="GUID-B158814B-C3FC-4030-AF25-D14208DB1E27"></a><a id="HTMDB27001"></a><a id="4000:4400"></a><a id="4000:841"></a><a id="4000:4402"></a><a id="4000:4410"></a>
+         
+         <h2 id="HTMDB-GUID-B158814B-C3FC-4030-AF25-D14208DB1E27" class="sect2"><span class="enumeration_section">19.2 </span>Implementing Plug-ins
+         </h2>
+         <div class="ind">
+            <p>Create plug-ins to declaratively extend, share, and reuse the built-in types available in <span>APEX</span>.
+            </p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="understanding-plug-ins.html#GUID-291C0F90-DE7A-43D5-AE30-26119CE5E490">Understanding Plug-ins</a><br>Learn about plug-ins and how to find examples.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-plug-ins.html#GUID-35DE391B-AE85-4688-9556-1CA2AD6A32A6">Creating Plug-ins</a><br>Create plug-ins by navigating to Shared Components and running the Create Plug-in Wizard.
+                  </li>
+                  <li class="ulchildlink"><a href="editing-plug-ins.html#GUID-421D9548-777C-4BB7-9FB5-A8B585629B45">Editing Plug-ins</a><br>Edit a plug-in to specify additional custom attributes, upload files such         as image, CSS and JavaScript files, or add events.
+                  </li>
+                  <li class="ulchildlink"><a href="copying-or-subscribing-to-a-plug-in.html#GUID-57DB1C7D-9040-4E4A-9265-F171A3A801C7">Copying or Subscribing to a Plug-in</a><br>Copy a plug-in from the current application or from another applications.         When copying a plug-in from another app, you can also subscribe to it.
+                  </li>
+                  <li class="ulchildlink"><a href="deleting-a-plug-in.html#GUID-7221383C-C9A2-45A2-A548-1880519FDA29">Deleting a Plug-in</a><br>Delete plug-ins on the Edit page.
+                  </li>
+                  <li class="ulchildlink"><a href="viewing-the-plug-in-repository.html#GUID-F5261C13-F001-4985-B5DB-C54F5E7AC45E">Viewing the Plug-in Repository</a><br>The Plug-in Repository provides a central location where developers can share and         download plug-ins. 
+                  </li>
+                  <li class="ulchildlink"><a href="resetting-the-plug-in-interactive-report.html#GUID-8F70986B-FAC5-4182-ABE4-9CBC3A47AA24">Resetting the Plug-in Interactive Report</a><br>Reset the plug-in interactive report to clear all current filters applied to the         report.
+                  </li>
+                  <li class="ulchildlink"><a href="viewing-plug-in-utilization-page.html#GUID-A3A94237-4E32-40C2-A74C-4045C879B160">Viewing the Plug-in Utilization Page</a><br>The Plug-in Utilization page displays which pages, components, and         regions use each plug-in. 
+                  </li>
+                  <li class="ulchildlink"><a href="viewing-plug-in-history.html#GUID-09C1CC30-E15F-4CF4-B3CC-A4A47161ED96">Viewing the Plug-in History</a><br>The Plug-in History page shows the actions taken on each plug-in, the         developer that performed the action and the date of each action. 
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="extending-application-capabilities.html#GUID-1EDC0CA6-A063-406C-AE6E-12746C885E22" title="Learn about how to extend application capabilities including managing email, running background PL/SQL, utilizing plug-ins, and understanding jQuery support.">Extending Application Capabilities</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

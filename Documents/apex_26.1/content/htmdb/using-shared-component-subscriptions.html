@@ -1,0 +1,606 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Using Shared Component Subscriptions">
+      <meta name="abstract" content="Use subscriptions to reuse shared components across several applications in a workspace.">
+      <meta name="description" content="Use subscriptions to reuse shared components across several applications in a workspace.">
+      <meta name="DC.subject" content="Shared Component subscriptions, using, shared components, subscriptions, shared component subscriptions, about, dependent, logic resolving dependencies, subscribing to, subscription status, viewing, subscription status, refreshing, publishing master, master shared components, publishing, unsubscribing to">
+      <meta name="keywords" content="Shared Component subscriptions, using, shared components, subscriptions, shared component subscriptions, about, dependent, logic resolving dependencies, subscribing to, subscription status, viewing, subscription status, refreshing, publishing master, master shared components, publishing, unsubscribing to">
+      <meta name="DC.Relation" scheme="URI" content="managing-shared-components.html#GUID-04D43728-0539-4817-9FBB-DEFFA616E916">
+      <meta name="DC.Relation" scheme="URI" content="using-shared-component-subscriptions.html#GUID-B0E883FF-6D69-4BB9-8995-33DD353E9637">
+      <meta name="DC.Relation" scheme="URI" content="using-shared-component-subscriptions.html#GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB">
+      <meta name="DC.Relation" scheme="URI" content="using-shared-component-subscriptions.html#GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5">
+      <meta name="DC.Relation" scheme="URI" content="using-shared-component-subscriptions.html#GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3">
+      <meta name="DC.Relation" scheme="URI" content="using-shared-component-subscriptions.html#GUID-32D65A73-A98E-475B-995E-F5B1E850F30D">
+      <meta name="DC.Relation" scheme="URI" content="using-shared-component-subscriptions.html#GUID-4F9B5F3D-941F-4E25-85B6-F0B7723DA20C">
+      <meta name="DC.Relation" scheme="URI" content="using-shared-component-subscriptions.html#GUID-88A65065-7FD8-4C35-ABD8-DCE6A32A92EB">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Topic">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Use subscriptions to reuse shared components across several applications in a workspace.">
+      <meta name="description" content="Use subscriptions to reuse shared components across several applications in a workspace.">
+      <title>Using Shared Component Subscriptions</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Use subscriptions to reuse shared components across several applications in a workspace.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="shared-components-page.html" title="Previous" type="text/html">
+      <link rel="next" href="managing-app-settings.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Using Shared Component Subscriptions","description":"Use subscriptions to reuse shared components across several applications in a workspace.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="shared-components-page.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="managing-app-settings.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" name="GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE"></a>
+         
+         <h2 id="HTMDB-GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" class="sect2"><span class="enumeration_section">16.3 </span>Using Shared Component Subscriptions
+         </h2>
+         <div class="ind">
+            <p>Use subscriptions to reuse shared components across several applications
+        in a workspace.</p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="using-shared-component-subscriptions.html#GUID-B0E883FF-6D69-4BB9-8995-33DD353E9637">About Shared Component Subscriptions</a><br>Learn about shared component subscriptions.
+                  </li>
+                  <li class="ulchildlink"><a href="using-shared-component-subscriptions.html#GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB">About the Logic Resolving Dependencies</a><br>Learn about logic resolving dependencies.
+                  </li>
+                  <li class="ulchildlink"><a href="using-shared-component-subscriptions.html#GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5">Subscribing to a Shared Component</a><br>Learn about subscribing to a shared component.
+                  </li>
+                  <li class="ulchildlink"><a href="using-shared-component-subscriptions.html#GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3">About Subscribed Component Subscription Status</a><br>Learn about viewing the Subscription Status of subscribed shared         components.
+                  </li>
+                  <li class="ulchildlink"><a href="using-shared-component-subscriptions.html#GUID-32D65A73-A98E-475B-995E-F5B1E850F30D">Refreshing a Subscribed Shared Component</a><br>Access changes in a master shared component by refreshing the subscribed         shared component.
+                  </li>
+                  <li class="ulchildlink"><a href="using-shared-component-subscriptions.html#GUID-4F9B5F3D-941F-4E25-85B6-F0B7723DA20C">Publishing a Master Shared Component</a><br>Publish a master shared component to push changes to all subscribing         components. 
+                  </li>
+                  <li class="ulchildlink"><a href="using-shared-component-subscriptions.html#GUID-88A65065-7FD8-4C35-ABD8-DCE6A32A92EB">Unsubscribing to a Shared Component</a><br>Unsubscribe to a shared component on the shared component edit         page.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-shared-components.html#GUID-04D43728-0539-4817-9FBB-DEFFA616E916" title="Shared components can display or be applied on any page within an application. Developers can use the tools and wizards on the Shared Components page either at the application-level or on specific pages.">Managing Shared Components</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="sect2"><a id="GUID-B0E883FF-6D69-4BB9-8995-33DD353E9637" name="GUID-B0E883FF-6D69-4BB9-8995-33DD353E9637"></a><h3 id="HTMDB-GUID-B0E883FF-6D69-4BB9-8995-33DD353E9637" class="sect3"><span class="enumeration_section">16.3.1 </span>About Shared Component
+        Subscriptions
+               </h3>
+               <div>
+                  <p>Learn about shared component subscriptions.</p>
+                  <p>Shared components can display or be applied on any page within an
+            application and are accessible from the Shared Components page in <span>App Builder</span>. Shared component subscriptions enable developers to reuse shared components across
+            several applications in a workspace.
+                  </p>
+                  <p>This following shared components support subscriptions:</p>
+                  <ul style="list-style-type: disc;" id="GUID-B0E883FF-6D69-4BB9-8995-33DD353E9637__UL_VHK_SSC_1ZB">
+                     <li>Application Access Control (Roles)</li>
+                     <li>Application Computations</li>
+                     <li>Application Items</li>
+                     <li>Application Processes</li>
+                     <li>Application Settings</li>
+                     <li>Authentication Schemes</li>
+                     <li>Authorization Schemes</li>
+                     <li>Build Options</li>
+                     <li>Component Groups</li>
+                     <li>Data Load Definitions</li>
+                     <li>Email Templates</li>
+                     <li>Lists</li>
+                     <li>Lists of Values</li>
+                     <li>Map Backgrounds</li>
+                     <li>Plug-ins</li>
+                     <li>REST Data Source</li>
+                     <li>Report Layouts</li>
+                     <li>Search Configuration</li>
+                     <li>Shortcuts</li>
+                     <li>Text Messages</li>
+                  </ul>
+                  <p>Subscribing to a shared component causes the following to happen: </p>
+                  <ul style="list-style-type: disc;" id="GUID-B0E883FF-6D69-4BB9-8995-33DD353E9637__UL_LQD_1RC_1ZB">
+                     <li>All the data from the master component and any dependent shared
+                components are copied over to the subscribing shared component.</li>
+                     <li>The subscribing shared component becomes read-only.</li>
+                     <li>Only the master shared component can be edited.</li>
+                     <li>To make modifications, make changes to the master shared components. You can then push the changes to subscribed components by publishing them. Alternatively, you can also refresh individual subscribed shared components using the provided Refresh option.</li>
+                  </ul>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-shared-component-subscriptions.html#GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" title="Use subscriptions to reuse shared components across several applications in a workspace.">Using Shared Component Subscriptions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB" name="GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB"></a><h3 id="HTMDB-GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB" class="sect3"><span class="enumeration_section">16.3.2 </span>About the Logic Resolving
+        Dependencies
+               </h3>
+               <div>
+                  <p>Learn about logic resolving dependencies.</p>
+                  <div class="section">
+                     
+                     <p>Shared components that refer other shared components are called <strong class="term">dependent shared components</strong>. 
+                     </p>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB__GUID-CA64871A-12B4-47F2-B8DA-221996CFC064">About the Logic Resolving Dependencies</p>
+                     
+                     
+                     <p>Shared component dependencies are automatically resolved when:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB__UL_BWV_CRD_BZB">
+                        <li>Copying a shared component from one application to another application.</li>
+                        <li>Subscribing to a shared component.</li>
+                        <li>Refreshing  a subscribed shared component.</li>
+                        <li>Publishing a master shared component.</li>
+                     </ul>
+                     
+                     <p>The logic used to resolve dependencies is as follows:</p>
+                     
+                     <ol id="GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB__OL_KFL_H2J_ZGC">
+                        <li>In the destination or subscribing application, <span>APEX</span> engine checks if the dependent shared component exists with the same Static
+                    ID. If no component with a matching Static ID is found, <span>APEX</span> attempts to find a component with the same name for component types where
+                    name is considered unique and safe to use for identification. If a match is
+                    found, then <span>APEX</span> re-uses the dependent shared component.
+                        </li>
+                        <li>If the dependent shared component does not exist with the same Static ID or name
+                    (where applicable):
+                           <ul style="list-style-type: disc;" id="GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB__UL_B2K_L2J_ZGC">
+                              <li><span>APEX</span> copies the dependent shared component to the destination or
+                            subscribing application.
+                              </li>
+                              <li>While copying, if the Subscribe flag is set to On then the subscription
+                            data is also copied.</li>
+                              <li>While subscribing, refreshing, publishing, the dependent shared
+                            component subscription data is also copied."</li>
+                           </ul>
+                        </li>
+                     </ol>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-shared-component-subscriptions.html#GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" title="Use subscriptions to reuse shared components across several applications in a workspace.">Using Shared Component Subscriptions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5" name="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5"></a><h3 id="HTMDB-GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5" class="sect3"><span class="enumeration_section">16.3.3 </span>Subscribing to a Shared Component
+               </h3>
+               <div>
+                  <p>Learn about subscribing to a shared component.</p>
+                  <div class="section">
+                     
+                     <p>You can subscribe to a shared component during the copy process or for
+                selective shared components on the shared component edit page.</p>
+                     
+                     <div class="infobox-tip" id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5__GUID-D20452E5-AE2B-4031-AABC-B1725E358C5C">
+                        <p class="notep1">Tip:</p> To learn more about
+                subscribing to a shared component during the copy process, see the copy discussion
+                for the respective shared component.
+                     </div>
+                     
+                  </div>
+                  <p>To subscribe to a shared component:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the shared component edit page:</span><ol type="a" id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5__SUBSTEPS_IKW_J3J_1ZB">
+                           <li class="substepexpand"><span>On the Workspace home page, click <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li class="substepexpand"><span>Select an application.</span></li>
+                           <li class="substepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared
+                                Components</span>.</span><div>
+                                 
+                                 <p>The Shared Components page appears.</p>
+                                 
+                                 <div class="infobox-tip" id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5__GUID-AB3D20BC-3F96-4DBE-AA88-BE4DE6826F20">
+                                    <p class="notep1">Tip:</p>Shared
+                                component pages can display either in icon or report view. If the
+                                page displays in icon view, Oracle recommends changing to report
+                                view so you can view the subscription status. Click <span class="uicontrol bold">View
+                                    Table</span> on the toolbar. 
+                                 </div>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To subscribe to a shared component by copying:</span><ol type="a" id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5__SUBSTEPS_FSZ_YPG_N1C">
+                           <li class="substepexpand"><span>From the Tasks list, select <span class="uicontrol bold">Copy from another
+                                app</span>.</span></li>
+                           <li class="substepexpand"><span>Copy From Application - Select an application from which to copy the
+                            shared component and click <span class="uicontrol bold">Next</span>.</span></li>
+                           <li class="substepexpand"><span>Copy:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5__UL_ACQ_HQG_N1C">
+                                    <li>To Name - Optionally edit the name of the Data Load
+                                    Definition.</li>
+                                    <li>Action - Select an Action:
+                                       <ul style="list-style-type: disc;" id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5__UL_SKM_KQG_N1C">
+                                          <li><span class="uicontrol bold">Yes</span> - Copy the shared
+                                            component.
+                                          </li>
+                                          <li><span class="uicontrol bold">No</span> - Do not copy the
+                                            shared component.
+                                          </li>
+                                          <li><span class="uicontrol bold">Copy and Subscribe</span> -
+                                            Subscribing to a shared component copies it to your
+                                            application and sets the master reference.
+                                          </li>
+                                       </ul>
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Copy</span>
+                                 <span class="bold"><span class="italic">shared component</span></span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>For some shared components, you can subscribe on the shared component edit
+                    page:</span><div>
+                           
+                           <div class="infoboxnote" id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5__GUID-B1C0CFF8-E123-46F1-ACBB-C03DEAF2D68B">
+                              <p class="notep1">Note:</p>This procedure does not apply to REST Data Sources or Data Load
+                        Definitions.
+                           </div>
+                           
+                        </div>
+                        <ol type="a" id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5__SUBSTEPS_F2C_VQG_N1C">
+                           <li class="substepexpand"><span>Find and access the edit page of the shared component.</span></li>
+                           <li class="substepexpand"><span>Find the <span class="uicontrol bold">Subscription</span> region.</span></li>
+                           <li class="substepexpand"><span>Subscription, Subscribe From - Select a master shared component to
+                            subscribe to and click <span class="uicontrol bold">Apply Changes</span>.</span><div>
+                                 
+                                 <p>When you select a master shared component and click
+                                    <span class="uicontrol bold">Apply Changes</span>, the subscribed shared
+                                component are be automatically refreshed from the selected
+                                master
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                  </ol>
+                  <div class="section">
+                     
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-19E777C6-824F-4BD6-9A7C-04CACA0F58E5__GUID-1CB788FC-58CE-49CF-814C-2FB430EC4D65">
+                     <p class="notep1">See Also:</p><a href="using-shared-component-subscriptions.html#GUID-32D65A73-A98E-475B-995E-F5B1E850F30D" title="Access changes in a master shared component by refreshing the subscribed shared component.">Refreshing a Subscribed Shared Component</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-shared-component-subscriptions.html#GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" title="Use subscriptions to reuse shared components across several applications in a workspace.">Using Shared Component Subscriptions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3" name="GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3"></a><h3 id="HTMDB-GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3" class="sect3"><span class="enumeration_section">16.3.4 </span>About Subscribed Component
+        Subscription Status
+               </h3>
+               <div>
+                  <p>Learn about viewing the Subscription Status of subscribed shared
+        components.</p>
+                  <p></p>
+                  <p>Each subscribed shared component has a Subscription Status of either:</p>
+                  <ul style="list-style-type: disc;" id="GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3__UL_HJ1_WKY_1ZB">
+                     <li>
+                        
+                        <p><code class="codeph">Up to date</code> - Indicates the subscribed shared
+                    component is the same as master shared component. 
+                        </p>
+                        
+                     </li>
+                     <li>
+                        
+                        <p><code class="codeph">Needs refresh</code> - Indicates the subscribed component
+                    is not same as master and needs to be refreshed.
+                        </p>
+                        
+                     </li>
+                  </ul>
+                  <div class="infobox-tip" id="GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3__GUID-EC79424A-4828-474A-B2B3-7D136DEB70AB">
+                     <p class="notep1">Tip:</p>Shared component pages can
+            display either in icon or report view. To view a Subscription Status for all shared
+            components, access table view. On the toolbar, click <span class="uicontrol bold">View
+            Table</span>.
+                  </div>
+                  <p>In report view, each <span class="italic">shared component</span> page includes the following columns:
+                <span class="uicontrol bold">Subscribed From</span>, <span class="uicontrol bold">Subscription Status</span>,
+            and <span class="uicontrol bold">Subscribers</span>.
+                  </p>
+                  <div class="figure" id="GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3__FIG_UGG_YHL_BZB"><br><div class="imageleft"><img class="imageleft" id="GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3__IMAGE_VGG_YHL_BZB" height="554" width="1243" src="img/subscription_status.png" alt="Description of subscription_status.png follows" title="Description of subscription_status.png follows" longdesc="img_text/subscription_status.html"><br><a href="img_text/subscription_status.html">Description of the illustration subscription_status.png</a></div><br></div>
+                  <p>In the previous example, the <span class="uicontrol bold">Administration</span> list is
+            subscribed from application 102 and has a Subscription Status of <code class="codeph">Up to
+                date</code>. The <span class="uicontrol bold">Navigation Bar</span> is also subscribed from
+            application 102 but has a Subscription Status of <code class="codeph">Needs Refresh</code>.
+                  </p>
+                  <div class="infobox-tip" id="GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3__GUID-335FC050-D774-43B4-9BEB-F2C8443896D0">
+                     <p class="notep1">Tip:</p>The subscription status also
+            displays on the <span class="italic">shared component</span> edit page in the Subscription region. 
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-2DF7658C-1A8E-49EB-B72B-677C1FD3ECA3__GUID-B5FAD665-226F-48B2-A70F-5FE402F4B1F6">
+                     <p class="notep1">See Also:</p><a href="using-shared-component-subscriptions.html#GUID-32D65A73-A98E-475B-995E-F5B1E850F30D" title="Access changes in a master shared component by refreshing the subscribed shared component.">Refreshing a Subscribed Shared Component</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-shared-component-subscriptions.html#GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" title="Use subscriptions to reuse shared components across several applications in a workspace.">Using Shared Component Subscriptions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-32D65A73-A98E-475B-995E-F5B1E850F30D" name="GUID-32D65A73-A98E-475B-995E-F5B1E850F30D"></a><h3 id="HTMDB-GUID-32D65A73-A98E-475B-995E-F5B1E850F30D" class="sect3"><span class="enumeration_section">16.3.5 </span>Refreshing a Subscribed Shared
+        Component
+               </h3>
+               <div>
+                  <p>Access changes in a master shared component by refreshing the subscribed
+        shared component.</p>
+                  <div class="section">
+                     
+                     <p>If a master shared component has changed, the subscribed shared
+                component has a Subscription Status of <code class="codeph">Needs refresh</code> and a Refresh
+                button appears on the <span class="italic">shared component</span> edit page. The Refresh button does not
+                appear if the subscription status is <code class="codeph">Up to date</code>.
+                     </p>
+                     
+                     <div class="p">You can refresh a subscribed shared component on the shared component,
+                edit page, or perform a bulk refresh of all subscriptions by clicking
+                    <span class="uicontrol bold">Refresh Subscriptions</span> on the Shared Components, component
+                    page.
+                        <div class="infoboxnote" id="GUID-32D65A73-A98E-475B-995E-F5B1E850F30D__GUID-39FDD1DE-D8C9-41D4-965D-8B73A067889A">
+                           <p class="notep1">Note:</p>The static_id logic
+                    has been harmonized across all shared components, including Search Configs,
+                    Email Templates, REST Data Sources, and Data Load Definitions. When the
+                        <code class="codeph">static_id</code> changes in the master component, this change will
+                    be reflected in the subscribing component after refresh.
+                        </div>
+                     </div>
+                     
+                  </div>
+                  <p>To refresh a subscribed shared component:</p>
+                  <ol>
+                     <li><span>Navigate to the Shared Components page:</span><ol type="a" id="GUID-32D65A73-A98E-475B-995E-F5B1E850F30D__SUBSTEPS_HCF_W4P_1ZB">
+                           <li class="substepexpand"><span>On the Workspace home page, click <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li class="substepexpand"><span>Select the application containing the subscribed shared
+                            component.</span></li>
+                           <li class="substepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared
+                                Components</span>.</span><div>
+                                 
+                                 <p>The Shared Components page appears. </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li><span>To perform a bulk subscription refresh for a specific shared components:</span><ol type="a" id="GUID-32D65A73-A98E-475B-995E-F5B1E850F30D__SUBSTEPS_MKW_CTP_1ZB">
+                           <li><span>Select the shared component type to be refreshed  (or example
+                            Lists).</span></li>
+                           <li><span>On the components page, find the <span class="uicontrol bold">Tasks</span> region on
+                            the side bar.</span></li>
+                           <li><span>Under <span class="uicontrol bold">Tasks</span>, click <span class="uicontrol bold">Refresh
+                                Subscriptions</span>.</span></li>
+                           <li><span>On Refresh Subscriptions, select <span class="uicontrol bold">Refresh All</span> to
+                            perform a bulk refresh of all shared components </span></li>
+                        </ol>
+                     </li>
+                     <li><span>To refresh a specific shared component subscription:</span><ol type="a" id="GUID-32D65A73-A98E-475B-995E-F5B1E850F30D__SUBSTEPS_Z2C_XSP_1ZB">
+                           <li class="substepexpand"><span>Find and access the edit page of the shared component. </span><div>
+                                 
+                                 <p>By default, each shared component page displays as a
+                                report. If there are new changes in the master shared component, the
+                                Subscription Status changes to <code class="codeph">Needs refresh</code>.
+                                 </p>
+                                 
+                                 <p>To access the edit page, click the shared component
+                                name.</p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>On the shared component edit page, find the
+                                <span class="uicontrol bold">Subscription</span> region and click the
+                                <span class="uicontrol bold">Refresh</span>
+                                 <span class="bold"><span class="italic">shared component</span></span> button.</span><div>
+                                 
+                                 <p>The following confirmation message appears:</p>
+                                 
+                                 <p><code class="codeph"><span class="codeinlineitalic">shared component</span> refreshed from the master
+                                        <span class="codeinlineitalic">shared component</span>.</code></p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-shared-component-subscriptions.html#GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" title="Use subscriptions to reuse shared components across several applications in a workspace.">Using Shared Component Subscriptions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-4F9B5F3D-941F-4E25-85B6-F0B7723DA20C" name="GUID-4F9B5F3D-941F-4E25-85B6-F0B7723DA20C"></a><h3 id="HTMDB-GUID-4F9B5F3D-941F-4E25-85B6-F0B7723DA20C" class="sect3"><span class="enumeration_section">16.3.6 </span>Publishing a Master Shared Component
+               </h3>
+               <div>
+                  <p>Publish a master shared component to push changes to all subscribing
+        components. </p>
+                  <div class="section">
+                     <div class="infoboxnote" id="GUID-4F9B5F3D-941F-4E25-85B6-F0B7723DA20C__GUID-BDFAB39D-094D-4AB5-AB6B-79D08C62A73A">
+                        <p class="notep1">Note:</p>The Static ID logic has been harmonized for all
+                shared components. When a master component is published, the
+                    <code class="codeph">static_id</code> is updated for Email Templates, REST Data Sources,
+                Data Load Definitions, and Search Configurations.
+                     </div>
+                  </div>
+                  <p>To publish a master shared component:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Shared Components page:</span><ol type="a" id="GUID-4F9B5F3D-941F-4E25-85B6-F0B7723DA20C__SUBSTEPS_IL1_VYX_1ZB">
+                           <li class="substepexpand"><span>On the Workspace home page, click <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li class="substepexpand"><span>Select the application containing the master shared component.</span></li>
+                           <li class="substepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared
+                                Components</span>.</span><div>
+                                 
+                                 <p>The Shared Components page appears. </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Find and access the edit page of the master shared component.</span><div>
+                           
+                           <p>By default, each shared component page displays as a report. To
+                        access the edit page, click the shared component name.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Edit the master shared component.</span></li>
+                     <li class="stepexpand"><span>To push the changes to subscribed shared components, under Subscription, click
+                        <span class="uicontrol bold">Publish</span>.</span></li>
+                     <li class="stepexpand"><span>In the Confirm Publish dialog, click <span class="uicontrol bold">Publish</span>
+                    again.</span><div>The following confirmation message appears:
+                           <p><code class="codeph">All subscribing <span class="codeinlineitalic">shared components</span> are
+                            refreshed.</code></p>
+                           <div class="infoboxnote" id="GUID-4F9B5F3D-941F-4E25-85B6-F0B7723DA20C__GUID-5AC1F0C1-2FA1-4C5B-8D96-D25FDC7B01E6">
+                              <p class="notep1">Note:</p>Applications locked by other developers
+                        will not be refreshed.
+                           </div>
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-shared-component-subscriptions.html#GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" title="Use subscriptions to reuse shared components across several applications in a workspace.">Using Shared Component Subscriptions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-88A65065-7FD8-4C35-ABD8-DCE6A32A92EB" name="GUID-88A65065-7FD8-4C35-ABD8-DCE6A32A92EB"></a><h3 id="HTMDB-GUID-88A65065-7FD8-4C35-ABD8-DCE6A32A92EB" class="sect3"><span class="enumeration_section">16.3.7 </span>Unsubscribing to a Shared Component
+               </h3>
+               <div>
+                  <p>Unsubscribe to a shared component on the shared component edit
+        page.</p>
+                  <p>To unsubscribe to a shared component:</p>
+                  <ol>
+                     <li><span>Navigate to the shared component edit page:</span><ol type="a" id="GUID-88A65065-7FD8-4C35-ABD8-DCE6A32A92EB__SUBSTEPS_YXM_T4P_1ZB">
+                           <li class="substepexpand"><span>On the Workspace home page, click <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li class="substepexpand"><span>Select an application.</span></li>
+                           <li class="substepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared
+                                Components</span>.</span><div>
+                                 
+                                 <p>The Shared Components page appears. </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Find and access the edit page of the shared component. </span><div>
+                                 
+                                 <p>By default, each shared component page displays as a report. To
+                                access the edit page, click the shared component name.</p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li><span>On the shared component edit page, find the <span class="uicontrol bold">Subscription</span>
+                    region and click <span class="uicontrol bold">Unsubscribe</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="using-shared-component-subscriptions.html#GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" title="Use subscriptions to reuse shared components across several applications in a workspace.">Using Shared Component Subscriptions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

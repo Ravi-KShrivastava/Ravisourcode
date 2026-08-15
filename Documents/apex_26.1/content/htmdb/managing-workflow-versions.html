@@ -1,0 +1,337 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Managing Workflow Versions">
+      <meta name="abstract" content="Each workflow can only have one Active workflow version.">
+      <meta name="description" content="Each workflow can only have one Active workflow version.">
+      <meta name="DC.subject" content="workflow versions, creating, workflows, versions, saving, activating, editing, copying, deactivating, importing">
+      <meta name="keywords" content="workflow versions, creating, workflows, versions, saving, activating, editing, copying, deactivating, importing">
+      <meta name="DC.Relation" scheme="URI" content="managing-workflows-and-tasks.html#GUID-C2149600-4A1C-4CC5-A149-DB5C6963A599">
+      <meta name="DC.Relation" scheme="URI" content="managing-workflow-versions.html#GUID-871FDCAB-6526-4151-A6EB-31074E7DDBFE">
+      <meta name="DC.Relation" scheme="URI" content="managing-workflow-versions.html#GUID-71824F0A-903A-4915-98E9-F42612B90374">
+      <meta name="DC.Relation" scheme="URI" content="managing-workflow-versions.html#GUID-A67A339B-1D25-4419-AEF8-A117D5306C89">
+      <meta name="DC.Relation" scheme="URI" content="managing-workflow-versions.html#GUID-1248D79D-FA97-4122-B609-AEEA506BEE2A">
+      <meta name="DC.Relation" scheme="URI" content="managing-workflow-versions.html#GUID-32A43ECF-0F55-4928-A409-A53B7B284AE3">
+      <meta name="DC.Relation" scheme="URI" content="managing-workflow-versions.html#GUID-FE28CA8F-B80D-4432-871C-9EEA033CB478">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Orientation">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-8D85A843-3876-4CD6-8126-E41F6197F855">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Each workflow can only have one Active workflow version.">
+      <meta name="description" content="Each workflow can only have one Active workflow version.">
+      <title>Managing Workflow Versions</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Each workflow can only have one Active workflow version.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="creating-workflow-console.html" title="Previous" type="text/html">
+      <link rel="next" href="using-workflows-in-page-processes.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Managing Workflow Versions","description":"Each workflow can only have one Active workflow version.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="creating-workflow-console.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="using-workflows-in-page-processes.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-8D85A843-3876-4CD6-8126-E41F6197F855" name="GUID-8D85A843-3876-4CD6-8126-E41F6197F855"></a>
+         
+         <h2 id="HTMDB-GUID-8D85A843-3876-4CD6-8126-E41F6197F855" class="sect2"><span class="enumeration_section">20.5 </span>Managing Workflow Versions
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Each workflow can only have one Active workflow version.</p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="managing-workflow-versions.html#GUID-871FDCAB-6526-4151-A6EB-31074E7DDBFE">Creating a Workflow Version</a><br>Create a workflow version by right-clicking on a workflow and selecting Create.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-workflow-versions.html#GUID-71824F0A-903A-4915-98E9-F42612B90374">Saving and Activating a Workflow Version</a><br>Activate a workflow version by right-clicking the workflow version and selecting Activate.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-workflow-versions.html#GUID-A67A339B-1D25-4419-AEF8-A117D5306C89">Editing a Workflow Version</a><br>Edit a workflow version by clicking on it in the workflow tree.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-workflow-versions.html#GUID-1248D79D-FA97-4122-B609-AEEA506BEE2A">Copying a Workflow Version</a><br>Copy a workflow version by right-clicking the active workflow and selecting Duplicate.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-workflow-versions.html#GUID-32A43ECF-0F55-4928-A409-A53B7B284AE3">Deactivating a Workflow Version</a><br>Deactivate a workflow by right-clicking the active workflow and selecting Deactivate.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-workflow-versions.html#GUID-FE28CA8F-B80D-4432-871C-9EEA033CB478">Importing a New Application Version Containing Workflows</a><br>When replacing an application, any running workflow instances are automatically suspended, and must be restarted by a workflow administrator.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-workflows-and-tasks.html#GUID-C2149600-4A1C-4CC5-A149-DB5C6963A599" title="Learn about workflows (including designing workflows and using the workflow diagram builder) and tasks (including approval tasks and action tasks).">Managing Workflows and Tasks</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="sect2"><a id="GUID-871FDCAB-6526-4151-A6EB-31074E7DDBFE" name="GUID-871FDCAB-6526-4151-A6EB-31074E7DDBFE"></a><h3 id="HTMDB-GUID-871FDCAB-6526-4151-A6EB-31074E7DDBFE" class="sect3"><span class="enumeration_section">20.5.1 </span>Creating a Workflow Version
+               </h3>
+               <div>
+                  <p>Create a workflow version by right-clicking on a workflow and selecting Create.</p>
+                  <p>To create a workflow version:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Right-click on the workflow and select <span class="uicontrol bold">Create Version</span>.</span><div>If the workflow already has an existing active version, you can either duplicate the existing version or create a new version.</div>
+                     </li>
+                     <li class="stepexpand"><span>(Optional) In the Property Editor, set the workflow version.</span><div>The Workflow Version can be a name (<code class="codeph">New</code>) or a number (<code class="codeph">1.0</code>).
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>(Optional) Select a source for <span class="uicontrol bold">Additional Data</span>.</span><div>You can specify a SQL Query or table the workflow uses for bind variables during workflow execution. If the source is a table, you must identify the primary key column.</div>
+                     </li>
+                     <li class="stepexpand"><span>(Optional) Set the Debug Level:</span><ul id="GUID-871FDCAB-6526-4151-A6EB-31074E7DDBFE__CHOICES_RYN_VTM_5YB">
+                           <li>Info - The default debug level for the workflow version.</li>
+                           <li>Warning - Debug level for logging less critical errors.</li>
+                           <li>Error - Debug level for logging critical errors.</li>
+                           <li>Trace - Debug level for tracing messages with procedures and functions.</li>
+                        </ul>
+                        <div>For more information on debug messages, see <a href="utilizing-debug-mode.html#GUID-65F66F2B-ADCB-41B2-8EEE-3B7D7603F50C" title="Use Debug mode to track down unexpected application behavior.">Utilizing Debug Mode</a> and <a href="workflow-debug-reports.html#GUID-F02D5C4F-1A7B-41C8-9432-585009A977BA" title="Display the workflow instance ID in Debug Messages when viewing workflow debug reports.">Viewing the Workflow Instance ID in Debug Messages</a>.
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Show Messages</span> to view and fix errors.</span><div>The <span class="uicontrol bold">Show Messages</span> icon indicates whether there are any workflow modeling or workflow configuration errors. When you click the icon, APEX displays the list of errors. You can click on an individual error to focus on that activity in the workflow. Note that you cannot save the workflow until you address any errors.
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span> to save your changes.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-workflow-versions.html#GUID-8D85A843-3876-4CD6-8126-E41F6197F855" title="Each workflow can only have one Active workflow version.">Managing Workflow Versions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-71824F0A-903A-4915-98E9-F42612B90374" name="GUID-71824F0A-903A-4915-98E9-F42612B90374"></a><h3 id="HTMDB-GUID-71824F0A-903A-4915-98E9-F42612B90374" class="sect3"><span class="enumeration_section">20.5.2 </span>Saving and Activating a Workflow Version
+               </h3>
+               <div>
+                  <p>Activate a workflow version by right-clicking the workflow version and selecting Activate.</p>
+                  <div class="p">In order to activate an <strong class="term">In Development</strong> workflow, you must have participants defined for the workflow.
+                  </div>
+                  <div class="p">If your workflow has one or more Invoke Workflow activities, the invoked workflow(s) must have an active version. A workflow cannot be activated if any of the workflows it invokes are in development.</div>
+                  <p>To resolve any errors in the workflow:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Show Messages</span>.</span><div>A list of errors displays. Each error lists the location of the error and the error message.</div>
+                     </li>
+                     <li class="stepexpand"><span>Click on a specific error to go to the error location in Workflow Designer.</span></li>
+                     <li class="stepexpand"><span>Make any changes necessary to resolve each error.</span><div><span class="uicontrol bold">Show Messages</span> disappears when all errors are resolved.
+                        </div>
+                     </li>
+                  </ol>
+                  <p>To save changes to a workflow version:</p>
+                  <ol start="4">
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span>.</span></li>
+                  </ol>
+                  <p>To activate an <strong class="term">In Development</strong> workflow version:
+                  </p>
+                  <ol start="5">
+                     <li class="stepexpand"><span>Right-click on the workflow version and select <span class="uicontrol bold">Activate</span>.</span><div>Alternatively, in the Property Editor, click <span class="uicontrol bold">Activate</span> next to the State property.
+                        </div>
+                        <div>
+                           <p>If a workflow already has an existing active version, the existing active version moves to <strong class="term">Inactive</strong> and the current version becomes <strong class="term">Active</strong>.
+                           </p>
+                           <p>If the current workflow has an Invoke Workflow activity and the invoked workflow does not have an Active version, the current workflow cannot be activated.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">OK</span> to confirm.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span>.</span></li>
+                  </ol>
+                  <div class="section">The workflow version is now <strong class="term">Active</strong>.
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-workflow-versions.html#GUID-8D85A843-3876-4CD6-8126-E41F6197F855" title="Each workflow can only have one Active workflow version.">Managing Workflow Versions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-A67A339B-1D25-4419-AEF8-A117D5306C89" name="GUID-A67A339B-1D25-4419-AEF8-A117D5306C89"></a><h3 id="HTMDB-GUID-A67A339B-1D25-4419-AEF8-A117D5306C89" class="sect3"><span class="enumeration_section">20.5.3 </span>Editing a Workflow Version
+               </h3>
+               <div>
+                  <p>Edit a workflow version by clicking on it in the workflow tree.</p>
+                  <div class="section"></div>
+                  <p>To edit an <strong class="term">In Development</strong> workflow:
+                  </p>
+                  <ol>
+                     <li class="stepexpand"><span>In the Designer Tree, click the <strong class="term">In Development</strong> version of the workflow.</span></li>
+                     <li class="stepexpand"><span>Edit the workflow by:</span><ul id="GUID-A67A339B-1D25-4419-AEF8-A117D5306C89__CHOICES_IJ4_QBN_5YB">
+                           <li>Adding and deleting activities and connections</li>
+                           <li>Adding new variables</li>
+                           <li>Deleting existing variables</li>
+                           <li>Deleting the workflow version</li>
+                        </ul>
+                        <div>Once you delete a workflow version, <span>APEX</span> deletes any workflow instances based on that version. You cannot delete the <strong class="term">In Development</strong> version of a workflow if that workflow is used in the Invoke Workflow activity of another workflow.
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span>.</span></li>
+                  </ol>
+                  <p>To edit an <strong class="term">Active</strong> workflow:
+                  </p>
+                  <ol start="4">
+                     <li class="stepexpand"><span>In the Designer Tree, click the <strong class="term">Active</strong> version of the workflow.</span></li>
+                     <li class="stepexpand"><span>Edit the workflow by:</span><ul id="GUID-A67A339B-1D25-4419-AEF8-A117D5306C89__CHOICES_H3C_ZBN_5YB">
+                           <li>Adding activity variables local to an activity</li>
+                           <li>Modifying branch conditions on switch activities</li>
+                           <li>Adding new workflow participants</li>
+                        </ul>
+                        <div>You cannot delete existing participants on an active workflow. You also cannot delete the workflow version.</div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-workflow-versions.html#GUID-8D85A843-3876-4CD6-8126-E41F6197F855" title="Each workflow can only have one Active workflow version.">Managing Workflow Versions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-1248D79D-FA97-4122-B609-AEEA506BEE2A" name="GUID-1248D79D-FA97-4122-B609-AEEA506BEE2A"></a><h3 id="HTMDB-GUID-1248D79D-FA97-4122-B609-AEEA506BEE2A" class="sect3"><span class="enumeration_section">20.5.4 </span>Copying a Workflow Version
+               </h3>
+               <div>
+                  <p>Copy a workflow version by right-clicking the active workflow and selecting Duplicate.</p>
+                  <div class="p">You must have an <strong class="term">Active</strong> version of the workflow in order to create a copy.
+                  </div>
+                  <p>To copy a workflow version:</p>
+                  <ol id="GUID-1248D79D-FA97-4122-B609-AEEA506BEE2A__STEPS_PCW_PWM_5YB">
+                     <li><span>Locate the <strong class="term">Active</strong> version of the workflow in the Designer Tree.</span></li>
+                     <li><span>Right-click the workflow version and select <span class="uicontrol bold">Duplicate</span>.</span></li>
+                  </ol>
+                  <div class="section"><span>APEX</span> duplicates the active workflow. The duplicated workflow is now <strong class="term">In Development</strong>.
+                     <div class="infoboxnote" id="GUID-1248D79D-FA97-4122-B609-AEEA506BEE2A__GUID-A8D4A446-3187-402C-BC48-DE57D59C2B0D">
+                        <p class="notep1">Note:</p>Only one version is allowed to be <strong class="term">In Development</strong> at a time. If duplicating the active workflow creates two <strong class="term">In Development</strong> workflows, you must delete one in order to continue.
+                     </div>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-workflow-versions.html#GUID-8D85A843-3876-4CD6-8126-E41F6197F855" title="Each workflow can only have one Active workflow version.">Managing Workflow Versions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-32A43ECF-0F55-4928-A409-A53B7B284AE3" name="GUID-32A43ECF-0F55-4928-A409-A53B7B284AE3"></a><h3 id="HTMDB-GUID-32A43ECF-0F55-4928-A409-A53B7B284AE3" class="sect3"><span class="enumeration_section">20.5.5 </span>Deactivating a Workflow Version
+               </h3>
+               <div>
+                  <p>Deactivate a workflow by right-clicking the active workflow and selecting Deactivate.</p>
+                  <div class="p">If a workflow is used in the Invoke Workflow activity of another workflow, you cannot deactivate the Active version of that workflow unless there is an In Development version available.</div>
+                  <p>To deactivate a workflow version:</p>
+                  <ol id="GUID-32A43ECF-0F55-4928-A409-A53B7B284AE3__STEPS_PCW_PWM_5YB">
+                     <li class="stepexpand"><span>Locate the <strong class="term">Active</strong> version of the workflow.</span></li>
+                     <li class="stepexpand"><span>Right-click the workflow version and select <span class="uicontrol bold">Deactivate</span>.</span><div>Alternatively, you can select the workflow version, and click <span class="uicontrol bold">Deactivate</span> in the property editor.
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Confirm you want to deactivate the workflow by clicking <span class="uicontrol bold">OK</span>.</span></li>
+                  </ol>
+                  <div class="section">The workflow is now <strong class="term">Inactive</strong>. Any running workflow instances based on this workflow definition continue to run, but no new workflow instances can start.
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-workflow-versions.html#GUID-8D85A843-3876-4CD6-8126-E41F6197F855" title="Each workflow can only have one Active workflow version.">Managing Workflow Versions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-FE28CA8F-B80D-4432-871C-9EEA033CB478" name="GUID-FE28CA8F-B80D-4432-871C-9EEA033CB478"></a><h3 id="HTMDB-GUID-FE28CA8F-B80D-4432-871C-9EEA033CB478" class="sect3"><span class="enumeration_section">20.5.6 </span>Importing a New Application Version Containing Workflows
+               </h3>
+               <div>
+                  <p>When replacing an application, any running workflow instances are automatically suspended, and must be restarted by a workflow administrator.</p>
+                  <div class="section">
+                     <p>When replacing an existing version of an application with a new version of the same application, any running workflow instances are automatically <strong class="term">suspended</strong>. The workflow administrator can then decide which existing workflow instances should be resumed and which should be terminated.
+                     </p>
+                     <p><span>APEX</span> does not automatically resume suspended workflow instances since the workflow definition in the imported application could have drastically changed. If the workflow definition is changed, automatically resuming workflow instances could lead to irregular results.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-workflow-versions.html#GUID-8D85A843-3876-4CD6-8126-E41F6197F855" title="Each workflow can only have one Active workflow version.">Managing Workflow Versions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

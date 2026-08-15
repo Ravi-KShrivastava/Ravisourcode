@@ -1,0 +1,401 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="ADD_FILTER Procedures">
+      <meta name="DC.subject" content="ADD_FILTER procedure, APEX_EXEC, Oracle TEXT">
+      <meta name="keywords" content="ADD_FILTER procedure, APEX_EXEC, Oracle TEXT">
+      <meta name="DC.Relation" scheme="URI" content="APEX_EXEC.html#GUID-3CF1D2DD-AEA4-4982-9857-548567AB7169">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>ADD_FILTER Procedures</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_EXEC.ADD_DML_ROW-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_EXEC.ADD_ORDERBY-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ADD_FILTER Procedures","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_EXEC.ADD_DML_ROW-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_EXEC.ADD_ORDERBY-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F" name="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F"></a>
+         
+         <h2 id="AEAPI-GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F" class="sect2"><span class="enumeration_section">28.7 </span>ADD_FILTER Procedures
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure adds a filter to the filter collection.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F__TITLE-1321-F94BDADF">Syntax</p>
+                  <p><span class="bold">Signature 1</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name );</code></pre><p><span class="bold">Signature 2</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_value             IN            apex_t_varchar2,
+    p_null_result       IN            BOOLEAN  DEFAULT FALSE,
+    p_is_case_sensitive IN            BOOLEAN  DEFAULT TRUE,
+    p_data_type         IN            t_data_type DEFAULT c_data_type_varchar2 );</code></pre><p><span class="bold">Signature 3</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_from_value        IN            VARCHAR2,
+    p_to_value          IN            VARCHAR2,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 4</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_values            IN            apex_t_varchar2,
+    p_null_result       IN            BOOLEAN          DEFAULT FALSE );</code></pre><p><span class="bold">Signature 5</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_value             IN            number,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 6</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_from_value        IN            NUMBER,
+    p_to_value          IN            NUMBER,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 7</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_values            IN            apex_t_number,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 8</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_value             IN            DATE,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 9</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_from_value        IN            DATE,
+    p_to_value          IN            DATE,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 10</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_value             IN            TIMESTAMP,
+    p_null_result       in            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 11</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_from_value        IN            TIMESTAMP,
+    p_to_value          IN            TIMESTAMP,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 12</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_value             IN            TIMESTAMP WITH TIME ZONE,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 13</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_from_value        IN            TIMESTAMP WITH TIME ZONE,
+    p_to_value          IN            TIMESTAMP WITH TIME ZONE,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 14</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_value             IN            TIMESTAMP WITH LOCAL TIME ZONE,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 15</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_from_value        IN            TIMESTAMP WITH LOCAL TIME ZONE,
+    p_to_value          IN            TIMESTAMP WITH LOCAL TIME ZONE,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre><p><span class="bold">Signature 16</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_interval          IN            PLS_INTEGER,
+    p_interval_type     IN            t_filter_interval_type,
+    p_null_result       IN            BOOLEAN     DEFAULT FALSE,
+    p_data_type         IN            t_data_type DEFAULT c_data_type_date );</code></pre><p><span class="bold">Signature 17</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_search_columns    IN            t_columns,
+    p_is_case_sensitive IN            BOOLEAN           DEFAULT FALSE,
+    p_value             IN            VARCHAR2,
+    p_tokenize          IN            BOOLEAN           DEFAULT NULL );</code></pre><p><span class="bold">Signature 18</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_sql_expression    IN            VARCHAR2 );</code></pre><p><span class="bold">Signature 19</span></p>
+                  <div class="infoboxnote" id="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F__GUID-6329BFDE-3FD0-404C-94F4-F254FFA86AD0">
+                     <p class="notep1">Note:</p>This signature is <span class="bold">only</span> available if SDO_GEOMETRY (Oracle Locator) is installed in the database.
+                  </div><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            VARCHAR2,
+    p_value             IN            mdsys.sdo_geometry
+    p_param             IN            VARCHAR2                  DEFAULT NULL );</code></pre><p><span class="bold">Signature 20</span></p><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters             IN OUT NOCOPY t_filters,
+    p_search_index_owner  IN            VARCHAR2,
+    p_search_index_table  IN            VARCHAR2,
+    p_text_column_name    IN            VARCHAR2,
+    p_text_query_function IN            VARCHAR2,
+    p_value               IN            VARCHAR2 );</code></pre><p><span class="bold">Signature 21</span></p>
+                  <div class="infoboxnote" id="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F__GUID-EC974ED9-AB59-4963-8887-0BB147262A83">
+                     <p class="notep1">Note:</p>Use this signature for Oracle TEXT.
+                  </div><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters             IN OUT NOCOPY t_filters,
+    p_text_column_name    IN            VARCHAR2,
+    p_text_query_function IN            VARCHAR2,
+    p_value               IN            VARCHAR2 );</code></pre><p><span class="bold">Signature 22</span></p>
+                  <div class="infoboxnote" id="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F__GUID-6297CD83-1F90-4DED-B4D8-65345B60FA29">
+                     <p class="notep1">Note:</p>
+                     <p>Requires Database 23ai and specific <code class="codeph">add_column</code> procedure:
+                     </p><pre class="pre codeblock"><code>apex_exec.add_vector_distance_column(                
+    p_columns         =&gt; l_columns );</code></pre></div><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters             IN OUT NOCOPY t_filters,
+    p_vector_column_name  IN            VARCHAR2,
+    --
+    p_vector_search_type  IN            t_vector_search_type    DEFAULT c_vector_search_exact,
+    p_distance_metric     IN            t_vector_distance_type  DEFAULT c_vector_distance_euclidean,
+    --
+    -- only for p_vector_search_type = c_vector_search_approx
+    p_target_accuracy     IN            NUMBER                  DEFAULT NULL,
+    --
+    p_max_results         IN            NUMBER,
+    p_max_dist            IN            NUMBER                  DEFAULT NULL,
+    p_search_vector       IN            VECTOR );</code></pre><div class="p"><span class="bold">Signature 23</span><pre class="pre codeblock"><code>PROCEDURE ADD_FILTER (
+    p_filters           IN OUT NOCOPY t_filters,
+    p_filter_type       IN            t_filter_type,
+    p_column_name       IN            t_column_name,
+    p_value             IN            BOOLEAN,
+    p_null_result       IN            BOOLEAN DEFAULT FALSE );</code></pre></div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F__TITLE-1341-F94C107A">Parameters</p>
+               </div>
+               <div class="tblformal" id="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F__WRITEPROCEDUREPARAMETERS-F94C1E2F">
+                  <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                     <thead>
+                        <tr align="left" valign="top">
+                           <th align="left" valign="bottom" width="34%" id="d120918e211">Parameter</th>
+                           <th align="left" valign="bottom" width="66%" id="d120918e213">Description</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e217" headers="d120918e211 "><code class="codeph">p_filters</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e217 d120918e213 ">Filters array.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e223" headers="d120918e211 "><code class="codeph">p_filter_type</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e223 d120918e213 ">Type of filter - use one of the <code class="codeph">t_filter_type</code> constants.
+                           </td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e232" headers="d120918e211 "><code class="codeph">p_column_name</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e232 d120918e213 ">Column to apply this filter on.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e238" headers="d120918e211 "><code class="codeph">p_value</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e238 d120918e213 ">Value for filters requiring one value (for example, equals or greater than).</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e244" headers="d120918e211 "><code class="codeph">p_values</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e244 d120918e213 ">Value array for <code class="codeph">IN</code> or <code class="codeph">NOT IN</code> filters.
+                           </td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e256" headers="d120918e211 "><code class="codeph">p_from_value</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e256 d120918e213 ">Lower value for filters requiring a range (for example, between).</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e262" headers="d120918e211 "><code class="codeph">p_to_value</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e262 d120918e213 ">Upper value for filters requiring a range (for example, between).</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e268" headers="d120918e211 "><code class="codeph">p_interval </code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e268 d120918e213 ">Interval for date filters (for example, last X months).</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e274" headers="d120918e211 "><code class="codeph">p_interval_type</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e274 d120918e213 ">Interval type for date filters (months, dates).</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e280" headers="d120918e211 "><code class="codeph">p_sql_expression</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e280 d120918e213 ">Generic SQL expression to use as filter.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e286" headers="d120918e211 "><code class="codeph">p_null_result </code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e286 d120918e213 ">Result to return when the actual column value is <code class="codeph">NULL</code>.
+                           </td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e296" headers="d120918e211 "><code class="codeph">p_is_case_sensitive</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e296 d120918e213 ">Whether this filter should work case-sensitive or not.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e302" headers="d120918e211 "><code class="codeph">p_search_columns</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e302 d120918e213 ">List of columns to apply the row search filter on.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e308" headers="d120918e211 "><code class="codeph">p_text_column_name</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e308 d120918e213 ">Column name for the SQL contains expression when using Oracle TEXT or Ubiquitous Database Search.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e314" headers="d120918e211 "><code class="codeph">p_text_query_function</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e314 d120918e213 ">Function to be used for the SQL contains expression when using Oracle TEXT or Ubiquitous Database Search.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e320" headers="d120918e211 "><code class="codeph">p_search_index_owner</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e320 d120918e213 ">For Ubiquitous Database Search, to apply a filter for the Ubiquitous Search index source owner.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e326" headers="d120918e211 "><code class="codeph">p_search_index_table</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e326 d120918e213 ">For Ubiquitous Database Search, to apply a filter for the Ubiquitous Search index source name.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e332" headers="d120918e211 "><code class="codeph">p_vector_column_name</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e332 d120918e213 ">Vector column to apply this filter on.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e338" headers="d120918e211 "><code class="codeph">p_vector_search_type</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e338 d120918e213 ">Search Type. Use one of the <code class="codeph">t_vector_search_type</code> constants.
+                           </td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e347" headers="d120918e211 "><code class="codeph">p_distance_metric</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e347 d120918e213 ">Distance Metric. Use one of the <code class="codeph">t_vector_distance_type</code> constants.
+                           </td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e356" headers="d120918e211 "><code class="codeph">p_target_accuracy</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e356 d120918e213 ">Target accuracy. Only used if <code class="codeph">p_vector_search_type = c_vector_search_approx</code>.
+                           </td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e365" headers="d120918e211 "><code class="codeph">p_max_results</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e365 d120918e213 ">Amount of rows to fetch.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e372" headers="d120918e211 "><code class="codeph">p_max_dist</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e372 d120918e213 ">Maximum Vector Distance for the search results.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e378" headers="d120918e211 "><code class="codeph">p_search_vector</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e378 d120918e213 ">Vector value for the Vector Search.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e384" headers="d120918e211 "><code class="codeph">p_data_type</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e384 d120918e213 ">Data type of the column to apply this filter on.</td>
+                        </tr>
+                        <tr align="left" valign="top">
+                           <td align="left" valign="top" width="34%" id="d120918e390" headers="d120918e211 "><code class="codeph">p_tokenize</code></td>
+                           <td align="left" valign="top" width="66%" headers="d120918e390 d120918e213 ">Whether to tokenize a row search term to individual words.</td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-995DF2C9-4448-4613-A7C1-FA5F7F45B25F__TITLE-1361-F94C98D8">Example</p><pre class="pre codeblock"><code>DECLARE
+    l_filters     apex_exec.t_filters;
+    l_context     apex_exec.t_context;
+BEGIN
+    apex_exec.add_filter(
+        p_filters     =&gt; l_filters,
+        p_filter_type =&gt; apex_exec.c_filter_eq,
+        p_column_name =&gt; 'ENAME',
+        p_value       =&gt; 'KING' );
+
+   apex_exec.add_filter(
+       p_filters     =&gt; l_filters,
+       p_filter_type =&gt; apex_exec.c_filter_gt,
+       p_column_name =&gt; 'SAL',
+       p_value       =&gt; 2000 );
+
+   l_context := apex_exec.open_rest_source_query(
+       p_static_id        =&gt; '{REST source static ID}', 
+       p_filters          =&gt; l_filters
+       p_max_rows         =&gt; 1000 );
+
+       while apex_exec.next_row( l_context ) loop
+           -- process rows here ...
+       END loop;
+
+  apex_exec.close( l_context );
+EXCEPTION
+     WHEN others THEN
+        apex_exec.close( l_context );
+        raise;    
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_EXEC.html#GUID-3CF1D2DD-AEA4-4982-9857-548567AB7169">APEX_EXEC</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

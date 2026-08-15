@@ -1,0 +1,493 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Adding Natural Language Support to Interactive Reports">
+      <meta name="abstract" content="Add natural language support to interactive reports.">
+      <meta name="description" content="Add natural language support to interactive reports.">
+      <meta name="DC.subject" content="natural language support, interactive reports support, interactive reports, adding natural language support, about natural language support, natural language, best practices, configuring natural language support">
+      <meta name="keywords" content="natural language support, interactive reports support, interactive reports, adding natural language support, about natural language support, natural language, best practices, configuring natural language support">
+      <meta name="DC.Relation" scheme="URI" content="managing-interactive-reports.html#GUID-24C05873-1362-4CC5-A9E5-0252C388CC67">
+      <meta name="DC.Relation" scheme="URI" content="adding-natural-language-support-to-interactive-reports.html#GUID-E2EDCB5C-CDAD-4C7F-ACC4-B457AF7A6875">
+      <meta name="DC.Relation" scheme="URI" content="adding-natural-language-support-to-interactive-reports.html#GUID-BA79E71D-3216-4305-80C6-A181AD703C7F">
+      <meta name="DC.Relation" scheme="URI" content="adding-natural-language-support-to-interactive-reports.html#GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Topic">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-C5DA6E1B-020B-45E5-B7CB-78E41B5D8E06">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Add natural language support to interactive reports.">
+      <meta name="description" content="Add natural language support to interactive reports.">
+      <title>Adding Natural Language Support to Interactive Reports</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Add natural language support to interactive reports.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="linking-to-interactive-reports.html" title="Previous" type="text/html">
+      <link rel="next" href="managing-classic-reports.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adding Natural Language Support to Interactive Reports","description":"Add natural language support to interactive reports.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="linking-to-interactive-reports.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="managing-classic-reports.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-C5DA6E1B-020B-45E5-B7CB-78E41B5D8E06" name="GUID-C5DA6E1B-020B-45E5-B7CB-78E41B5D8E06"></a>
+         
+         <h2 id="HTMDB-GUID-C5DA6E1B-020B-45E5-B7CB-78E41B5D8E06" class="sect2"><span class="enumeration_section">8.9.10 </span>Adding Natural Language Support to Interactive
+        Reports
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Add natural language support to interactive reports.</p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="adding-natural-language-support-to-interactive-reports.html#GUID-E2EDCB5C-CDAD-4C7F-ACC4-B457AF7A6875">About Natural Language Support in Interactive Reports</a><br>Learn about natural language support available in interactive         reports.
+                  </li>
+                  <li class="ulchildlink"><a href="adding-natural-language-support-to-interactive-reports.html#GUID-BA79E71D-3216-4305-80C6-A181AD703C7F">Best Practices When Using Natural Language</a><br>Learn about best practices when using natural language to filter a         report.
+                  </li>
+                  <li class="ulchildlink"><a href="adding-natural-language-support-to-interactive-reports.html#GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9">Enabling Natural Language Support for an Interactive Report</a><br>Enable natural language support by configuring region attributes, defining         context, and optionally specifying reference data.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-interactive-reports.html#GUID-24C05873-1362-4CC5-A9E5-0252C388CC67" title="An interactive report page features a searchable, easily customizable report.">Managing Interactive Reports</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="sect2"><a id="GUID-E2EDCB5C-CDAD-4C7F-ACC4-B457AF7A6875" name="GUID-E2EDCB5C-CDAD-4C7F-ACC4-B457AF7A6875"></a><h3 id="HTMDB-GUID-E2EDCB5C-CDAD-4C7F-ACC4-B457AF7A6875" class="sect3"><span class="enumeration_section">8.9.10.1 </span>About Natural Language Support in
+        Interactive Reports
+               </h3>
+               <div>
+                  <p>Learn about natural language support available in interactive
+        reports.</p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-E2EDCB5C-CDAD-4C7F-ACC4-B457AF7A6875__GUID-368F2308-E2C6-4F1C-87C0-3CCDBD3AD1E0">About Natural Language Support</p>
+                     
+                     
+                     <p>You can extend interactive reports to accept natural language input from
+                end users. Utilizing a Large Language Model (LLM), you can convert user input into a
+                declarative customization setting. Adding natural language input enables users to
+                apply report settings, such as filters, control breaks, charts, and so on, using
+                natural language.</p>
+                     
+                  </div>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-E2EDCB5C-CDAD-4C7F-ACC4-B457AF7A6875__GUID-5D4B4D36-CFA6-48D7-B4A2-E9787CD9E826">About Enabling Natural Language Support</p>
+                     
+                     
+                     <p>Enabling an interactive report to support natural language input,
+                involves the following general steps:</p>
+                     
+                     <ol id="GUID-E2EDCB5C-CDAD-4C7F-ACC4-B457AF7A6875__OL_BBD_BFC_SGC">
+                        <li>Create a Generative AI Service. See <a href="managing-generative-ai-services.html#GUID-56EEAE93-53A8-467A-B01F-BF1B76DBC5F4" title="Create Generative AI Services on the Generative AI Services page in Workspace Utilities.">Managing Generative AI Services</a>.
+                        </li>
+                        <li>Create an application with page containing an interactive report as
+                    part of the Body.</li>
+                        <li>Associate the Generative AI Service with the application. See <a href="configuring-ai-attributes-for-an-application.html#GUID-CD2168E6-EB55-45C8-8D78-D2622A9E2532" title="Edit attributes on the AI page to select a Generative AI Service and define the Consent message for a application.">Configuring AI Attributes for an Application</a>.
+                        </li>
+                        <li>Enable natural language support and add report context. See <a href="adding-natural-language-support-to-interactive-reports.html#GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9" title="Enable natural language support by configuring region attributes, defining context, and optionally specifying reference data.">Enabling Natural Language Support for an Interactive Report</a>.
+                        </li>
+                     </ol>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="adding-natural-language-support-to-interactive-reports.html#GUID-C5DA6E1B-020B-45E5-B7CB-78E41B5D8E06" title="Add natural language support to interactive reports.">Adding Natural Language Support to Interactive Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-BA79E71D-3216-4305-80C6-A181AD703C7F" name="GUID-BA79E71D-3216-4305-80C6-A181AD703C7F"></a><h3 id="HTMDB-GUID-BA79E71D-3216-4305-80C6-A181AD703C7F" class="sect3"><span class="enumeration_section">8.9.10.2 </span>Best Practices When Using Natural Language
+               </h3>
+               <div>
+                  <p>Learn about best practices when using natural language to filter a
+        report.</p>
+                  <div class="section">
+                     
+                     <p>When asking questions using natural language, remember that AI assistants
+                only work with the existing columns and capabilities already available in your
+                interactive report. </p>
+                     
+                     <p>Best practices when using natural language to filter a report
+                include:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-BA79E71D-3216-4305-80C6-A181AD703C7F__UL_PLS_NCY_SGC">
+                        <li>Use natural language to apply report settings such as filters,
+                    select columns, highlights, breaks, sorts, groups, charts, and pivots. You can
+                    also perform report actions such as reset, save and set the rows per page.</li>
+                        <li>Keep questions focused on how data should display in the report. </li>
+                        <li>Phrase instructions using language such as <code class="codeph">Show
+                        me...</code>,<code class="codeph"> Break by...</code>, <code class="codeph">Highlight...</code>,
+                        <code class="codeph">Group by...</code>, and so on.
+                        </li>
+                        <li>A request containing multiple actions within one instruction. For
+                        example:
+                           <p><code class="codeph">Show all projects for Develop Production
+                            Partner Portal and Develop IT Management Apps, sort on the start date
+                            and highlight the rows in green that have a cost of
+                    zero.</code></p>
+                        </li>
+                     </ul>
+                     
+                     <p>In contrast, avoid the following when using natural language to filter a
+                report:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-BA79E71D-3216-4305-80C6-A181AD703C7F__UL_FMQ_3DY_SGC">
+                        <li>Do not ask questions to generate new insights or doing free-form
+                    analysis.</li>
+                        <li>Do not request complex queries such as nested groupings or multiple
+                    aggregations. Hierarchical rollups are supported. Request one grouping or
+                    calculation at a time.</li>
+                        <li>Open-ended requests are not supported. For example:
+                           <ul style="list-style-type: disc;" id="GUID-BA79E71D-3216-4305-80C6-A181AD703C7F__UL_QVW_VDY_SGC">
+                              <li><code class="codeph">Why are sales down?</code></li>
+                              <li><code class="codeph">Who is the best manager?</code></li>
+                           </ul>
+                        </li>
+                     </ul>
+                     
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="adding-natural-language-support-to-interactive-reports.html#GUID-C5DA6E1B-020B-45E5-B7CB-78E41B5D8E06" title="Add natural language support to interactive reports.">Adding Natural Language Support to Interactive Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9" name="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9"></a><h3 id="HTMDB-GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9" class="sect3"><span class="enumeration_section">8.9.10.3 </span>Enabling Natural Language Support for an
+        Interactive Report
+               </h3>
+               <div>
+                  <p>Enable natural language support by configuring region attributes, defining
+        context, and optionally specifying reference data.</p>
+                  <div class="section">
+                     
+                     <p>This topic describes how to enable natural language support for an
+                interactive report by enabling the Natural Language Support switch, configuring
+                context for the report and report columns, and specifying reference data.</p>
+                     
+                     <div class="infoboxnote" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__GUID-67BE5186-CA09-40CE-850C-29A558CDED69">
+                        <p class="notep1">Note:</p>This discussion assumes you have
+                already created a Generative AI Service. If no Generative AI Services are available
+                in the workspace, some attributes described in this section are hidden. To learn
+                more, see <a href="managing-generative-ai-services.html#GUID-56EEAE93-53A8-467A-B01F-BF1B76DBC5F4" title="Create Generative AI Services on the Generative AI Services page in Workspace Utilities.">Managing Generative AI Services</a>.
+                     </div>
+                     
+                  </div>
+                  <div class="p">
+                     
+                     <p>The following example shows an interactive report page built on the
+                    <code class="codeph">EBA_PROJECT_TASKS</code> table available in the sample dataset,
+                Project Data.
+                     </p>
+                     
+                  </div>
+                  <p>To enable the Natural Language Support and configure interactive report
+                attributes:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Create a Generative AI Service. </span></li>
+                     <li class="stepexpand"><span>Create an application with page containing an interactive report as part of the
+                    Body.</span><div>
+                           
+                           <p>The following example shows an interactive report built on the sample
+                        dataset, Customer Orders.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Associate the Generative AI Service with the application. See <a href="configuring-ai-attributes-for-an-application.html#GUID-CD2168E6-EB55-45C8-8D78-D2622A9E2532" title="Edit attributes on the AI page to select a Generative AI Service and define the Consent message for a application.">Configuring AI Attributes for an Application</a>.</span></li>
+                     <li class="stepexpand"><span>Configure Generative AI attributes:</span><ol type="a">
+                           <li class="substepexpand"><span>View the interactive report page in Page Designer.</span></li>
+                           <li class="substepexpand"><span>In the Rendering tab, select the region containing the interactive
+                            report.</span></li>
+                           <li class="substepexpand"><span>In the Property Editor, select the <span class="uicontrol bold">Attributes</span>
+                            tab.</span></li>
+                           <li class="substepexpand"><span>Generative AI, Natural Language Support - Enable this option.</span><div>
+                                 
+                                 <p>Enabling <span class="uicontrol bold">Natural Language Support</span>
+                                allows users to interact with the report using natural language
+                                prompts. When <span class="uicontrol bold">Natural Language Support</span> is
+                                enabled, <span>APEX</span> uses AI to interpret user intent and apply relevant filters,
+                                sorting, or other report settings.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Generative AI, Default Search Mode - Options include: </span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__UL_MTT_5YB_P3C">
+                                    <li><span class="uicontrol bold">Search with AI</span> - The search
+                                    mode is the AI Search used for natural language support. When
+                                        <span class="uicontrol bold">Natural Language Support</span> is enabled,
+                                    this is the default search mode.
+                                       <p>Note that when
+                                            <span class="uicontrol bold">Search with AI</span> is selected, if
+                                        the user enters two or more words, it automatically triggers
+                                        a row search.
+                                       </p>
+                                    </li>
+                                    <li><span class="uicontrol bold">Row Search</span> - The search mode
+                                    is the original interactive report row search. 
+                                    </li>
+                                 </ul>
+                                 
+                                 <p>For this example, accept the default <span class="uicontrol bold">Search with
+                                    AI</span>. 
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Generative AI, Report Context - Enter a short, human-readable
+                            description of what this report contains or its purpose. This contexts
+                            helps the AI better understand the meaning, context, and usage of user
+                            prompts. Supplying context is optional but can improve the accuracy and
+                            relevance of results.</span><div>
+                                 
+                                 <p>For example:</p>
+                                 
+                                 <p><code class="codeph">This interactive reports displays IT projects.
+                                    The report lists Project, Milestone, Name, Description,
+                                    Assignee, State Date, End Date, Cost, Is Complete, and Updated
+                                    By. The data supports filtering on the Project, Milestone, Name,
+                                    Description, Assignee, State Date, End Date, Cost, whether the
+                                    project is complete, and ho last updated the
+                                report.</code></p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Save</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Configure Generative AI attributes for the <code class="codeph">START_DATE</code> column: </span><ol type="a" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__SUBSTEPS_P1H_GRN_DJC">
+                           <li class="substepexpand"><span>In the Rendering tab, expand <span class="uicontrol bold">Columns</span>.</span></li>
+                           <li class="substepexpand"><span>Select <span class="uicontrol bold">START_DATE</span>. </span></li>
+                           <li class="substepexpand"><span>Column Context - Provide a short, human-readable description of this
+                            column's meaning, purpose, or special values. Column Context helps the
+                            AI better understand the column's meaning, context, and usage when
+                            interpreting natural language prompts. For example:</span><div>
+                                 <pre class="pre codeblock"><code>Date when the task is scheduled or expected to begin.
+Common Use: Timeline planning, scheduling, calculating durations. AI Hints: Use with END_DATE to derive durations; ensure logical ordering (start ≤ end).
+AI Hints: Use with END_DATE to derive durations; ensure logical ordering (start ≤ end).</code></pre>
+                                 </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Configure Generative AI attributes for the <code class="codeph">PROJECT_ID</code> column: </span><ol type="a" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__SUBSTEPS_C3T_R5N_DJC">
+                           <li class="substepexpand"><span>In the Rendering tab, select <span class="uicontrol bold">PROJECT_ID</span>. </span></li>
+                           <li class="substepexpand"><span>Column Context - Provide a short, human-readable description of this
+                            column's meaning, purpose, or special values. Column Context helps the
+                            AI better understand the column's meaning, context, and usage when
+                            interpreting natural language prompts. For example:</span><div>
+                                 <pre class="pre codeblock"><code>Context: The name of the overarching internal IT project.
+Common Use: Filtering tasks by project, highlightling by projects, grouping tasks within a project.
+AI Hints: This is the primary grouping attribute; most queries and aggregations will scope by this column.
+</code></pre>
+                                 </div>
+                           </li>
+                           <li class="substepexpand"><span>Reference Data Type - Select <span class="uicontrol bold">Shared
+                            Component</span>.</span></li>
+                           <li class="substepexpand"><span>List of Values - Select <span class="uicontrol bold">EBA_PROJECTS.NAME</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Configure Generative AI attributes for the <code class="codeph">MILESTONE_ID</code>
+                    column: </span><ol type="a" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__SUBSTEPS_M4C_LVN_DJC">
+                           <li class="substepexpand"><span>In the Rendering tab, select <span class="uicontrol bold">MILESTONE_ID</span>.
+                        </span></li>
+                           <li class="substepexpand"><span>Column Context - Provide a short, human-readable description of this
+                            column's meaning, purpose, or special values. Column Context helps the
+                            AI better understand the column's meaning, context, and usage when
+                            interpreting natural language prompts. For example:</span><div>
+                                 <pre class="pre codeblock"><code>Context: The milestone the project task has reached within the task.
+Common Use: Organizing tasks under milestones, milestone progress tracking, reporting.
+AI Hints: Can be a nullable field; absence means task is not tied to a milestone. Uses structured reference data.
+</code></pre>
+                                 </div>
+                           </li>
+                           <li class="substepexpand"><span>Reference Data Type - Select <span class="uicontrol bold">Shared
+                            Component</span>.</span></li>
+                           <li class="substepexpand"><span>List of Values - Select
+                                <span class="uicontrol bold">EBA_PROJECT_MILESTONES.NAME</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Configure Generative AI attributes for the <code class="codeph">ASSIGNEE</code> column: </span><ol type="a" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__SUBSTEPS_AHS_VVN_DJC">
+                           <li class="substepexpand"><span>In the Rendering tab, select <span class="uicontrol bold">ASSIGNEE</span>. </span></li>
+                           <li class="substepexpand"><span>Column Context - Provide a short, human-readable description of this
+                            column's meaning, purpose, or special values. </span></li>
+                           <li class="substepexpand"><span>Reference Data Type - Select <span class="uicontrol bold">SQL Query</span>.</span></li>
+                           <li class="substepexpand"><span>SQL Query - Enter the SQL query definition to populate this list of
+                            values. For example:</span><div>
+                                 <pre class="pre codeblock"><code>select distinct assignee d, assignee r
+   from eba_project_tasks</code></pre>
+                                 </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Save and run the page. Click <span class="uicontrol bold">Save and Run Page</span>.</span><div>
+                           
+                           <p>The interactive report page appears.</p>
+                           <br><div class="imageleft"><img class="imageleft" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__IMAGE_QZL_C2P_DJC" height="578" width="947" src="img/ir_nls.png" alt="Description of ir_nls.png follows" title="Description of ir_nls.png follows" longdesc="img_text/ir_nls.html"><br><a href="img_text/ir_nls.html">Description of the illustration ir_nls.png</a></div><br>
+                           
+                           <p>Note the search bar includes the following controls:</p>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__UL_OZ2_YQW_SGC">
+                              <li>Columns to Search - Select specific columns to search or
+                            search all columns.</li>
+                              <li>Search or ask a question - Enter natural language to apply
+                            filters, highlight, sort, show/hide columns,apply control breaks,
+                            perform group bys, aggregate data, pivot, create charts, add pagination
+                            save reports, and reset the report state.</li>
+                              <li>Actions menu - Displays as three vertical dots (<img id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__IMAGE_D5B_XDP_DJC" height="36" width="38" src="img/ir_nls_ai_actions_menu.png" alt="Actions menu" title="Actions menu">). Use the Actions menu to customize the interactive report.
+                            Contains the same options that appear in standard interactive reports. 
+                              </li>
+                              <li>Creates - Create a new row in the table.</li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>In the <span class="uicontrol bold">Search or ask a question</span>:</span><ol type="a" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__SUBSTEPS_SX4_RY4_DJC">
+                           <li class="substepexpand"><span>Enter natural language to filter the report. For example:</span><div>
+                                 
+                                 <p><code class="codeph">Show projects where the Assignee is Tyson King
+                                    and highlight rows in yellow if the cost is greater than
+                                    5000.</code></p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Press <span class="uicontrol bold">Enter</span>.</span><div>
+                                 
+                                 <p>A revised report appears with two filters:
+                                    <span class="uicontrol bold">Assignee = 'Tyson King'</span> and
+                                    <span class="uicontrol bold">Cost &gt;5000</span>.
+                                 </p>
+                                 <br><div class="imageleft"><img class="imageleft" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__IMAGE_Q2Q_Z2P_DJC" height="571" width="936" src="img/ir_nls_search_results.png" alt="Description of ir_nls_search_results.png follows" title="Description of ir_nls_search_results.png follows" longdesc="img_text/ir_nls_search_results.html"><br><a href="img_text/ir_nls_search_results.html">Description of the illustration ir_nls_search_results.png</a></div><br>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To view the AI Assistant, click the <span class="uicontrol bold">Assistant</span> icon
+                        (<img id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__IMAGE_LXW_DKP_DJC" height="30" width="38" src="img/ir_nls_ai_assistant_ico.png" alt="AI Assistant icon" title="AI Assistant icon">). </span><ol type="a" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__SUBSTEPS_Q53_QBR_W3C">
+                           <li class="substepexpand"><span>Click the Assistant icon. </span><div>
+                                 
+                                 <p>The AI Assistant appears to the right of the report. Note the
+                                previously entered text displays in the AI Assistant window.</p>
+                                 <br><div class="imageleft"><img class="imageleft" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__IMAGE_DFM_RFP_DJC" height="683" width="940" src="img/ir_nls_ai_assistant.png" alt="Description of ir_nls_ai_assistant.png follows" title="Description of ir_nls_ai_assistant.png follows" longdesc="img_text/ir_nls_ai_assistant.html"><br><a href="img_text/ir_nls_ai_assistant.html">Description of the illustration ir_nls_ai_assistant.png</a></div><br>
+                                 
+                                 <p>Additional AI Assistant controls include:</p>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-C30137CE-A8D7-49A7-A64C-DF5DBD3237A9__UL_GY5_MCR_W3C">
+                                    <li><span class="uicontrol bold">Detach</span> - Displays the AI Assistant in a
+                                    separate window on top of the report.
+                                    </li>
+                                    <li><span class="uicontrol bold">Close Assistant</span> - Closes the
+                                    AI Assistant window.
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>To add additional filters, enter more criteria in <span class="uicontrol bold">Type your
+                                message here </span> field and press
+                                <span class="uicontrol bold">Enter</span>. </span></li>
+                        </ol>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="relinfo">
+                     <p><strong>Related Topics</strong></p>
+                     <ul>
+                        <li><a href="../aeutl/using-sample-datasets.html#AEUTL-GUID-FCBF7637-0FF9-4135-98FB-EC7155334EB4" target="_blank">Using Sample Datasets in <span><cite>Oracle APEX SQL Workshop
+                                        Guide</cite></span></a></li>
+                        <li><a href="managing-generative-ai-services.html#GUID-56EEAE93-53A8-467A-B01F-BF1B76DBC5F4" title="Create Generative AI Services on the Generative AI Services page in Workspace Utilities.">Managing Generative AI Services</a></li>
+                        <li><a href="configuring-ai-attributes-for-an-application.html#GUID-CD2168E6-EB55-45C8-8D78-D2622A9E2532" title="Edit attributes on the AI page to select a Generative AI Service and define the Consent message for a application.">Configuring AI Attributes for an Application</a></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="adding-natural-language-support-to-interactive-reports.html#GUID-C5DA6E1B-020B-45E5-B7CB-78E41B5D8E06" title="Add natural language support to interactive reports.">Adding Natural Language Support to Interactive Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

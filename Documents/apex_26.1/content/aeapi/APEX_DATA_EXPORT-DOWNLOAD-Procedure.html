@@ -1,0 +1,166 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="DOWNLOAD Procedure">
+      <meta name="DC.subject" content="DOWNLOAD procedure, APEX_DATA_EXPORT">
+      <meta name="keywords" content="DOWNLOAD procedure, APEX_DATA_EXPORT">
+      <meta name="DC.Relation" scheme="URI" content="APEX_DATA_EXPORT.html#GUID-F195C61B-30DA-4462-93A3-465BCA6FCB78">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-A2095839-B801-40C0-98D6-0576766489EB">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>DOWNLOAD Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_DATA_EXPORT-ADD_HIGHLIGHT-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="APEX_DATA_EXPORT-EXPORT-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DOWNLOAD Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_DATA_EXPORT-ADD_HIGHLIGHT-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="APEX_DATA_EXPORT-EXPORT-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-A2095839-B801-40C0-98D6-0576766489EB" name="GUID-A2095839-B801-40C0-98D6-0576766489EB"></a>
+         
+         <h2 id="AEAPI-GUID-A2095839-B801-40C0-98D6-0576766489EB" class="sect2"><span class="enumeration_section">20.7 </span>DOWNLOAD Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure downloads the data export by calling <code class="codeph">APEX_APPLICATION.STOP_APEX_ENGINE</code>.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A2095839-B801-40C0-98D6-0576766489EB__GUID-46E06EEC-D5BA-4212-AF5C-B0AFB98C1DDE">Syntax</p><pre class="pre codeblock"><code>APEX_DATA_EXPORT.DOWNLOAD (
+    p_export                IN OUT NOCOPY t_export,
+    p_content_disposition   IN t_content_disposition    DEFAULT c_attachment,
+    p_add_file_extension    IN BOOLEAN                  DEFAULT TRUE,
+    p_stop_apex_engine      IN BOOLEAN                  DEFAULT TRUE )</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A2095839-B801-40C0-98D6-0576766489EB__GUID-06273AE1-7935-412E-8947-4C4FB6CFE4B7">Parameters</p>
+                  <div class="tblformal" id="GUID-A2095839-B801-40C0-98D6-0576766489EB__GUID-6D0984F6-FFF1-433F-88E5-4E9F80323C67">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" id="d82664e74">Parameter</th>
+                              <th align="left" valign="bottom" id="d82664e76">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d82664e80" headers="d82664e74 "><code class="codeph">p_export</code></td>
+                              <td align="left" valign="top" headers="d82664e80 d82664e76 ">The result object of an export.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d82664e86" headers="d82664e74 "><code class="codeph">p_content_disposition</code></td>
+                              <td align="left" valign="top" headers="d82664e86 d82664e76 ">Specifies whether to download the print document or display inline (<span class="q">"attachment"</span> or <span class="q">"inline"</span>).
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d82664e98" headers="d82664e74 "><code class="codeph">p_add_file_extension</code></td>
+                              <td align="left" valign="top" headers="d82664e98 d82664e76 ">Whether <span>Oracle APEX</span> adds the file extension to the filename based on the export format.
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" id="d82664e107" headers="d82664e74 "><code class="codeph">p_stop_apex_engine</code></td>
+                              <td align="left" valign="top" headers="d82664e107 d82664e76 ">Whether to call <code class="codeph">APEX_APPLICATION.STOP_APEX_ENGINE</code>.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A2095839-B801-40C0-98D6-0576766489EB__GUID-1AA308F0-C3D7-4A89-B616-1B527DE69474">Examples</p><pre class="pre codeblock"><code>DECLARE
+    l_context apex_exec.t_context; 
+    l_export  apex_data_export.t_export;
+BEGIN
+    l_context := apex_exec.open_query_context(
+        p_location    =&gt; apex_exec.c_location_local_db,
+        p_sql_query   =&gt; 'select * from emp' );
+
+    l_export := apex_data_export.export (
+        p_context   =&gt; l_context,
+        p_format    =&gt; apex_data_export.c_format_csv,
+        p_file_name =&gt; 'employees' );
+
+    apex_exec.close( l_context );
+
+    apex_data_export.download( p_export =&gt; l_export );
+
+EXCEPTION
+    when others THEN
+        apex_exec.close( l_context );
+        raise;
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_DATA_EXPORT.html#GUID-F195C61B-30DA-4462-93A3-465BCA6FCB78">APEX_DATA_EXPORT</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

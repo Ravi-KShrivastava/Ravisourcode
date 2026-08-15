@@ -1,0 +1,397 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Understanding BLOB Support in Forms and Reports">
+      <meta name="abstract" content="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">
+      <meta name="description" content="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">
+      <meta name="DC.subject" content="BLOBs, support, support in forms, support in reports, forms, BLOB support, report, including download link, displaying in report, APEX_UTIL.GET_BLOB_FILE_SRC, working with procedurally">
+      <meta name="keywords" content="BLOBs, support, support in forms, support in reports, forms, BLOB support, report, including download link, displaying in report, APEX_UTIL.GET_BLOB_FILE_SRC, working with procedurally">
+      <meta name="DC.Relation" scheme="URI" content="developing-reports.html#GUID-A63ECD33-D759-4725-9666-A02719FB35B8">
+      <meta name="DC.Relation" scheme="URI" content="understanding-blob-support-in-forms-and-reports.html#GUID-2B481A51-5C0C-46C9-B3A2-E983A7C804EE">
+      <meta name="DC.Relation" scheme="URI" content="understanding-blob-support-in-forms-and-reports.html#GUID-C1A3E7A8-A08B-42F1-9D5A-F6EDB02BDBA3">
+      <meta name="DC.Relation" scheme="URI" content="understanding-blob-support-in-forms-and-reports.html#GUID-F9FC68B1-EAF5-47F7-862A-5AF157E854DE">
+      <meta name="DC.Relation" scheme="URI" content="understanding-blob-support-in-forms-and-reports.html#GUID-E39D5AD9-6351-467B-AA4D-5133DD255EA0">
+      <meta name="DC.Relation" scheme="URI" content="understanding-blob-support-in-forms-and-reports.html#GUID-95E8B3FB-2F1B-40E5-9947-91CD8D45E1DE">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-C428EEED-3FF9-4A20-9731-1C17C10991DB">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">
+      <meta name="description" content="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">
+      <title>Understanding BLOB Support in Forms and Reports</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="printing-report-regions.html" title="Previous" type="text/html">
+      <link rel="next" href="developing-forms.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Understanding BLOB Support in Forms and Reports","description":"Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="printing-report-regions.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="developing-forms.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-C428EEED-3FF9-4A20-9731-1C17C10991DB" name="GUID-C428EEED-3FF9-4A20-9731-1C17C10991DB"></a><a id="HTMDB29659"></a>
+         
+         <h2 id="HTMDB-GUID-C428EEED-3FF9-4A20-9731-1C17C10991DB" class="sect2"><span class="enumeration_section">8.13 </span>Understanding BLOB Support in Forms and Reports
+         </h2>
+         <div class="ind">
+            <div>
+               <p><span>Oracle APEX</span> includes declarative <code class="codeph">BLOB</code> support to enable developers to declaratively upload files in forms, and download or display files in reports. 
+               </p>
+               <p><code class="codeph">BLOB</code> display and download can also be authored procedurally using
+                                                PL/SQL. This section describes how to upload,
+                                                download  and display files, and how to manage
+                                                additional file attributes such as
+                                                  <code class="codeph">MIME</code> type and file name that are
+                                                important for proper management of files stored in
+                                                  <code class="codeph">BLOB</code> columns. Using this
+                                                functionality, you can easily extend your <span>APEX</span> applications to manage files including images,
+                                                documents, videos, and so on.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="understanding-blob-support-in-forms-and-reports.html#GUID-2B481A51-5C0C-46C9-B3A2-E983A7C804EE">About BLOB Support in Reports</a><br><span>Oracle APEX</span> includes <code class="codeph">BLOB</code> support for both classic and interactive         reports.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-blob-support-in-forms-and-reports.html#GUID-C1A3E7A8-A08B-42F1-9D5A-F6EDB02BDBA3">Including a Download Link</a><br>Include a download link in a report by adding columns to your report         query.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-blob-support-in-forms-and-reports.html#GUID-F9FC68B1-EAF5-47F7-862A-5AF157E854DE">Displaying a BLOB Image in a Report</a><br>Display a <code class="codeph">BLOB</code> image in a report by adding columns to your         report query.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-blob-support-in-forms-and-reports.html#GUID-E39D5AD9-6351-467B-AA4D-5133DD255EA0">About Working With BLOBs Procedurally</a><br>As an alternative to using the built-in methods of providing a download link, use the             <code class="codeph">APEX_UTIL.GET_BLOB_FILE_SRC</code> function.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-blob-support-in-forms-and-reports.html#GUID-95E8B3FB-2F1B-40E5-9947-91CD8D45E1DE">About Other Declarative Download Options</a><br>Learn about other declarative options to download files.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="developing-reports.html#GUID-A63ECD33-D759-4725-9666-A02719FB35B8" title="In Oracle APEX, a report is the formatted result of a SQL query. You can generate the SQL query by selecting a table or view in a wizard or by defining the SQL query manually.">Developing Reports</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB29660"></a><div class="props_rev_3"><a id="GUID-2B481A51-5C0C-46C9-B3A2-E983A7C804EE" name="GUID-2B481A51-5C0C-46C9-B3A2-E983A7C804EE"></a><h3 id="HTMDB-GUID-2B481A51-5C0C-46C9-B3A2-E983A7C804EE" class="sect3"><span class="enumeration_section">8.13.1 </span>About BLOB Support in Reports
+               </h3>
+               <div>
+                  <p><span>Oracle APEX</span> includes <code class="codeph">BLOB</code> support for both classic and interactive
+        reports.
+                  </p>
+                  <p>If you use a wizard to create a report and include a column of type
+                <code class="codeph">BLOB</code>, this column will not be included in the report definition. To
+            include a <code class="codeph">BLOB</code> download link, additional attributes have to be
+            configured after generation to provide the download capability.
+                  </p>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-blob-support-in-forms-and-reports.html#GUID-C428EEED-3FF9-4A20-9731-1C17C10991DB" title="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">Understanding BLOB Support in Forms and Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-C1A3E7A8-A08B-42F1-9D5A-F6EDB02BDBA3" name="GUID-C1A3E7A8-A08B-42F1-9D5A-F6EDB02BDBA3"></a><h3 id="HTMDB-GUID-C1A3E7A8-A08B-42F1-9D5A-F6EDB02BDBA3" class="sect3"><span class="enumeration_section">8.13.2 </span>Including a Download Link
+               </h3>
+               <div>
+                  <p>Include a download link in a report by adding columns to your report
+        query.</p>
+                  <div class="section">
+                     
+                     <p>By default, <code class="codeph">BLOB</code> columns do not display in a report.
+                Reports that include a <code class="codeph">BLOB</code> column will display the text
+                    <code class="codeph">[unsupported data type]</code> for the column. To include a download
+                link in a report, you need to add a number column to your report query and select
+                the display type <span class="uicontrol bold">Download BLOB</span>.
+                     </p>
+                     
+                  </div>
+                  <p>To include a download link:</p>
+                  <ol>
+                     <li class="stepexpand"><span>View the page containing the report in Page Designer.</span></li>
+                     <li class="stepexpand"><span>If your report’s <span class="uicontrol bold">Source</span> is based on a <span class="uicontrol bold">Table /
+                        View</span>, change this attribute to <span class="uicontrol bold">SQL Query</span>. </span><div>The SQL Query attribute automatically generates the
+                    corresponding query.</div>
+                     </li>
+                     <li class="stepexpand"><span>Add a new numeric/integer column expression to your query, typically the size
+                    of the file referenced by the download link. If the length is 0, the
+                        <code class="codeph">BLOB</code> is <code class="codeph">NULL</code>, and no download link is
+                    displayed.</span><div>
+                           
+                           <p>To calculate the file size use an expression such as:</p>
+                           <pre class="pre codeblock"><code>...
+   col_n,
+   sys.dbms_lob.getlength([blob_column]) as download
+from ...</code></pre>
+                           </div>
+                     </li>
+                     <li class="stepexpand"><span>Find <span class="uicontrol bold">Identification</span> of your download column. From
+                        <span class="uicontrol bold">Type</span>, select <span class="uicontrol bold">Download
+                    BLOB</span>.</span></li>
+                     <li class="stepexpand"><span>Find <span class="uicontrol bold">BLOB Attributes</span>. Configure the following:</span><ol type="a" id="GUID-C1A3E7A8-A08B-42F1-9D5A-F6EDB02BDBA3__SUBSTEPS_IHV_PDF_JSB">
+                           <li><span><span class="uicontrol bold">Table Name</span> - Enter the table name, which stores
+                            the <code class="codeph">BLOB</code> content you want to display. You can type in
+                            the table name or pick from the list of available tables.</span></li>
+                           <li><span><span class="uicontrol bold">BLOB Column</span> - Select the <code class="codeph">BLOB</code>
+                            column from the table, which stores the <code class="codeph">BLOB</code> content
+                            you want to display.</span></li>
+                           <li><span><span class="uicontrol bold">Primary Key Column(s)</span> - Select the primary key
+                            column(s) from the table, which stores the <code class="codeph">BLOB</code> content
+                            you want to display. If the primary key of this table has more than two
+                            columns, you must select the ROWID column.</span></li>
+                           <li><span><span class="uicontrol bold">Mime Type Column</span> &#x2013; Optionally, select the mime
+                            type column from the table, which stores the <code class="codeph">BLOB</code>
+                            content you want to display.</span></li>
+                           <li><span><span class="uicontrol bold">Filename Column</span> &#x2013; Optionally, select the
+                            filename column from the table, which stores the <code class="codeph">BLOB</code>
+                            content you want to display.</span></li>
+                           <li><span><span class="uicontrol bold">Last Updated Column</span> &#x2013; Optionally, select the
+                            last updated column from the table, which stores the
+                                <code class="codeph">BLOB</code> content you want to display. Ideally, this
+                            column represents the update of the file, not other column’s
+                            values.</span></li>
+                           <li><span><span class="uicontrol bold">Character Set Column</span> &#x2013; Optionally, select the
+                            character set column from the table, which stores the
+                                <code class="codeph">BLOB</code> content you want to display.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Find <span class="uicontrol bold">Appearance</span>:</span><ol type="a" id="GUID-C1A3E7A8-A08B-42F1-9D5A-F6EDB02BDBA3__SUBSTEPS_OLY_12F_JSB">
+                           <li class="substepexpand"><span><span class="uicontrol bold">Download Text</span> - Enter the text to use for the
+                            download link on the page.</span></li>
+                           <li class="substepexpand"><span><span class="uicontrol bold">Content Disposition</span> &#x2013; Choose between
+                                <span class="uicontrol bold">Attachment</span> and <span class="uicontrol bold">Inline</span>. </span><div><span class="uicontrol bold">Attachment</span> forces a download of the file,
+                            while <span class="uicontrol bold">Inline</span> will try to render the file in the
+                            browser, if possible. The inline behavior is depending on browser
+                            capabilities and configuration with respect to the file’s mime
+                            type.
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span> or <span class="uicontrol bold">Save and Run
+                    Page</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-blob-support-in-forms-and-reports.html#GUID-C428EEED-3FF9-4A20-9731-1C17C10991DB" title="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">Understanding BLOB Support in Forms and Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-F9FC68B1-EAF5-47F7-862A-5AF157E854DE" name="GUID-F9FC68B1-EAF5-47F7-862A-5AF157E854DE"></a><h3 id="HTMDB-GUID-F9FC68B1-EAF5-47F7-862A-5AF157E854DE" class="sect3"><span class="enumeration_section">8.13.3 </span>Displaying a BLOB Image in a
+        Report
+               </h3>
+               <div>
+                  <p>Display a <code class="codeph">BLOB</code> image in a report by adding columns to your
+        report query.
+                  </p>
+                  <div class="section">
+                     
+                     <p>If the <code class="codeph">BLOB</code> you are working with is an image, you can
+                display it in a report using the display type <span class="uicontrol bold">Display Image</span>. 
+                     </p>
+                     
+                  </div>
+                  <p>To display a BLOB that is an image in a report:</p>
+                  <ol>
+                     <li class="stepexpand"><span>View the page containing the report in Page Designer.</span></li>
+                     <li class="stepexpand"><span>If your report’s <span class="uicontrol bold">Source</span> is based on a <span class="uicontrol bold">Table /
+                        View</span>, change this attribute to <span class="uicontrol bold">SQL Query</span>. </span><div>The SQL Query attribute automatically generates the
+                    corresponding query.</div>
+                     </li>
+                     <li class="stepexpand"><span>Add a new numeric/integer column expression to your query, typically the size
+                    of the image file. If the length is 0, the <span class="uicontrol bold">BLOB</span> is
+                        <span class="uicontrol bold">NULL</span> and no image is displayed. </span><div>
+                           
+                           <p>To calculate the file size use expression such as:</p>
+                           <pre class="pre codeblock"><code>...
+   col_n,
+   sys.dbms_lob.getlength([blob_column]) as image
+from ...</code></pre>
+                           </div>
+                     </li>
+                     <li class="stepexpand"><span>Identification, Type - Select <span class="uicontrol bold">Display Image</span>.</span></li>
+                     <li class="stepexpand"><span>Configure BLOB Attributes:</span><ol type="a" id="GUID-F9FC68B1-EAF5-47F7-862A-5AF157E854DE__SUBSTEPS_IHV_PDF_JSB">
+                           <li><span>BLOB Attributes, Table Name - Enter the table name, which stores the
+                                <code class="codeph">BLOB</code> content you want to display. You can type in
+                            the table name or pick from the list of available tables.</span></li>
+                           <li><span>BLOB Attributes, BLOB Column - Select the <code class="codeph">BLOB</code> column
+                            from the table, which stores the <code class="codeph">BLOB</code> content you want
+                            to display.</span></li>
+                           <li><span>BLOB Attributes, Primary Key Column(s) - Select the primary key
+                            column(s) from the table, which stores the <code class="codeph">BLOB</code> content
+                            you want to display. If the primary key of this table has more than two
+                            columns, you must select the ROWID column.</span></li>
+                           <li><span>BLOB Attributes, Mime Type Column &#x2013; Optionally, select the mime type
+                            column from the table, which stores the <code class="codeph">BLOB</code> content
+                            you want to display.</span></li>
+                           <li><span>BLOB Attributes, Filename Column &#x2013; Optionally, select the filename
+                            column from the table, which stores the <code class="codeph">BLOB</code> content
+                            you want to display.</span></li>
+                           <li><span>BLOB Attributes, Last Updated Column &#x2013; Optionally, select the last
+                            updated column from the table, which stores the <code class="codeph">BLOB</code>
+                            content you want to display. Ideally, this column represents the update
+                            of the file, not other column’s values.</span></li>
+                        </ol>
+                        <div>
+                           
+                           <p>If the <code class="codeph">BLOB</code> column contains a file other than
+                        an image and depending on how the browser handles the file type, the content
+                        will not display.
+                           </p>
+                           
+                           <p>The image will be rendered as-is, meaning the image displays
+                        with its original height and width in pixels. </p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span> Accessibility, Image Description - Provide text or a reference to a column
+                    containing the text to describe the image. This text will be used as alternative
+                    text for the image and will be rendered with the <code class="codeph">&lt;alt&gt;</code> tag.
+                    If no Image Description is provided, then the tag with double quote will be
+                    rendered. To learn more, click the Help tab in the central pane.</span></li>
+                     <li class="stepexpand"><span>To add some custom CSS to your page so that the images fits in your
+                    report:</span><ol type="a" id="GUID-F9FC68B1-EAF5-47F7-862A-5AF157E854DE__SUBSTEPS_OLY_12F_JSB">
+                           <li class="substepexpand"><span> Advanced, HTML DOM ID - Enter the HTML DOM ID for the column, for
+                            example, <code class="codeph">my_report_image_column</code>. To learn more, click
+                            the Help tab in the central pane.</span></li>
+                           <li class="substepexpand"><span>CSS, Inline Attribute - Add CSS code to the <span class="uicontrol bold">Inline
+                                Attribute</span>. For example, to display the image with a
+                            height of 25 pixels you would add:</span><div>
+                                 <pre class="pre codeblock"><code>td[headers="my_report_image_column"] img {
+    height: 25px;
+}</code></pre>
+                                 </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Save</span> or <span class="uicontrol bold">Save and Run
+                    Page</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-blob-support-in-forms-and-reports.html#GUID-C428EEED-3FF9-4A20-9731-1C17C10991DB" title="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">Understanding BLOB Support in Forms and Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB29663"></a><div class="props_rev_3"><a id="GUID-E39D5AD9-6351-467B-AA4D-5133DD255EA0" name="GUID-E39D5AD9-6351-467B-AA4D-5133DD255EA0"></a><h3 id="HTMDB-GUID-E39D5AD9-6351-467B-AA4D-5133DD255EA0" class="sect3"><span class="enumeration_section">8.13.4 </span>About Working With BLOBs Procedurally
+               </h3>
+               <div>
+                  <p>As an alternative to using the built-in methods of providing a download link, use the
+            <code class="codeph">APEX_UTIL.GET_BLOB_FILE_SRC</code> function.
+                  </p>
+                  <p>One advantage of using the <code class="codeph">APEX_UTIL.GET_BLOB_FILE_SRC</code> function is the ability to more specifically format the display of the image (with height and width tags). Note that this approach is only valid if called from a valid <span>Oracle APEX</span> session. Also, this method requires that the parameters that describe the <code class="codeph">BLOB</code> to be listed as the format of a valid item within the application. That item is then referenced by the function.
+                  </p>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-E39D5AD9-6351-467B-AA4D-5133DD255EA0__GUID-5F89D04D-40CB-48DC-A4E2-1C0D1E8273F8">
+                     <p class="notep1">See Also:</p><a href="../aeapi/GET_BLOB_FILE_SRC-Function.html#AEAPI-GUID-21F2D33A-A616-48B5-BAF5-A85C0EDC998F" target="_blank">GET_BLOB_FILE_SRC Function</a> in <span><cite>Oracle APEX API
+                                        Reference</cite></span></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-blob-support-in-forms-and-reports.html#GUID-C428EEED-3FF9-4A20-9731-1C17C10991DB" title="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">Understanding BLOB Support in Forms and Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-95E8B3FB-2F1B-40E5-9947-91CD8D45E1DE" name="GUID-95E8B3FB-2F1B-40E5-9947-91CD8D45E1DE"></a><h3 id="HTMDB-GUID-95E8B3FB-2F1B-40E5-9947-91CD8D45E1DE" class="sect3"><span class="enumeration_section">8.13.5 </span>About Other Declarative Download Options
+               </h3>
+               <div>
+                  <p>Learn about other declarative options to download files.</p>
+                  <p><span>Oracle APEX</span> also offers other declarative options to download files, such as a built-in processes
+            or dynamic action plug-ins. Each of these solutions offer simple downloads based on a
+            SQL query you provide.
+                  </p>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-95E8B3FB-2F1B-40E5-9947-91CD8D45E1DE__GUID-7C808132-DE0F-4A75-8E62-26F51F2AB48C">
+                     <p class="notep1">See Also:</p><a href="managing-dynamic-actions.html#GUID-7E564715-E963-44AA-B620-5FFB5EFA62EE" title="Dynamic actions enable developers to define complex client-side behavior declaratively without the need for JavaScript.">Managing Dynamic Actions</a> and <a href="understanding-page-processes.html#GUID-DE72F8ED-A3A0-4FBC-8362-ABA47E543466" title="Create page processes to perform an action at a specified point during the rendering or submission of the page.">Understanding Page Processes</a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-blob-support-in-forms-and-reports.html#GUID-C428EEED-3FF9-4A20-9731-1C17C10991DB" title="Oracle APEX includes declarative BLOB support to enable developers to declaratively upload files in forms, and download or display files in reports.">Understanding BLOB Support in Forms and Reports</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Plugging in a PDB When APEX Is Not in the Root Container of the Target CDB">
+      <meta name="abstract" content='The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in "Uninstalling APEX from a CDB."'>
+      <meta name="description" content='The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in "Uninstalling APEX from a CDB."'>
+      <meta name="DC.subject" content="plugging in PDBs, , APEX, plugging in non-CDB or PDB with locally installed, not contained root, common, when not contained in the root container, not in the root container of the target CDB, non-CDB or PDB with no">
+      <meta name="keywords" content="plugging in PDBs, , APEX, plugging in non-CDB or PDB with locally installed, not contained root, common, when not contained in the root container, not in the root container of the target CDB, non-CDB or PDB with no">
+      <meta name="DC.Relation" scheme="URI" content="multitenant-architecture.html#GUID-972D1EC3-84AD-4C36-A4B1-167C3610BE7F">
+      <meta name="DC.Relation" scheme="URI" content="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-357E3F04-D682-4A37-88B5-930E317F0777">
+      <meta name="DC.Relation" scheme="URI" content="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-4DED9133-E150-4405-8E6B-FA297CD8C1F4">
+      <meta name="DC.Relation" scheme="URI" content="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-6E2FDC69-C70A-43D6-88AB-D951BB0AC382">
+      <meta name="DC.Relation" scheme="URI" content="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-5B3242A1-AF71-4B7D-BBE8-29EF789A860E">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="David Bliss">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Salim Hlayel">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vlad Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-E22E8E7A-9197-4E42-9267-773253D6BEB0">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content='The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in "Uninstalling APEX from a CDB."'>
+      <meta name="description" content='The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in "Uninstalling APEX from a CDB."'>
+      <title>Plugging in a PDB When APEX Is Not in the Root Container of the Target CDB</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Installation Guide">
+      <meta property="og:description" content='The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in "Uninstalling APEX from a CDB."'>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Installation Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-installation-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:09:00-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26652-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="plugging-in-pdb-when-apex-installed-in-root-container.html" title="Previous" type="text/html">
+      <link rel="next" href="installing-and-configuring-apex-and-ords.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Installation Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMIG">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Plugging in a PDB When APEX Is Not in the Root Container of the Target CDB","description":"The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in \"Uninstalling APEX from a CDB.\"","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="plugging-in-pdb-when-apex-installed-in-root-container.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="installing-and-configuring-apex-and-ords.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-E22E8E7A-9197-4E42-9267-773253D6BEB0" name="GUID-E22E8E7A-9197-4E42-9267-773253D6BEB0"></a>
+         
+         <h2 id="HTMIG-GUID-E22E8E7A-9197-4E42-9267-773253D6BEB0" class="sect2"><span class="enumeration_section">5.5 </span>Plugging in a PDB When <span>APEX</span> Is Not in the Root Container of the Target CDB
+         </h2>
+         <div class="ind">
+            <div>
+               <p>The scenarios in this section describe when <span>Oracle APEX</span> is not installed in the root container, <code class="codeph">CDB$ROOT</code>, by explicitly removing it as described in <span class="q">"Uninstalling <span>APEX</span> from a CDB."</span></p>
+               <p>In such cases, you can optionally install a <span>APEX</span> into each PDB independently. If <span>APEX</span> is installed into a PDB it is considered to be installed locally and has no metadata linked objects. There are multiple scenarios related to where the database being plugged in originated from and how <span>APEX</span> was configured in the originating database. 
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-357E3F04-D682-4A37-88B5-930E317F0777">Scenario 1: Plug-in a Non-CDB or PDB with Locally Installed APEX</a><br>Plug-in a Non-CDB or PDB with locally installed <span>Oracle APEX</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-4DED9133-E150-4405-8E6B-FA297CD8C1F4">Scenario 2: Plug-in PDB with Common APEX from Another CDB</a><br>Plug-in a PDB with <span>Oracle APEX</span> from another CDB.
+                  </li>
+                  <li class="ulchildlink"><a href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-6E2FDC69-C70A-43D6-88AB-D951BB0AC382">Scenario 3: Plug-in PDB with a Local APEX from Another CDB</a><br>Plug-in a PDB with local <span>Oracle APEX</span> from another CDB.
+                  </li>
+                  <li class="ulchildlink"><a href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-5B3242A1-AF71-4B7D-BBE8-29EF789A860E">Scenario 4: Plug-in a Non-CDB or PDB with No APEX</a><br>Plug-in a Non-CDB or PDB if <span>Oracle APEX</span> is not installed.
+                  </li>
+               </ul>
+               <div class="infoboxnotealso" id="GUID-E22E8E7A-9197-4E42-9267-773253D6BEB0__GUID-73FC20F2-68F1-44B7-ADE6-C936F4D74FE0">
+                  <p class="notep1">See Also:</p><a href="installing-apex-into-different-pdbs.html#GUID-EECD19AD-34C6-4DC4-A9E2-48F747F5A182" title="Learn how to uninstall Oracle APEX from a CDB.">Uninstalling APEX from a CDB</a></div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="multitenant-architecture.html#GUID-972D1EC3-84AD-4C36-A4B1-167C3610BE7F" title="Learn about installation choices and different scenarios associated with copying and moving pluggable databases introduced by the multitenant architecture with respect to Oracle APEX.">Utilizing Multitenant Architecture</a></p>
+                  </div>
+               </div>
+            </div>
+            
+            <div class="props_rev_3"><a id="GUID-357E3F04-D682-4A37-88B5-930E317F0777" name="GUID-357E3F04-D682-4A37-88B5-930E317F0777"></a><h3 id="HTMIG-GUID-357E3F04-D682-4A37-88B5-930E317F0777" class="sect3"><span class="enumeration_section">5.5.1 </span>Scenario 1: Plug-in a Non-CDB or PDB with Locally Installed <span>APEX</span></h3>
+               <div>
+                  <p>Plug-in a Non-CDB or PDB with locally installed <span>Oracle APEX</span>.
+                  </p>
+                  <div class="section">
+                     <p>As described in the <span><cite>Oracle AI Database
+                                        Installation Guide</cite></span> for your operating system, when plugging in a standalone database you need to run the <code class="codeph">$ORACLE_HOME/rdbms/admin/noncdb_to_pdb.sql</code> script. This script creates the necessary metadata linked objects (instead of local objects) and recompiles the database objects for all common database options. However, because <span>APEX</span> has been removed from the root container, the script will not create any metadata links for any of the <span>APEX</span> objects. The script does not change the <span>APEX</span> installation from the originating database and no additional steps are needed other than configuring the web server.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-357E3F04-D682-4A37-88B5-930E317F0777__GUID-362E6CF8-714C-49EB-8C8D-D24BA3FBDF37">
+                     <p class="notep1">See Also:</p>
+                     <p><a href="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA" title="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">Installing and Configuring Oracle REST Data Services and Oracle APEX</a></p>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-E22E8E7A-9197-4E42-9267-773253D6BEB0" title='The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in "Uninstalling APEX from a CDB."'>Plugging in a PDB When APEX Is Not in the Root Container of the Target CDB</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-4DED9133-E150-4405-8E6B-FA297CD8C1F4" name="GUID-4DED9133-E150-4405-8E6B-FA297CD8C1F4"></a><h3 id="HTMIG-GUID-4DED9133-E150-4405-8E6B-FA297CD8C1F4" class="sect3"><span class="enumeration_section">5.5.2 </span>Scenario 2: Plug-in PDB with Common <span>APEX</span> from Another CDB
+               </h3>
+               <div>
+                  <p>Plug-in a PDB with <span>Oracle APEX</span> from another CDB.
+                  </p>
+                  <div class="section">
+                     <p>If you are copying or moving a PDB from an existing <span>Oracle AI Database</span> where the originating CDB had <span>APEX</span> installed in the root container, then an error is raised whenever you try to open the PDB. The error is due to the originating PDB included metadata links to objects in the originating root container which cannot be recompiled because the target root container does not include <span>APEX</span>. You will not be able to open the PDB unless you remove <span>APEX</span> from the PDB or if <span>APEX</span> is already installed in the target root container. <span>Oracle</span> does not support installing <span>APEX</span> in the root container if it contains PDBs with locally installed <span>APEX</span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-E22E8E7A-9197-4E42-9267-773253D6BEB0" title='The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in "Uninstalling APEX from a CDB."'>Plugging in a PDB When APEX Is Not in the Root Container of the Target CDB</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-6E2FDC69-C70A-43D6-88AB-D951BB0AC382" name="GUID-6E2FDC69-C70A-43D6-88AB-D951BB0AC382"></a><h3 id="HTMIG-GUID-6E2FDC69-C70A-43D6-88AB-D951BB0AC382" class="sect3"><span class="enumeration_section">5.5.3 </span>Scenario 3: Plug-in PDB with a Local <span>APEX</span> from Another CDB 
+               </h3>
+               <div>
+                  <p>Plug-in a PDB with local <span>Oracle APEX</span> from another CDB.
+                  </p>
+                  <div class="section">
+                     <p>If you are copying or moving a PDB from an existing <span>Oracle AI Database</span> where the originating PDB had a local <span>APEX</span> installed (not in the CDB) then you do not need to perform any additional steps, other than configuring the web server in the PDB.
+                     </p>
+                     <p>This scenario assumes <span>APEX</span> release <span>26.1</span> is installed and the <span><code class="codeph">APEX_260100</code></span> schema within the PDB being plugged in, already has all of the <span>APEX</span> objects defined locally and no metadata links.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-6E2FDC69-C70A-43D6-88AB-D951BB0AC382__GUID-43786461-56CB-483F-B9AD-974FFADA964C">
+                     <p class="notep1">See Also:</p>
+                     <p><a href="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA" title="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">Installing and Configuring Oracle REST Data Services and Oracle APEX</a></p>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-E22E8E7A-9197-4E42-9267-773253D6BEB0" title='The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in "Uninstalling APEX from a CDB."'>Plugging in a PDB When APEX Is Not in the Root Container of the Target CDB</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-5B3242A1-AF71-4B7D-BBE8-29EF789A860E" name="GUID-5B3242A1-AF71-4B7D-BBE8-29EF789A860E"></a><h3 id="HTMIG-GUID-5B3242A1-AF71-4B7D-BBE8-29EF789A860E" class="sect3"><span class="enumeration_section">5.5.4 </span>Scenario 4: Plug-in a Non-CDB or PDB with No <span>APEX</span></h3>
+               <div>
+                  <p>Plug-in a Non-CDB or PDB if <span>Oracle APEX</span> is not installed.
+                  </p>
+                  <div class="section">
+                     <p>If you are plugging in a non-CDB, or copying or moving a PDB from another CDB, where <span>APEX</span> was not installed in the originating database or PDB then you do not need to perform any additional steps. There will be no <span>APEX</span> engine schema, such as <span><code class="codeph">APEX_260100</code></span>, within the PDB, and the PDB can be started without error.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="plugging-in-pdb-when-apex-is-not-in-root-container-of-target-cdb.html#GUID-E22E8E7A-9197-4E42-9267-773253D6BEB0" title='The scenarios in this section describe when Oracle APEX is not installed in the root container, CDB$ROOT, by explicitly removing it as described in "Uninstalling APEX from a CDB."'>Plugging in a PDB When APEX Is Not in the Root Container of the Target CDB</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

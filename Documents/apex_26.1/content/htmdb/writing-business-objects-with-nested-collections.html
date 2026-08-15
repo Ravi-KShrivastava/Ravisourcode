@@ -1,0 +1,207 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="Writing Business Objects with Nested Collections">
+      <meta name="abstract" content="Use the APEX_EXEC package to programmatically write a parent object and its nested child objects in a single payload.">
+      <meta name="description" content="Use the APEX_EXEC package to programmatically write a parent object and its nested child objects in a single payload.">
+      <meta name="DC.subject" content="BOSS REST Data Source, writing business objects with nested collections">
+      <meta name="keywords" content="BOSS REST Data Source, writing business objects with nested collections">
+      <meta name="DC.Relation" scheme="URI" content="working-with-oracle-cloud-applications-boss-rest-services.html#GUID-F93EB097-52C9-476F-9585-B45CA4429DC3">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="template" content="Reference">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-35A8E539-D0C9-48EF-A112-3E734EA85973">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Use the APEX_EXEC package to programmatically write a parent object and its nested child objects in a single payload.">
+      <meta name="description" content="Use the APEX_EXEC package to programmatically write a parent object and its nested child objects in a single payload.">
+      <title>Writing Business Objects with Nested Collections</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Use the APEX_EXEC package to programmatically write a parent object and its nested child objects in a single payload.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="reading-business-objects-with-nested-collections.html" title="Previous" type="text/html">
+      <link rel="next" href="invoking-boss-business-object-custom-actions.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Writing Business Objects with Nested Collections","description":"Use the APEX_EXEC package to programmatically write a parent object and its nested child objects in a single payload.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="reading-business-objects-with-nested-collections.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="invoking-boss-business-object-custom-actions.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-35A8E539-D0C9-48EF-A112-3E734EA85973" name="GUID-35A8E539-D0C9-48EF-A112-3E734EA85973"></a>
+         
+         <h2 id="HTMDB-GUID-35A8E539-D0C9-48EF-A112-3E734EA85973" class="sect2"><span class="enumeration_section">18.5.8.11 </span>Writing Business Objects with Nested
+        Collections
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Use the <code class="codeph">APEX_EXEC</code> package to programmatically write a
+                parent object and its nested child objects in a single payload.
+               </p>
+               <div class="section">
+                  
+                  <div class="infobox-tip" id="GUID-35A8E539-D0C9-48EF-A112-3E734EA85973__GUID-84655707-0D6A-438E-97FE-817F5DFC880E">
+                     <p class="notep1">Tip:</p>For all create, update, and delete use cases to work as expected, the
+                top-level REST Data Source must configured so that <span class="uicontrol bold">Use Bulk
+                    DML</span> is set to <span class="uicontrol bold">Yes</span>.
+                  </div>
+                  
+                  <p>Consider the following example:</p>
+                  <pre class="pre codeblock"><code>function quick_create_order_exec(
+    p_customer_id  in number,
+    p_product_id1  in number,
+    p_quantity1    in number,
+    p_product_id2  in number,
+    p_quantity2    in number)
+    return            number
+is
+    l_ctx        apex_exec.t_context;
+    l_order_id   number;
+begin
+    l_ctx := apex_exec.open_rest_source_dml_context(
+                p_static_id             =&gt; 'orders_with_details',
+                p_columns               =&gt; get_order_create_columns,
+                p_lost_update_detection =&gt; apex_exec.c_lost_update_none);
+    apex_exec.add_dml_row(l_ctx, apex_exec.c_dml_operation_insert);
+    apex_exec.set_value(l_ctx, 'CUSTOMERID', p_customer_id);
+    -- Set the context to the ORDERLINES array
+    -- and add the first row in the array
+    apex_exec.add_dml_array_row(l_ctx, 'ORDERLINES');
+    apex_exec.set_value(l_ctx, 'ORDERLINES_PRODUCTID', p_product_id1);
+    apex_exec.set_value(l_ctx, 'ORDERLINES_QUANTITY', p_quantity1);
+    if     p_quantity2 is not null
+        and p_product_id2 is not null
+    then
+        -- ORDERLINES array is already current. Add another row to array
+        apex_exec.add_dml_array_row(l_ctx);
+        apex_exec.set_value(l_ctx, 'ORDERLINES_PRODUCTID', p_product_id2);
+        apex_exec.set_value(l_ctx, 'ORDERLINES_QUANTITY', p_quantity2);
+    end if;
+    -- Do the DML operation
+    apex_exec.execute_dml(l_ctx);
+    -- Retrieve system-assigned order number &amp; return it
+    apex_exec.set_current_row(l_ctx,1);
+    l_order_id := apex_exec.get_varchar2(l_ctx,'APEX$RESOURCEKEY');
+    apex_exec.close(l_ctx);
+    return l_order_id;
+end quick_create_order_exec;</code></pre>
+                  <p>The previous code example above references a
+                    <code class="codeph">get_order_create_columns()</code>. The following example returns the
+                    <code class="codeph">apex_exec.t_columns</code> table of
+                    <code class="codeph">apex_exec.t_column</code> records defining the columns participating
+                in the DML operation.
+                  </p>
+                  <pre class="pre codeblock"><code>function get_order_create_columns
+    return apex_exec.t_columns
+    is
+        l_columns apex_exec.t_columns;
+    begin
+        apex_exec.add_column( /* APEX$ResourceKey */
+            p_columns         =&gt; l_columns,
+            p_column_name     =&gt; 'APEX$RESOURCEKEY',
+            p_data_type       =&gt; apex_exec.c_data_type_varchar2,
+            p_is_primary_key  =&gt; true);
+        apex_exec.add_column( /* customerId */
+            p_columns         =&gt; l_columns,
+            p_column_name     =&gt; 'CUSTOMERID',
+            p_data_type       =&gt; apex_exec.c_data_type_number);
+        apex_exec.add_column( /* orderLines.items */
+            p_columns         =&gt; l_columns,
+            p_column_name     =&gt; 'ORDERLINES',
+            p_data_type       =&gt; apex_exec.c_data_type_array);
+        apex_exec.add_column( /* orderLines.productId */
+            p_columns         =&gt; l_columns,
+            p_column_name     =&gt; 'ORDERLINES_PRODUCTID',
+            p_data_type         =&gt; apex_exec.c_data_type_number,
+            p_parent_column_path =&gt; '"ORDERLINES"');
+        apex_exec.add_column( /* orderLines.quantity */
+            p_columns         =&gt; l_columns,
+            p_column_name     =&gt; 'ORDERLINES_QUANTITY',
+            p_data_type     =&gt; apex_exec.c_data_type_number,
+            p_parent_column_path =&gt; '"ORDERLINES"');
+        return l_columns;
+    end get_order_create_columns;</code></pre>
+                  </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="working-with-oracle-cloud-applications-boss-rest-services.html#GUID-F93EB097-52C9-476F-9585-B45CA4429DC3" title="Learn about using APEX REST Data Sources for Oracle Cloud Applications (BOSS) REST Services.">Working with Oracle Cloud Applications BOSS REST Services</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

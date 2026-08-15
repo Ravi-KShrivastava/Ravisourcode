@@ -1,0 +1,60 @@
+page 1 (
+    name: Home
+    alias: HOME
+    title: Bottle Management
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    javaScript {
+        executeWhenPageLoads: //$("#P1_HIRE_DATE").addClass("apex-item-text-readonly");
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region single-page-app (
+        name: Single Page App
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                <div id="fcb-app"><div id="fcb-app-content"></div></div>
+                <script>
+                  window.FCB_LOGOUT_URL = '#LOGOUT_URL#';
+                  window.FCB_SCREENS_BASE_PATH = '#APP_FILES#';
+                </script>
+                
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    process dispatch (
+        name: DISPATCH
+        type: executeCode
+        source {
+            plsqlCode: FCB_PKG_AJAX.DISPATCH;
+        }
+        execution {
+            sequence: 10
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 170169064593452310
+        }
+    )
+
+)
+

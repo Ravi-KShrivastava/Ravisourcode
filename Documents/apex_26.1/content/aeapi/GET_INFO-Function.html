@@ -1,0 +1,204 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="GET_INFO Function">
+      <meta name="DC.subject" content="GET_INFO function, APEX_APPLICATION_INSTALL">
+      <meta name="keywords" content="GET_INFO function, APEX_APPLICATION_INSTALL">
+      <meta name="DC.Relation" scheme="URI" content="APEX_APPLICATION_INSTALL.html#GUID-64D43160-E4F9-44CF-96A4-42D3190102BE">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>GET_INFO Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_APPLICATION_INSTALL.GET_IMAGE_PREFIX-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="GET_KEEP_BACKGROUND_EXECS-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GET_INFO Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_APPLICATION_INSTALL.GET_IMAGE_PREFIX-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="GET_KEEP_BACKGROUND_EXECS-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70" name="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70"></a>
+         
+         <h2 id="AEAPI-GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70" class="sect2"><span class="enumeration_section">8.20 </span>GET_INFO Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>Use this function to retrieve install information from a source file.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70__GUID-7ADE2E6C-F303-40FA-BDAA-8DC66EC18907">Syntax</p>
+                  
+                  <pre class="pre codeblock"><code>FUNCTION GET_INFO (
+    p_source    IN  apex_t_export_files )
+    RETURN t_file_info;</code></pre>
+                  </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70__GUID-A7FD78C2-ACEC-4D53-B3C4-B66F325FFFC3">Parameters</p>
+                  
+                  <div class="tblformal" id="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70__GUID-D21DA4A5-EF40-4512-A490-BDC6F3C32153">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="29%" id="d35595e75">Parameter</th>
+                              <th align="left" valign="bottom" width="71%" id="d35595e77">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="29%" id="d35595e81" headers="d35595e75 "><code class="codeph">p_source</code></td>
+                              <td align="left" valign="top" width="71%" headers="d35595e81 d35595e77 ">
+                                 <p>The source code, a table of (name, contents) with a single record for normal <span>APEX</span> applications or multiple records for applications that were split when exporting. 
+                                 </p>
+                                 <p>Note that passing multiple applications is not supported.</p>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70__GUID-3A09626F-4E56-4565-9EF6-990E6F0E7833">Returns</p>
+                  
+                  
+                  <p>This function returns information about the application that can be used to configure the installation.</p>
+                  
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70__GUID-8A0641F7-4313-4C96-B0B6-52CD2EC45F07">Raises</p>
+                  
+                  
+                  <p>This function may raise the folllowing:
+                    <code class="codeph">WWV_FLOW_IMP_PARSER.RUN_STMT_ERROR: The source contains invalid
+                    statements</code>.
+                  </p>
+                  
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70__GUID-D97818BF-0E0B-44C4-9FB2-9BF3CB0A25F0">Example</p>
+                  
+                  <p>The following example fetches an application from a remote URL and prints its install
+                information.</p><pre class="pre codeblock"><code>DECLARE
+    l_source apex_t_export_files;
+    l_info   apex_application_install.t_file_info;
+BEGIN
+    l_source := apex_t_export_files (
+                    apex_t_export_file (
+                        name     =&gt; 'f100.sql',
+                        contents =&gt; apex_web_service.make_rest_request (
+                                        p_url         =&gt; 'https://www.example.com/apps/f100.sql',
+                                        p_http_method =&gt; 'GET' )));
+    l_info   := apex_application_install.get_info (
+                    p_source      =&gt; l_source );
+    sys.dbms_output.put_line (apex_string.format (
+         p_message =&gt; q'!Type ................. %0
+                      !Workspace ............ %1
+                      !Version .............. %2
+                      !App ID ............... %3
+                      !App Name ............. %4
+                      !Alias ................ %5
+                      !Owner ................ %6
+                      !Build Status ......... %7
+                      !Has Install Script ... %8
+                      !App ID Usage ......... %9
+                      !App Alias Usage ...... %10!',
+       p0        =&gt; l_info.file_type,
+       p1        =&gt; l_info.workspace_id,
+       p2        =&gt; l_info.version,
+       p3        =&gt; l_info.app_id,
+       p4        =&gt; l_info.app_name,
+       p5        =&gt; l_info.app_alias,
+       p6        =&gt; l_info.app_owner,
+       p7        =&gt; l_info.build_status,
+       p8        =&gt; apex_debug.tochar(l_info.has_install_script),
+       p9        =&gt; l_info.app_id_usage,
+       p10       =&gt; l_info.app_alias_usage,
+       p_prefix  =&gt; '!' ));
+END;</code></pre></div>
+               <div class="section">
+                  
+                  <div class="infoboxnotealso" id="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70__GUID-C70066E7-35B7-428C-969B-0ABE3258B798">
+                     <p class="notep1">See Also:</p>
+                     
+                     <ul style="list-style-type: disc;" id="GUID-A9851A90-DBD1-45A0-9076-06A921C8EF70__UL_DSZ_DHG_HJB">
+                        <li><a href="INSTALL-Procedure.html#GUID-D44BDEE9-C249-4984-987E-55F1DABD6B03">INSTALL Procedure</a></li>
+                        <li><a href="GET_APPLICATION_Function.html#GUID-A8E626D6-D7DE-4E59-8F90-3666A7A41A87">GET_APPLICATION Function</a></li>
+                     </ul>
+                     
+                  </div>
+                  
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_APPLICATION_INSTALL.html#GUID-64D43160-E4F9-44CF-96A4-42D3190102BE">APEX_APPLICATION_INSTALL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

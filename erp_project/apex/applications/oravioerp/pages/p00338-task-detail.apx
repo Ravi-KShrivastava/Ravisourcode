@@ -1,0 +1,591 @@
+page 338 (
+    name: Task Detail
+    alias: TASK-DETAIL
+    title: Task Detail
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    css {
+        inline:
+            ```css
+            .red {
+                color: red !important;
+                border: 1px solid red;
+                border-radius: 12px;
+            }
+            .green {
+                color: green !important;
+                border: 1px solid green;
+                border-radius: 12px;
+            }
+            .grey {
+                color: #888888 !important;
+                border: 1px solid #cccccc;
+                border-radius: 12px;
+            }
+            ```
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region task-info (
+        name: Task Summary
+        type: form
+        source {
+            location: localDatabase
+            tableName: RIH_TASK
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region update-history (
+        name: Progress History & Audit Trail
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT u.UPDATE_DATE,
+                       usr.USERNAME AS UPDATED_BY_NAME,
+                       u.STATUS_FROM,
+                       CASE
+                           WHEN u.STATUS_FROM IN ('Completed','Closed')   THEN 'success'
+                           WHEN u.STATUS_FROM = 'Waiting Review'          THEN 'warning'
+                           WHEN u.STATUS_FROM IN ('Rejected','Escalated') THEN 'danger'
+                           ELSE 'info'
+                       END AS STATUS_FROM_STATE,
+                       u.STATUS_TO,
+                       CASE
+                           WHEN u.STATUS_TO IN ('Completed','Closed')   THEN 'success'
+                           WHEN u.STATUS_TO = 'Waiting Review'          THEN 'warning'
+                           WHEN u.STATUS_TO IN ('Rejected','Escalated') THEN 'danger'
+                           ELSE 'info'
+                       END AS STATUS_TO_STATE,
+                       u.PROGRESS_PCT,
+                       u.UPDATE_NOTES,
+                       u.ATTACHMENT_URL
+                FROM   RID_TASK_UPDATE u
+                JOIN   RIM_USER usr ON usr.USER_ID = u.UPDATE_BY AND usr.CLIENT_ID = u.CLIENT_ID
+                WHERE  u.TASK_ID = :P338_TASK_ID
+                  AND  u.CLIENT_ID = :SESSION_COMPANY_CODE
+                ORDER BY u.UPDATE_DATE DESC
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+        }
+
+        column ATTACHMENT_URL (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: Attachment
+            }
+            layout {
+                sequence: 70
+            }
+        )
+
+        column PROGRESS_PCT (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Progress %
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <div style="background:#e0e0e0; border-radius:4px; width:80px; height:16px; position:relative;">
+                        <div style="background:#4CAF50; border-radius:4px; height:100%; width:#PROGRESS_PCT#%;"></div>
+                        <span style="position:absolute; top:0; left:50%; transform:translateX(-50%); font-size:10px; font-weight:bold;">#PROGRESS_PCT#%</span>
+                    </div>
+                    ```
+            }
+        )
+
+        column STATUS_FROM (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Status From
+            }
+            layout {
+                sequence: 30
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    {with/}
+                    LABEL:=STATUS_FROM
+                    VALUE:=#STATUS_FROM#
+                    STATE:=#STATUS_FROM_STATE#
+                    LABEL_DISPLAY:=N
+                    STYLE:=t-Badge--subtle
+                    SHAPE:=t-Badge--circle
+                    {apply THEME$BADGE/}
+                    ```
+            }
+        )
+
+        column STATUS_TO (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Status To
+            }
+            layout {
+                sequence: 40
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    {with/}
+                    LABEL:=STATUS_TO
+                    VALUE:=#STATUS_TO#
+                    STATE:=#STATUS_TO_STATE#
+                    LABEL_DISPLAY:=N
+                    STYLE:=t-Badge--subtle
+                    SHAPE:=t-Badge--circle
+                    {apply THEME$BADGE/}
+                    ```
+            }
+        )
+
+        column UPDATED_BY_NAME (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Updated By
+            }
+            layout {
+                sequence: 20
+            }
+        )
+
+        column UPDATE_DATE (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Date & Time
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column UPDATE_NOTES (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Notes
+            }
+            layout {
+                sequence: 60
+            }
+        )
+
+    )
+
+    region workflow-pipeline (
+        name: Task Workflow
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT 1 SEQ, 'Assigned' STAGE_LABEL, 'fa-user-plus' STAGE_ICON,
+                       CASE WHEN :P338_STATUS = 'Rejected' THEN 'red' ELSE 'green' END AS COLOR_CLASS
+                FROM   DUAL
+                union all
+                SELECT 2 SEQ, 'Accepted' STAGE_LABEL, 'fa-check' STAGE_ICON,
+                       CASE WHEN :P338_STATUS = 'Rejected' THEN 'red'
+                            WHEN :P338_STATUS IN ('Accepted','In Progress','Waiting Review','Completed','Closed') THEN 'green'
+                            ELSE 'grey' END AS COLOR_CLASS
+                FROM   DUAL
+                union all
+                SELECT 3 SEQ, 'In Progress' STAGE_LABEL, 'fa-cog' STAGE_ICON,
+                       CASE WHEN :P338_STATUS IN ('In Progress','Waiting Review','Completed','Closed') THEN 'green'
+                            ELSE 'grey' END AS COLOR_CLASS
+                FROM   DUAL
+                union all
+                SELECT 4 SEQ, 'Waiting Review' STAGE_LABEL, 'fa-eye' STAGE_ICON,
+                       CASE WHEN :P338_STATUS IN ('Waiting Review','Completed','Closed') THEN 'green'
+                            ELSE 'grey' END AS COLOR_CLASS
+                FROM   DUAL
+                union all
+                SELECT 5 SEQ, 'Completed' STAGE_LABEL, 'fa-check-circle' STAGE_ICON,
+                       CASE WHEN :P338_STATUS IN ('Completed','Closed') THEN 'green'
+                            ELSE 'grey' END AS COLOR_CLASS
+                FROM   DUAL
+                union all
+                SELECT 6 SEQ, 'Closed' STAGE_LABEL, 'fa-lock' STAGE_ICON,
+                       CASE WHEN :P338_STATUS = 'Closed' THEN 'green'
+                            ELSE 'grey' END AS COLOR_CLASS
+                FROM   DUAL
+                ORDER BY 1
+                ```
+        }
+        layout {
+            sequence: 15
+            slot: body
+        }
+        appearance {
+            template: @/cards-container
+            templateOptions: [
+                #DEFAULT#
+                t-CardsRegion--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        card {
+            cssClasses: &COLOR_CLASS.
+        }
+        title {
+            column: STAGE_LABEL
+        }
+        iconAndBadge {
+            iconSource: iconClass
+            iconCssClasses: &STAGE_ICON.
+        }
+    )
+
+    pageItem P338_ASSIGNED_BY (
+        type: selectList
+        label {
+            label: Assigned By
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-username
+        }
+        layout {
+            sequence: 90
+            region: @task-info
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @task-info
+            column: ASSIGNED_BY
+            dataType: varchar2
+        }
+    )
+
+    pageItem P338_ASSIGNED_TO (
+        type: selectList
+        label {
+            label: Assigned To
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-username
+        }
+        layout {
+            sequence: 80
+            region: @task-info
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @task-info
+            column: ASSIGNED_TO
+            dataType: varchar2
+        }
+    )
+
+    pageItem P338_ATTACHMENT_URL (
+        type: displayOnly
+        label {
+            label: Attachment Link
+            alignment: left
+        }
+        layout {
+            sequence: 110
+            region: @task-info
+            slot: regionBody
+            alignment: left
+        }
+        source {
+            formRegion: @task-info
+            column: ATTACHMENT_URL
+            dataType: varchar2
+        }
+    )
+
+    pageItem P338_DEADLINE (
+        type: datePicker
+        label {
+            label: Deadline
+            alignment: left
+        }
+        layout {
+            sequence: 100
+            region: @task-info
+            slot: regionBody
+            alignment: left
+        }
+        source {
+            formRegion: @task-info
+            column: DEADLINE
+            dataType: date
+        }
+    )
+
+    pageItem P338_PERCENT_COMPLETE (
+        type: displayOnly
+        label {
+            label: Progress %
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @task-info
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        source {
+            formRegion: @task-info
+            column: PERCENT_COMPLETE
+            dataType: number
+        }
+    )
+
+    pageItem P338_PRIORITY (
+        type: displayOnly
+        label {
+            label: Priority
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @task-info
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        source {
+            formRegion: @task-info
+            column: PRIORITY
+            dataType: varchar2
+        }
+    )
+
+    pageItem P338_STATUS (
+        type: displayOnly
+        label {
+            label: Status
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @task-info
+            slot: regionBody
+            alignment: left
+        }
+        source {
+            formRegion: @task-info
+            column: STATUS
+            dataType: varchar2
+        }
+    )
+
+    pageItem P338_TASK_CODE (
+        type: displayOnly
+        label {
+            label: Task Code
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @task-info
+            slot: regionBody
+            alignment: left
+        }
+        source {
+            formRegion: @task-info
+            column: TASK_CODE
+            dataType: varchar2
+        }
+    )
+
+    pageItem P338_TASK_DESCRIPTION (
+        type: displayOnly
+        label {
+            label: Description
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @task-info
+            slot: regionBody
+            alignment: left
+        }
+        source {
+            formRegion: @task-info
+            column: TASK_DESCRIPTION
+            dataType: varchar2
+        }
+    )
+
+    pageItem P338_TASK_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @task-info
+            slot: regionBody
+        }
+        source {
+            formRegion: @task-info
+            column: TASK_ID
+            dataType: number
+            queryOnly: true
+            primaryKey: true
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P338_TASK_TITLE (
+        type: displayOnly
+        label {
+            label: Title
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @task-info
+            slot: regionBody
+            alignment: left
+        }
+        source {
+            formRegion: @task-info
+            column: TASK_TITLE
+            dataType: varchar2
+        }
+    )
+
+    button update-progress-btn (
+        buttonName: UPDATE_PROGRESS
+        label: Update Progress
+        layout {
+            sequence: 10
+            slot: CHANGE
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-pencil
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 725
+                items: {
+                    P725_TASK_ID: &P338_TASK_ID.
+                }
+                clearCache: 725
+            }
+        }
+        serverSideCondition {
+            type: expression
+            language: sql
+            sqlExpression: :P338_STATUS IN ('Assigned','Accepted','In Progress')
+        }
+    )
+
+    button verify-task-btn (
+        buttonName: VERIFY_TASK
+        label: Verify Task
+        layout {
+            sequence: 20
+            slot: NEXT
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: #DEFAULT#
+            icon: fa-check-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 726
+                items: {
+                    P726_TASK_ID: &P338_TASK_ID.
+                }
+                clearCache: 726
+            }
+        }
+        serverSideCondition {
+            type: expression
+            language: sql
+            sqlExpression: :P338_STATUS = 'Waiting Review'
+        }
+    )
+
+    process initialize-form (
+        name: Initialize form
+        type: formInitialization
+        formRegion: @task-info
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 41027637053087174
+        }
+    )
+
+)
+

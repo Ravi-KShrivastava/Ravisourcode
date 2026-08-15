@@ -1,0 +1,20 @@
+automation scratch-derisk-job (
+    name: SCRATCH - De-risk Test Job
+    execution {
+        scheduleExpression: FREQ=DAILY;INTERVAL=1;BYHOUR=2;BYMINUTE=0
+        actionsInitiatedOn: always
+    }
+
+    action call-procedure-pkg-task-mgmt-proc-generate-reminders (
+        name: Call Procedure : PKG_TASK_MGMT.PROC_GENERATE_REMINDERS
+        type: executeCode
+        source {
+            plsqlCode: begin PKG_TASK_MGMT.PROC_GENERATE_REMINDERS(NULL); end;
+        }
+        execution {
+            sequence: 10
+        }
+    )
+
+)
+

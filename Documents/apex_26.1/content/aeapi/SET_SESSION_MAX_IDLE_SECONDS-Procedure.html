@@ -1,0 +1,141 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="SET_SESSION_MAX_IDLE_SECONDS Procedure">
+      <meta name="DC.subject" content="SET_SESSION_MAX_IDLE_SECONDS procedure, APEX_UTIL">
+      <meta name="keywords" content="SET_SESSION_MAX_IDLE_SECONDS procedure, APEX_UTIL">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-5E334713-706C-4AA1-A856-4711271C0929">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>SET_SESSION_MAX_IDLE_SECONDS Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="SET_SESSION_LIFETIME_SECONDS-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="SET_SESSION_SCREEN_READER_OFF-Procedure.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SET_SESSION_MAX_IDLE_SECONDS Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="SET_SESSION_LIFETIME_SECONDS-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="SET_SESSION_SCREEN_READER_OFF-Procedure.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-5E334713-706C-4AA1-A856-4711271C0929" name="GUID-5E334713-706C-4AA1-A856-4711271C0929"></a><a id="AEAPI1855"></a><a id="AEAPI1856"></a><a id="AEAPI1857"></a><a id="AEAPI1858"></a><a id="AEAPI1859"></a><a id="AEAPI355"></a>
+         
+         <h2 id="AEAPI-GUID-5E334713-706C-4AA1-A856-4711271C0929" class="sect2"><span class="enumeration_section">61.136 </span>SET_SESSION_MAX_IDLE_SECONDS Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>Sets the current application's Maximum Session Idle Time in Seconds value for the current session, overriding the corresponding application attribute. This allows developers to dynamically shorten or lengthen the maximum idle time allowed between page requests based on criteria determined after the user authenticates.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-5E334713-706C-4AA1-A856-4711271C0929__GUID-3587F927-5837-4FB8-98CB-4811B86BBE3E">Syntax</p><pre class="pre codeblock"><code>APEX_UTIL.SET_SESSION_MAX_IDLE_SECONDS (
+    p_seconds  IN    NUMEBER,
+    p_scope    IN    VARCHAR2 DEFAULT 'SESSION' );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-5E334713-706C-4AA1-A856-4711271C0929__GUID-EC8EE3DE-8AF2-4F5E-889D-45DEA19EA032">Parameters</p>
+                  <div class="tblformal" id="GUID-5E334713-706C-4AA1-A856-4711271C0929__GUID-4C6AC833-DCB1-4B42-8E2A-0031BAD07A76">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="41%" id="d309949e78">Parameter</th>
+                              <th align="left" valign="bottom" width="59%" id="d309949e80">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="41%" id="d309949e84" headers="d309949e78 "><code class="codeph">p_seconds</code></td>
+                              <td align="left" valign="top" width="59%" headers="d309949e84 d309949e80 ">A positive integer indicating the number of seconds allowed between page requests. </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="41%" id="d309949e90" headers="d309949e78 "><code class="codeph">p_scope</code></td>
+                              <td align="left" valign="top" width="59%" headers="d309949e90 d309949e80 ">This parameter is obsolete. The procedure always sets the lifetime for the whole session.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-5E334713-706C-4AA1-A856-4711271C0929__GUID-57F2F044-CDEF-401E-B5CF-245C6D66D81B">Example 1</p>
+                  <p>The following example shows how to use the <code class="codeph">SET_SESSION_MAX_IDLE_SECONDS</code> procedure to set the current application's Maximum Session Idle Time in Seconds attribute to 1200 seconds (twenty minutes). The following example  applies to all applications using the current session.
+                  </p><pre class="pre codeblock"><code>BEGIN
+   APEX_UTIL.SET_SESSION_MAX_IDLE_SECONDS(p_seconds =&gt; 1200);
+END;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-5E334713-706C-4AA1-A856-4711271C0929__GUID-B2DE7712-812D-4E7B-A1C6-4115D0A35E45">Example 2</p>
+                  <p>The following example shows how to use the <code class="codeph">SET_SESSION_MAX_IDLE_SECONDS</code> procedure to set the current application's Maximum Session Idle Time in Seconds attribute to 600 seconds (ten minutes). This example applies to all applications using the current session.
+                  </p><pre class="pre codeblock"><code>BEGIN
+    APEX_UTIL.SET_SESSION_MAX_IDLE_SECONDS(p_seconds =&gt; 600); 
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">APEX_UTIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

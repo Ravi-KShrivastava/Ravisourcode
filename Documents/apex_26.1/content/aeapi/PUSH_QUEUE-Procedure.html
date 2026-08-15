@@ -1,0 +1,154 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="PUSH_QUEUE Procedure">
+      <meta name="DC.subject" content="PUSH_QUEUE procedure, APEX_MAIL, email, sending messages in APEX_MAIL_QUEUE, application, sending email in queue, APEX_MAIL_QUEUE">
+      <meta name="keywords" content="PUSH_QUEUE procedure, APEX_MAIL, email, sending messages in APEX_MAIL_QUEUE, application, sending email in queue, APEX_MAIL_QUEUE">
+      <meta name="DC.Relation" scheme="URI" content="APEX_MAIL.html#GUID-14F51C6D-CB82-4B38-AB6E-61C46E75596F">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>PUSH_QUEUE Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="PREPARE_TEMPLATE_Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="SEND-Function-Signature-1.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PUSH_QUEUE Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="PREPARE_TEMPLATE_Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="SEND-Function-Signature-1.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC" name="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC"></a><a id="AEAPI1195"></a><a id="AEAPI1196"></a><a id="AEAPI1197"></a><a id="AEAPI1198"></a><a id="AEAPI344"></a>
+         
+         <h2 id="AEAPI-GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC" class="sect2"><span class="enumeration_section">43.7 </span>PUSH_QUEUE Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure manually delivers queued mail messages stored in the <code class="codeph">APEX_MAIL_QUEUE</code> dictionary view to the SMTP gateway.
+                  </p>
+                  <p><span>Oracle APEX</span> logs successfully submitted messages in the <code class="codeph">APEX_MAIL_LOG</code> dictionary view with the timestamp reflecting your server's local time.
+                  </p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC__GUID-D5EC4F82-F876-4BDD-9BA2-723213113539">Syntax</p><pre class="pre codeblock"><code>APEX_MAIL.PUSH_QUEUE (
+    p_smtp_hostname     IN VARCHAR2 DEFAULT NULL,
+    p_smtp_portno       IN NUMBER   DEFAULT NULL );</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC__GUID-06816EC7-1210-4CC2-AB3F-7327AA3C336B">Parameters</p>
+                  <div class="tblformal" id="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC__CHDFCBBJ">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="31%" id="d220334e99">Parameters</th>
+                              <th align="left" valign="bottom" width="69%" id="d220334e101">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d220334e105" headers="d220334e99 "><code class="codeph">p_smtp_hostname</code></td>
+                              <td align="left" valign="top" width="69%" headers="d220334e105 d220334e101 ">SMTP gateway host name</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="31%" id="d220334e111" headers="d220334e99 "> <code class="codeph">p_smtp_portno</code></td>
+                              <td align="left" valign="top" width="69%" headers="d220334e111 d220334e101 ">SMTP gateway port number</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+                  <div class="infoboxnote" id="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC__GUID-1C8FCA2E-AE9F-4298-B487-7F23E6807C5B">
+                     <p class="notep1">Note:</p>Note These parameter values are provided for backward compatibility, but their respective values are ignored. The SMTP gateway hostname and SMTP gateway port number are exclusively derived from values entered on the Instance Settings page in Administration Services or set using <code class="codeph">APEX_INSTANCE_ADMIN</code> API.
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC__GUID-EA0F1A72-60AB-4BD6-901A-8FB213EF98BE">Example</p>
+                  <p>The following example demonstrates the use of the <code class="codeph">APEX_MAIL.PUSH_QUEUE</code> procedure using a shell script. This example only applies to UNIX/LINUX installations. 
+                  </p><pre class="pre codeblock"><code>sql / &lt;&lt;EOF
+APEX_MAIL.PUSH_QUEUE;
+DISCONNECT
+EXIT
+EOF</code></pre></div>
+               <div class="section">
+                  <div class="infoboxnotealso" id="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC__GUID-9DAA0229-720E-4D2E-A300-A0B8478ADFDF">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;" id="GUID-A17CEA4E-B667-4657-AC0E-F2C0833010EC__UL_B4Z_W2F_MCC">
+                        <li><a href="../aeadm/configuring-email.html#AEADM-GUID-FEC98D5E-3C89-423E-9603-4CD2E553BA34" target="_blank">Configuring Email</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></li>
+                        <li><a href="../htmdb/sending-email-from-an-application.html#HTMDB-GUID-5579DEA8-699C-41F0-B08F-9AB565F76D77" target="_blank">Sending an Email from an Application</a> in <span><cite>Oracle APEX App Builder
+                                        User’s Guide</cite></span></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_MAIL.html#GUID-14F51C6D-CB82-4B38-AB6E-61C46E75596F">APEX_MAIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

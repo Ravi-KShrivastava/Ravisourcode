@@ -1,0 +1,176 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="QUERY_EXPERT_SEARCH Function">
+      <meta name="DC.subject" content="QUERY_EXPERT_SEARCH function, APEX_SEARCH">
+      <meta name="keywords" content="QUERY_EXPERT_SEARCH function, APEX_SEARCH">
+      <meta name="DC.Relation" scheme="URI" content="APEX_SEARCH.html#GUID-952CEB05-C585-4CBF-97DA-06F5EB0E6165">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>QUERY_EXPERT_SEARCH Function</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="APEX_SEARCH.html" title="Previous" type="text/html">
+      <link rel="next" href="QUERY_SEARCH_ENGINE-Function.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"QUERY_EXPERT_SEARCH Function","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="APEX_SEARCH.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="QUERY_SEARCH_ENGINE-Function.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0" name="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0"></a>
+         
+         <h2 id="AEAPI-GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0" class="sect2"><span class="enumeration_section">52.1 </span>QUERY_EXPERT_SEARCH Function
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This function converts an end-user search query into the corresponding Oracle Text syntax, enabling advanced and precise searching capabilities.</p>
+                  <p>It processes the search expression and generates a custom search query that can be used with Oracle Text for efficient and accurate text-based searches.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__GUID-864264C8-A531-457A-BBFA-349598114171">About Search Expression Syntax</p>
+                  <p>The search expression provided as the parameter follows a specific syntax and can include the following elements:</p>
+                  <ul style="list-style-type: disc;" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__UL_EMG_SZR_JBC">
+                     <li><span class="bold">Operators</span> - The search expression can contain specific operators that modify the search behavior:
+                        <ul style="list-style-type: disc;" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__UL_RZZ_WZR_JBC">
+                           <li>AND - The <code class="codeph">AND</code> operator is used for combining multiple search terms. For example, <span class="q">"red AND blue"</span> retrieves documents containing both <code class="codeph">red</code> and <code class="codeph">blue</code>.
+                           </li>
+                           <li>OR - The <code class="codeph">OR</code> operator is mapped to the <code class="codeph">ACCUM</code> operator of Oracle Text and is used for combining search terms and retrieving documents containing any of the terms. For example, <span class="q">"red OR blue"</span> retrieves documents containing either <code class="codeph">red</code> or <code class="codeph">blue</code> with a higher score for the document matching both terms.
+                           </li>
+                           <li>NOT - The <code class="codeph">NOT</code> operator is used to exclude specific terms from the search results. For example, <span class="q">"red NOT blue"</span> retrieves documents containing <code class="codeph">red</code> but not <code class="codeph">blue</code>.
+                           </li>
+                           <li>AROUND(d) - The <code class="codeph">AROUND</code> operator is an abstraction of the <code class="codeph">NEAR</code> operator in Oracle Text. It is used to find terms within a certain distance (d) of each other. The distance parameter (d) represents the maximum number of words permitted between the two query terms. For example, <span class="q">"red AROUND(3) blue"</span> retrieves documents where <code class="codeph">red</code> and <code class="codeph">blue</code> appear within three words or less of each other with a higher score if both terms are closer together.
+                           </li>
+                        </ul>
+                     </li>
+                     <li><span class="bold">Parentheses</span> - Parentheses can be used to group search terms and specify the order of evaluation. For example, <span class="q">"(red OR blue) AND green"</span> retrieves documents containing either <code class="codeph">red</code> or <code class="codeph">blue</code> and <code class="codeph">green</code>.
+                     </li>
+                     <li><span class="bold">Quoted Phrases</span> - Quoting a phrase (such as <span class="q">"red apple"</span>) ensures that the exact phrase is searched for as a whole. For example, <span class="q">"red apple"</span> retrieves documents containing the exact phrase <code class="codeph">red apple</code>.
+                     </li>
+                     <li><span class="bold">Fuzzy Prefix</span> - The syntax enables fuzzy matching using the FUZZY keyword followed by an optional plus (+) or minus (-) sign to increase or decrease the fuzziness. For example, <span class="q">"fuzzy+: red apple"</span> performs a fuzzy match with increased fuzziness for <code class="codeph">red</code> and <code class="codeph">apple</code>.
+                     </li>
+                     <li><span class="bold">Weighted Query Terms</span> - The search expression supports weighting search terms using the caret symbol (^) followed by a numeric value to indicate the importance or weight of a term. For example, <span class="q">"red^3 apple"</span> assigns a higher weight to the term <code class="codeph">red</code> compared to <code class="codeph">apple</code>.
+                     </li>
+                  </ul>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__GUID-57B7B085-7589-4463-9A4B-CA608AEB16A7">Syntax</p>
+                  <pre class="pre codeblock"><code>APEX_SEARCH.QUERY_EXPERT_SEARCH (
+    p_search_expression IN VARCHAR2 )
+RETURN CLOB;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__GUID-2118C338-643E-4828-B981-F63B51FF8CA0">Parameters</p>
+                  <div class="tblformal" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__GUID-AFEF5317-38DA-4552-89F3-FCB6A18A7292">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for function." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="42%" id="d253724e202">Parameter</th>
+                              <th align="left" valign="bottom" width="58%" id="d253724e204">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d253724e208" headers="d253724e202 "><code class="codeph">p_search_expression</code></td>
+                              <td align="left" valign="top" width="58%" headers="d253724e208 d253724e204 ">End-user search query to convert to Oracle Text syntax. It can include various search operators and keywords.</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__GUID-4F640153-DCD9-4E37-8833-DE5BF9811BD5">Returns</p>
+                  <p>This function returns the generated Oracle Text query based on the provided search expression.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__GUID-BD217647-FAFB-4D84-A2E1-4DCBBD38D3C9">Example 1</p>
+                  <pre class="pre codeblock"><code>select query_expert_search('(red or white) "summer shorts"') from dual;
+
+TEXT_QUERY
+----------------------------------------
+({red} ACCUM {white}) AND {summer shorts}</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__GUID-3AA1AEDD-C7D8-4C74-8ECC-2AAD3204F950">Example 2</p><pre class="pre codeblock"><code>select query_expert_search('fuzzy-: catz dogz') from dual;
+
+TEXT_QUERY
+----------------------------------------
+FUZZY({catz},80,100,W) AND FUZZY({dogz},80,100,W)</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-8406E422-85A3-4E5E-BC22-E5493CDBE5D0__GUID-AE1FE68E-F6FC-4D16-B859-B74AF1678A1E">Example 3</p><pre class="pre codeblock"><code>select query_expert_search('oracle^3 apex') from dual;
+
+TEXT_QUERY
+----------------------------------------
+{oracle}*3 AND {apex}</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_SEARCH.html#GUID-952CEB05-C585-4CBF-97DA-06F5EB0E6165">APEX_SEARCH</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

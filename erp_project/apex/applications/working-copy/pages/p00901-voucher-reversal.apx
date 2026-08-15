@@ -1,0 +1,637 @@
+page 901 (
+    name: Voucher Reversal
+    alias: VOUCHER-REVERSAL
+    title: Voucher Reversal
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region filters (
+        name: Filters
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+            ]
+        }
+    )
+
+    region voucher-list (
+        name: Vouchers
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT TRANS_NO,
+                       TRANS_DATE,
+                       TRANS_TYPE || ' - ' || TYPE_DESCRIPTION AS VOUCHER_TYPE_DISPLAY,
+                       REMARKS,
+                       AMOUNT,
+                       TO_CHAR(TRANS_DATE,'DD-MM-RRRR') AS TRANS_DATE_STR,
+                       LOCATION_ID,
+                       APEX_PAGE.GET_URL(
+                           p_page   => 902,
+                           p_items  => 'P902_TRANS_NO,P902_TRANS_DATE,P902_LOCATION_ID',
+                           p_values => TRANS_NO || ',' || TO_CHAR(TRANS_DATE,'DD-MM-RRRR') || ',' || NVL(LOCATION_ID,' ')
+                       ) AS VF_VIEW_URL,
+                       'View'    AS VF_VIEW,
+                       'Reverse' AS VF_REVERSE
+                FROM (
+                    SELECT a.TRANS_NO,
+                           a.TRANS_DATE,
+                           a.TRANS_TYPE,
+                           vs.TYPE_DESCRIPTION,
+                           MIN(a.LOCATION_ID) AS LOCATION_ID,
+                           MAX(a.REMARKS) KEEP (DENSE_RANK FIRST ORDER BY a.SERIAL_NO) AS REMARKS,
+                           SUM(CASE WHEN a.TRANS_NATURE = 'Dr' THEN a.TRANS_AMOUNT ELSE 0 END) AS AMOUNT
+                    FROM   RID_FINANCE_ENTRY a
+                           LEFT JOIN RIC_VOUCHER_SETUP vs
+                                  ON vs.CLIENT_ID    = a.CLIENT_ID
+                                 AND vs.VOUCHER_TYPE = a.TRANS_TYPE
+                    WHERE  a.CLIENT_ID          = :SESSION_COMPANY_CODE
+                    AND    NVL(a.AUTH_FLAG,'N') = 'Y'
+                    AND    (:P901_VOUCHER_TYPE IS NULL OR a.TRANS_TYPE = :P901_VOUCHER_TYPE)
+                    AND    (TODATE(:P901_FROM_DATE) IS NULL OR a.TRANS_DATE >= TODATE(:P901_FROM_DATE))
+                    AND    (TODATE(:P901_TO_DATE)   IS NULL OR a.TRANS_DATE <  TODATE(:P901_TO_DATE) + 1)
+                    AND    NOT EXISTS (
+                               SELECT 1
+                               FROM   RID_FINANCE_ENTRY r2
+                               WHERE  r2.CLIENT_ID       = a.CLIENT_ID
+                               AND    r2.MAIN_TRANS_NO   = a.TRANS_NO
+                               AND    r2.MAIN_TRANS_DATE = a.TRANS_DATE
+                               AND    r2.TRANS_NO        <> a.TRANS_NO
+                           )
+                    GROUP BY a.TRANS_NO, a.TRANS_DATE, a.TRANS_TYPE, vs.TYPE_DESCRIPTION
+                )
+                ORDER BY TRANS_DATE DESC, TRANS_NO DESC
+                ```
+            pageItemsToSubmit: [
+                P901_VOUCHER_TYPE
+                P901_FROM_DATE
+                P901_TO_DATE
+            ]
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: #DEFAULT#
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 100000
+        }
+        messages {
+            whenNoDataFound: No postable vouchers found for the selected filters.
+        }
+        advanced {
+            savedReportMappingIdentifier: 33311892956432984
+        }
+
+        column AMOUNT (
+            type: plainText
+            heading {
+                heading: Amount
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G990D00
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column LOCATION_ID (
+            type: hidden
+            heading {
+                heading: Location
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column REMARKS (
+            type: plainText
+            heading {
+                heading: Remarks
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column TRANS_DATE (
+            type: plainText
+            heading {
+                heading: Voucher Date
+            }
+            layout {
+                sequence: 20
+            }
+            appearance {
+                formatMask: DD-Mon-YYYY
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column TRANS_DATE_STR (
+            type: hidden
+            heading {
+                heading: Trans Date Str
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column TRANS_NO (
+            type: plainText
+            heading {
+                heading: Voucher No
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column VF_REVERSE (
+            type: plainText
+            heading {
+                heading: Action
+            }
+            layout {
+                sequence: 60
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <button type="button" class="t-Button t-Button--small t-Button--danger js-reverse-voucher"
+                            data-transno="#TRANS_NO#" data-transdate="#TRANS_DATE_STR#" data-locationid="#LOCATION_ID#"
+                            title="Reverse this voucher">
+                        <span class="fa fa-undo" aria-hidden="true"></span> #VF_REVERSE#
+                    </button>
+                    ```
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column VF_VIEW (
+            type: plainText
+            heading {
+                heading: View
+            }
+            layout {
+                sequence: 55
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <a href="#VF_VIEW_URL#" class="t-Button t-Button--small t-Button--simple" title="View voucher details">
+                        <span class="fa fa-eye" aria-hidden="true"></span> #VF_VIEW#
+                    </a>
+                    ```
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column VF_VIEW_URL (
+            type: hidden
+            heading {
+                heading: View Url
+            }
+            layout {
+                sequence: 56
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column VOUCHER_TYPE_DISPLAY (
+            type: plainText
+            heading {
+                heading: Voucher Type
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn AMOUNT (
+                sequence: 5
+            )
+
+            displayColumn LOCATION_ID (
+                sequence: 10
+            )
+
+            displayColumn REMARKS (
+                sequence: 4
+            )
+
+            displayColumn TRANS_DATE (
+                sequence: 2
+            )
+
+            displayColumn TRANS_DATE_STR (
+                sequence: 9
+            )
+
+            displayColumn TRANS_NO (
+                sequence: 1
+            )
+
+            displayColumn VF_REVERSE (
+                sequence: 8
+            )
+
+            displayColumn VF_VIEW (
+                sequence: 6
+            )
+
+            displayColumn VF_VIEW_URL (
+                sequence: 7
+            )
+
+            displayColumn VOUCHER_TYPE_DISPLAY (
+                sequence: 3
+            )
+
+        )
+
+    )
+
+    pageItem P901_FROM_DATE (
+        type: datePicker
+        label {
+            label: From Date
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @filters
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 20
+        }
+    )
+
+    pageItem P901_REV_LOCATION_ID (
+        type: hidden
+        layout {
+            sequence: 7
+            region: @breadcrumb
+            slot: regionBody
+        }
+    )
+
+    pageItem P901_REV_NEW_TRANS_NO (
+        type: hidden
+        layout {
+            sequence: 8
+            region: @breadcrumb
+            slot: regionBody
+        }
+    )
+
+    pageItem P901_REV_TRANS_DATE (
+        type: hidden
+        layout {
+            sequence: 6
+            region: @breadcrumb
+            slot: regionBody
+        }
+    )
+
+    pageItem P901_REV_TRANS_NO (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @breadcrumb
+            slot: regionBody
+        }
+    )
+
+    pageItem P901_TO_DATE (
+        type: datePicker
+        label {
+            label: To Date
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @filters
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 20
+        }
+    )
+
+    pageItem P901_VOUCHER_TYPE (
+        type: selectList
+        label {
+            label: Voucher Type
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT vs.VOUCHER_TYPE || ' - ' || vs.TYPE_DESCRIPTION, vs.VOUCHER_TYPE
+                FROM   RIC_VOUCHER_SETUP vs
+                WHERE  vs.CLIENT_ID = :SESSION_COMPANY_CODE
+                AND    EXISTS (
+                           SELECT 1
+                           FROM   RID_FINANCE_ENTRY fe
+                           WHERE  fe.CLIENT_ID   = vs.CLIENT_ID
+                           AND    fe.TRANS_TYPE  = vs.VOUCHER_TYPE
+                           AND    NVL(fe.AUTH_FLAG,'N') = 'Y'
+                       )
+                ORDER BY vs.VOUCHER_TYPE
+                ```
+        }
+        layout {
+            sequence: 10
+            region: @filters
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+    )
+
+    button search-vouchers (
+        buttonName: SEARCH_VOUCHERS
+        label: Search
+        layout {
+            sequence: 40
+            region: @filters
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-search
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    dynamicAction reverse-voucher (
+        name: Reverse Voucher
+        execution {
+            sequence: 20
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .js-reverse-voucher
+        }
+
+        action capture-row-data (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var $btn = $(this.triggeringElement);
+                    $s('P901_REV_TRANS_NO', $btn.data('transno'));
+                    $s('P901_REV_TRANS_DATE', $btn.data('transdate'));
+                    $s('P901_REV_LOCATION_ID', $btn.data('locationid'));
+                    ```
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-confirm (
+            action: confirm
+            settings {
+                message: Reverse this voucher? A new offsetting voucher will be created and this cannot be undone.
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action refresh-list (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @voucher-list
+            }
+            execution {
+                sequence: 50
+                fireOnInit: false
+            }
+        )
+
+        action reverse-server-call (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    DECLARE
+                        l_new_trans_no   RID_FINANCE_ENTRY.TRANS_NO%TYPE;
+                        l_new_trans_date DATE;
+                    BEGIN
+                        PROC_REVERSE_VOUCHER(
+                            P_CLIENT_ID      => :SESSION_COMPANY_CODE,
+                            P_TRANS_NO       => :P901_REV_TRANS_NO,
+                            P_TRANS_DATE     => :P901_REV_TRANS_DATE,
+                            P_USER_CODE      => :SESSION_USER_CODE,
+                            P_LOCATION_ID    => :P901_REV_LOCATION_ID,
+                            P_NEW_TRANS_NO   => l_new_trans_no,
+                            P_NEW_TRANS_DATE => l_new_trans_date
+                        );
+                        COMMIT;
+                        APEX_UTIL.SET_SESSION_STATE('P901_REV_NEW_TRANS_NO', l_new_trans_no);
+                    END;
+                    ```
+                itemsToSubmit: [
+                    P901_REV_TRANS_NO
+                    P901_REV_TRANS_DATE
+                    P901_REV_LOCATION_ID
+                ]
+                itemsToReturn: P901_REV_NEW_TRANS_NO
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action show-success (
+            action: executeJsCode
+            settings {
+                jsCode: apex.message.showPageSuccess('Voucher reversed successfully. New voucher: ' + $v('P901_REV_NEW_TRANS_NO'));
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction search-refresh (
+        name: Search Vouchers
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @search-vouchers
+        }
+
+        action refresh-list (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @voucher-list
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

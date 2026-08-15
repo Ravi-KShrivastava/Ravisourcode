@@ -1,0 +1,481 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Understanding Application Computations">
+      <meta name="abstract" content="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">
+      <meta name="description" content="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">
+      <meta name="DC.subject" content="application computations, about, executing On New Instance, creating, copying from current app, copying from another app, subscribing, subscribing to, refresh subscription, unsubscribe from subscription, history report">
+      <meta name="keywords" content="application computations, about, executing On New Instance, creating, copying from current app, copying from another app, subscribing, subscribing to, refresh subscription, unsubscribe from subscription, history report">
+      <meta name="DC.Relation" scheme="URI" content="managing-computations-validations-and-processes.html#GUID-ADF401B9-95A6-45E9-9971-5BC1751F151E">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-computations.html#GUID-FD2E7194-8AA9-407B-8354-D780EEFB3F44">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-computations.html#GUID-1DC67DB5-B126-4E46-AFC2-A1D455B69934">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-computations.html#GUID-1204E4BC-864E-4AB3-A757-44921821D713">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-computations.html#GUID-6323B80B-6AEF-40B0-9655-E30765C06F99">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-computations.html#GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC">
+      <meta name="DC.Relation" scheme="URI" content="understanding-application-computations.html#GUID-319884ED-7BC7-4F2E-81B0-B196EC638878">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">
+      <meta name="description" content="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">
+      <title>Understanding Application Computations</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="about-branches.html" title="Previous" type="text/html">
+      <link rel="next" href="using-the-attribute-dictionary.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Understanding Application Computations","description":"Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="about-branches.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="using-the-attribute-dictionary.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10" name="GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10"></a><a id="HTMDB04011"></a><a id="4000:4101"></a><a id="4000:4304"></a><a id="4000:43"></a>
+         
+         <h2 id="HTMDB-GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10" class="sect2"><span class="enumeration_section">15.6 </span>Understanding Application Computations
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.</p>
+               <div class="infobox-tip" id="GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10__GUID-3A7D089E-91D9-4287-887C-212589D5BC47">
+                  <p class="notep1">Tip:</p>To learn more about execution behavior in the case of a validation error, see <a href="understanding-validations.html#GUID-A80CEBFA-66A3-4F7E-92A6-7ED52D955612" title="Learn what happens when a validation fails.">What Happens When a Validation Fails?</a></div>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="understanding-application-computations.html#GUID-FD2E7194-8AA9-407B-8354-D780EEFB3F44">About Application Computations</a><br>Application Computations are units of logic that set the value of a single page or       application-level item and are run at the same point across multiple pages in an application. 
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-application-computations.html#GUID-1DC67DB5-B126-4E46-AFC2-A1D455B69934">About Application Computations that Execute On New Instance</a><br>Use the On New Instance Computation Point to retrieve information once within a user's session.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-application-computations.html#GUID-1204E4BC-864E-4AB3-A757-44921821D713">Creating an Application Computation</a><br>Create an application computation from Shared Compoents.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-application-computations.html#GUID-6323B80B-6AEF-40B0-9655-E30765C06F99">Copying or Subscribing to Application Computations</a><br>Copy application computations from the current application or from         another application. When copying an application computation from another app, you can also         subscribe to it.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-application-computations.html#GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC">Subscribing to an Application Computation</a><br>Subscribe to an application computation on the Application Computations,         Create / Edit page.
+                  </li>
+                  <li class="ulchildlink"><a href="understanding-application-computations.html#GUID-319884ED-7BC7-4F2E-81B0-B196EC638878">Accessing the Application Computation History Report</a><br></li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-computations-validations-and-processes.html#GUID-ADF401B9-95A6-45E9-9971-5BC1751F151E" title="Enhance your application by including computations, validations, and processes.">Managing Computations, Validations, and Processes</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB25217"></a><div class="props_rev_3"><a id="GUID-FD2E7194-8AA9-407B-8354-D780EEFB3F44" name="GUID-FD2E7194-8AA9-407B-8354-D780EEFB3F44"></a><h3 id="HTMDB-GUID-FD2E7194-8AA9-407B-8354-D780EEFB3F44" class="sect3"><span class="enumeration_section">15.6.1 </span>About Application Computations
+               </h3>
+               <div>
+                  <p>Application Computations are units of logic that set the value of a single page or
+      application-level item and are run at the same point across multiple pages in an application. </p>
+                  <p>Similar to page-level computations, application computations can be based on static
+         values, item values, PL/SQL, or SQL. A common use of an application item is to store the
+         value of the last page viewed in the application. By storing the value in an item, you can
+         add a back button and then redirect the user to the page number captured by the
+         computation. This type of computation works well, for example, when you need to enable
+         users to back out of an error page.</p>
+                  <div class="section">
+                     <p class="subhead2" id="GUID-FD2E7194-8AA9-407B-8354-D780EEFB3F44__GUID-9A2A1E95-E2AF-48DC-A5D5-5C120148B31F">Example: Storing the Last Visited Page</p>
+                     <p>The following is
+            an example of a computation that stores the last page visited. In this example, the
+            computation:</p>
+                     <ul style="list-style-type: disc;" id="GUID-FD2E7194-8AA9-407B-8354-D780EEFB3F44__UL_WVJ_2BC_LMB">
+                        <li>
+                           
+                           <p>Stores the last application page visited to an item named
+                     <code class="codeph">LAST_PAGE</code></p>
+                           
+                        </li>
+                        <li>
+                           
+                           <p>Checks that the value of a <code class="codeph">CURRENT_PAGE_ITEM</code> is of
+                  type PL/SQL Function Body with a Computation body of:
+                           </p>
+                           <pre class="oac_no_warn" dir="ltr">BEGIN
+   :LAST_PAGE := nvl(:CURRENT_PAGE,:APP_PAGE_ID);
+   :CURRENT_PAGE := :APP_PAGE_ID;
+   RETURN :LAST_PAGE;
+END;
+</pre>
+                           </li>
+                     </ul>v
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-computations.html#GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10" title="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">Understanding Application Computations</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB25218"></a><div class="props_rev_3"><a id="GUID-1DC67DB5-B126-4E46-AFC2-A1D455B69934" name="GUID-1DC67DB5-B126-4E46-AFC2-A1D455B69934"></a><h3 id="HTMDB-GUID-1DC67DB5-B126-4E46-AFC2-A1D455B69934" class="sect3"><span class="enumeration_section">15.6.2 </span>About Application Computations that Execute On New Instance
+               </h3>
+               <div>
+                  <p>Use the On New Instance Computation Point to retrieve information once within a user's session.</p>
+                  <p>Typically an application computation runs at the same point across multiple pages in
+            an application. The exception is computations having a <span class="uicontrol bold">Computation
+                Point</span> of  <span class="uicontrol bold">On New Instance</span>. These types of
+            computations are useful when you only need to retrieve information once within a user's
+            session. For example, if the application items do not depend on the logged in user, you
+            can initialize them using the Computation Point <span class="uicontrol bold">On New Instance</span>.
+            To look up information that depends on the user, you can also use <span class="uicontrol bold">After
+                Authentication</span>.
+                  </p>
+                  <p>If you configure applications to share the same session by setting the same cookie name in the authentication scheme, <span class="uicontrol bold">On New Instance</span> and <span class="bold">After Login</span>, the application processes fire whenever <span>Oracle APEX</span> first processes a request for the application (that is, <span class="uicontrol bold">On New Instance</span>), or processes a request of an authenticated user for the application (that is, <span class="bold">After Authentication</span>).
+                  </p>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-computations.html#GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10" title="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">Understanding Application Computations</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB25219"></a><div class="props_rev_3"><a id="GUID-1204E4BC-864E-4AB3-A757-44921821D713" name="GUID-1204E4BC-864E-4AB3-A757-44921821D713"></a><h3 id="HTMDB-GUID-1204E4BC-864E-4AB3-A757-44921821D713" class="sect3"><span class="enumeration_section">15.6.3 </span>Creating an Application Computation
+               </h3>
+               <div>
+                  <p>Create an application computation from Shared Compoents.</p>
+                  <p>To create an application computation:</p>
+                  <ol>
+                     <li><span>Navigate to the Shared Components page:</span><ol type="a">
+                           <li class="substepexpand"><span>On the Workspace home page, click <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li class="substepexpand"><span>Select an application. </span></li>
+                           <li class="substepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared Components</span>.</span><div>
+                                 <p>The Shared Components page appears. </p>
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li><span>Under Application Logic, select <span class="uicontrol bold">Application Computations</span>. </span></li>
+                     <li><span>Click <span class="uicontrol bold">Create</span>.</span></li>
+                     <li><span>Edit the following attributes:</span><ol type="a">
+                           <li><span>Item, Sequence - Specify the sequence for this component. The sequence
+                            determines the order of evaluation.</span></li>
+                           <li><span>Item, Computation Item - Select the item this computation
+                            affects.</span></li>
+                           <li><span>Frequency, Computation Point - Select a process point at which this
+                            computation should be performed. Selecting <span class="uicontrol bold">After
+                                Submit</span> causes the computation to be performed only after
+                            the page is displayed and then submitted. </span></li>
+                           <li><span>Computation, Computation Type - Select the manner in which this
+                            computation is performed.</span></li>
+                           <li><span>Computation, Computation - Enter the computation logic that corresponds
+                            to the computation type. See field-level Help for examples.</span></li>
+                           <li><span>Computation, Computation Error Message - Enter the error message that
+                            displays if the computation fails.</span></li>
+                           <li><span>Authorization, Authorization Scheme (optional) - Select an
+                            authorization scheme which must evaluate to True in order for this
+                            computation to execute.</span></li>
+                           <li><span>Conditions, Condition Type (optional) - Select a condition type that
+                            must be met in order for this computation to execute.</span></li>
+                           <li><span>Configuration, Build Option (optional) - Select a build option for this
+                            component.</span></li>
+                           <li><span>Advanced, Static ID - Enter a unique Static ID to identify this
+                            component in API calls or refer to it in application export files. If
+                            you change the Static ID, dependent components will retain their
+                            references, but any existing API calls using the old ID must be updated
+                            manually.</span></li>
+                           <li><span>Comments, Comments (optional) - Enter any comments.</span></li>
+                        </ol>
+                     </li>
+                     <li><span>Click <span class="uicontrol bold">Create Computation</span>.</span></li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-1204E4BC-864E-4AB3-A757-44921821D713__GUID-332C2B17-FEC1-41D8-960E-56F0997EAF60">
+                     <p class="notep1">See Also:</p>
+                     <p><a href="using-build-options-to-control-configuration.html#GUID-4422AB40-3BC9-4FC3-AAF9-4EC68403D3F2" title="Use build options to conditionally include or exclude application components and functionality.">Using Build Options to Control Configuration</a></p>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-computations.html#GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10" title="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">Understanding Application Computations</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-6323B80B-6AEF-40B0-9655-E30765C06F99" name="GUID-6323B80B-6AEF-40B0-9655-E30765C06F99"></a><h3 id="HTMDB-GUID-6323B80B-6AEF-40B0-9655-E30765C06F99" class="sect3"><span class="enumeration_section">15.6.4 </span>Copying or Subscribing to Application Computations
+               </h3>
+               <div>
+                  <p>Copy application computations from the current application or from
+        another application. When copying an application computation from another app, you can also
+        subscribe to it.</p>
+                  <div class="section">
+                     
+                     <div class="infobox-tip" id="GUID-6323B80B-6AEF-40B0-9655-E30765C06F99__GUID-5F33C1B2-73D9-4777-8047-E4855AA0E549">
+                        <p class="notep1">Tip:</p>Subscriptions enable developers to reuse shared components across
+                several applications in a workspace. To learn more about subscriptions, see <a href="using-shared-component-subscriptions.html#GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" title="Use subscriptions to reuse shared components across several applications in a workspace.">Using Shared Component Subscriptions</a>.
+                     </div>
+                     
+                     <div class="infoboxnote" id="GUID-6323B80B-6AEF-40B0-9655-E30765C06F99__GUID-7469D0AD-3934-41EF-AF9B-8CFF66C66DD6">
+                        <p class="notep1">Note:</p>When copying an application computation from another app, shared component
+                dependencies are automatically resolved. To learn more, see <a href="using-shared-component-subscriptions.html#GUID-0D4081E6-7874-4EB0-998C-FAD74A8E3DCB" title="Learn about logic resolving dependencies.">About the Logic Resolving Dependencies</a>.
+                     </div>
+                     
+                  </div>
+                  <p>To copy or subscribe to an application
+                computation:</p>
+                  <ol>
+                     <li><span>Navigate to the application computations page.</span><ol type="a">
+                           <li class="substepexpand"><span>Navigate to the Workspace home page.</span></li>
+                           <li class="substepexpand"><span>Click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li class="substepexpand"><span>Select an application. </span></li>
+                           <li class="substepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared
+                                Components</span>.</span></li>
+                           <li class="substepexpand"><span>Under Application Logic, click <span class="uicontrol bold">Application
+                                Computations</span>.</span><div>
+                                 
+                                 <p>The Application Computations page appears. Note that the
+                                report includes the following columns: Subscribed From, Subscription
+                                Status, and Subscribers.</p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li><span> To copy an application computation within the current application:</span><ol type="a" id="GUID-6323B80B-6AEF-40B0-9655-E30765C06F99__SUBSTEPS_XPQ_NFB_4YB">
+                           <li class="substepexpand"><span>Search for the application computation and click
+                                <span class="uicontrol bold">Copy</span> in the Copy column.</span><div>
+                                 
+                                 <p>The Copy Application Computation Wizard appears.</p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>New Computation Item - Select an application-level or a page-level
+                            item.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Copy Application Computation</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li><span> To copy an application computation from another application:</span><ol type="a" id="GUID-6323B80B-6AEF-40B0-9655-E30765C06F99__SUBSTEPS_KXH_MWR_5SB">
+                           <li class="substepexpand"><span>From the Tasks region, click <span class="uicontrol bold">Copy from another
+                                app</span>.</span><div>
+                                 
+                                 <p>The Copy Application Computation Wizard appears.</p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Application - Select the application from which you want to copy.</span></li>
+                           <li class="substepexpand"><span>Copy Application Computation - Select the application computation to
+                            copy.</span></li>
+                           <li class="substepexpand"><span>Subscribe - Set this flag to  <span class="uicontrol bold">On</span> to subscribe to
+                            the application computation.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Copy Application Computation</span>.</span></li>
+                        </ol>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-computations.html#GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10" title="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">Understanding Application Computations</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="sect2"><a id="GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC" name="GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC"></a><h3 id="HTMDB-GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC" class="sect3"><span class="enumeration_section">15.6.5 </span>Subscribing to an Application Computation
+               </h3>
+               <div>
+                  <p>Subscribe to an application computation on the Application Computations,
+        Create / Edit page.</p>
+                  <div class="section">
+                     
+                     <p>Subscriptions enable developers to reuse shared components across several
+                applications in a workspace. To learn more about shared component subscriptions, see
+                    <a href="using-shared-component-subscriptions.html#GUID-24D34103-5C45-4DC6-A7BF-228744B04AAE" title="Use subscriptions to reuse shared components across several applications in a workspace.">Using Shared Component Subscriptions</a>.
+                     </p>
+                     
+                     <div class="infobox-tip" id="GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC__GUID-AF63EE53-49BA-46F5-B632-E103E78B4D48">
+                        <p class="notep1">Tip:</p>You can also subscribe
+                to a search configuration by copying it and then subscribing. See <a href="understanding-application-computations.html#GUID-6323B80B-6AEF-40B0-9655-E30765C06F99" title="Copy application computations from the current application or from another application. When copying an application computation from another app, you can also subscribe to it.">Copying or Subscribing to Application Computations</a>.
+                     </div>
+                     
+                  </div>
+                  <p>To subscribe to an application computation:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Application Computations page:</span><ol type="a" id="GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC__SUBSTEPS_HPG_MPR_41C">
+                           <li class="substepexpand"><span>On the Workspace home page, click <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li class="substepexpand"><span>Select an application. </span></li>
+                           <li class="substepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared
+                                Components</span>.</span><div>
+                                 
+                                 <p>The Shared Components page appears. </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Under Application Logic, click <span class="uicontrol bold">Application
+                                Computations</span>.</span><div>
+                                 
+                                 <p>The Application Computations page appears. Note that the
+                                report includes the following columns: Subscribed From, Subscription
+                                Status, and Subscribers.</p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Select an application computation.</span><div>The Application Items, Create / Edit page
+                    appears.</div>
+                     </li>
+                     <li class="stepexpand"><span>To subscribe to an application computation:</span><ol type="a" id="GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC__SUBSTEPS_G1B_Z2K_41C">
+                           <li class="substepexpand"><span>Find the <span class="uicontrol bold">Subscription</span> region.</span></li>
+                           <li class="substepexpand"><span>Subscription, Subscribe From - Select a master application computation
+                            to subscribe to and click <span class="uicontrol bold">Apply
+                                Changes</span>.</span><div>
+                                 
+                                 <p>The subscribed component is automatically refreshed from
+                                the selected master.</p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To refresh a subscribed application computation:</span><ol type="a" id="GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC__SUBSTEPS_EM2_1FK_41C">
+                           <li><span>Find the <span class="uicontrol bold">Subscription</span> region.</span></li>
+                           <li><span>Subscription, Refresh Application Computation - If the application
+                            computation is already subscribed, click <span class="uicontrol bold">Refresh Application
+                                Computation</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>To unsubscribe from a subscribed application computation:</span><ol type="a" id="GUID-1119259A-4C71-477A-A68F-75DCAFA06ABC__SUBSTEPS_UPJ_CFK_41C">
+                           <li><span>Find the <span class="uicontrol bold">Subscription</span> region.</span></li>
+                           <li><span>Subscription, Unsubscribe - Click
+                            <span class="uicontrol bold">Unsubscribe</span>.</span></li>
+                        </ol>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-computations.html#GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10" title="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">Understanding Application Computations</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB23000"></a><div class="props_rev_3"><a id="GUID-319884ED-7BC7-4F2E-81B0-B196EC638878" name="GUID-319884ED-7BC7-4F2E-81B0-B196EC638878"></a><h3 id="HTMDB-GUID-319884ED-7BC7-4F2E-81B0-B196EC638878" class="sect3"><span class="enumeration_section">15.6.6 </span>Accessing the Application Computation History Report
+               </h3>
+               <div>
+                  <p></p>
+                  <div class="section">Once you create an application computation, you can view the Application
+            Computation History report. The Application Computation History report displays a
+            history of recently changed application computations by date.</div>
+                  <p>To access the Application Computation History report:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Shared Components page:</span><ol type="a">
+                           <li class="substepexpand"><span>On the Workspace home page, click <span><span class="uicontrol bold">App Builder</span></span>.</span></li>
+                           <li class="substepexpand"><span>Select an application. </span></li>
+                           <li class="substepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared Components</span>.</span><div>
+                                 <p>The Shared Components page appears. </p>
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Under Application Logic, select <span class="uicontrol bold">Application Computations</span>.</span></li>
+                     <li class="stepexpand"><span>Select the <span class="uicontrol bold">History</span> at the top of the page.</span></li>
+                     <li class="stepexpand"><span>You can customize the appearance the page using the Search bar at the top of the page. Available controls include:</span><div>
+                           <ul style="list-style-type: disc;">
+                              <li><span class="uicontrol bold">Select columns to search</span> - Resembles a magnifying glass. Click this icon to narrow your search. To search all columns, select <span class="uicontrol bold">All Columns</span>. 
+                              </li>
+                              <li><span class="uicontrol bold">Text area</span> - Enter case insensitive search criteria (wildcard characters are implied) and click <span class="uicontrol bold">Go</span>.
+                              </li>
+                              <li><span class="uicontrol bold">Go button</span> - Executes a search or applies a filter.
+                              </li>
+                              <li><span class="uicontrol bold">Actions menu</span> - Use the Actions menu to customize the report view. 
+                              </li>
+                           </ul>
+                        </div>
+                     </li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-319884ED-7BC7-4F2E-81B0-B196EC638878__GUID-D2CAD457-3FBE-476B-B13E-55832A2A1BCD">
+                     <p class="notep1">See Also:</p>
+                     <p><a href="customizing-interactive-reports-as-an-end-user.html#GUID-0D7C560C-52CF-4B44-85A7-374CBCB77CEE" title="Learn about the interactive report Actions menu.">About the Actions Menu</a></p>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="understanding-application-computations.html#GUID-878AE4EE-0CF2-43BD-93E9-877F9B349F10" title="Create an application computation to set the value of a single page or application-level item. Application computations run at the same point across multiple pages in an application.">Understanding Application Computations</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

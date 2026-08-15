@@ -1,0 +1,693 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Creating an Application-Based Translation">
+      <meta name="abstract" content="Learn how to create a Message-Based application translation.">
+      <meta name="description" content="Learn how to create a Message-Based application translation.">
+      <meta name="DC.subject" content="translation, Application-Based, Application-Based translation, creating, enable application translation, configure Globalization attributes, Globalization attributes, Translation Method, mapping primary and target app language, seeding the translation table, exporting translation text, translation file, XLIFF, translation file, XLIFF, XLIFF Target Elements, Target Elements, translating the XLIFF file, uploading XLIFF file, XLIFF file, uploading, applying, deleting an uploaded document, publishing your application">
+      <meta name="keywords" content="translation, Application-Based, Application-Based translation, creating, enable application translation, configure Globalization attributes, Globalization attributes, Translation Method, mapping primary and target app language, seeding the translation table, exporting translation text, translation file, XLIFF, translation file, XLIFF, XLIFF Target Elements, Target Elements, translating the XLIFF file, uploading XLIFF file, XLIFF file, uploading, applying, deleting an uploaded document, publishing your application">
+      <meta name="DC.Relation" scheme="URI" content="understanding-the-translation-process.html#GUID-50AFFADA-E439-4738-A072-F1ACB402AD85">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-application-based-translation.html#GUID-50FA894A-AE7D-48B9-B742-CEC585E7BF33">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-application-based-translation.html#GUID-76786C7A-1A9E-4372-B78F-5B22AEED64B7">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-application-based-translation.html#GUID-18EAA9E7-4EDA-4F4D-933F-3F0E93EDD507">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-application-based-translation.html#GUID-5E8ED498-621E-42B5-B25E-D2BF39B64025">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-application-based-translation.html#GUID-C7A729AA-F437-4058-9E42-B9AB04F35362">
+      <meta name="DC.Relation" scheme="URI" content="creating-an-application-based-translation.html#GUID-CD27DFF4-980E-4F49-B7D0-86A239853DFE">
+      <meta name="DC.Relation" scheme="URI" content="translating-messages.html#GUID-3557FD3D-EC89-4F18-91B7-E8E304459266">
+      <meta name="DC.Relation" scheme="URI" content="translating-data-that-supports-list-of-values.html#GUID-E3D85D48-1F6F-4EC5-8330-48B8C8A48B6F">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Learn how to create a Message-Based application translation.">
+      <meta name="description" content="Learn how to create a Message-Based application translation.">
+      <title>Creating an Application-Based Translation</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Learn how to create a Message-Based application translation.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="before-you-begin-configure-globalization-attributes.html" title="Previous" type="text/html">
+      <link rel="next" href="creating-a-text-message-based-translation.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Creating an Application-Based Translation","description":"Learn how to create a Message-Based application translation.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="before-you-begin-configure-globalization-attributes.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="creating-a-text-message-based-translation.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C" name="GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C"></a>
+         
+         <h2 id="HTMDB-GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C" class="sect2"><span class="enumeration_section">22.4.2 </span>Creating an Application-Based
+        Translation
+         </h2>
+         <div class="ind">
+            <div>
+               <p>Learn how to create a Message-Based application translation.</p>
+               <div class="infobox-tip" id="GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C__GUID-819F517F-7474-4A7A-88B1-6A994C5679DD">
+                  <p class="notep1">Tip:</p>If you make
+                <span class="italic">any</span> changes to the primary application, such as refreshing the theme,
+            modifying the page title, adding a new page item or modifying an existing one, you will
+            need to repeat Steps 2 to 5 and publish the strings to the translated application.
+            Otherwise, you run the risk of having the translated application out of sync with the
+            primary application.
+               </div>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-50FA894A-AE7D-48B9-B742-CEC585E7BF33">Step 1: Enable Application Translation</a><br>Configure Globalization attributes and enable the Application Translation         switch.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-76786C7A-1A9E-4372-B78F-5B22AEED64B7">Step 2: Define Application Languages</a><br>Create a mapping which identifies the target primary and target application         language.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-18EAA9E7-4EDA-4F4D-933F-3F0E93EDD507">Step 3: Seed and Download to a Translation File</a><br>Seed the translation table and then export the translation text to a translation file.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-5E8ED498-621E-42B5-B25E-D2BF39B64025">Step 4: Translate the XLIFF File</a><br>After you export a translatable file to XLIFF format, you can translate it into the appropriate languages.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-C7A729AA-F437-4058-9E42-B9AB04F35362">Step 5: Upload and Apply a Translated XLIFF Document</a><br>After your XLIFF document has been translated, the next step is to upload and then apply it.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-CD27DFF4-980E-4F49-B7D0-86A239853DFE">Step 6: Publish the Application</a><br>Publish your application to make the translated application available to         users.
+                  </li>
+               </ul>
+               <div class="relinfo">
+                  <p><strong>Related Topics</strong></p>
+                  <ul>
+                     <li><a href="translating-messages.html#GUID-3557FD3D-EC89-4F18-91B7-E8E304459266" title="Learn when and how to translate messages in an Oracle APEX application.">Translating Messages</a></li>
+                     <li><a href="translating-data-that-supports-list-of-values.html#GUID-E3D85D48-1F6F-4EC5-8330-48B8C8A48B6F" title="You create a dynamic translation to translate dynamic pieces of data. For example, you might use a dynamic translation on a list of values based on a database query.">Translating Data That Supports List of Values</a></li>
+                  </ul>
+               </div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="understanding-the-translation-process.html#GUID-50AFFADA-E439-4738-A072-F1ACB402AD85" title="To translate an APEX application, enable the Application Translation switch on the Edit Globalization page and choose a Translation Method (Application-Based or Text-Message Based).">Understanding the Translation Process</a></p>
+                  </div>
+               </div>
+            </div>
+            <div class="props_rev_3"><a id="GUID-50FA894A-AE7D-48B9-B742-CEC585E7BF33" name="GUID-50FA894A-AE7D-48B9-B742-CEC585E7BF33"></a><h3 id="HTMDB-GUID-50FA894A-AE7D-48B9-B742-CEC585E7BF33" class="sect3"><span class="enumeration_section">22.4.2.1 </span>Step 1: Enable Application
+        Translation
+               </h3>
+               <div>
+                  <p>Configure Globalization attributes and enable the Application Translation
+        switch.</p>
+                  <div class="section">
+                     <p>Follow the procedure described in <a href="before-you-begin-configure-globalization-attributes.html#GUID-342FD509-66F7-4EED-99CA-26DD6C05FE2A" title="The first step in translating an application is to configure Globalization attributes and enable the Application Translation switch.">Before You Begin: Configure Globalization Attributes</a>. For <span class="uicontrol bold">Translate Method</span>, select
+                    <span class="uicontrol bold">Application-Based</span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C" title="Learn how to create a Message-Based application translation.">Creating an Application-Based Translation</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB25923"></a><div class="props_rev_3"><a id="GUID-76786C7A-1A9E-4372-B78F-5B22AEED64B7" name="GUID-76786C7A-1A9E-4372-B78F-5B22AEED64B7"></a><h3 id="HTMDB-GUID-76786C7A-1A9E-4372-B78F-5B22AEED64B7" class="sect3"><span class="enumeration_section">22.4.2.2 </span>Step 2: Define Application Languages
+               </h3>
+               <div>
+                  <p>Create a mapping which identifies the target primary and target application
+        language.</p>
+                  <div class="section">
+                     <p>To map the primary and target application language:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Translate Application page:</span><ol type="a">
+                           <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li class="substepexpand"><span>Select an application. </span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Shared Components</span>.</span></li>
+                           <li class="substepexpand"><span>Under Globalization, click <span class="uicontrol bold">Application
+                                Translations</span>.</span><div>
+                                 
+                                 <p>The Translate page appears.</p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Define application languages</span>. </span><div>
+                           
+                           <p>The Language Mappings page appears.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create</span>.</span></li>
+                     <li class="stepexpand"><span>On Create/Edit Language Application Mapping:</span><div>
+                           
+                           <ul style="list-style-type: disc;">
+                              <li>Translation Application - Enter a unique integer value that
+                            identifies an application. The application ID must be unique on your
+                            instance of <span>Oracle APEX</span>.
+                              </li>
+                              <li>Language - Select the language to be translated.</li>
+                              <li>Document Direction - Set document direction. Options:
+                                <span class="uicontrol bold">Language Default</span> (uses direction defined
+                            against language), <span class="uicontrol bold">Left-To-Right</span> or
+                                <span class="uicontrol bold">Right-To-Left</span>.
+                              </li>
+                              <li>Image Directory - Enter the directory where images are
+                            obtained. Unless you are using static files from the images directory
+                            which are translated, leave this field blank. This is the default and
+                            most common option.</li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C" title="Learn how to create a Message-Based application translation.">Creating an Application-Based Translation</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB25924"></a><div class="props_rev_3"><a id="GUID-18EAA9E7-4EDA-4F4D-933F-3F0E93EDD507" name="GUID-18EAA9E7-4EDA-4F4D-933F-3F0E93EDD507"></a><h3 id="HTMDB-GUID-18EAA9E7-4EDA-4F4D-933F-3F0E93EDD507" class="sect3"><span class="enumeration_section">22.4.2.3 </span>Step 3: Seed and Download to a Translation
+        File
+               </h3>
+               <p>Seed the translation table and then export the translation text to a translation file.</p>
+               <div>
+                  <ul class="ullinks">
+                     <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-8458D6B7-D62C-4594-AC48-0616629E8281">Seeding Translatable Text</a><br>Learn about seeding translatable text.
+                     </li>
+                     <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-94CF68D7-BD2F-4101-871C-6470F86A3B40">Downloading an XLIFF File</a><br>Learn how to download an XLIFF file.
+                     </li>
+                  </ul>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C" title="Learn how to create a Message-Based application translation.">Creating an Application-Based Translation</a></p>
+                     </div>
+                  </div>
+               </div>
+               <a id="HTMDB25925"></a><div class="props_rev_3"><a id="GUID-8458D6B7-D62C-4594-AC48-0616629E8281" name="GUID-8458D6B7-D62C-4594-AC48-0616629E8281"></a><h4 id="HTMDB-GUID-8458D6B7-D62C-4594-AC48-0616629E8281" class="sect4"><span class="enumeration_section">22.4.2.3.1 </span>Seeding Translatable Text
+                  </h4>
+                  <div>
+                     <p>Learn about seeding translatable text.</p>
+                     <div class="section">
+                        <p>Seeding the translation copies all translatable text into the Translation Text repository. After you specify the language and seed the Translation Text, you can then generate and export an XLIFF file for translation.</p>
+                        <p>The seeding process keeps your primary language application synchronized with the Translation Text repository. You should run the seed process any time your primary language application changes.</p>
+                        <p>To seed translatable text:</p>
+                     </div>
+                     <ol>
+                        <li class="stepexpand"><span>Navigate to the Translate Application page:</span><ol type="a">
+                              <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                              <li class="substepexpand"><span>Select an application. </span></li>
+                              <li class="substepexpand"><span>Click <span class="uicontrol bold">Shared Components</span>.</span></li>
+                              <li class="substepexpand"><span>Under Globalization, click <span class="uicontrol bold">Application
+                                Translations</span>.</span><div>
+                                    
+                                    <p>The Translate page appears.</p>
+                                    
+                                 </div>
+                              </li>
+                           </ol>
+                        </li>
+                        <li class="stepexpand"><span>Click <span class="uicontrol bold">Seed translatable text</span>.</span></li>
+                        <li class="stepexpand"><span>Select the appropriate target application.</span></li>
+                        <li class="stepexpand"><span>Click <span class="uicontrol bold">Seed</span>.</span><div>
+                              <p>When completed, the following message displays:</p><pre class="oac_no_warn" dir="ltr">Successfully seeded translatable text.</pre></div>
+                        </li>
+                     </ol>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-18EAA9E7-4EDA-4F4D-933F-3F0E93EDD507" title="Seed the translation table and then export the translation text to a translation file.">Step 3: Seed and Download to a Translation File</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB25926"></a><div class="props_rev_3"><a id="GUID-94CF68D7-BD2F-4101-871C-6470F86A3B40" name="GUID-94CF68D7-BD2F-4101-871C-6470F86A3B40"></a><h4 id="HTMDB-GUID-94CF68D7-BD2F-4101-871C-6470F86A3B40" class="sect4"><span class="enumeration_section">22.4.2.3.2 </span>Downloading an XLIFF File
+                  </h4>
+                  <div>
+                     <p>Learn how to download an XLIFF file.</p>
+                     <p>Once the translation mappings are established the translatable text within the application is seeded into a translation repository. This repository is then exported to an XML Localization Interchange File Format (XLIFF) file for translation.</p>
+                  </div>
+                  <div>
+                     <ul class="ullinks">
+                        <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-F10A248D-E593-4DD4-84F9-1F36353466B2">About the XLIFF Export Page</a><br>Learn about the XLIFF Export page.
+                        </li>
+                        <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-1193007B-A257-4C09-8D73-E8C59D9AC074">Downloading a XLIFF file for an Application</a><br>Learn how to download a XLIFF file for an application.
+                        </li>
+                        <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-A9AF2E8B-07D6-48D5-8F0B-F868B7730501">Downloading an XLIFF File for an Application Page</a><br>Learn how to download an XLIFF File for an application page.
+                        </li>
+                        <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-063B68F2-F9A6-4DCF-8D9D-71D698F0961A">About Including XLIFF Target Elements</a><br>Learn about including XLIFF target elements.
+                        </li>
+                     </ul>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-18EAA9E7-4EDA-4F4D-933F-3F0E93EDD507" title="Seed the translation table and then export the translation text to a translation file.">Step 3: Seed and Download to a Translation File</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  <a id="HTMDB29474"></a><div class="props_rev_3"><a id="GUID-F10A248D-E593-4DD4-84F9-1F36353466B2" name="GUID-F10A248D-E593-4DD4-84F9-1F36353466B2"></a><h5 id="HTMDB-GUID-F10A248D-E593-4DD4-84F9-1F36353466B2" class="sect5"><span class="enumeration_section">22.4.2.3.2.1 </span>About the XLIFF Export Page
+                     </h5>
+                     <div>
+                        <p>Learn about the XLIFF Export page.</p>
+                        <p>The XLIFF Export page is divided into two sections. Use <span class="uicontrol bold">Download XLIFF
+                file for complete Application</span> to export translatable text for an entire
+            application (that is, all pages, lists of values, messages, and so on). Use
+                <span class="uicontrol bold">Download XLIFF file for Application Page</span> to export
+            translatable text for a specific page.
+                        </p>
+                        <div class="infoboxnote" id="GUID-F10A248D-E593-4DD4-84F9-1F36353466B2__GUID-D87E196B-D3D9-4640-8299-DE39438773E2">
+                           <p class="notep1">Note:</p>
+                           <p>XML Localization Interchange File Format (XLIFF) is an XML-based format for exchanging localization data. For more information about XLIFF and the XLIFF 1.0 specification, see:</p><a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=xliff" target="_blank">https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=xliff</a></div>
+                     </div>
+                     <div>
+                        <div class="familylinks">
+                           <div class="parentlink">
+                              <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-94CF68D7-BD2F-4101-871C-6470F86A3B40" title="Learn how to download an XLIFF file.">Downloading an XLIFF File</a></p>
+                           </div>
+                        </div>
+                     </div>
+                     
+                  </div><a id="HTMDB25927"></a><div class="props_rev_3"><a id="GUID-1193007B-A257-4C09-8D73-E8C59D9AC074" name="GUID-1193007B-A257-4C09-8D73-E8C59D9AC074"></a><h5 id="HTMDB-GUID-1193007B-A257-4C09-8D73-E8C59D9AC074" class="sect5"><span class="enumeration_section">22.4.2.3.2.2 </span>Downloading a XLIFF file for an Application
+                     </h5>
+                     <div>
+                        <p>Learn how to download a XLIFF file for an application.</p>
+                        <div class="section">
+                           <p>To download an XLIFF file for an complete application:</p>
+                        </div>
+                        <ol>
+                           <li><span>Seed the translatable text. </span></li>
+                           <li><span>Navigate to the Translate Application page:</span><ol type="a">
+                                 <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                                 <li class="substepexpand"><span>Select an application. </span></li>
+                                 <li class="substepexpand"><span>Click <span class="uicontrol bold">Shared Components</span>.</span></li>
+                                 <li class="substepexpand"><span>Under Globalization, click <span class="uicontrol bold">Application
+                                Translations</span>.</span><div>
+                                       
+                                       <p>The Translate page appears.</p>
+                                       
+                                    </div>
+                                 </li>
+                              </ol>
+                           </li>
+                           <li><span>On the Translate page, click <span class="uicontrol bold">Download XLIFF translation files</span>.</span></li>
+                           <li><span>Under <span class="uicontrol bold">Download XLIFF file for complete
+                    Application</span>:</span><ol type="a">
+                                 <li><span>Language - Choose the language to be downloaded in the XLIFF
+                            file.</span></li>
+                                 <li><span>Include XLIFF Target Elements - Specify whether to include the target
+                            elements and corresponding language code in the generated XLIFF file. To
+                            include, select <span class="uicontrol bold">Include XLIFF Target
+                            Elements</span>.</span></li>
+                                 <li><span>Export - Choose to export all translatable elements of the application
+                            or only those elements which are new or have been updated.</span></li>
+                                 <li><span>Click <span class="uicontrol bold">Export XLIFF for Application</span>.</span></li>
+                              </ol>
+                           </li>
+                           <li><span>Follow the on-screen instructions.</span></li>
+                        </ol>
+                        <div class="section"></div>
+                     </div>
+                     <div>
+                        <div class="infoboxnotealso" id="GUID-1193007B-A257-4C09-8D73-E8C59D9AC074__GUID-1F9178DD-8E9B-4CFC-B11B-0E7C5ED54138">
+                           <p class="notep1">See Also:</p>
+                           <p><a href="creating-an-application-based-translation.html#GUID-8458D6B7-D62C-4594-AC48-0616629E8281" title="Learn about seeding translatable text.">Seeding Translatable Text</a></p>
+                        </div>
+                        <div class="familylinks">
+                           <div class="parentlink">
+                              <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-94CF68D7-BD2F-4101-871C-6470F86A3B40" title="Learn how to download an XLIFF file.">Downloading an XLIFF File</a></p>
+                           </div>
+                        </div>
+                     </div>
+                     
+                  </div><a id="HTMDB25928"></a><div class="props_rev_3"><a id="GUID-A9AF2E8B-07D6-48D5-8F0B-F868B7730501" name="GUID-A9AF2E8B-07D6-48D5-8F0B-F868B7730501"></a><h5 id="HTMDB-GUID-A9AF2E8B-07D6-48D5-8F0B-F868B7730501" class="sect5"><span class="enumeration_section">22.4.2.3.2.3 </span>Downloading an XLIFF File for an Application Page
+                     </h5>
+                     <div>
+                        <p>Learn how to download an XLIFF File for an application page.</p>
+                        <div class="section">
+                           <p>To download an XLIFF file for a specific page:</p>
+                        </div>
+                        <ol>
+                           <li><span>Seed the translatable text.</span></li>
+                           <li><span>Navigate to the Translate Application page:</span><ol type="a">
+                                 <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                                 <li class="substepexpand"><span>Select an application. </span></li>
+                                 <li class="substepexpand"><span>Click <span class="uicontrol bold">Shared Components</span>.</span></li>
+                                 <li class="substepexpand"><span>Under Globalization, click <span class="uicontrol bold">Application
+                                Translations</span>.</span><div>
+                                       
+                                       <p>The Translate page appears.</p>
+                                       
+                                    </div>
+                                 </li>
+                              </ol>
+                           </li>
+                           <li><span>On the Translate page, click <span class="uicontrol bold">Download XLIFF translation files</span>.</span></li>
+                           <li><span>Under <span class="uicontrol bold">Download XLIFF file for Application Page</span>:</span><ol type="a">
+                                 <li><span><strong class="term">Language</strong> - Choose the language to be
+                            downloaded in the XLIFF file.</span></li>
+                                 <li><span><strong class="term">Page</strong> - Select a page.</span></li>
+                                 <li><span><strong class="term">Include XLIFF Target Elements</strong> - Specify
+                            whether to include the target elements and corresponding language code
+                            in the generated XLIFF file. To include, select <span class="uicontrol bold">Include XLIFF
+                                Target Elements</span>.</span></li>
+                                 <li><span><strong class="term">Export</strong> - Choose to export all translatable
+                            elements of the page or only those elements which are new or have been
+                            updated.</span></li>
+                                 <li><span>Click <span class="uicontrol bold">Export XLIFF for Page</span>.</span></li>
+                              </ol>
+                           </li>
+                           <li><span>Follow the on-screen instructions.</span></li>
+                        </ol>
+                        <div class="section"></div>
+                     </div>
+                     <div>
+                        <div class="infoboxnotealso" id="GUID-A9AF2E8B-07D6-48D5-8F0B-F868B7730501__GUID-B589298E-8628-4EB1-9E42-2FA5A1A834BE">
+                           <p class="notep1">See Also:</p>
+                           <p><a href="creating-an-application-based-translation.html#GUID-8458D6B7-D62C-4594-AC48-0616629E8281" title="Learn about seeding translatable text.">Seeding Translatable Text</a></p>
+                        </div>
+                        <div class="familylinks">
+                           <div class="parentlink">
+                              <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-94CF68D7-BD2F-4101-871C-6470F86A3B40" title="Learn how to download an XLIFF file.">Downloading an XLIFF File</a></p>
+                           </div>
+                        </div>
+                     </div>
+                     
+                  </div><a id="HTMDB25929"></a><div class="props_rev_3"><a id="GUID-063B68F2-F9A6-4DCF-8D9D-71D698F0961A" name="GUID-063B68F2-F9A6-4DCF-8D9D-71D698F0961A"></a><h5 id="HTMDB-GUID-063B68F2-F9A6-4DCF-8D9D-71D698F0961A" class="sect5"><span class="enumeration_section">22.4.2.3.2.4 </span>About Including XLIFF Target Elements
+                     </h5>
+                     <div>
+                        <p>Learn about including XLIFF target elements.</p>
+                        <p>When <span>APEX</span> generates an XLIFF document, each document contains multiple translation units. Each translation unit consists of a source element and a target element. The XLIFF document can be generated with both the source and target elements for each translation unit. You have the option of generating a file containing only source elements. The updated translations will be applied from the target elements of the translation units.
+                        </p>
+                     </div>
+                     <div>
+                        <div class="familylinks">
+                           <div class="parentlink">
+                              <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-94CF68D7-BD2F-4101-871C-6470F86A3B40" title="Learn how to download an XLIFF file.">Downloading an XLIFF File</a></p>
+                           </div>
+                        </div>
+                     </div>
+                     
+                  </div>
+               </div>
+            </div><a id="HTMDB25931"></a><div class="props_rev_3"><a id="GUID-5E8ED498-621E-42B5-B25E-D2BF39B64025" name="GUID-5E8ED498-621E-42B5-B25E-D2BF39B64025"></a><h3 id="HTMDB-GUID-5E8ED498-621E-42B5-B25E-D2BF39B64025" class="sect3"><span class="enumeration_section">22.4.2.4 </span>Step 4: Translate the XLIFF File
+               </h3>
+               <div>
+                  <p>After you export a translatable file to XLIFF format, you can translate it into the appropriate languages.</p>
+                  <div class="section">
+                     <p>Because XLIFF is an open standard XML file for exchanging translations, most translation vendors should support it. <span>APEX</span> only supports XLIFF files encoded in UTF-8 character sets. In other words, it exports XLIFF files for translation in UTF-8 and assumes that the translated XLIFF files are in the same character set. 
+                     </p>
+                     <p>Translation is a time-consuming task. <span>APEX</span> supports incremental translation so that application development can be done in parallel with the translation. An XLIFF file can be translated and uploaded to <span>APEX</span> even when only part of the XLIFF file is translated. For strings that have no translation in the corresponding translated application,<span>APEX</span> uses the corresponding ones in the primary language. 
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-5E8ED498-621E-42B5-B25E-D2BF39B64025__GUID-A957D2B7-7C9E-47C1-AA54-C1948960D2DA">
+                     <p class="notep1">See Also:</p>
+                     <p>For more information about the XLIFF and the XLIFF 1.0 specification, see:</p><a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=xliff" target="_blank"><code class="codeph">https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=xliff</code></a></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C" title="Learn how to create a Message-Based application translation.">Creating an Application-Based Translation</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB25932"></a><div class="props_rev_3"><a id="GUID-C7A729AA-F437-4058-9E42-B9AB04F35362" name="GUID-C7A729AA-F437-4058-9E42-B9AB04F35362"></a><h3 id="HTMDB-GUID-C7A729AA-F437-4058-9E42-B9AB04F35362" class="sect3"><span class="enumeration_section">22.4.2.5 </span>Step 5: Upload and Apply a Translated XLIFF
+        Document
+               </h3>
+               <p>After your XLIFF document has been translated, the next step is to upload and then apply it.</p>
+               <div>
+                  <ul class="ullinks">
+                     <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-8830AF12-9D9B-4E34-9B2E-6DC015D46F1A">Uploading a Translated XLIFF Document</a><br>Learn how to upload a translated XLIFF document.
+                     </li>
+                     <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-F7B0A4E9-3B6B-43B7-AC16-ABEF36A6D3F0">Applying an Uploaded XLIFF Document</a><br>Learn about applying an uploaded XLIFF document.
+                     </li>
+                     <li class="ulchildlink"><a href="creating-an-application-based-translation.html#GUID-20DD4D88-7050-49BD-A28E-59A9A85EDBC2">Deleting an Uploaded XLIFF Document</a><br>Learn how to delete an uploaded XLIFF document.
+                     </li>
+                  </ul>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C" title="Learn how to create a Message-Based application translation.">Creating an Application-Based Translation</a></p>
+                     </div>
+                  </div>
+               </div>
+               <a id="HTMDB25933"></a><div class="props_rev_3"><a id="GUID-8830AF12-9D9B-4E34-9B2E-6DC015D46F1A" name="GUID-8830AF12-9D9B-4E34-9B2E-6DC015D46F1A"></a><h4 id="HTMDB-GUID-8830AF12-9D9B-4E34-9B2E-6DC015D46F1A" class="sect4"><span class="enumeration_section">22.4.2.5.1 </span>Uploading a Translated XLIFF Document
+                  </h4>
+                  <div>
+                     <p>Learn how to upload a translated XLIFF document.</p>
+                     <div class="section">
+                        <p>To upload a translated XLIFF document:</p>
+                     </div>
+                     <ol>
+                        <li class="stepexpand"><span>Navigate to the Translate Application page:</span><ol type="a">
+                              <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                              <li class="substepexpand"><span>Select an application. </span></li>
+                              <li class="substepexpand"><span>Click <span class="uicontrol bold">Shared Components</span>.</span></li>
+                              <li class="substepexpand"><span>Under Globalization, click <span class="uicontrol bold">Application
+                                Translations</span>.</span><div>
+                                    
+                                    <p>The Translate page appears.</p>
+                                    
+                                 </div>
+                              </li>
+                           </ol>
+                        </li>
+                        <li class="stepexpand"><span>Click <span class="uicontrol bold">Apply XLIFF translation files</span>.</span><div>
+                              <p>The XLIFF Translation Files page appears.</p>
+                           </div>
+                        </li>
+                        <li class="stepexpand"><span>Click <span class="uicontrol bold">Upload Files</span>.</span></li>
+                        <li class="stepexpand"><span>On the XLIFF Upload page:</span><ol type="a">
+                              <li class="substepexpand"><span>Locate the file to be uploaded.</span></li>
+                              <li class="substepexpand"><span>Click <span class="uicontrol bold">Upload</span>.</span><div>
+                                    <p>The uploaded document appears on the XLIFF Translation Files page.</p>
+                                 </div>
+                              </li>
+                           </ol>
+                        </li>
+                     </ol>
+                  </div>
+                  <div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-C7A729AA-F437-4058-9E42-B9AB04F35362" title="After your XLIFF document has been translated, the next step is to upload and then apply it.">Step 5: Upload and Apply a Translated XLIFF Document</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB25934"></a><div class="props_rev_3"><a id="GUID-F7B0A4E9-3B6B-43B7-AC16-ABEF36A6D3F0" name="GUID-F7B0A4E9-3B6B-43B7-AC16-ABEF36A6D3F0"></a><h4 id="HTMDB-GUID-F7B0A4E9-3B6B-43B7-AC16-ABEF36A6D3F0" class="sect4"><span class="enumeration_section">22.4.2.5.2 </span>Applying an Uploaded XLIFF Document
+                  </h4>
+                  <div>
+                     <p>Learn about applying an uploaded XLIFF document.</p>
+                     <div class="section">
+                        <p>After you upload an XLIFF document, the next step is to apply the XLIFF document and then publish the translated application. When you apply an XLIFF document, the <span>APEX</span> engine parses the file and then updates the translation tables with the new translatable text. 
+                        </p>
+                        <p>Publishing your application creates a copy of the base language application, substituting the translated text strings from your translations table. This published application can then be used to render your application in alternate languages. </p>
+                        <p>Remember that to run an application in an alternative language, you must run it with globalization settings that cause an alternative language version to display. For example, if the language is derived from the browser language, you must set the browser language to the same language as the translated application.</p>
+                        <p>To apply a translated XLIFF document:</p>
+                     </div>
+                     <ol>
+                        <li class="stepexpand"><span>Navigate to the Translate Application page:</span><ol type="a">
+                              <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                              <li class="substepexpand"><span>Select an application. </span></li>
+                              <li class="substepexpand"><span>Click <span class="uicontrol bold">Shared Components</span>.</span></li>
+                              <li class="substepexpand"><span>Under Globalization, click <span class="uicontrol bold">Application
+                                Translations</span>.</span><div>
+                                    
+                                    <p>The Translate page appears.</p>
+                                    
+                                 </div>
+                              </li>
+                           </ol>
+                        </li>
+                        <li class="stepexpand"><span>Click <span class="uicontrol bold">Apply XLIFF translation files</span>. </span><div>
+                              <p>The XLIFF Translation Files page appears.</p>
+                           </div>
+                        </li>
+                        <li class="stepexpand"><span>To apply the XLIFF files:</span><ol type="a">
+                              <li><span>Select the XLIFF files you want to apply.</span></li>
+                              <li><span>From Apply to Translation, choose a translation mapping.</span></li>
+                              <li><span>Click <span class="uicontrol bold">Apply Checked</span>.</span></li>
+                           </ol>
+                           <div>
+                              <p>The XLIFF file is parsed and the contents is applied to the translation repository. Once this process is complete, you must publish the application for each translation.</p>
+                           </div>
+                        </li>
+                     </ol>
+                     <div class="section"></div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-F7B0A4E9-3B6B-43B7-AC16-ABEF36A6D3F0__GUID-CDE6843A-7360-482B-97E2-B81CF398A811">
+                        <p class="notep1">See Also:</p><a href="before-you-begin-configure-globalization-attributes.html#GUID-342FD509-66F7-4EED-99CA-26DD6C05FE2A" title="The first step in translating an application is to configure Globalization attributes and enable the Application Translation switch.">Before You Begin: Configure Globalization Attributes</a></div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-C7A729AA-F437-4058-9E42-B9AB04F35362" title="After your XLIFF document has been translated, the next step is to upload and then apply it.">Step 5: Upload and Apply a Translated XLIFF Document</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div><a id="HTMDB25935"></a><div class="props_rev_3"><a id="GUID-20DD4D88-7050-49BD-A28E-59A9A85EDBC2" name="GUID-20DD4D88-7050-49BD-A28E-59A9A85EDBC2"></a><h4 id="HTMDB-GUID-20DD4D88-7050-49BD-A28E-59A9A85EDBC2" class="sect4"><span class="enumeration_section">22.4.2.5.3 </span>Deleting an Uploaded XLIFF Document
+                  </h4>
+                  <div>
+                     <p>Learn how to delete an uploaded XLIFF document.</p>
+                     <div class="section">
+                        <p>To delete an uploaded XLIFF document:</p>
+                     </div>
+                     <ol>
+                        <li class="stepexpand"><span>Navigate to the Translate Application page:</span><ol type="a">
+                              <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                              <li class="substepexpand"><span>Select an application. </span></li>
+                              <li class="substepexpand"><span>Click <span class="uicontrol bold">Shared Components</span>.</span></li>
+                              <li class="substepexpand"><span>Under Globalization, click <span class="uicontrol bold">Application
+                                Translations</span>.</span><div>
+                                    
+                                    <p>The Translate page appears.</p>
+                                    
+                                 </div>
+                              </li>
+                           </ol>
+                        </li>
+                        <li class="stepexpand"><span>Click <span class="uicontrol bold">Apply XLIFF translation files</span>. </span><div>
+                              <p>The XLIFF Translation Files page appears.</p>
+                           </div>
+                        </li>
+                        <li class="stepexpand"><span>In the XLIFF Files repository, select the checkbox to the left of the Filename
+                    column.</span></li>
+                        <li class="stepexpand"><span>Click <span class="uicontrol bold">Delete Checked</span>.</span></li>
+                     </ol>
+                     <div class="section"></div>
+                  </div>
+                  <div>
+                     <div class="infoboxnotealso" id="GUID-20DD4D88-7050-49BD-A28E-59A9A85EDBC2__GUID-30D36328-CEC4-4064-A600-13032A257B4B">
+                        <p class="notep1">See Also:</p>
+                        <p><a href="before-you-begin-configure-globalization-attributes.html#GUID-342FD509-66F7-4EED-99CA-26DD6C05FE2A" title="The first step in translating an application is to configure Globalization attributes and enable the Application Translation switch.">Before You Begin: Configure Globalization Attributes</a></p>
+                     </div>
+                     <div class="familylinks">
+                        <div class="parentlink">
+                           <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-C7A729AA-F437-4058-9E42-B9AB04F35362" title="After your XLIFF document has been translated, the next step is to upload and then apply it.">Step 5: Upload and Apply a Translated XLIFF Document</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  
+               </div>
+            </div><a id="HTMDB28985"></a><div class="props_rev_3"><a id="GUID-CD27DFF4-980E-4F49-B7D0-86A239853DFE" name="GUID-CD27DFF4-980E-4F49-B7D0-86A239853DFE"></a><h3 id="HTMDB-GUID-CD27DFF4-980E-4F49-B7D0-86A239853DFE" class="sect3"><span class="enumeration_section">22.4.2.6 </span>Step 6: Publish the Application
+               </h3>
+               <div>
+                  <p>Publish your application to make the translated application available to
+        users.</p>
+                  <div class="section">
+                     
+                     <p>Publishing your application creates a copy of the base language application,
+                substituting the translated text strings from your translations table. This
+                published application can then be used to render your application in alternate
+                languages. </p>
+                     <p>Remember that to run an application in an alternative language, you must run it with globalization settings that cause an alternative language version to display. For example, if the language is derived from the browser language, you must set the browser language to the same language as the translated application.</p>
+                     <p>To publish an application:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>Navigate to the Translate Application page:</span><ol type="a">
+                           <li class="substepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                           <li class="substepexpand"><span>Select an application.</span></li>
+                           <li class="substepexpand"><span>Click <span class="uicontrol bold">Shared Components</span>.</span></li>
+                           <li class="substepexpand"><span>Under Globalization, click <span class="uicontrol bold">Application
+                                Translations</span>.</span><div>
+                                 
+                                 <p>The Translate page appears.</p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Publish translated applications</span>. </span><div>
+                           <p>The XLIFF Translation Files page appears</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Select the items you want to publish and click <span class="uicontrol bold">Publish</span>.</span></li>
+                  </ol>
+                  <div class="section">
+                     <p>You should verify the existence of the translated application after it is published.
+                Translated applications do not display in the Available Applications list on the <span>App Builder</span> home page. In order for a translated application to appear in <span>App Builder</span>, you must ensure that you have correctly configured the application Globalization
+                attributes.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-CD27DFF4-980E-4F49-B7D0-86A239853DFE__GUID-CF83FD48-1C96-44A1-971F-B372103611ED">
+                     <p class="notep1">See Also:</p>
+                     <p><a href="before-you-begin-configure-globalization-attributes.html#GUID-342FD509-66F7-4EED-99CA-26DD6C05FE2A" title="The first step in translating an application is to configure Globalization attributes and enable the Application Translation switch.">Before You Begin: Configure Globalization Attributes</a></p>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-an-application-based-translation.html#GUID-EC16C99A-B5EF-4E5F-B884-1EA3885FC10C" title="Learn how to create a Message-Based application translation.">Creating an Application-Based Translation</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

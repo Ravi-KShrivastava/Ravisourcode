@@ -1,0 +1,454 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Configuring Report Printing for an Instance">
+      <meta name="abstract" content="Enable end users to download and print reports in various formats, including PDF.">
+      <meta name="description" content="Enable end users to download and print reports in various formats, including PDF.">
+      <meta name="DC.subject" content="report printing, configuring, about configuring, configuring in full development instance, configuring in runtime instance, determining settings in runtime instance">
+      <meta name="keywords" content="report printing, configuring, about configuring, configuring in full development instance, configuring in runtime instance, determining settings in runtime instance">
+      <meta name="DC.Relation" scheme="URI" content="configuring-instance-settings.html#GUID-0DE7FA26-7FF5-409A-9CED-2BFD218CFE14">
+      <meta name="DC.Relation" scheme="URI" content="configuring-report-printing-for-an-instance.html#GUID-5D6BFBD8-93DC-4BFF-8F73-62EAE69DC503">
+      <meta name="DC.Relation" scheme="URI" content="configuring-report-printing-for-an-instance.html#GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1">
+      <meta name="DC.Relation" scheme="URI" content="configuring-report-printing-for-an-instance.html#GUID-CBDC0EF4-DF8E-42BD-B6C2-5F70A4766290">
+      <meta name="DC.Relation" scheme="URI" content="configuring-report-printing-for-an-instance.html#GUID-5D51345B-695D-420F-869D-FFE184C01BE6">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Daniel Hochleitner">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-966A876E-6534-4CE2-B44E-EB6527326DCC">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Enable end users to download and print reports in various formats, including PDF.">
+      <meta name="description" content="Enable end users to download and print reports in various formats, including PDF.">
+      <title>Configuring Report Printing for an Instance</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Administration Guide ">
+      <meta property="og:description" content="Enable end users to download and print reports in various formats, including PDF.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Administration Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-administration-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:12:43-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26655-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="configuring-wallet-information.html" title="Previous" type="text/html">
+      <link rel="next" href="configuring-workflow-settings.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Administration Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEADM">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Configuring Report Printing for an Instance","description":"Enable end users to download and print reports in various formats, including PDF.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="configuring-wallet-information.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="configuring-workflow-settings.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-966A876E-6534-4CE2-B44E-EB6527326DCC" name="GUID-966A876E-6534-4CE2-B44E-EB6527326DCC"></a><a id="AEADM219"></a>
+         
+         <h2 id="AEADM-GUID-966A876E-6534-4CE2-B44E-EB6527326DCC" class="sect2"><span class="enumeration_section">3.5.6 </span>Configuring Report Printing for an
+        Instance
+         </h2>
+         <div class="ind">
+            <p>Enable end users to download and print reports in various formats, including PDF.</p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="configuring-report-printing-for-an-instance.html#GUID-5D6BFBD8-93DC-4BFF-8F73-62EAE69DC503">About Configuring Report Printing</a><br>Enable report printing by configuring printing settings at the instance                 level, application level, and page and region level.
+                  </li>
+                  <li class="ulchildlink"><a href="configuring-report-printing-for-an-instance.html#GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1">Configuring Report Printing in a Full Development Environment</a><br>Configure the print server type for an instance by editing the Print Server                                                 Type attribute on the Instance Settings                                                 page.
+                  </li>
+                  <li class="ulchildlink"><a href="configuring-report-printing-for-an-instance.html#GUID-CBDC0EF4-DF8E-42BD-B6C2-5F70A4766290">Configuring Report Printing Settings in a Runtime Environment</a><br>Configure report printing settings in a runtime environment by starting <span>SQLcl</span> and running the following SQL statements.
+                  </li>
+                  <li class="ulchildlink"><a href="configuring-report-printing-for-an-instance.html#GUID-5D51345B-695D-420F-869D-FFE184C01BE6">Determining Report Printing Settings in a Runtime Environment</a><br>Determine report printing settings in a runtime environment.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="configuring-instance-settings.html#GUID-0DE7FA26-7FF5-409A-9CED-2BFD218CFE14" title="Control a variety of general settings for a development instance including configuring workspace provisioning behavior, email provisioning, storage, email, wallet information, report printing, workflow settings, Application Gallery settings, Help menu, workspace size options, application ID ranges, and background jobs.">Configuring Instance Settings</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="AEADM29178"></a><div class="props_rev_3"><a id="GUID-5D6BFBD8-93DC-4BFF-8F73-62EAE69DC503" name="GUID-5D6BFBD8-93DC-4BFF-8F73-62EAE69DC503"></a><h3 id="AEADM-GUID-5D6BFBD8-93DC-4BFF-8F73-62EAE69DC503" class="sect3"><span class="enumeration_section">3.5.6.1 </span>About Configuring Report Printing
+               </h3>
+               <div>
+                  <p>Enable report printing by configuring printing settings at the instance
+                level, application level, and page and region level.</p>
+                  <div class="p">To set up report printing functionality, you must configure the following printing settings:
+                     <ol id="GUID-5D6BFBD8-93DC-4BFF-8F73-62EAE69DC503__OL_LRN_FXS_PBC">
+                        <li>
+                           <p><span class="bold">Instance Level</span>: For full development environments, instance administrators must select a Print Server under Instance Settings, Report Printer. In runtime environments, instance administrators must specify the level of functionality (Standard or Advanced) for an entire <span>APEX</span> instance, as described in this section.
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="bold">Application Level</span>: Developers can specify a Print Server at the application-level by editing the <span class="uicontrol bold">Print Server Type</span> attribute on the Application Definition page. Alternatively, workspace administrators and developers can define Report Queries and Report Layouts. Report Queries and Report Layouts are stored under Shared Components and are not tied to a specific page. 
+                           </p>
+                        </li>
+                        <li>
+                           <p><span class="bold">Page/Region Level</span>: Developers can edit the report regions on specific pages to enable printing. This enables end users to print regions as reports in various formats.
+                           </p>
+                        </li>
+                     </ol>
+                  </div>
+                  <div class="infoboxnotealso" id="GUID-5D6BFBD8-93DC-4BFF-8F73-62EAE69DC503__GUID-72F3726F-EDFA-44F7-BA08-4A5C9E192870">
+                     <p class="notep1">See Also:</p>
+                     
+                     <p><a href="../htmdb/printing-report-regions.html#HTMDB-GUID-CB735DE1-2198-4BA8-A9E7-2521CBBA760B" target="_blank">Printing Report Regions</a> in <span><cite>Oracle APEX App Builder
+                                        User’s Guide</cite></span></p>
+                  </div>
+                  <p>When using the <strong class="term">Oracle Document Generator Pre-built Function</strong>, your APEX instance must run off a database with <code class="codeph">DBMS_CLOUD</code> installed. Prior to configuring report printing, you must create the <code class="codeph">DBMS_CLOUD</code> credential in the database, and configure <strong class="term">Document Generator</strong> as a Remote Print Server through the OCI Pre-built Function Page.
+                  </p>
+                  <div class="infobox-tip" id="GUID-5D6BFBD8-93DC-4BFF-8F73-62EAE69DC503__GUID-998B47D1-F8E7-4B79-B5E5-A3965ADAB153">
+                     <p class="notep1">Tip:</p>
+                     <p>For more information on configuring the <code class="codeph">DBMS_CLOUD</code> credential, see <a href="../htmdb/understanding-web-credentials.html#HTMDB-GUID-AAB50E86-5F2E-4AD9-A909-C31D3343E564" target="_blank">Understanding Web Credentials</a> in <span><cite>Oracle APEX App Builder
+                                        User’s Guide</cite></span>.
+                     </p>
+                     <p>For more information on configuring <strong class="term">Document Generator</strong> as a Remote Print Server, see <a href="https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functions_pbf_catalog_document_generator.htm" target="_blank">Document Generator Function</a> in <span class="italic">Oracle Cloud Infrastructure Documentation</span>.
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="configuring-report-printing-for-an-instance.html#GUID-966A876E-6534-4CE2-B44E-EB6527326DCC" title="Enable end users to download and print reports in various formats, including PDF.">Configuring Report Printing for an Instance</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="AEADM220"></a><div class="props_rev_3"><a id="GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1" name="GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1"></a><h3 id="AEADM-GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1" class="sect3"><span class="enumeration_section">3.5.6.2 </span>Configuring Report Printing in a Full Development Environment
+               </h3>
+               <div>
+                  <p>Configure the print server type for an instance by editing the Print Server
+                                                Type attribute on the Instance Settings
+                                                page.</p>
+                  <p>To configure the printing of reports in a full development environment:</p>
+                  <ol id="GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1__STEPS_UFQ_2CR_SMB">
+                     <li class="stepexpand"><span>Sign in to Administration Services.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Manage Instance</span>.</span></li>
+                     <li class="stepexpand"><span>Under Instance Settings, click <span class="uicontrol bold">Instance Settings</span>.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Report Printing</span>.</span></li>
+                     <li class="stepexpand"><span>For Printer Server, select an option:</span><ul id="GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1__CHOICES_P1T_DVD_J3B">
+                           <li><span class="uicontrol bold">None (Native)</span> - Select this option if you do not use an external print server. This option enables you to use the basic printing functionality, which includes CSV, HTML, PDF, and XLSX.
+                           </li>
+                           <li><span class="uicontrol bold">External (Apache FOP)</span> - Select this
+                        option if you are using Apache FOP on an external J2EE server. This option
+                        enables you to use the basic printing functionality, which includes creating
+                        report queries and printing report regions using the default templates
+                        provided in <span>APEX</span> and using your own customized XSL-FO templates.
+                           </li>
+                           <li><span class="uicontrol bold">Oracle BI Publisher</span> - This option
+                        requires a valid license for Oracle BI Publisher (also known as Oracle XML
+                        Publisher). This option enables you to take report query results and convert
+                        them from XML to RTF format using Oracle BI Publisher. Select this option to
+                        upload your own customized RTF or XSL-FO templates for printing reports
+                        within <span>APEX</span>.
+                           </li>
+                           <li><span class="uicontrol bold">APEX Office Print</span> - Select this
+                        option if you are using APEX Office Print. This option enables you to take
+                        report query results and convert them from JSON to PDF/MS Office formats
+                        using APEX Office Print. Select this option to upload your own MS Office
+                        templates for printing reports within <span>APEX</span>.
+                           </li>
+                           <li><span class="uicontrol bold">Oracle Document Generator Pre-built Function</span> - Select
+                        this option if you are using the Document Generator function on Oracle Cloud
+                        Infrastructure (OCI). This option enables you to take report query results
+                        and convert them from JSON to PDF/Microsoft Office format using Oracle
+                        Document Generator Pre-built Function. Select this option to upload your own
+                        Microsoft Office templates for printing reports within <span>APEX</span>.
+                           </li>
+                        </ul>
+                        <div>What appears next depends upon the <span class="uicontrol bold">Print Server</span> you
+                    select.
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>If the <span class="uicontrol bold">Print Server</span> is <span class="uicontrol bold">External (Apache
+                        FOP)</span>: </span><ol type="a" id="GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1__SUBSTEPS_ICT_J2C_ZHC">
+                           <li class="substepexpand"><span>Protocol - Select whether the print server uses
+                                <span class="uicontrol bold">HTTP</span> or <span class="uicontrol bold">HTTPS</span>
+                            protocol.</span></li>
+                           <li class="substepexpand"><span>Host Address - Specify the host address of the print server converting
+                            engine. By default, this is set to <code class="codeph">localhost</code>. </span></li>
+                           <li class="substepexpand"><span>Port - Specify the host address of the print server converting engine.
+                            The default setting is <code class="codeph">8888</code>.</span></li>
+                           <li class="substepexpand"><span>Script - Defines the script that is the print server engine. The
+                            default setting is:</span><div>
+                                 <pre class="pre codeblock"><code>/xmlpserver/convert
+</code></pre>
+                                 </div>
+                           </li>
+                           <li class="substepexpand"><span>Print Timeout - Enter the number of seconds. Defines the transfer
+                            timeout for communicating with the print server in seconds.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>If the <span class="uicontrol bold">Print Server</span> is <span class="uicontrol bold">Oracle BI
+                        Publisher</span>: </span><ol type="a" id="GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1__SUBSTEPS_CYQ_X2C_ZHC">
+                           <li class="substepexpand"><span>Protocol - Select whether the print server uses
+                                <span class="uicontrol bold">HTTP</span> or <span class="uicontrol bold">HTTPS</span>
+                            protocol.</span></li>
+                           <li class="substepexpand"><span>Host Address - Specify the host address of the print server converting
+                            engine. By default, this is set to <code class="codeph">localhost</code>. </span></li>
+                           <li class="substepexpand"><span>Port - Specify the host address of the print server converting engine.
+                            The default setting is <code class="codeph">8888</code>.</span></li>
+                           <li class="substepexpand"><span>Script - Defines the script that is the print server engine. The
+                            default setting is:</span><div>
+                                 <pre class="pre codeblock"><code>/xmlpserver/convert
+</code></pre>
+                                 </div>
+                           </li>
+                           <li class="substepexpand"><span>Username - Enter a username if your print server requires
+                            authentication.</span></li>
+                           <li class="substepexpand"><span>Password - Enter a password if your print server requires
+                            authentication.</span></li>
+                           <li class="substepexpand"><span>Confirm Password - Enter the print password again to confirm.</span></li>
+                           <li class="substepexpand"><span>Print Timeout - Enter the number of seconds. Defines the transfer
+                            timeout for communicating with the print server in seconds.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>If the <span class="uicontrol bold">Print Server</span> is <span class="uicontrol bold">Oracle Document
+                        Generator Pre-built Function</span>:</span><ol type="a" id="GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1__SUBSTEPS_RSQ_PRT_KBC">
+                           <li class="substepexpand"><span>Cloud Credential - Specifies the cloud credential to use for Oracle
+                            Object Storage bucket management and use of the Oracle Document
+                            Generator Pre-built function.</span><div>Note: The Cloud credential can be created using the
+                                <code class="codeph">APEX_INSTANCE_ADMIN.CREATE_CLOUD_CREDENTIAL</code>
+                            API.
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Object Storage Namespace - Specifies the top-level container for all
+                            buckets and objects. At account creation time, each Oracle Cloud
+                            Infrastructure (OCI) tenant is assigned one unique system-generated and
+                            immutable Object Storage namespace name. This information can be found
+                            in the OCI console.</span></li>
+                           <li class="substepexpand"><span>Object Storage Bucket Compartment OCID - Specifies the Oracle Cloud
+                            Identifier (OCID) of the compartment where the Oracle Document Generator
+                            Pre-built function is located.</span></li>
+                           <li class="substepexpand"><span>Object Storage Bucket Endpoint - Specifies the base URL endpoint for
+                            the Oracle Object Storage bucket.</span></li>
+                           <li class="substepexpand"><span>Function OCID - Specifies the Oracle Cloud Identity (OCID) of the
+                            Oracle Document Generator Pre-built function. This can be found in the
+                            Oracle Cloud Infrastructure (OCI) console.</span></li>
+                           <li class="substepexpand"><span>Function Endpoint - Specifies the base URL endpoint of the Oracle
+                            Document Generator Pre-built function. This can be found in the Oracle
+                            Cloud Infrastructure (OCI) console.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>For <span class="uicontrol bold">APEX Office Print</span>, specify the following:</span><ol type="a" id="GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1__SUBSTEPS_EF2_2ZR_LLB">
+                           <li><span>Protocol - Select whether the print server uses <span class="uicontrol bold">HTTP</span> or <span class="uicontrol bold">HTTPS</span> protocol.</span></li>
+                           <li><span>Host Address - Specify the host address of the print server converting engine. By default, this is set to <code class="codeph">localhost</code>. </span></li>
+                           <li><span>Port - Specify the host address of the print server converting engine. The default setting is <code class="codeph">8888</code>.</span></li>
+                           <li><span>Script - Defines the script that is the print server engine. </span></li>
+                           <li><span>API Key - If you are using APEX Office Print Cloud Server, enter the Print Server API Key. Do not enter an API Key if you running APEX Office Print locally.</span></li>
+                           <li><span>Print Timeout - Enter the number of seconds. Defines the transfer timeout for communicating with the print server in seconds.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Apply Changes</span>.</span></li>
+                  </ol>
+                  <div class="section">
+                     <div class="infobox-tip" id="GUID-FA9105E7-396D-41FB-A8F2-06AA5F68F1D1__GUID-4270E7FE-83B0-47F9-9E94-B8F0D22ADF79">
+                        <p class="notep1">Tip:</p>You can
+                override the Print Server Type instance-level setting at the application-level by
+                editing the <span class="uicontrol bold">Print Server Type</span> attribute on the Application
+                Definition page. See <a href="../htmdb/printing-report-regions.html#HTMDB-GUID-33679721-A0F6-435D-8FFE-EE524AF7A5DC" target="_blank">Configuring Report Printing at the Application
+                    Level</a> in <span><cite>Oracle APEX App Builder
+                                        User’s Guide</cite></span></div>
+                  </div>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="configuring-report-printing-for-an-instance.html#GUID-966A876E-6534-4CE2-B44E-EB6527326DCC" title="Enable end users to download and print reports in various formats, including PDF.">Configuring Report Printing for an Instance</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="AEADM409"></a><a id="AEADM221"></a><div class="props_rev_3"><a id="GUID-CBDC0EF4-DF8E-42BD-B6C2-5F70A4766290" name="GUID-CBDC0EF4-DF8E-42BD-B6C2-5F70A4766290"></a><h3 id="AEADM-GUID-CBDC0EF4-DF8E-42BD-B6C2-5F70A4766290" class="sect3"><span class="enumeration_section">3.5.6.3 </span>Configuring Report Printing Settings in a Runtime Environment
+               </h3>
+               <div>
+                  <p>Configure report printing settings in a runtime environment by starting <span>SQLcl</span> and running the following SQL statements.
+                  </p>
+                  <p>To configure report printing settings in a runtime
+                environment:</p>
+                  <ol>
+                     <li class="stepexpand"><span>Start <span>SQLcl</span> and connect to the database where <span>APEX</span> is installed as <code class="codeph">SYS</code>. For example:</span><ul id="GUID-CBDC0EF4-DF8E-42BD-B6C2-5F70A4766290__CHOICES_UZQ_2KV_ZCC">
+                           <li>On Windows:<pre class="pre codeblock"><code><span class="italic">SYSTEM_DRIVE</span>:\&gt; <span>sql</span> /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span>
+</code></pre></li>
+                           <li>On UNIX and Linux:<pre class="pre codeblock"><code>$ <span>sql</span> /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span>
+</code></pre></li>
+                        </ul>
+                     </li>
+                     <li class="stepexpand"><span>Run the following statement:</span><div><pre class="pre codeblock"><code>BEGIN
+    APEX_INSTANCE_ADMIN.SET_PARAMETER(<span class="italic">PARAMETER_NAME</span>, <span class="italic">PARAMETER_VALUE</span>);
+    COMMIT;
+END;
+</code></pre><p>Available parameters are as follows:</p>
+                           <div class="tblformal" id="GUID-CBDC0EF4-DF8E-42BD-B6C2-5F70A4766290__BABCHEJI">
+                              <table cellpadding="4" cellspacing="0" class="Formal" title summary="Report printing parameters in runtime environment." width="90%" frame="hsides" border="1" rules="rows">
+                                 <thead>
+                                    <tr align="left" valign="top">
+                                       <th align="left" valign="bottom" width="31%" id="d35974e656">Parameter Name</th>
+                                       <th align="left" valign="bottom" width="69%" id="d35974e659">Description</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    <tr align="left" valign="top">
+                                       <td align="left" valign="top" width="31%" id="d35974e664" headers="d35974e656 ">
+                                          <p><code class="codeph">PRINT_BIB_LICENSED</code></p>
+                                       </td>
+                                       <td align="left" valign="top" width="69%" headers="d35974e664 d35974e659 ">
+                                          <p>Specify either standard support or advanced support. Advanced support requires an Oracle BI Publisher license. Valid values include:</p>
+                                          <ul style="list-style-type: disc;">
+                                             <li><code class="codeph">STANDARD</code></li>
+                                             <li><code class="codeph">ADVANCED</code></li>
+                                             <li><code class="codeph">DOCUMENT_GENERATOR</code></li>
+                                             <li><code class="codeph">AOP</code></li>
+                                             <li><code class="codeph">NONE</code></li>
+                                          </ul>
+                                       </td>
+                                    </tr>
+                                    <tr align="left" valign="top">
+                                       <td align="left" valign="top" width="31%" id="d35974e688" headers="d35974e656 ">
+                                          <p><code class="codeph">PRINT_SVR_HOST</code></p>
+                                       </td>
+                                       <td align="left" valign="top" width="69%" headers="d35974e688 d35974e659 ">Specifies the host address of the print server converting engine, for example, <code class="codeph">localhost</code>. Enter the appropriate host address if the print server is installed at another location.
+                                       </td>
+                                    </tr>
+                                    <tr align="left" valign="top">
+                                       <td align="left" valign="top" width="31%" id="d35974e698" headers="d35974e656 ">
+                                          <p><code class="codeph">PRINT_SVR_PORT</code></p>
+                                       </td>
+                                       <td align="left" valign="top" width="69%" headers="d35974e698 d35974e659 ">Defines the port of the print server engine, for example <code class="codeph">8888</code>. Value must be a positive integer.
+                                       </td>
+                                    </tr>
+                                    <tr align="left" valign="top">
+                                       <td align="left" valign="top" width="31%" id="d35974e708" headers="d35974e656 ">
+                                          <p><code class="codeph">PRINT_SVR_PROTOCOL</code></p>
+                                       </td>
+                                       <td align="left" valign="top" width="69%" headers="d35974e708 d35974e659 ">Valid values include:
+                                          <ul style="list-style-type: disc;">
+                                             <li><code class="codeph">http</code></li>
+                                             <li><code class="codeph">https</code></li>
+                                          </ul>
+                                       </td>
+                                    </tr>
+                                    <tr align="left" valign="top">
+                                       <td align="left" valign="top" width="31%" id="d35974e722" headers="d35974e656 ">
+                                          <p><code class="codeph">PRINT_SVR_SCRIPT</code></p>
+                                       </td>
+                                       <td align="left" valign="top" width="69%" headers="d35974e722 d35974e659 ">Defines the script that is the print server engine, for example:<pre class="pre codeblock"><code>/xmlpserver/convert
+</code></pre></td>
+                                    </tr>
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-CBDC0EF4-DF8E-42BD-B6C2-5F70A4766290__GUID-9B24CD3F-8FE8-4850-BD48-AFBDF1027806">
+                     <p class="notep1">See Also:</p><a href="../aeapi/SET_PARAMETER-Procedure.html#AEAPI-GUID-A6D8CA93-798D-4582-97B9-C7D3ED709AC5" target="_blank">SET_PARAMETER Procedure</a> in <span><cite>Oracle APEX API
+                                        Reference</cite></span></div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="configuring-report-printing-for-an-instance.html#GUID-966A876E-6534-4CE2-B44E-EB6527326DCC" title="Enable end users to download and print reports in various formats, including PDF.">Configuring Report Printing for an Instance</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="AEADM222"></a><div class="props_rev_3"><a id="GUID-5D51345B-695D-420F-869D-FFE184C01BE6" name="GUID-5D51345B-695D-420F-869D-FFE184C01BE6"></a><h3 id="AEADM-GUID-5D51345B-695D-420F-869D-FFE184C01BE6" class="sect3"><span class="enumeration_section">3.5.6.4 </span>Determining Report Printing Settings in a Runtime Environment
+               </h3>
+               <div>
+                  <p>Determine report printing settings in a runtime environment.</p>
+                  <p>
+                     
+                     </p><p>To determine report printing settings in a runtime environment:</p>
+                     
+                  <p></p>
+                  <ol>
+                     <li class="stepexpand"><span>Start <span>SQLcl</span> and connect to the database where <span>APEX</span> is installed as <code class="codeph">SYS</code>. For example:</span><div>
+                           
+                           <ul style="list-style-type: disc;">
+                              <li>On Windows:<pre class="pre codeblock"><code><span class="italic">SYSTEM_DRIVE:</span>\&gt; <span>sql</span> /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span>
+</code></pre></li>
+                              <li>On UNIX and Linux:<pre class="pre codeblock"><code>$ <span>sql</span> /nolog
+SQL&gt; CONNECT SYS as SYSDBA
+Enter password: <span class="italic">SYS_password</span>
+</code></pre></li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Run the following statement:</span><div><pre class="pre codeblock"><code>SELECT 
+APEX_INSTANCE_ADMIN.GET_PARAMETER(<span class="italic">PARAMETER_NAME</span>)
+FROM DUAL;
+</code></pre></div>
+                     </li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-5D51345B-695D-420F-869D-FFE184C01BE6__GUID-B6448687-E0F6-4D5D-B501-AC0B649F3616">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;">
+                        <li>See <a href="configuring-report-printing-for-an-instance.html#GUID-CBDC0EF4-DF8E-42BD-B6C2-5F70A4766290" title="Configure report printing settings in a runtime environment by starting SQLcl and running the following SQL statements.">Configuring Report Printing Settings in a Runtime Environment</a> for a description of available parameters.
+                        </li>
+                        <li><a href="../aeapi/GET_PARAMETER-Function.html#AEAPI-GUID-6BA9A60E-9B0A-4AE5-98DB-68E229008CE0" target="_blank">GET_PARAMETER Function</a> in <span><cite>Oracle APEX API
+                                        Reference</cite></span></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="configuring-report-printing-for-an-instance.html#GUID-966A876E-6534-4CE2-B44E-EB6527326DCC" title="Enable end users to download and print reports in various formats, including PDF.">Configuring Report Printing for an Instance</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

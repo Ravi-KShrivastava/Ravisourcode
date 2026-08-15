@@ -1,0 +1,178 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="REPLY_TO_FEEDBACK Procedure">
+      <meta name="DC.subject" content="REPLY_TO_FEEDBACK procedure, APEX_UTIL">
+      <meta name="keywords" content="REPLY_TO_FEEDBACK procedure, APEX_UTIL">
+      <meta name="DC.Relation" scheme="URI" content="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-2DA3ED65-5D63-4705-B6D7-B214FDE114CC">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>REPLY_TO_FEEDBACK Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="REMOVE_USER-Signature-2-Procedure.html" title="Previous" type="text/html">
+      <link rel="next" href="RESET_AUTHORIZATIONS-Procedure-DEPRECATED.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"REPLY_TO_FEEDBACK Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="REMOVE_USER-Signature-2-Procedure.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="RESET_AUTHORIZATIONS-Procedure-DEPRECATED.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-2DA3ED65-5D63-4705-B6D7-B214FDE114CC" name="GUID-2DA3ED65-5D63-4705-B6D7-B214FDE114CC"></a>
+         
+         <h2 id="AEAPI-GUID-2DA3ED65-5D63-4705-B6D7-B214FDE114CC" class="sect2"><span class="enumeration_section">61.109 </span>REPLY_TO_FEEDBACK Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>This procedure enables you to submit a reply to a feedback.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2DA3ED65-5D63-4705-B6D7-B214FDE114CC__GUID-57B7B085-7589-4463-9A4B-CA608AEB16A7">Syntax</p>
+                  <pre class="pre codeblock"><code>APEX_UTIL.REPLY_TO_FEEDBACK (
+    p_feedback_id        IN NUMBER,
+    p_type               IN NUMBER   DEFAULT NULL,
+    p_status             IN NUMBER   DEFAULT NULL,
+    p_tags               IN VARCHAR2 DEFAULT NULL,
+    p_developer_comment  IN VARCHAR2 DEFAULT NULL,
+    p_public_response    IN VARCHAR2 DEFAULT NULL,
+    p_followup           IN VARCHAR2 DEFAULT NULL )</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2DA3ED65-5D63-4705-B6D7-B214FDE114CC__GUID-2118C338-643E-4828-B981-F63B51FF8CA0">Parameters</p>
+                  <div class="tblformal" id="GUID-2DA3ED65-5D63-4705-B6D7-B214FDE114CC__GUID-AFEF5317-38DA-4552-89F3-FCB6A18A7292">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="42%" id="d304541e72">Parameter</th>
+                              <th align="left" valign="bottom" width="58%" id="d304541e74">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d304541e78" headers="d304541e72 "><code class="codeph">p_feedback_id</code></td>
+                              <td align="left" valign="top" width="58%" headers="d304541e78 d304541e74 ">The ID of feedback.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d304541e84" headers="d304541e72 "><code class="codeph">p_type</code></td>
+                              <td align="left" valign="top" width="58%" headers="d304541e84 d304541e74 ">The type of feedback (1 is General Comment, 2 is Enhancement Request, 3 is Bug).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d304541e90" headers="d304541e72 "><code class="codeph">p_status</code></td>
+                              <td align="left" valign="top" width="58%" headers="d304541e90 d304541e74 ">The status of the feedback (0 is No Action, 1 is Acknowledged, 3 is Open and 4 is Closed).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d304541e96" headers="d304541e72 "><code class="codeph">p_tags</code></td>
+                              <td align="left" valign="top" width="58%" headers="d304541e96 d304541e74 ">Used to categorize feedback, only to be displayed to developers (not in the current feature implementation).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d304541e102" headers="d304541e72 "><code class="codeph">p_developer_comment</code></td>
+                              <td align="left" valign="top" width="58%" headers="d304541e102 d304541e74 ">Comments not displayed to the users but could be displayed to developers (not in the current feature implementation).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d304541e108" headers="d304541e72 "><code class="codeph">p_public_response</code></td>
+                              <td align="left" valign="top" width="58%" headers="d304541e108 d304541e74 ">Text that will be displayed to the users.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="42%" id="d304541e114" headers="d304541e72 "><code class="codeph">p_followup</code></td>
+                              <td align="left" valign="top" width="58%" headers="d304541e114 d304541e74 ">The text of the follow-up. When the Feedback feature is added to an application, it only uses <code class="codeph">p_public_response</code>. It does not support passing data to <code class="codeph">p_followup</code>.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2DA3ED65-5D63-4705-B6D7-B214FDE114CC__GUID-BD217647-FAFB-4D84-A2E1-4DCBBD38D3C9">Example 1</p>
+                  
+                  <p>In this example, the app admin replies to a feedback submitted by a user reporting a bug.</p><pre class="pre codeblock"><code>BEGIN
+    apex_util.reply_to_feedback (
+             p_feedback_id       =&gt; 12345,
+             p_type              =&gt; 3,
+             p_status            =&gt; 1,
+             p_developer_comment =&gt; 'Created JIRA BUG-123!',
+             p_public_response   =&gt; 'Thank you for letting us know about this! We will fix it in the upcoming release!',
+             p_followup         =&gt; 'We really appreciate your support of our application.' );
+END;</code></pre></div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-2DA3ED65-5D63-4705-B6D7-B214FDE114CC__GUID-F53B470B-1E68-4A6E-ABCD-0B6BF569553B">Example 2</p>
+                  <p>In this example, the developer leaves a comment about creating a ticket for the bug reported by the user, and closes the feedback workflow.</p><pre class="pre codeblock"><code>BEGIN
+    reply_to_feedback (
+    p_feedback_id       =&gt; 12345,
+    p_type              =&gt; 3,
+    p_status            =&gt; 4,
+    p_developer_comment =&gt; 'Filed ticket BUG-123!',
+    p_followup         =&gt; 'We really appreciate your support of our application.'  );
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_UTIL.html#GUID-5ECE5C10-1A88-4D37-8A7D-C51925ADB2B9">APEX_UTIL</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>

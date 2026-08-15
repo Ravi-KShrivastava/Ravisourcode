@@ -1,0 +1,196 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Debugging Dynamic Actions">
+      <meta name="abstract" content="Learn how to debug dynamic actions in APEX.">
+      <meta name="description" content="Learn how to debug dynamic actions in APEX.">
+      <meta name="DC.subject" content="Dynamic Actions, debugging">
+      <meta name="keywords" content="Dynamic Actions, debugging">
+      <meta name="DC.Relation" scheme="URI" content="managing-dynamic-actions.html#GUID-7E564715-E963-44AA-B620-5FFB5EFA62EE">
+      <meta name="DC.Relation" scheme="URI" content="debugging-dynamic-actions.html#GUID-01748AED-D105-428D-A8C2-769803D6F40F">
+      <meta name="DC.Relation" scheme="URI" content="debugging-dynamic-actions.html#GUID-D5ED3F2D-70C8-48D8-8D78-0B380352296F">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-EDE0D674-67EA-4DFF-B7CF-D7085615BD18">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Learn how to debug dynamic actions in APEX.">
+      <meta name="description" content="Learn how to debug dynamic actions in APEX.">
+      <title>Debugging Dynamic Actions</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Learn how to debug dynamic actions in APEX.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="deleting-a-dynamic-action.html" title="Previous" type="text/html">
+      <link rel="next" href="creating-buttons.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Debugging Dynamic Actions","description":"Learn how to debug dynamic actions in APEX.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="deleting-a-dynamic-action.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="creating-buttons.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-EDE0D674-67EA-4DFF-B7CF-D7085615BD18" name="GUID-EDE0D674-67EA-4DFF-B7CF-D7085615BD18"></a>
+         
+         <h2 id="HTMDB-GUID-EDE0D674-67EA-4DFF-B7CF-D7085615BD18" class="sect2"><span class="enumeration_section">13.2.4 </span>Debugging Dynamic Actions
+         </h2>
+         <div class="ind">
+            <p>Learn how to debug dynamic actions in <span>APEX</span>.
+            </p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="debugging-dynamic-actions.html#GUID-01748AED-D105-428D-A8C2-769803D6F40F">About Debugging Dynamic Actions</a><br>Learn about debugging dynamic actions.
+                  </li>
+                  <li class="ulchildlink"><a href="debugging-dynamic-actions.html#GUID-D5ED3F2D-70C8-48D8-8D78-0B380352296F">Debugging Dynamic Actions</a><br>Debug an dynamic action by viewing the page in runtime and clicking Debug         on the <span>Developer toolbar</span>.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="managing-dynamic-actions.html#GUID-7E564715-E963-44AA-B620-5FFB5EFA62EE" title="Dynamic actions enable developers to define complex client-side behavior declaratively without the need for JavaScript.">Managing Dynamic Actions</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB28007"></a><a id="HTMDB29465"></a><div class="props_rev_3"><a id="GUID-01748AED-D105-428D-A8C2-769803D6F40F" name="GUID-01748AED-D105-428D-A8C2-769803D6F40F"></a><h3 id="HTMDB-GUID-01748AED-D105-428D-A8C2-769803D6F40F" class="sect3"><span class="enumeration_section">13.2.4.1 </span>About Debugging Dynamic Actions
+               </h3>
+               <div>
+                  <p>Learn about debugging dynamic actions.</p>
+                  <p>Debugging dynamic actions in <span>APEX</span> is slightly different than other debugging, because much of the processing done with the dynamic action framework is done on the client, not on the server. To debug dynamic actions, <span>APEX</span> outputs debug information to the browser's JavaScript console if your browser supports it (for example Firefox with Firebug installed shows the debug information in its Console pane). The debug information tells you when an action of a dynamic action fires, along with some additional information about the dynamic action, in the following format: 
+                  </p>
+                  <p><code class="codeph">Dynamic Action Fired: [Dynamic Action name] ([Action name]) {JavaScript object
+                containing all Dynamic Action information}</code></p>
+                  <p>This format enables you to identify the dynamic action name, the action name which indicates which action is triggered, and the JavaScript object which contains a lot of information about the dynamic action, including the when element, the affected elements, the event object, and any data that may be associated with the dynamic action.</p>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="debugging-dynamic-actions.html#GUID-EDE0D674-67EA-4DFF-B7CF-D7085615BD18" title="Learn how to debug dynamic actions in APEX.">Debugging Dynamic Actions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB29466"></a><div class="props_rev_3"><a id="GUID-D5ED3F2D-70C8-48D8-8D78-0B380352296F" name="GUID-D5ED3F2D-70C8-48D8-8D78-0B380352296F"></a><h3 id="HTMDB-GUID-D5ED3F2D-70C8-48D8-8D78-0B380352296F" class="sect3"><span class="enumeration_section">13.2.4.2 </span>Debugging Dynamic Actions
+               </h3>
+               <div>
+                  <p>Debug an dynamic action by viewing the page in runtime and clicking Debug
+        on the <span>Developer toolbar</span>.
+                  </p>
+                  <div class="section"></div>
+                  <p>To debug a dynamic action: </p>
+                  <ol>
+                     <li class="stepexpand"><span>Ensure the application containing the dynamic action has Debugging enabled. See <a href="utilizing-debug-mode.html#GUID-65F66F2B-ADCB-41B2-8EEE-3B7D7603F50C" title="Use Debug mode to track down unexpected application behavior.">Utilizing Debug Mode</a>.</span></li>
+                     <li class="stepexpand"><span>Run the page containing the dynamic action.</span></li>
+                     <li class="stepexpand"><span>Open the browser's JavaScript console.</span></li>
+                     <li class="stepexpand"><span>From the <span>Developer toolbar</span>, find <span class="uicontrol bold">Debug</span>.</span></li>
+                     <li class="stepexpand"><span>On the <span>Developer toolbar</span>, click <span class="uicontrol bold">Debug</span>, <span class="uicontrol bold">Enable Debug</span>. Use
+                        <span class="uicontrol bold">Enable Debug</span> to specify the level of detail included
+                    when you click <span class="uicontrol bold">View Debug </span>. </span><div>
+                           
+                           <p>Options include:</p>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-D5ED3F2D-70C8-48D8-8D78-0B380352296F__UL_BFG_HW2_GVB">
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">No Debug</span> - Enables and disables
+                                Debug mode
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Info (default)</span> - The debug log
+                                contains the default or normal amount of information. This
+                                corresponds with a log level of 4 and a Debug URL argument of
+                                    <code class="codeph">YES</code>.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">App Trace</span> - The debug log
+                                contains messages up to level 6. This corresponds with a Debug URL
+                                argument of <code class="codeph">LEVEL6</code>.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Full Trace</span> - The log will contain
+                                the maximum amount of information. This corresponds with a Debug URL
+                                argument of <code class="codeph">LEVEL9</code>. <span class="uicontrol bold">Full
+                                    Trace</span> can slow request processing but provides the
+                                most amount of detail.
+                                 </p>
+                                 
+                              </li>
+                           </ul>
+                           
+                           <p>Since debug information is only output when running in Debug
+                        mode, leaving Debug mode switched on enables you to further test if dynamic
+                        actions are firing when you expect them to. For example if you have defined
+                        a dynamic action that fires when a certain item's value changes, change that
+                        item's value and the console shows the debug output if the dynamic action
+                        fires.</p>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On <span>Developer toolbar</span>, click <span class="uicontrol bold">Debug</span>, <span class="uicontrol bold">View Debug</span>. </span><div>
+                           
+                           <p>Clicking <span class="uicontrol bold">View Debug </span> refreshes the page.
+                        If you have any dynamic actions that are set to fire on page load, you will
+                        see the debug output in the browser console.
+                           </p>
+                           
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="debugging-dynamic-actions.html#GUID-EDE0D674-67EA-4DFF-B7CF-D7085615BD18" title="Learn how to debug dynamic actions in APEX.">Debugging Dynamic Actions</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

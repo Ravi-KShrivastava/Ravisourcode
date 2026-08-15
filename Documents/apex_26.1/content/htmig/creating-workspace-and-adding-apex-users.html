@@ -1,0 +1,560 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Creating a Workspace and Adding APEX Users">
+      <meta name="abstract" content="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">
+      <meta name="description" content="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">
+      <meta name="DC.subject" content=", APEX, getting started, , installation, signing in, Oracle APEX, about workspaces, about users, Administration Services, Administration Services, signing in, creating workspace manually, workspace, creating, creating users, user accounts, signing in to workspace">
+      <meta name="keywords" content=", APEX, getting started, , installation, signing in, Oracle APEX, about workspaces, about users, Administration Services, Administration Services, signing in, creating workspace manually, workspace, creating, creating users, user accounts, signing in to workspace">
+      <meta name="DC.Relation" scheme="URI" content="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA">
+      <meta name="DC.Relation" scheme="URI" content="creating-workspace-and-adding-apex-users.html#GUID-1040F145-452A-49D4-BCF6-A80851AFFA74">
+      <meta name="DC.Relation" scheme="URI" content="creating-workspace-and-adding-apex-users.html#GUID-D6619391-0A90-433C-BFB7-3A20A6E6DCB9">
+      <meta name="DC.Relation" scheme="URI" content="creating-workspace-and-adding-apex-users.html#GUID-C4C7C3E9-B3F3-42E6-AC85-4380489B82AA">
+      <meta name="DC.Relation" scheme="URI" content="creating-workspace-and-adding-apex-users.html#GUID-5CC1AEA8-F216-4C2F-B1C0-E0EB3C55CFEB">
+      <meta name="DC.Relation" scheme="URI" content="creating-workspace-and-adding-apex-users.html#GUID-7A8123F6-21D2-4981-A75A-2E94C9CD8BD1">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="David Bliss">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Salim Hlayel">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vlad Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">
+      <meta name="description" content="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">
+      <title>Creating a Workspace and Adding APEX Users</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="Installation Guide">
+      <meta property="og:description" content="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="Installation Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-installation-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:09:00-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26652-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="installing-translated-versions-of-apex.html" title="Previous" type="text/html">
+      <link rel="next" href="performing-post-installation-tasks-for-upgrade-installations.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX Installation Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMIG">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Creating a Workspace and Adding APEX Users","description":"Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.","datePublished":"2026-05-13 CST","dateModified":"2026-05-13 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="installing-translated-versions-of-apex.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="performing-post-installation-tasks-for-upgrade-installations.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C" name="GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C"></a><a id="HTMIG29176"></a>
+         
+         <h2 id="HTMIG-GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C" class="sect2"><span class="enumeration_section">6.11 </span>Creating a Workspace and Adding <span>APEX</span> Users
+         </h2>
+         <div class="ind">
+            <p>Before you can develop or install applications, you must create a workspace, add <span>Oracle APEX</span> users, and sign in to your workspace.
+            </p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="creating-workspace-and-adding-apex-users.html#GUID-1040F145-452A-49D4-BCF6-A80851AFFA74">About Workspaces and Users</a><br>A workspace enables multiple users to work within the same <span>Oracle APEX</span> installation while keeping their objects, data, and applications private.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-workspace-and-adding-apex-users.html#GUID-D6619391-0A90-433C-BFB7-3A20A6E6DCB9">Signing In To Administration Services</a><br>Sign in to <span>Oracle APEX</span> Administration Services using the Instance administrator account and password created or         reset during the installation process. 
+                  </li>
+                  <li class="ulchildlink"><a href="creating-workspace-and-adding-apex-users.html#GUID-C4C7C3E9-B3F3-42E6-AC85-4380489B82AA">Creating a Workspace Manually</a><br> Sign in to <span>Oracle APEX</span> Administration Services to create workspace manually.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-workspace-and-adding-apex-users.html#GUID-5CC1AEA8-F216-4C2F-B1C0-E0EB3C55CFEB">Creating APEX Users</a><br>Create new users in <span>Oracle APEX</span> Administration Services.
+                  </li>
+                  <li class="ulchildlink"><a href="creating-workspace-and-adding-apex-users.html#GUID-7A8123F6-21D2-4981-A75A-2E94C9CD8BD1">Signing In to Your Workspace</a><br>Sign in to a workspace by navigating to the <span>Oracle APEX</span> Sign In page.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="installing-and-configuring-apex-and-ords.html#GUID-8EE981AD-B1F9-46C2-BB5A-C9FE60CCD4AA" title="Install or upgrade Oracle APEX by downloading and installing Oracle REST Data Services (ORDS) and then downloading a ZIP file from the APEX download page. These instructions apply to both new and upgrade installations and must be performed in order.">Installing and Configuring Oracle REST Data Services and Oracle APEX</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMIG29177"></a><div class="props_rev_3"><a id="GUID-1040F145-452A-49D4-BCF6-A80851AFFA74" name="GUID-1040F145-452A-49D4-BCF6-A80851AFFA74"></a><h3 id="HTMIG-GUID-1040F145-452A-49D4-BCF6-A80851AFFA74" class="sect3"><span class="enumeration_section">6.11.1 </span>About Workspaces and Users
+               </h3>
+               <div>
+                  <p>A workspace enables multiple users to work within the same <span>Oracle APEX</span> installation while keeping their objects, data, and applications private.
+                  </p>
+                  <p>You access the <span>APEX</span> home page by logging in to a workspace using a JavaScript enabled Web browser. 
+                  </p>
+                  <p> Each workspace has a unique ID and name. An instance administrator can create a workspace manually within <span>APEX</span> Administration Services or have users submit requests. <span>APEX</span> Administration Services is a separate application for managing an entire <span>APEX</span> instance. 
+                  </p>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-workspace-and-adding-apex-users.html#GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C" title="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">Creating a Workspace and Adding APEX Users</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMIG29336"></a><div class="props_rev_3"><a id="GUID-D6619391-0A90-433C-BFB7-3A20A6E6DCB9" name="GUID-D6619391-0A90-433C-BFB7-3A20A6E6DCB9"></a><h3 id="HTMIG-GUID-D6619391-0A90-433C-BFB7-3A20A6E6DCB9" class="sect3"><span class="enumeration_section">6.11.2 </span>Signing In To Administration Services 
+               </h3>
+               <div>
+                  <p>Sign in to <span>Oracle APEX</span> Administration Services using the Instance administrator account and password created or
+        reset during the installation process. 
+                  </p>
+                  <div class="section">
+                     <p>To manually create a workspace and user accounts, you sign in to a separate
+                application for managing an entire <span>Oracle APEX</span> instance called <span>Oracle APEX</span> Administration Services. 
+                     </p>
+                     <p>To sign in to <span>Oracle APEX</span> Administration Services:
+                     </p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>In a Web browser, navigate to the Administration Services Sign In page:</span><div>
+                           
+                           <div class="infobox-tip" id="GUID-D6619391-0A90-433C-BFB7-3A20A6E6DCB9__GUID-D518DDB5-50BC-494B-978B-2D6A1CCECC63">
+                              <p class="notep1">Tip:</p>By default, the
+                        context root for accessing <span>Oracle APEX</span> through <span>Oracle REST Data Services</span> is <code class="codeph">/ords</code>. If you wish to have a context root of
+                            <code class="codeph">/apex</code> for accessing <span>Oracle APEX</span>, rename the <code class="codeph">ords.war</code> file to <code class="codeph">apex.war</code>
+                        before installing <span>Oracle REST Data Services</span>. See <a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=ORDIG-GUID-6791F5DF-AC67-4885-BFFA-B80964C17EC9" target="_blank">Deploying and Monitoring Oracle REST Data
+                            Services</a> in <span><cite>Oracle REST Data Services Installation and
+                                        Configuration Guide</cite></span>.
+                           </div>
+                           
+                           <p>By default, Administration Services installs to the following
+                        location: </p>
+                           <pre class="pre codeblock"><code>http://<span class="italic">hostname</span>:<span class="italic">port</span>/ords/apex_admin
+</code></pre>
+                           <p>Where:</p>
+                           
+                           <ul style="list-style-type: disc;" id="GUID-D6619391-0A90-433C-BFB7-3A20A6E6DCB9__UL_DQD_RZX_NNB">
+                              <li>
+                                 
+                                 <p><span class="italic"><code class="codeph">hostname</code></span> is the name of the
+                                system where <span>Oracle REST Data Services</span> is installed.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="italic"><code class="codeph">port</code></span> is the port number assigned
+                                when configuring <span>Oracle REST Data Services</span>. In a default installation, this number is 8080. To learn more,
+                                see <a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=ORDIG-GUID-B6661F35-3EE3-4CB3-9379-40D0B8E24635" target="_blank">Installing and
+                                    Configuring Oracle REST Data Services</a> in <span><cite>Oracle REST Data Services Installation and
+                                        Configuration Guide</cite></span>.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="italic"><code class="codeph">ords</code></span> is the service name defined
+                                when configuring Oracle REST Data Services.
+                                 </p>
+                                 
+                              </li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On the Sign In page:</span><ol type="a" id="GUID-D6619391-0A90-433C-BFB7-3A20A6E6DCB9__SUBSTEPS_D52_ZQX_NNB">
+                           <li class="substepexpand"><span>Username - Enter the Instance administrator account username specified
+                            in <a href="downloading-installing-apex.html#GUID-4062E1F0-2772-48FC-A4AA-436F326CF751" title="Learn how to create or update Instance Administrator account.">Creating or Updating Your Instance Administration Account</a>.</span></li>
+                           <li class="substepexpand"><span>Password - Enter your Instance administrator
+                                                  account password.</span></li>
+                           <li class="substepexpand"><span>Click <span class="bold">Sign In to Administration</span>.</span><div>
+                                 
+                                 <p><span>Oracle APEX</span> Administration Services appears.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                        <div>
+                           
+                           <p>Note that, depending on your setup, you might be required to
+                        change your password when you log in for the first time.</p>
+                           
+                        </div>
+                     </li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-D6619391-0A90-433C-BFB7-3A20A6E6DCB9__GUID-56E2BFD8-F023-413E-B097-AACE9D24BD68">
+                     <p class="notep1">See Also:</p>
+                     
+                     <p><a href="../aeadm/oracle-apex-administration-services.html#AEADM-GUID-3E40D63B-D9C4-42B9-87D7-88A015762392" target="_blank">Oracle APEX Administration
+                        Services</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></p>
+                     
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-workspace-and-adding-apex-users.html#GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C" title="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">Creating a Workspace and Adding APEX Users</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMIG29178"></a><div class="props_rev_3"><a id="GUID-C4C7C3E9-B3F3-42E6-AC85-4380489B82AA" name="GUID-C4C7C3E9-B3F3-42E6-AC85-4380489B82AA"></a><h3 id="HTMIG-GUID-C4C7C3E9-B3F3-42E6-AC85-4380489B82AA" class="sect3"><span class="enumeration_section">6.11.3 </span>Creating a Workspace Manually
+               </h3>
+               <div>
+                  <p> Sign in to <span>Oracle APEX</span> Administration Services to create workspace manually.
+                  </p>
+                  <div class="section">
+                     <p>To manually create a workspace you sign in, sign in to <span>APEX</span> Administration Services using the <code class="codeph">ADMIN</code> account and password created or reset during the installation process.
+                     </p>
+                     <p>To create an <span>APEX</span> workspace manually:
+                     </p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>Access <span>APEX</span> Administration Services.</span><div>
+                           <p>Administration Services appears. Next, create a workspace.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Manage Workspaces</span>.</span></li>
+                     <li class="stepexpand"><span>Under Workspace Actions, click <span class="uicontrol bold">Create Workspace</span>.</span><div>
+                           <p>The Create Workspace Wizard appears.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>For Identify Workspace, enter the following:</span><ol type="a">
+                           <li><span>Workspace Name - Enter a unique workspace name.</span></li>
+                           <li><span>Workspace ID - Leave Workspace ID blank to have the new Workspace ID automatically generated. A Workspace ID must be a positive integer greater than 100000.</span></li>
+                           <li><span>Workspace Description - Enter a workspace description.</span></li>
+                           <li><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>For Identify Schema, specify whether you are re-using an existing schema or creating a new one.</span><div>
+                           <p>If you are using an existing schema:</p>
+                        </div>
+                        <ol type="a">
+                           <li><span>For Re-use existing schema, select <span class="uicontrol bold">Yes</span>.</span></li>
+                           <li><span>Select a schema from the list.</span></li>
+                           <li><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                        </ol>
+                        <div>
+                           <p>If you are creating a new schema:</p>
+                        </div>
+                        <ol type="a">
+                           <li><span>For Re-use existing schema, select <span class="uicontrol bold">No</span>.</span></li>
+                           <li><span>Enter a schema name and password.</span></li>
+                           <li><span>Specify a space quota.</span></li>
+                           <li><span>Click <span class="uicontrol bold">Next</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>For Identify Administrator, enter the Workspace administrator information and click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>Confirm your selections and click <span class="uicontrol bold">Create Workspace</span>.</span></li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-C4C7C3E9-B3F3-42E6-AC85-4380489B82AA__GUID-F46D6E47-895F-40C8-BAEE-C628C24E9913">
+                     <p class="notep1">See Also:</p>
+                     <div class="p">
+                        <ul style="list-style-type: disc;">
+                           <li><a href="../aeadm/creating-workspaces.html#AEADM-GUID-4C221D31-B584-40DB-A407-A4CABDECDAD8" target="_blank">Creating Workspaces in Administration Services</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></li>
+                           <li><a href="../aeadm/managing-existing-workspaces.html#AEADM-GUID-ACCB0B3A-C7DE-40F7-BD57-716417FD71A9" target="_blank">Managing Existing Workspaces</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></li>
+                        </ul>
+                     </div>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-workspace-and-adding-apex-users.html#GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C" title="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">Creating a Workspace and Adding APEX Users</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMIG29179"></a><div class="props_rev_3"><a id="GUID-5CC1AEA8-F216-4C2F-B1C0-E0EB3C55CFEB" name="GUID-5CC1AEA8-F216-4C2F-B1C0-E0EB3C55CFEB"></a><h3 id="HTMIG-GUID-5CC1AEA8-F216-4C2F-B1C0-E0EB3C55CFEB" class="sect3"><span class="enumeration_section">6.11.4 </span>Creating <span>APEX</span> Users
+               </h3>
+               <div>
+                  <p>Create new users in <span>Oracle APEX</span> Administration Services.
+                  </p>
+                  <div class="section">Create new users by signing into the <span>APEX</span> Administration Services application using your Instance administrator password.
+                  </div>
+                  <div class="section">
+                     <p>To create an <span>APEX</span> user account:
+                     </p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>Sign in to <span>APEX</span> Administration Services.</span></li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Manage Workspaces</span>.</span></li>
+                     <li class="stepexpand"><span>Under Workspace Actions, click <span class="uicontrol bold">Manage Developers and
+                        Users</span>.</span><div>The Manage Developers and Users page appears.</div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create User</span>. </span></li>
+                     <li class="stepexpand"><span>Under User Attributes, enter the appropriate information. Fields marked with an asterisk are required.</span><div>
+                           <div class="infobox-tip" id="GUID-5CC1AEA8-F216-4C2F-B1C0-E0EB3C55CFEB__GUID-6213EDCA-6326-42DF-834D-62DC5DA77981">
+                              <p class="notep1">Tip:</p>
+                              <p>Most attributes in <span>APEX</span> include field-level Help. Attributes with field-level Help, have light gray icon that resembles a question mark (?). To view field-level Help, click the Help icon. 
+                              </p>
+                           </div>
+                        </div>
+                        <ol type="a" id="GUID-5CC1AEA8-F216-4C2F-B1C0-E0EB3C55CFEB__SUBSTEPS_X2V_CWV_53C">
+                           <li class="substepexpand"><span><span class="uicontrol bold">Username</span> - Enter the username used to sign in to
+                            the system. Restrictions include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-5CC1AEA8-F216-4C2F-B1C0-E0EB3C55CFEB__UL_DKL_4YV_53C">
+                                    <li>
+                                       
+                                       <p>Maximum length of 100 characters</p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p>No spaces</p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p>Only these special characters are permitted:
+                                        ampersand (&amp;) and period (.)</p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span><span class="uicontrol bold">Email Address</span> - Enter the valid email address
+                            for this user.</span></li>
+                           <li class="substepexpand"><span><span class="uicontrol bold">First Name</span> - Enter the first or given name to
+                            further identify the user (optional).</span></li>
+                           <li class="substepexpand"><span><span class="uicontrol bold">Last Name</span> - Enter the last or family name to
+                            further identify the user (optional). </span></li>
+                           <li class="substepexpand"><span><span class="uicontrol bold">Description</span> - Enter comments about this user
+                            (optional).</span></li>
+                           <li class="substepexpand"><span><span class="uicontrol bold">Default Date Format</span> - Specify the default Oracle
+                            date format for the user. This option controls the default date format
+                            within SQL Workshop.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Under Account Privileges:</span><div>
+                           <ol type="a">
+                              <li>
+                                 <p><span class="uicontrol bold">Workspace</span> - Select a workspace from the list.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><span class="uicontrol bold">Default Schema</span> - Specify the default schema used for this
+                                user.
+                                 </p>
+                                 <p>When using workspaces that have more than one schema available, this schema is the default. This setting does not control security, only the user's preference.</p>
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Accessible Schemas (null for all)</span>
+                                - Enter a colon-delimited list of schemas for which this developer
+                                has permissions when using the SQL Workshop. The list of schemas you
+                                enter here restricts the user to a subset of the full set of schemas
+                                provisioned for the workspace and determines what schema names the
+                                user sees in SQL Workshop. 
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 <p><span class="uicontrol bold">User is an administrator</span> - Specify if this user should have workspace administrator privileges. 
+                                 </p>
+                                 <p>Administrators are given access to all components. Additionally, they can manage user accounts, groups, and development services. Components may not be available if they are switched off by Instance Administrators.</p>
+                              </li>
+                              <li>
+                                 <p><span class="uicontrol bold">User is a developer</span> - Specify if this user should have developer privileges. 
+                                 </p>
+                                 <p>Developers must have access to either <span>App Builder</span>, SQL Workshop, or Data Reporter. These components may not be
+                                available if they are switched off by the Instance Administrator. 
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><span class="bold"><span><span class="uicontrol bold">App Builder</span></span> Access</span> - Determines whether a developer has access to the <span>App Builder</span>.
+                                 </p>
+                                 
+                                 <p>An Administrator will always have access to the App Builder.This
+                                attribute is always disabled when App Builder Access is disabled for
+                                the workspace by an Administrator.</p>
+                              </li>
+                              <li>
+                                 <p><span class="uicontrol bold">SQL Workshop Access</span> - Determines whether a developer has access to the SQL Workshop.
+                                 </p>
+                                 
+                                 <p>An Administrator will always have access to SQL Workshop.This
+                                attribute is always disabled when SQL Workshop Access is disabled
+                                for the workspace by an Administrator.</p>
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Team Development Access</span> -
+                                Determines whether a developer has access to the Team
+                                Development.
+                                 </p>
+                                 
+                                 <p>An Administrator will always have access to Team Development.This
+                                attribute is always disabled when Team Development Access is
+                                disabled for the workspace by an Administrator.</p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Data Reporter Builder Access</span> -
+                                Determines whether a user has access to Data Reporter.
+                                 </p>
+                                 
+                                 <p>An Administrator will always have access to Data Reporter.This
+                                attribute is always disabled when Data Reporter Access is disabled
+                                for the workspace by an Administrator.</p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Data Reporter Role</span> - Displays the
+                                role for Data Reporter.Instance user management allows defining a
+                                data reporter administrator only. Use Data Reporter Manage Users to
+                                define other data reporter role for this user.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 <p><span class="uicontrol bold">Account Availability</span> - Select <span class="bold">Locked</span> to prevent the
+                                account from being used. Select <span class="bold">Unlocked</span> to allow the account
+                                to be used. 
+                                 </p>
+                                 <p>If the user has exceeded the maximum log in failures allowed, specified in Workspace Preferences, then their account will be locked automatically.</p>
+                              </li>
+                           </ol>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Under Password:</span><div>
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 <p><span class="uicontrol bold">Password</span> - Enter the password . Only enter a password if you
+                                are creating a new account with a password or you are updating the
+                                password for an existing account.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><span class="uicontrol bold">Confirm Password</span> - Enter the password again.
+                                 </p>
+                              </li>
+                              <li>
+                                 <p><span class="uicontrol bold">Require Change of Password On First Use</span> - Select
+                                    <span class="uicontrol bold">Yes</span> to require the user to change the
+                                password immediately after logging in with the current, temporary
+                                password.
+                                 </p>
+                                 
+                                 <p> This rule applies to the use of this account for developers and
+                                Workspace administrators. It also applies to all users who use this
+                                account when logging in to developed applications.</p>
+                              </li>
+                           </ul>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create User</span> or <span class="uicontrol bold">Create and Create Another</span>.</span></li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-5CC1AEA8-F216-4C2F-B1C0-E0EB3C55CFEB__GUID-D2C9B5C2-C1CA-4BC2-B798-BFAB4CFBA200">
+                     <p class="notep1">See Also:</p>
+                     
+                     <p><a href="../aeadm/managing-users-across-an-application-express-instance.html#AEADM-GUID-AC77C488-E9CC-4279-9D5F-C4C864EF3683" target="_blank">Managing Users Across an Oracle APEX
+                        Instance</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></p>
+                     
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-workspace-and-adding-apex-users.html#GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C" title="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">Creating a Workspace and Adding APEX Users</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMIG29452"></a><div class="props_rev_3"><a id="GUID-7A8123F6-21D2-4981-A75A-2E94C9CD8BD1" name="GUID-7A8123F6-21D2-4981-A75A-2E94C9CD8BD1"></a><h3 id="HTMIG-GUID-7A8123F6-21D2-4981-A75A-2E94C9CD8BD1" class="sect3"><span class="enumeration_section">6.11.5 </span>Signing In to Your Workspace
+               </h3>
+               <div>
+                  <p>Sign in to a workspace by navigating to the <span>Oracle APEX</span> Sign In page.
+                  </p>
+                  <div class="section">After you create a workspace and <span>APEX</span> users, you can sign in to your workspace using your credentials (that is, your workspace name, user name and password).
+                  </div>
+                  <p>
+                     </p><p>To sign in to a workspace:</p>
+                  <p></p>
+                  <ol>
+                     <li class="stepexpand"><span>In a Web browser, navigate to the <span>APEX</span> Sign In page:</span><div><pre class="pre codeblock"><code>http://<span class="italic">hostname</span>:<span class="italic">port</span>/apex/</code></pre><p>Where:</p>
+                           <ul style="list-style-type: disc;">
+                              <li><span class="italic"><code class="codeph">hostname</code></span> is the name of the system where <span>Oracle REST Data Services</span> is installed.
+                              </li>
+                              <li><span class="italic"><code class="codeph">port</code></span> is the port number assigned when configuring <span>Oracle REST Data Services</span>. In a default installation, this number is 8080. To learn more, see <a href="https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/apex/26.1/htmig&id=ORDIG-GUID-B6661F35-3EE3-4CB3-9379-40D0B8E24635" target="_blank">Installing and Configuring Oracle REST Data Services</a> in <span><cite>Oracle REST Data Services Installation and
+                                        Configuration Guide</cite></span>.
+                              </li>
+                              <li><span class="italic"><code class="codeph">apex</code></span> is the service name defined when configuring Oracle REST Data Services.
+                              </li>
+                           </ul>
+                           <p>The Sign In page appears.</p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On the Sign In page, enter:</span><div>
+                           <ul style="list-style-type: disc;">
+                              <li>Workspace - Enter the name of your workspace.</li>
+                              <li>Username - Enter your user name.</li>
+                              <li>Password - Enter your case-sensitive password.</li>
+                           </ul>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Sign In</span>.</span><div>
+                           <p>Note that, depending on your setup, you might be required to change your password when you log in for the first time.</p>
+                        </div>
+                     </li>
+                  </ol>
+                  <div class="section"></div>
+               </div>
+               <div>
+                  <div class="infoboxnotealso" id="GUID-7A8123F6-21D2-4981-A75A-2E94C9CD8BD1__GUID-AF2D365F-053B-45BF-876E-C9C1F1903360">
+                     <p class="notep1">See Also:</p>
+                     <ul style="list-style-type: disc;" id="GUID-7A8123F6-21D2-4981-A75A-2E94C9CD8BD1__UL_L14_XLG_JVB">
+                        <li><a href="../aeadm/creating-workspaces.html#AEADM-GUID-4C221D31-B584-40DB-A407-A4CABDECDAD8" target="_blank">Creating Workspaces in Administration Services</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></li>
+                        <li><a href="../aeadm/managing-workspace-and-change-requests.html#AEADM-GUID-622172B3-CDAA-48C2-9F0C-A9A23B9E938A" target="_blank">Managing Requests</a> in <span><cite>Oracle APEX
+                                        Administration Guide</cite></span></li>
+                     </ul>
+                  </div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="creating-workspace-and-adding-apex-users.html#GUID-EB1F45FA-29B3-4E9F-9493-13F16772742C" title="Before you can develop or install applications, you must create a workspace, add Oracle APEX users, and sign in to your workspace.">Creating a Workspace and Adding APEX Users</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

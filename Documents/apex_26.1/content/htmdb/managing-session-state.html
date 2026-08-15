@@ -1,0 +1,393 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Managing Session State">
+      <meta name="abstract" content="View session state and manage session state overrides from the Developer toolbar which displays at the bottom of any editable page at runtime.">
+      <meta name="description" content="View session state and manage session state overrides from the Developer toolbar which displays at the bottom of any editable page at runtime.">
+      <meta name="DC.subject" content="session state, management">
+      <meta name="keywords" content="session state, management">
+      <meta name="DC.Relation" scheme="URI" content="application-builder-concepts.html#GUID-6D22E307-6D48-49BC-9FDC-A7D8B037E46A">
+      <meta name="DC.Relation" scheme="URI" content="managing-session-state.html#GUID-F218A21D-C153-4BCB-8FE9-51C7FAA13637">
+      <meta name="DC.Relation" scheme="URI" content="managing-session-state.html#GUID-2547369E-7A20-4818-948F-018CCAAF2995">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-B6AE1653-A700-43A2-BDB2-AFC1B8D3E38E">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="View session state and manage session state overrides from the Developer toolbar which displays at the bottom of any editable page at runtime.">
+      <meta name="description" content="View session state and manage session state overrides from the Developer toolbar which displays at the bottom of any editable page at runtime.">
+      <title>Managing Session State</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="View session state and manage session state overrides from the Developer toolbar which displays at the bottom of any editable page at runtime.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="understanding-session-state-management.html" title="Previous" type="text/html">
+      <link rel="next" href="understanding-url-syntax.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Managing Session State","description":"View session state and manage session state overrides from the Developer toolbar which displays at the bottom of any editable page at runtime.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="understanding-session-state-management.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="understanding-url-syntax.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-B6AE1653-A700-43A2-BDB2-AFC1B8D3E38E" name="GUID-B6AE1653-A700-43A2-BDB2-AFC1B8D3E38E"></a><a id="4000:34"></a>
+         
+         <h2 id="HTMDB-GUID-B6AE1653-A700-43A2-BDB2-AFC1B8D3E38E" class="sect2"><span class="enumeration_section">3.7 </span>Managing Session State
+         </h2>
+         <div class="ind">
+            <div>
+               <p>View session state and manage session state overrides from the <span>Developer toolbar</span> which displays at the bottom of any editable page at runtime.
+               </p>
+            </div>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="managing-session-state.html#GUID-F218A21D-C153-4BCB-8FE9-51C7FAA13637">Viewing Session State</a><br>View the Session page at runtime by clicking Session and then View Session         State on the <span>Developer toolbar</span>.
+                  </li>
+                  <li class="ulchildlink"><a href="managing-session-state.html#GUID-2547369E-7A20-4818-948F-018CCAAF2995">Managing Session State Overrides</a><br>Access the Session Overrides dialog from the <span>Developer toolbar</span> to manage session state values at runtime. 
+                  </li>
+               </ul>
+               <div class="infoboxnotealso" id="GUID-B6AE1653-A700-43A2-BDB2-AFC1B8D3E38E__GUID-72BE8D60-95D1-484E-B053-61E543DB9820">
+                  <p class="notep1">See Also:</p>
+                  
+                  <ul style="list-style-type: disc;" id="GUID-B6AE1653-A700-43A2-BDB2-AFC1B8D3E38E__UL_CPC_GJL_PSB">
+                     <li><a href="runtime-developer-toolbar.html#GUID-1BD4C50E-C1F4-4797-B66B-2D35132A0D76" title="Use the Developer toolbar to quickly edit the current application or currently running page, or view session state.">Developer Toolbar</a></li>
+                     <li><a href="understanding-page-items.html#GUID-362F8ADE-43E7-4C6B-9CE6-707C9A5FA0C0" title="An item is part of an HTML form such as a checkbox, date picker, file browse field, popup list of values (LOV), select list, shuttle, flip toggle switch, text field, text area, and so on.">Understanding Page Items</a></li>
+                     <li><a href="managing-application-items.html#GUID-F616E451-87EC-420A-BAAD-7A6D9BB5B4F7" title="Application items do not display, but are used to maintain session state.">Managing Application Items</a>
+                        
+                     </li>
+                     <li><a href="about-using-collections.html#GUID-82528137-7048-44F3-BA64-C8A1E3FFD8F0" title="Use collections to temporarily capture one or more nonscalar values. Collections enable you to store rows and columns currently in session state so they can be accessed, manipulated, or processed during a user's specific session.">About Using Collections</a></li>
+                     <li><a href="using-substitution-strings.html#GUID-A896A94B-DF69-4D53-B422-3256C09AE464" title="Use substitution strings within templates, region source, or any attribute to pass information and replace a character string with another value.">Using Substitution Strings</a> for information about referencing item values
+                     </li>
+                  </ul>
+                  
+               </div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="application-builder-concepts.html#GUID-6D22E307-6D48-49BC-9FDC-A7D8B037E46A" title="To efficiently use App Builder, developers must understand some key concepts including managing user interface design, viewing rendered application pages, understanding page processing and rendering, managing session state, understanding URL syntax, managing session state values, and using built-in substitution strings.">App Builder Concepts</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB28048"></a><a id="HTMDB25022"></a><div class="props_rev_3"><a id="GUID-F218A21D-C153-4BCB-8FE9-51C7FAA13637" name="GUID-F218A21D-C153-4BCB-8FE9-51C7FAA13637"></a><h3 id="HTMDB-GUID-F218A21D-C153-4BCB-8FE9-51C7FAA13637" class="sect3"><span class="enumeration_section">3.7.1 </span>Viewing Session State
+               </h3>
+               <div>
+                  <p>View the Session page at runtime by clicking Session and then View Session
+        State on the <span>Developer toolbar</span>.
+                  </p>
+                  <div class="p">
+                     <p>The Session page provides valuable information about the session in which the application is currently running. Must of the behavior of an <span>Oracle APEX</span> application is driven by values in session state. For example, a button may display conditionally based on the value of an item session state. This section describes how to view session state for a page.
+                     </p>
+                  </div>
+                  <div class="section">
+                     <p>To view the Session page:</p>
+                  </div>
+                  <ol>
+                     <li class="stepexpand"><span>Run the application as a developer.</span></li>
+                     <li class="stepexpand"><span>Locate the <span>Developer toolbar</span>. By default, the <span>Developer toolbar</span> displays at the bottom of the page.</span><div>
+                           
+                           <div class="figure" id="GUID-F218A21D-C153-4BCB-8FE9-51C7FAA13637__GUID-88DCDDE0-FA00-4BEE-A1B2-FFDCA2C4CC2E"><img height="32" width="648" src="img/toolbar.png" alt="Description of toolbar.png follows" title="Description of toolbar.png follows" longdesc="img_text/toolbar.html"><br><a href="img_text/toolbar.html">Description of the illustration toolbar.png</a></div>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>On the <span>Developer toolbar</span>, click <span class="uicontrol bold">Session</span> and then <span class="uicontrol bold">View Session
+                        State</span>.</span><div>
+                           
+                           <p>The Session page appears and displays the following information
+                        displays at the center of the page. </p>
+                           
+                           <ul style="list-style-type: disc;">
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Application</span> - Identifies the
+                                application name.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Session</span> - Displays the session ID
+                                for the current session.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">User</span> - Identifies the current
+                                user.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Workspace</span> - Displays the current
+                                workspace ID.
+                                 </p>
+                                 
+                              </li>
+                              <li>
+                                 
+                                 <p><span class="uicontrol bold">Browser Language</span> - Identifies the
+                                current browser language.
+                                 </p>
+                                 
+                              </li>
+                           </ul>
+                           
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Configure the fields at the top of the page and click
+                        <span class="uicontrol bold">Set</span> to alter the display:</span><ul id="GUID-F218A21D-C153-4BCB-8FE9-51C7FAA13637__CHOICES_QB1_JF3_5GB">
+                           <li><span class="uicontrol bold">Page</span> - Locate a page. Enter a page
+                        number.
+                           </li>
+                           <li><span class="uicontrol bold">Find</span> - Enter a case insensitive
+                        query. Use Find to search item name and item value, or collection name
+                        (depending upon your view). 
+                           </li>
+                           <li><span class="uicontrol bold">Rows</span> - Select the number of items to
+                        display. 
+                           </li>
+                           <li><span class="uicontrol bold">View</span> - Select a session state report
+                        to view.
+                           </li>
+                        </ul>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-session-state.html#GUID-B6AE1653-A700-43A2-BDB2-AFC1B8D3E38E" title="View session state and manage session state overrides from the Developer toolbar which displays at the bottom of any editable page at runtime.">Managing Session State</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <div class="props_rev_3"><a id="GUID-2547369E-7A20-4818-948F-018CCAAF2995" name="GUID-2547369E-7A20-4818-948F-018CCAAF2995"></a><h3 id="HTMDB-GUID-2547369E-7A20-4818-948F-018CCAAF2995" class="sect3"><span class="enumeration_section">3.7.2 </span>Managing Session State Overrides
+               </h3>
+               <div>
+                  <p>Access the Session Overrides dialog from the <span>Developer toolbar</span> to manage session state values at runtime. 
+                  </p>
+                  <div class="section">
+                     
+                     <p>The <span class="uicontrol bold">Session Overrides</span> switch eanbles you to enable
+                or disable all session values. Likewise, every session value has a switch that
+                enables you control session state value overrides.
+                     </p>
+                     
+                     <p>For example, if you need to translate an application you can change the Application
+                Language attribute. Another common use case for session overrides is to change the
+                file path values such as <code class="codeph">#APP_FILES#</code>. This type of change would
+                redirect the URL to somewhere else, like <code class="codeph">localhost:PORT</code> for local
+                development.
+                     </p>
+                     
+                  </div>
+                  <p>To access the Session Overrides dialog:</p>
+                  <ol>
+                     <li><span>Run the application as a developer.</span></li>
+                     <li><span>Locate the <span>Developer toolbar</span>. By default, the <span>Developer toolbar</span> displays at the bottom of the page.</span></li>
+                     <li><span>On the <span>Developer toolbar</span>, click <span class="uicontrol bold">Session</span> and then <span class="uicontrol bold">Session
+                        Overrides</span>.</span></li>
+                     <li><span>In the Session Overrides dialog:</span><ol type="a" id="GUID-2547369E-7A20-4818-948F-018CCAAF2995__SUBSTEPS_DNY_CPL_PSB">
+                           <li class="substepexpand"><span>Enable Sessions Overrides - Use this switch to enable or disable all
+                            session values.</span></li>
+                           <li class="substepexpand"><span>Globalization:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-2547369E-7A20-4818-948F-018CCAAF2995__UL_JYC_4QL_PSB">
+                                    <li>
+                                       
+                                       <p>Application Language - Change the language of the
+                                        current application for the current user.</p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p>Document Direction- Change the document direction
+                                        (Left to Right, Right to Left) of the current application
+                                        for the current user </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p>Timezone - Change the timezone of the current
+                                        application for the current user.</p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                                 <p>You can also edit these attributes in Globalization
+                                attributes. See <a href="configuring-globalization-attributes.html#GUID-F00D9F1B-CA92-4B13-9B40-182ABC7BAABB" title="Edit attributes on the Globalization page to configure application globalization options. In App Builder you can develop applications that can run concurrently in different languages.">Configuring Globalization Attributes</a>.
+                                 </p>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>File Paths:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-2547369E-7A20-4818-948F-018CCAAF2995__UL_RYT_KPL_PSB">
+                                    <li>
+                                       
+                                       <p>Application Files
+                                            <code class="codeph"><span class="codeinlineitalic">#APP_FILES#</span></code> - Enable this option
+                                        to change the value of <code class="codeph">#APP_FILES#</code> to point
+                                        to another location. <code class="codeph">#APP_FILES#</code> determines
+                                        the virtual path the web server uses to point to the images
+                                        directory distributed with <span>App Builder</span>. During installation, the virtual path is configured as
+                                            <code class="codeph">/i/</code> . If you are unsure, contact your
+                                        administrator.
+                                       </p>
+                                       
+                                       <p>You can also edit this attribute in User Interface, Advanced.
+                                        See <a href="editing-user-interface-attributes.html#GUID-6572C3DF-8B48-4322-81CA-8480E536B4BE" title="Use the User Interface page to control the default characteristics of the application and optimize the display.">Editing User Interface Attributes</a>.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p>Workspace Files
+                                            <code class="codeph"><span class="codeinlineitalic">#WORKSPACE_FILES#</span></code> - Enable this
+                                        option to change the value of
+                                            <code class="codeph">#WORKSPACE_FILES#</code> to point to another
+                                        location. <code class="codeph">#WORKSPACE_FILES#</code> references
+                                        uploaded images, JavaScript, and cascading style sheets that
+                                        are shared over many applications within a workspace.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p>Theme Files <code class="codeph"><span class="codeinlineitalic">#THEME_FILES#</span></code>
+                                        - Enable this option to change the value of
+                                            <code class="codeph">#THEME_FILES#</code> to point to another
+                                        location. Use the <code class="codeph">#THEME_FILES#</code> to
+                                        reference files which are stored with your theme
+                                        definition
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Additional Files:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-2547369E-7A20-4818-948F-018CCAAF2995__UL_Q4W_FQL_PSB">
+                                    <li>
+                                       
+                                       <p>JavaScript URLs - Load additional JS file URLs
+                                        to this application for the current user.</p>
+                                       
+                                       <p>You can also edit this attribute in User Interface,
+                                        JavaScript. See <a href="editing-user-interface-attributes.html#GUID-6572C3DF-8B48-4322-81CA-8480E536B4BE" title="Use the User Interface page to control the default characteristics of the application and optimize the display.">Editing User Interface Attributes</a>.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p>CSS URLs - Load additional CSS file URLs to this application
+                                        for the current user.</p>
+                                       
+                                       <p>You can also edit this attribute in User Interface, CSS. See
+                                            <a href="editing-user-interface-attributes.html#GUID-6572C3DF-8B48-4322-81CA-8480E536B4BE" title="Use the User Interface page to control the default characteristics of the application and optimize the display.">Editing User Interface Attributes</a>.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li><span>Exit the dialog: </span><ul id="GUID-2547369E-7A20-4818-948F-018CCAAF2995__CHOICES_BNG_3LQ_PSB">
+                           <li>Click <span class="uicontrol bold">Save</span> to save your changes.
+                           </li>
+                           <li>Click <span class="uicontrol bold">Reset</span> to undo any changes.
+                           </li>
+                           <li>Click <span class="uicontrol bold">Cancel</span> to exist dialog without making any
+                        changes.
+                           </li>
+                        </ul>
+                     </li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="managing-session-state.html#GUID-B6AE1653-A700-43A2-BDB2-AFC1B8D3E38E" title="View session state and manage session state overrides from the Developer toolbar which displays at the bottom of any editable page at runtime.">Managing Session State</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

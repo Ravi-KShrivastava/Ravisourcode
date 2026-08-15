@@ -1,0 +1,271 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="HTTP Header Variable">
+      <meta name="abstract" content="Authenticate users externally by storing the username in a HTTP Header variable set by the web server.">
+      <meta name="description" content="Authenticate users externally by storing the username in a HTTP Header variable set by the web server.">
+      <meta name="DC.subject" content="authentication schemes, HTTP Header Variable, HTTP Header Variable authentication, about, HTTP Header Variable authentication, setting up">
+      <meta name="keywords" content="authentication schemes, HTTP Header Variable, HTTP Header Variable authentication, about, HTTP Header Variable authentication, setting up">
+      <meta name="DC.Relation" scheme="URI" content="preconfigured-authentication-schemes.html#GUID-CD382D4A-AC00-4185-B37F-9A5BC9417A7B">
+      <meta name="DC.Relation" scheme="URI" content="http.header-variable.html#GUID-D28ABD45-EC7C-4BA7-BA54-41824D03D77E">
+      <meta name="DC.Relation" scheme="URI" content="http.header-variable.html#GUID-DCF33CEF-0996-4AAF-89A3-D7E2589E5585">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Creator" content="Zaid Ali">
+      <meta name="DC.Creator" content="Zsolt Angyal">
+      <meta name="DC.Creator" content="Manal Berkane">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Carsten Czarski">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Alexis Galdamez">
+      <meta name="DC.Creator" content="Florian Grasshoff">
+      <meta name="DC.Creator" content="Paige Hanssen">
+      <meta name="DC.Creator" content="Menno Hoogendijk">
+      <meta name="DC.Creator" content="Edward Jones">
+      <meta name="DC.Creator" content="Christian Lara">
+      <meta name="DC.Creator" content="Carlos Maciel">
+      <meta name="DC.Creator" content="Steven Muench">
+      <meta name="DC.Creator" content="Ralf Muller">
+      <meta name="DC.Creator" content="Frantisek Nagy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Matthew Nolan">
+      <meta name="DC.Creator" content="Jonathan Rhind">
+      <meta name="DC.Creator" content="Antonio Rivera">
+      <meta name="DC.Creator" content="Christian Rokitta">
+      <meta name="DC.Creator" content="Anton Scheffer">
+      <meta name="DC.Creator" content="Fanel Secara">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Yassine Wahbi">
+      <meta name="DC.Creator" content="Ronny Weiss">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-05061E24-672C-4E8E-870B-A4E8D0251523">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="abstract" content="Authenticate users externally by storing the username in a HTTP Header variable set by the web server.">
+      <meta name="description" content="Authenticate users externally by storing the username in a HTTP Header variable set by the web server.">
+      <title>HTTP Header Variable</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="App Builder User's Guide ">
+      <meta property="og:description" content="Authenticate users externally by storing the username in a HTTP Header variable set by the web server.">
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="App Builder User's Guide">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-app-builder-users-guide.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-14T09:00:06-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26656-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="database-accounts.html" title="Previous" type="text/html">
+      <link rel="next" href="ldap-directory.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX App Builder User's Guide">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="HTMDB">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"HTTP Header Variable","description":"Authenticate users externally by storing the username in a HTTP Header variable set by the web server.","datePublished":"2026-05-14 CST","dateModified":"2026-05-14 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="database-accounts.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="ldap-directory.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-05061E24-672C-4E8E-870B-A4E8D0251523" name="GUID-05061E24-672C-4E8E-870B-A4E8D0251523"></a><a id="HTMDB28967"></a>
+         
+         <h2 id="HTMDB-GUID-05061E24-672C-4E8E-870B-A4E8D0251523" class="sect2"><span class="enumeration_section">21.4.2.4 </span>HTTP Header Variable
+         </h2>
+         <div class="ind">
+            <p>Authenticate users externally by storing the username in a HTTP Header variable set by the web server.</p>
+            <div>
+               <ul class="ullinks">
+                  <li class="ulchildlink"><a href="http.header-variable.html#GUID-D28ABD45-EC7C-4BA7-BA54-41824D03D77E">About HTTP Header Variable</a><br>Learn about HTTP Header Variable authentication.
+                  </li>
+                  <li class="ulchildlink"><a href="http.header-variable.html#GUID-DCF33CEF-0996-4AAF-89A3-D7E2589E5585">Setting Up HTTP Header Variable</a><br>Learn how to set up HTTP Header Variable authentication.
+                  </li>
+               </ul>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="preconfigured-authentication-schemes.html#GUID-CD382D4A-AC00-4185-B37F-9A5BC9417A7B" title="Learn about the preconfigured authentication schemes.">Understanding Preconfigured Authentication Schemes</a></p>
+                  </div>
+               </div>
+            </div>
+            <a id="HTMDB29418"></a><div class="props_rev_3"><a id="GUID-D28ABD45-EC7C-4BA7-BA54-41824D03D77E" name="GUID-D28ABD45-EC7C-4BA7-BA54-41824D03D77E"></a><h3 id="HTMDB-GUID-D28ABD45-EC7C-4BA7-BA54-41824D03D77E" class="sect3"><span class="enumeration_section">21.4.2.4.1 </span>About HTTP Header Variable
+               </h3>
+               <div>
+                  <p>Learn about HTTP Header Variable authentication.</p>
+                  <p>HTTP Header Variable supports the use of header variables to identify a user and to create an <span>Oracle APEX</span> user session. Use HTTP Header Variable authentication scheme if your company employs a centralized web authentication solution like Oracle Access Manager which provides single sign-on across applications and technologies. User credential verification is performed by these systems and they pass the user's name to <span>APEX</span> using a HTTP header variable such as "REMOTE_USER" (which is the default).
+                  </p>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="http.header-variable.html#GUID-05061E24-672C-4E8E-870B-A4E8D0251523" title="Authenticate users externally by storing the username in a HTTP Header variable set by the web server.">HTTP Header Variable</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div><a id="HTMDB28968"></a><div class="props_rev_3"><a id="GUID-DCF33CEF-0996-4AAF-89A3-D7E2589E5585" name="GUID-DCF33CEF-0996-4AAF-89A3-D7E2589E5585"></a><h3 id="HTMDB-GUID-DCF33CEF-0996-4AAF-89A3-D7E2589E5585" class="sect3"><span class="enumeration_section">21.4.2.4.2 </span>Setting Up HTTP Header Variable
+               </h3>
+               <div>
+                  <p>Learn how to set up HTTP Header Variable authentication.</p>
+                  <p>To set up HTTP Header Variable authentication:</p>
+                  <ol>
+                     <li class="stepexpand"><span>On the Workspace home page, click the <span><span class="uicontrol bold">App Builder</span></span> icon.</span></li>
+                     <li class="stepexpand"><span>Select an application.</span></li>
+                     <li class="stepexpand"><span>On the Application home page, click <span class="uicontrol bold">Shared Components</span>.</span><div>
+                           <p>The Shared Components page appears. </p>
+                        </div>
+                     </li>
+                     <li class="stepexpand"><span>Under Security, select <span class="uicontrol bold">Authentication Schemes</span>.</span></li>
+                     <li class="stepexpand"><span>On the Authentication Schemes page, click <span class="uicontrol bold">Create</span>.</span></li>
+                     <li class="stepexpand"><span>Select <span class="uicontrol bold">Based on a pre-configured scheme from the gallery</span> and click <span class="uicontrol bold">Next</span>.</span></li>
+                     <li class="stepexpand"><span>Under Name: </span><ol type="a">
+                           <li><span>Name - Enter the name used to reference the authentication scheme by other application developers.</span></li>
+                           <li><span>Scheme Type - Select <span class="uicontrol bold">HTTP Header Variable</span>.</span></li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Under Settings:</span><div>
+                           
+                           <p>To learn more about a specific
+                                                  field, see field-level Help.</p>
+                           
+                        </div>
+                        <ol type="a" id="GUID-DCF33CEF-0996-4AAF-89A3-D7E2589E5585__SUBSTEPS_C3N_S2G_JQB">
+                           <li class="substepexpand"><span>HTTP Header Variable Name - Specifies the
+                                                  name of the HTTP header variable which contains
+                                                  the username. If not specified,
+                                                  <code class="codeph">REMOTE_USER</code> will be used. The
+                                                  HTTP header variable is a variable set by the web
+                                                  server.</span></li>
+                           <li class="substepexpand"><span>Action if Username is Empty - Specifies the
+                                                  action which should be performed if the username
+                                                  stored in the HTTP header variable is empty.
+                                                  Options include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-DCF33CEF-0996-4AAF-89A3-D7E2589E5585__UL_IJH_X2G_JQB">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Redirect to Built-In URL</span>
+                                                  - Initiates a login by the web server. This
+                                                  Built-In URL has to be setup to be protected by
+                                                  the web server, in order to force a login when
+                                                  called. After login, the web server must store the
+                                                  validated username in the HTTP header variable, so
+                                                  it is available to the authentication scheme. The
+                                                  Built-In URL is:
+                                       </p>
+                                       
+                                       <p><code class="codeph">/<span class="codeinlineitalic">apex</span>/apex_authentication.callback</code></p>
+                                       
+                                       <p>Where The prefix <code class="codeph">/<span class="codeinlineitalic">apex</span>/
+                                                  </code>depends on your server configuration.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Redirect to URL</span> -
+                                                  Initiates a login on an external server which then
+                                                  sets the validated username in the HTTP header
+                                                  variable. The external server should redirect back
+                                                  to the application using the URL generated by the
+                                                  #CALLBACK# placeholder to complete authentication
+                                                  in the application.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Display Error</span> - Displays
+                                                  the specified error message and no login will be
+                                                  performed in the application.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Verify Username - Specifies how often the
+                                                  username stored in the HTTP header variable is
+                                                  verified. Options include:</span><div>
+                                 
+                                 <ul style="list-style-type: disc;" id="GUID-DCF33CEF-0996-4AAF-89A3-D7E2589E5585__UL_VCD_QKG_JQB">
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">Each Request</span> - Will expect that the CGI variable is always set as soon as the login has been performed by the web server. If the username is not identical to the one stored in the current <span>APEX</span> session, the session will be invalidated and a new login will be initiated. This is the most secure option because it detects logouts or username changes.
+                                       </p>
+                                       
+                                    </li>
+                                    <li>
+                                       
+                                       <p><span class="uicontrol bold">After Login</span> - Will only verify and store the username in the <span>APEX</span> session after the web server has performed the login and calls the callback to complete authentication in the application. For callback see "Action if Username is Empty" configuration.
+                                       </p>
+                                       
+                                    </li>
+                                 </ul>
+                                 
+                              </div>
+                           </li>
+                           <li class="substepexpand"><span>Logout URL of SSO Server - If the
+                                                  authentication scheme is based on Oracle Access
+                                                  Manager or similar servers, you can use this
+                                                  attribute to specify a URL to log out of the
+                                                  central single sign-on server. The substitution
+                                                  parameter <code class="codeph">%POST_LOGOUT_URL%</code> will
+                                                  be replaced by an encoded URL to the login page of
+                                                  your application.</span><div>
+                                 
+                                 <p>Oracle Access Manager based SSO example: </p>
+                                 
+                                 <p><code class="codeph">/oamsso/logout.html?end_url=%POST_LOGOUT_URL%</code></p>
+                                 
+                              </div>
+                           </li>
+                        </ol>
+                     </li>
+                     <li class="stepexpand"><span>Click <span class="uicontrol bold">Create Authentication Scheme</span>.</span></li>
+                  </ol>
+               </div>
+               <div>
+                  <div class="familylinks">
+                     <div class="parentlink">
+                        <p><strong>Parent topic:</strong> <a href="http.header-variable.html#GUID-05061E24-672C-4E8E-870B-A4E8D0251523" title="Authenticate users externally by storing the username in a HTTP Header variable set by the web server.">HTTP Header Variable</a></p>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

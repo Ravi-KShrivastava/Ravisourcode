@@ -1,0 +1,167 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="reference">
+      <meta name="DC.Title" content="LOGIN Procedure">
+      <meta name="DC.subject" content="LOGIN procedure, APEX_CUSTOM_AUTH">
+      <meta name="keywords" content="LOGIN procedure, APEX_CUSTOM_AUTH">
+      <meta name="DC.Relation" scheme="URI" content="APEX_CUSTOM_AUTH.html#GUID-44772E73-B910-400C-869C-8CA23D3C88E0">
+      <meta name="DC.Creator" content="John Godfrey">
+      <meta name="DC.Creator" content="Terri Jennings">
+      <meta name="DC.Creator" content="Christina Cho">
+      <meta name="DC.Creator" content="Hilary Farrell">
+      <meta name="DC.Creator" content="Sharon Kennedy">
+      <meta name="DC.Creator" content="Christian Neumueller">
+      <meta name="DC.Creator" content="Anthony Rayner">
+      <meta name="DC.Creator" content="Marc Sewtz">
+      <meta name="DC.Creator" content="John Snyders">
+      <meta name="DC.Creator" content="Jason Straub">
+      <meta name="DC.Creator" content="Vladislav Uvarov">
+      <meta name="DC.Creator" content="Patrick Wolf">
+      <meta name="DC.Creator" content="Stefan Dobre">
+      <meta name="DC.Creator" content="Ottmar Gobrecht">
+      <meta name="DC.Creator" content="Ananya Chatterjee">
+      <meta name="DC.Creator" content="CM Dietrich">
+      <meta name="DC.Publisher" content="May2026">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>LOGIN Procedure</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="API Reference">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="API Reference">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="oracle-apex-api-reference.pdf" title="PDF File" type="application/pdf">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2026-05-13T13:27:25-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2003, 2026">
+      <meta name="dcterms.category" content="database">
+      <meta name="dcterms.identifier" content="G26651-01">
+      
+      <meta name="dcterms.product" content="en/database/oracle/apex/26.1">
+      
+      <link rel="prev" href="LDAP_DNPREP-Function.html" title="Previous" type="text/html">
+      <link rel="next" href="LOGOUT-Procedure-DEPRECATED.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"database","element_name":"Database","display_in_url":true},"suite":{"short_name":"oracle","element_name":"Oracle","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not applicable","display_in_url":false},"product":{"short_name":"apex","element_name":"APEX","display_in_url":true},"release":{"short_name":"26.1","element_name":"Release 26.1","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="Oracle APEX API Reference">
+    <meta name="dcterms.release" content="Release 26.1">
+    <meta name="dcterms.isVersionOf" content="AEAPI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LOGIN Procedure","datePublished":"2026-05-26 CST","dateModified":"2026-05-26 CST"}</script>
+    </head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="LDAP_DNPREP-Function.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="LOGOUT-Procedure-DEPRECATED.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article class>
+         <a id="GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD" name="GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD"></a><a id="AEAPI889"></a><a id="AEAPI890"></a><a id="AEAPI891"></a><a id="AEAPI892"></a><a id="AEAPI231"></a>
+         
+         <h2 id="AEAPI-GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD" class="sect2"><span class="enumeration_section">18.14 </span>LOGIN Procedure
+         </h2>
+         <div class="ind">
+            <div>
+               <div class="section">
+                  <p>Also referred to as the Login API, this procedure performs authentication and session registration.</p>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD__GUID-F6A9EA8C-5503-408A-B4FE-D4EAF488B657">Syntax</p><pre class="pre codeblock"><code>APEX_CUSTOM_AUTH.LOGIN (
+    p_uname         IN  VARCHAR2  DEFAULT NULL,
+    p_password      IN  VARCHAR2  DEFAULT NULL,
+    p_session_id    IN  VARCHAR2  DEFAULT NULL,
+    p_app_page      IN  VARCHAR2  DEFAULT NULL,
+    p_entry_point   IN  VARCHAR2  DEFAULT NULL,
+    p_preserve_case IN  BOOLEAN   DEFAULT FALSE )</code></pre><div class="infoboxnote" id="GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD__GUID-BF032686-4F25-4CB0-8BF2-4B06F82E2A2C">
+                     <p class="notep1">Note:</p>Do not use bind variable notations for <code class="codeph">p_session_id</code> argument.
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD__GUID-AB662E5F-683D-4159-981D-43B0F78D90BA">Parameter</p>
+                  <div class="tblformal" id="GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD__BABBIBGF">
+                     <table cellpadding="4" cellspacing="0" class="Formal" title summary="Parameters for procedure." width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="29%" id="d78749e82">Parameter</th>
+                              <th align="left" valign="bottom" width="71%" id="d78749e84">Description</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="29%" id="d78749e88" headers="d78749e82 "><code class="codeph">p_uname</code></td>
+                              <td align="left" valign="top" width="71%" headers="d78749e88 d78749e84 ">Login name of the user.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="29%" id="d78749e94" headers="d78749e82 "><code class="codeph">p_password</code></td>
+                              <td align="left" valign="top" width="71%" headers="d78749e94 d78749e84 ">Clear text user password.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="29%" id="d78749e100" headers="d78749e82 "><code class="codeph">p_session_id</code></td>
+                              <td align="left" valign="top" width="71%" headers="d78749e100 d78749e84 ">
+                                 <p>Current <span>Oracle APEX</span> session ID.
+                                 </p>
+                                 <p>Do not use bind variable notations for <code class="codeph">p_session_id</code> argument.
+                                 </p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="29%" id="d78749e115" headers="d78749e82 "><code class="codeph">p_app_page</code></td>
+                              <td align="left" valign="top" width="71%" headers="d78749e115 d78749e84 ">Current application ID. After login page separated by a colon (:).</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="29%" id="d78749e121" headers="d78749e82 "><code class="codeph">p_entry_point</code></td>
+                              <td align="left" valign="top" width="71%" headers="d78749e121 d78749e84 ">Internal use only.</td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="29%" id="d78749e127" headers="d78749e82 "><code class="codeph">p_preserve_case</code></td>
+                              <td align="left" valign="top" width="71%" headers="d78749e127 d78749e84 ">If <code class="codeph">TRUE</code>, do not include <code class="codeph">p_uname</code> in uppercase during session registration.
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <p class="subhead1" id="GUID-FCB0BBAE-9587-4052-87A5-5A6BA81FB1AD__GUID-7EA97EC7-12F0-473B-BD9F-41B605E2252C">Example</p>
+                  <p>The following example performs the user authentication and session registration.</p><pre class="pre codeblock"><code>BEGIN
+    APEX_CUSTOM_AUTH.LOGIN (
+        p_uname       =&gt; 'FRANK',
+        p_password    =&gt; 'secret99',
+        p_session_id  =&gt; V('APP_SESSION'),
+        p_app_page    =&gt; :APP_ID||':1');
+END;</code></pre></div>
+            </div>
+            <div>
+               <div class="familylinks">
+                  <div class="parentlink">
+                     <p><strong>Parent topic:</strong> <a href="APEX_CUSTOM_AUTH.html#GUID-44772E73-B910-400C-869C-8CA23D3C88E0">APEX_CUSTOM_AUTH</a></p>
+                  </div>
+               </div>
+            </div>
+            
+         </div>
+      </article>
+   </body>
+</html>
